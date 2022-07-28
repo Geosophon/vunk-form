@@ -3,4 +3,6 @@ import installer from './defaults'
 export const install = installer.install
 export default installer
 
+export * from '@vunk-form/components/form-item-renderer'
+export * from '@vunk-form/components/form-item-renderer-template'
 /* [PLACEHOLDER] components export */
