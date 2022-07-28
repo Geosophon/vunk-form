@@ -1,0 +1,108 @@
+import { timePickerDefaultProps, ComponentSize, tagProps, useTooltipContentProps } from 'element-plus'
+import { PropType, Component } from 'vue'
+import { CircleClose, ArrowUp } from '@element-plus/icons-vue'
+
+export const datePickerProps = {
+  ...timePickerDefaultProps,
+  type: {
+    type: String as PropType<'year' | 'month' | 'date' | 'dates' | 'week' | 'datetime' | 'datetimerange' | 'daterange' | 'monthrange'>,
+    default: 'date',
+  },
+}
+
+export const datePickerEmits = {
+  'update:modelValue': null,
+  'change': null,
+  'focus': null,
+  'blur': null,
+  'calendar-change': null,
+  'panel-change': null,
+  'visible-change': null,
+  'keydown': null,
+}
+
+export const selectProps = {
+  name: String,
+  id: String,
+  modelValue: {
+    type: [Array, String, Number, Boolean, Object],
+    default: undefined,
+  },
+  autocomplete: {
+    type: String,
+    default: 'off',
+  },
+  automaticDropdown: Boolean,
+  size: {
+    type: String as PropType<ComponentSize>,
+  },
+  effect: {
+    type: String as PropType<'light' | 'dark' | string>,
+    default: 'light',
+  },
+  disabled: Boolean,
+  clearable: Boolean,
+  filterable: Boolean,
+  allowCreate: Boolean,
+  loading: Boolean,
+  popperClass: {
+    type: String,
+    default: '',
+  },
+  remote: Boolean,
+  loadingText: String,
+  noMatchText: String,
+  noDataText: String,
+  remoteMethod: Function,
+  filterMethod: Function,
+  multiple: Boolean,
+  multipleLimit: {
+    type: Number,
+    default: 0,
+  },
+  placeholder: {
+    type: String,
+  },
+  defaultFirstOption: Boolean,
+  reserveKeyword: {
+    type: Boolean,
+    default: true,
+  },
+  valueKey: {
+    type: String,
+    default: 'value',
+  },
+  collapseTags: Boolean,
+  collapseTagsTooltip: {
+    type: Boolean,
+    default: false,
+  },
+  teleported: useTooltipContentProps.teleported,
+  persistent: {
+    type: Boolean,
+    default: true,
+  },
+  clearIcon: {
+    type: [String, Object] as PropType<string | Component>,
+    default: CircleClose,
+  },
+  fitInputWidth: {
+    type: Boolean,
+    default: false,
+  },
+  suffixIcon: {
+    type: [String, Object] as PropType<string | Component>,
+    default: ArrowUp,
+  },
+  // eslint-disable-next-line vue/require-prop-types
+  tagType: { ...tagProps.type, default: 'info' },
+}
+export const selectEmits = {
+  'update:modelValue': null,
+  'change': null,
+  'remove-tag': null,
+  'clear': null,
+  'visible-change': null,
+  'focus': null,
+  'blur': null,
+}

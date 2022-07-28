@@ -1,0 +1,22 @@
+import { inputProps, inputEmits, formItemProps, formProps, formEmits, switchProps, switchEmits } from 'element-plus'
+import { bindPropsFactory, onEmitsFactory } from '@vunk/core/shared/utils-vue'
+import { selectEmits, selectProps, datePickerProps, datePickerEmits } from './instances'
+
+
+export const createInputBindProps = bindPropsFactory(inputProps)
+export const createInputOnEmits = onEmitsFactory(inputEmits)
+
+export const createFormBindProps = bindPropsFactory(formProps)
+export const createFormOnEmits = onEmitsFactory(formEmits)
+
+export const createFormItemBindProps = bindPropsFactory(formItemProps)
+
+export const createSwitchBindProps = bindPropsFactory(switchProps)
+export const createSwitchOnEmits = onEmitsFactory(switchEmits)
+
+
+export const createSelectBindProps = bindPropsFactory(selectProps)
+export const createSelectOnEmits = onEmitsFactory(selectEmits)
+
+export const createDatePickerBindProps = bindPropsFactory(datePickerProps)
+export const createDatePickerOnEmits = onEmitsFactory(datePickerEmits)
