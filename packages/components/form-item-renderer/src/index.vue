@@ -24,6 +24,7 @@ const VkfFormItemRenderer = defineComponent({
 
     const renderFormItems = (data: RendererTreeData[], pK: (string | number)[] = []): Array<(VNode | undefined)[]> => {
       return data.reduce((a, c, index) => {
+
         const currentK = [...props.k, ...pK, index]
         const validateTemplateType = () => {
           nextTick(() => {
@@ -49,13 +50,19 @@ const VkfFormItemRenderer = defineComponent({
 
 
         } else if (c.templateSlots?.default) { // 如果templateType不存在则跳过, 开始渲染templateSlots.default
+
           validateTemplateType()
           currentK.push('templateSlots', 'default')
-          return renderFormItems(c.templateSlots.default, currentK)
+  
+          if (Array.isArray(c.templateSlots?.default)) {
+            const subNode = renderFormItems(c.templateSlots.default, currentK)
+            a = a.concat(subNode)
+          }
+
         } else {
           validateTemplateType()
         }
-
+       
         return a
       }, [] as Array<(VNode | undefined)[]>)
     }

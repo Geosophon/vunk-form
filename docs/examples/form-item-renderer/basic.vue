@@ -10,40 +10,45 @@ const source = ref<__VkfFormItemRenderer.RendererTreeData[]>([
   {
     templateType: 'ElRow',
 
-    templateSlots: {
+    // templateSlots: {
 
-      default: [
+    //   default: [
 
-        {
+    //     {
 
-          templateType: 'ElCol',
-          span: 12,
+    //       templateType: 'ElCol',
+    //       span: 12,
 
-          templateSlots: createDefaultSlots({
-            templateType: 'VkfInput',
-            label: 'name',
-            value: 'name',
-          }),
+    //       templateSlots: createDefaultSlots({
+    //         templateType: 'VkfInput',
+    //         label: 'name',
+    //         value: 'name',
+    //       }),
 
-        },
-        {
+    //     },
+    //     {
 
-          templateType: 'ElCol',
-          span: 12,
+    //       templateType: 'ElCol',
+    //       span: 12,
 
-          templateSlots: createDefaultSlots({
-            templateType: 'VkfInput',
-            label: 'name1',
-            value: 'name1',
-          }),
+    //       templateSlots: createDefaultSlots({
+    //         templateType: 'VkfInput',
+    //         label: 'name1',
+    //         value: 'name1',
+    //       }),
 
-        },
+    //     },
         
-      ],
+    //   ],
 
 
-    },
+    // },
    
+  },
+  {
+    templateType: 'VkfInput',
+    label: 'name1',
+    value: 'name1',
   },
 
 ] )
@@ -69,7 +74,7 @@ const change = () => {
           <ElRow v-bind="data">
             <component
               :is="Renderer"
-              :source="raw.templateSlots.default"
+              :source="raw.templateSlots?.default"
               :k="[...k, 'templateSlots', 'default']"
             ></component>
           </ElRow>

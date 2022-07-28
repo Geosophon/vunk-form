@@ -26,8 +26,8 @@ form-item-renderer/basic
 
 ```ts
 export interface RendererTreeData {
-  templateType?: string,
-  templateSlots?: any
+  templateType?: string, // 依此渲染对应 VkfFormItemRendererTemplate 
+  templateSlots?: any // templateType不存在 templateSlots.default 中的数组将继续渲染 
   [k: string]: any
 }
 ```
