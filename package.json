@@ -24,10 +24,10 @@
 	"dependencies": {
 		"@element-plus/utils": "workspace:*",
 		"@vueuse/core": "^8.7.5",
-		"@vunk-skzz/components": "workspace:*",
-		"@vunk-skzz/shared": "workspace:*",
+		"@vunk-form/components": "workspace:*",
+		"@vunk-form/shared": "workspace:*",
 		"@vunk/core": "0.0.0-alpha.2",
-		"@vunk/skzz": "workspace:*"
+		"@vunk/form": "workspace:*"
 	},
 	"scripts": {
 		"dev": "pnpm run docs:dev",

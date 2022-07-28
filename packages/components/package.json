@@ -1,5 +1,5 @@
 {
-  "name": "@vunk-skzz/components",
+  "name": "@vunk-form/components",
   "scripts": {
     "build": "gulp -f gulpfile.ts"
   },

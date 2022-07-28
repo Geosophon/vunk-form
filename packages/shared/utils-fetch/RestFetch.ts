@@ -1,6 +1,6 @@
 
 import { stringify } from 'qs'
-import type { RestFetchRequestOptions } from '@vunk-skzz/shared/types'
+import type { RestFetchRequestOptions } from '@vunk-form/shared/types'
 
 interface ConstructorOptions {
   baseURL: string;
