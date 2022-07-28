@@ -2,9 +2,15 @@
   "basic": {
     "text": "basic 基础组件",
     "children": [
+
+    ]
+  },
+  "renderer": {
+    "text": "renderer 渲染组件",
+    "children": [
       {
-        "link": "/hello",
-        "text": "hello 你好"
+        "link": "/form-item-renderer",
+        "text": "FormItemRenderer"
       }
     ]
   },

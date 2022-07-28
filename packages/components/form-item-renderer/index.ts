@@ -1,12 +1,12 @@
 import { App } from 'vue'
-import VkFormItemRenderer from './src/index.vue'
-export * as __VkFormItemRenderer from './src/types'
+import VkfFormItemRenderer from './src/index.vue'
+export * as __VkfFormItemRenderer from './src/types'
 export * from './src/symbols'
 
-VkFormItemRenderer.install = (app: App): void => {
-  app.component(VkFormItemRenderer.name, VkFormItemRenderer)
+VkfFormItemRenderer.install = (app: App): void => {
+  app.component(VkfFormItemRenderer.name, VkfFormItemRenderer)
 }
 export {
-  VkFormItemRenderer,
+  VkfFormItemRenderer,
 }
-export default VkFormItemRenderer
+export default VkfFormItemRenderer

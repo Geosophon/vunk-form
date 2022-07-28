@@ -1,6 +1,6 @@
 export const LIB_NAME = '@vunk/form'
 export const LIB_ALIAS = LIB_NAME.replace('/', '-') as '@vunk-form'
-export const LIB_PRE = 'vk'
+export const LIB_PRE = 'vkf'
 export const LIB_ENTRY_DIRNAME = 'entry'
 export const LIB_ENTRY_FLIENAME = 'index'
 
