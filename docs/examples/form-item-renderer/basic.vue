@@ -10,45 +10,45 @@ const source = ref<__VkfFormItemRenderer.RendererTreeData[]>([
   {
     templateType: 'ElRow',
 
-    // templateSlots: {
+    templateSlots: {
 
-    //   default: [
+      default: [
 
-    //     {
+        {
 
-    //       templateType: 'ElCol',
-    //       span: 12,
+          templateType: 'ElCol',
+          span: 12,
 
-    //       templateSlots: createDefaultSlots({
-    //         templateType: 'VkfInput',
-    //         label: 'name',
-    //         value: 'name',
-    //       }),
+          templateSlots: createDefaultSlots({
+            templateType: 'VkfInput',
+            label: 'name',
+            value: 'name',
+          }),
 
-    //     },
-    //     {
+        },
+        {
 
-    //       templateType: 'ElCol',
-    //       span: 12,
+          templateType: 'ElCol',
+          span: 12,
 
-    //       templateSlots: createDefaultSlots({
-    //         templateType: 'VkfInput',
-    //         label: 'name1',
-    //         value: 'name1',
-    //       }),
+          templateSlots: createDefaultSlots({
+            templateType: 'VkfInput',
+            label: 'name1',
+            value: 'name1',
+          }),
 
-    //     },
+        },
         
-    //   ],
+      ],
 
 
-    // },
+    },
    
   },
   {
     templateType: 'VkfInput',
-    label: 'name1',
-    value: 'name1',
+    label: 'name2',
+    value: 'name2',
   },
 
 ] )
