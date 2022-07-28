@@ -1,0 +1,26 @@
+import { FormItemSlots } from './types'
+import { formItemProps } from 'element-plus'
+import { PropType } from 'vue'
+import { bindPropsFactory } from '@vunk/core/shared/utils-vue'
+
+const _props = {
+  ...formItemProps,
+  formItemSize: {
+    type: String as PropType<'default' | 'small' | 'large'>,
+    default: 'default',
+  },
+  formItemSlots: {
+    type: Object as PropType<FormItemSlots>,
+    default: undefined,
+  },
+  elRef: {
+    type: Function as PropType<any>,
+    required: false,
+  },
+}
+Reflect.deleteProperty(_props, 'size')
+
+export const props = _props as Omit<typeof _props, 'size'>
+
+export const createBindProps = bindPropsFactory(props)
+
