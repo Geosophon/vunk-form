@@ -14,4 +14,27 @@ FormItemRenderer
 form-item-renderer/basic
 :::
 
-## FormItemRenderer 其他
+## FormItemRenderer Props
+|prop|type|default|description|
+|-|-|-|-|
+|:source|RendererTreeData[] | []|渲染数据源|
+|templateInstances|Record\<string, ComponentInternalInstance>|-|在特殊情况下, 可传入作为template数据集|
+|k|(string\|number)[]|-|在递归调用的情况下 标记当前 source 相对于 原source，所处的位置|
+
+
+:::details TS
+
+```ts
+export interface RendererTreeData {
+  templateType?: string,
+  templateSlots?: any
+  [k: string]: any
+}
+```
+
+:::
+## FormItemRenderer Slots
+|name|arguments|description|
+|-|-|-|
+|default|-|扩展FormItemRendererTemplate|
+
