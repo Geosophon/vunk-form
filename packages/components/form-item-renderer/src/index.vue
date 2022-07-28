@@ -55,6 +55,7 @@ const VkfFormItemRenderer = defineComponent({
           currentK.push('templateSlots', 'default')
   
           if (Array.isArray(c.templateSlots?.default)) {
+            /* maybe can use return ?? */
             const subNode = renderFormItems(c.templateSlots.default, currentK)
             a = a.concat(subNode)
           }
