@@ -1,9 +1,7 @@
 {
   "basic": {
     "text": "basic 基础组件",
-    "children": [
-
-    ]
+    "children": []
   },
   "renderer": {
     "text": "renderer 渲染组件",
@@ -20,6 +18,10 @@
       {
         "link": "/shared-utils-fetch-rest-fetch",
         "text": "UtilsFetch RestFetch"
+      },
+      {
+        "link": "/shared-helper",
+        "text": "Helper"
       }
     ]
   }
