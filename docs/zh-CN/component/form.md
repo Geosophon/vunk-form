@@ -14,6 +14,14 @@ Form 表单
 form/basic
 :::
 
+
+## 结合布局
+
+:::demo 
+form/layout
+:::
+
+
 ## Form Props
 
 |prop|type|default|description|
