@@ -39,3 +39,26 @@ export interface RendererTreeData {
 |-|-|-|
 |default|-|扩展FormItemRendererTemplate|
 
+
+## FormItemRendererTemplate Props
+|prop|type|default|description|
+|-|-|-|-|
+|type*|string|-|模板类型|
+
+
+## FormItemRendererTemplate Slots
+|name|arguments|description|
+|-|-|-|
+|default|DefaultArguments|template内容|
+
+:::details TS
+
+```ts 
+type DefaultArguments =  {
+ raw: RendererTreeData,
+ data: Omit<RendererTreeData, 'templateType' | 'templateSlots'>
+ k: (string|number)[]
+ Renderer: FormItemRenderer
+}
+```
+:::
