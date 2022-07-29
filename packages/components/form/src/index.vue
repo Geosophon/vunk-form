@@ -8,6 +8,7 @@ import { getValue } from '@vunk/core/shared/helper'
 import type { } from 'element-plus/es/utils'
 import { VkfDefaultFormItemRendererTemplate } from '@vunk-form/components/default-form-item-renderer-template'
 export default defineComponent({
+  name: 'VkfForm',
   props,
   emits,
   components: {

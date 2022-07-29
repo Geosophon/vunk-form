@@ -3,6 +3,15 @@
     "text": "basic 基础组件",
     "children": []
   },
+  "form": {
+    "text": "form 表单组件",
+    "children": [
+      {
+        "link": "/form",
+        "text": "Form 表单"
+      }
+    ]
+  },
   "renderer": {
     "text": "renderer 渲染组件",
     "children": [

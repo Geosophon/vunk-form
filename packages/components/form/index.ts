@@ -7,7 +7,7 @@ VkfForm.install = (app: App): void => {
 
 
 export * as _VkfFormCtx from './src/ctx'
-export * as _VkfFormUtils from './src/utils'
+
 export {
   VkfForm,
 }
