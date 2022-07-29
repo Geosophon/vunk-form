@@ -21,6 +21,12 @@ form/basic
 form/layout
 :::
 
+## 管理数据
+
+:::demo 
+form/manager
+:::
+
 
 ## Form Props
 
