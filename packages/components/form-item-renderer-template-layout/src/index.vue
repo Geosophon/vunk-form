@@ -1,0 +1,85 @@
+<script lang="ts">
+import { defineComponent } from 'vue'
+import { VkfFormItemRendererTemplate } from '@vunk-form/components/form-item-renderer-template'
+import { ElRow, ElCol } from 'element-plus'
+import { pinkObject } from '@vunk/core/shared/utils-object'
+export default defineComponent({
+  name: 'VkfFormItemRendererTemplateLayout',
+  components: {
+    ElRow, ElCol,
+    VkfFormItemRendererTemplate,
+  },
+  setup () {
+    return {
+      pinkObject,
+    }
+  },
+})
+</script>
+<template>
+  <VkfFormItemRendererTemplate :type="'ElRow'">
+    <template #default="{data, Renderer, raw, k}">
+      <ElRow v-bind="data">
+        <component 
+          :is="Renderer" 
+          :source="raw.templateSlots"
+          :k="[...k, 'templateSlots']"
+        ></component>
+      </ElRow>
+    </template>
+  </VkfFormItemRendererTemplate>
+
+  <VkfFormItemRendererTemplate :type="'ElCol'">
+    <template #default="{data, Renderer, raw, k}">
+      <ElCol v-bind="data">
+        <component 
+          :is="Renderer" 
+          :source="raw.templateSlots"
+          :k="[...k, 'templateSlots']"
+        ></component>
+      </ElCol>
+    </template>
+  </VkfFormItemRendererTemplate>
+
+
+  <VkfFormItemRendererTemplate :type="'VkfFlex'">
+    <template #default="{data, Renderer, raw, k}">
+      <div 
+        class="vkf-flex"
+        :style="{
+          'justify-content': data.justify,
+          'flex-direction': data.direction,
+          'align-items': data.align,
+          'overflow': data.overflow,
+
+          'flex-grow': data.grow,
+          'flex-shrink': data.shrink,
+          'flex-basis': data.basis
+        }"
+        v-bind="pinkObject(
+          data, 
+          {
+            excludes: ['justify', 'direction', 'align', 'overflow', 'grow', 'shrink', 'basis']
+          }
+        )"
+      >
+        <component 
+          :is="Renderer" 
+          :source="raw.templateSlots"
+          :k="[...k, 'templateSlots']"
+        ></component>
+      </div>
+    </template>
+  </VkfFormItemRendererTemplate>
+
+
+
+</template>
+<style>
+.vkf-flex {
+  display: flex;
+}
+.vkf-flex > .el-form-item {
+  width: 100%;
+}
+</style>
