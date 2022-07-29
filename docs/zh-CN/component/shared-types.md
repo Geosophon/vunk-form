@@ -8,7 +8,7 @@ lang: zh-CN
 Types 类型
 
 
-## 基础用法
+## About Source
 
 :::demo 
 shared-types/basic
