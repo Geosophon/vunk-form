@@ -20,7 +20,7 @@ export default series(
 
   taskWithName('bundleSharedJs', async () => {
 
-    const filePaths = await glob('**/*', {
+    const filePaths = await glob('**/**/index.ts', {
       cwd: path.resolve(__dirname, './'),
       onlyFiles: true,
       absolute: true,
@@ -44,6 +44,7 @@ export default series(
   taskWithName('genSharedTypes', async () => {
     genTypes({
       filesRoot: path.resolve(__dirname),
+      source: '**/**/index.ts',
     })
   }),
 
