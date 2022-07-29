@@ -1,9 +1,9 @@
-import { FormItemRendererSource } from '@vunk-form/shared/types'
+import { FormItemRendererSource, ManagerInfo } from '@vunk-form/shared/types'
 import { MaybeRef } from '@vunk/core'
 import { computed, isRef, unref, ref, Ref } from 'vue'
 
-/* 便于管理formSource */
-export const useFormSourceManager = <T = FormItemRendererSource>(
+
+export const useSourceManager = <T = FormItemRendererSource>(
   source: MaybeRef<T[]>,
   opts: {
     slotsChildren?: string[]
@@ -19,15 +19,9 @@ export const useFormSourceManager = <T = FormItemRendererSource>(
   }
   opts.slotsChildren && op.slotsChildren.push(...opts.slotsChildren)
 
-  interface ManagerInfo<I = T> {
-    source: I,
-    key: any[],
-    nextKey: any[]
-    prop: string,
-  }
   const manager = computed(() => {
-    const keyRecord = {} as Record<string, ManagerInfo>
-    const propRecord = {} as Record<string, ManagerInfo>
+    const keyRecord = {} as Record<string, ManagerInfo<T>>
+    const propRecord = {} as Record<string, ManagerInfo<T>>
 
     function intoData (list: any[], k: Array<number | string> = []) {
       list.forEach((item, index) => {
@@ -95,5 +89,3 @@ export const useFormSourceManager = <T = FormItemRendererSource>(
     },
   ] as const
 }
-
-

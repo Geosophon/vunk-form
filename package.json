@@ -25,6 +25,7 @@
 		"@element-plus/utils": "workspace:*",
 		"@vueuse/core": "^8.7.5",
 		"@vunk-form/components": "workspace:*",
+		"@vunk-form/composables": "workspace:*",
 		"@vunk-form/shared": "workspace:*",
 		"@vunk/core": "0.0.0-alpha.8",
 		"@vunk/form": "workspace:*"

@@ -14,6 +14,7 @@ importers:
       '@types/node': ^18.0.4
       '@vueuse/core': ^8.7.5
       '@vunk-form/components': workspace:*
+      '@vunk-form/composables': workspace:*
       '@vunk-form/shared': workspace:*
       '@vunk/core': 0.0.0-alpha.8
       '@vunk/form': workspace:*
@@ -34,6 +35,7 @@ importers:
       '@element-plus/utils': link:packages/element-utils
       '@vueuse/core': 8.9.4_vue@3.2.37
       '@vunk-form/components': link:packages/components
+      '@vunk-form/composables': link:packages/composables
       '@vunk-form/shared': link:packages/shared
       '@vunk/core': 0.0.0-alpha.8
       '@vunk/form': link:packages/entry
