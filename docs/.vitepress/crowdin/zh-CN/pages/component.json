@@ -16,10 +16,6 @@
     "text": "Shared 共享",
     "children": [
       {
-        "link": "/shared-utils-fetch-rest-fetch",
-        "text": "UtilsFetch RestFetch"
-      },
-      {
         "link": "/shared-helper",
         "text": "Helper"
       }
