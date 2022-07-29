@@ -9,7 +9,7 @@ import { VkfDatePicker } from '@vunk-form/components/date-picker'
 import { getValue } from '@vunk/core/shared/helper'
 import { pinkObject } from '@vunk/core/shared/utils-object'
 export default defineComponent({
-  name: 'VkfDefaultFormItemRendererTemplate',
+  name: 'VkfFormItemRendererTemplateDefault',
   components: {
     VkfFormItemRendererTemplate,
     VkfInput,
