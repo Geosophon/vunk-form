@@ -29,6 +29,7 @@ const VkfFormItemRenderer = defineComponent({
         const validateTemplateType = () => {
           nextTick(() => {
             if (c.templateType && !templateInstances[c.templateType]) {
+              // eslint-disable-next-line no-console
               console.warn(c.templateType, 'templateType不存在将跳过')
             }
           })
