@@ -8,6 +8,11 @@ import { createDefaultSlots } from '@vunk-form/shared/helper'
 
 const source = ref<__VkfFormItemRenderer.RendererTreeData[]>([
   {
+    templateType: 'VkfInput',
+    label: 'name0',
+    value: 'name0',
+  },
+  {
     templateType: 'ElRow',
 
     templateSlots: {
