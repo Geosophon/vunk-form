@@ -1,83 +1,70 @@
-<script lang="tsx">
-import { defineComponent, reactive, ref, h, onMounted } from 'vue'
+
+<script lang="tsx" setup>
+import { ref, onMounted } from 'vue'
 import { VkfForm } from '@vunk-form/components/form'
-import { setData, getValue } from '@vunk/core/shared/helper'
+import { setData } from '@vunk/core/shared/helper'
 import { FormItemRendererSource } from '@vunk-form/shared/types'
 import { ElForm } from 'element-plus'
-
-interface FormData { 
+interface FormData {
   username: string
   password: string
   [s: string]: any
 }
 type RendererSource = FormItemRendererSource
-
-export default defineComponent({
-  components: {
-    VkfForm,
+const formData = ref({} as FormData)
+const elFormNode = ref(null as unknown as InstanceType<typeof ElForm>)
+const formItems = ref<RendererSource[]>([
+  {
+    prop: 'username',
+    templateType: 'VkfInput',
+    label: '名称',
+    rules: {
+      required: true,
+    },
   },
-  setup () {
-    const formData = reactive({} as FormData)
-    const elFormNode = ref(null as unknown as InstanceType<typeof ElForm>)
-    const formItems = ref<RendererSource[]>([
-      {
-        prop: 'username',
-        templateType: 'VkfInput',
-        label: '名称',
-        rules: {
-          required: true,
-        },
-      },
 
-      {
-        prop: 'password',
-        templateType: 'VkfInput',
-        label: '密码',
-      },
-      
-      {
-        templateType: 'VkfSelect',
-        prop: 'size',
-        options: [
-          {
-            value: 1,
-          },
-          {
-            value: 2,
-          },
-        ],
-        selectSlots: {
-          prefix: () => <div>213</div>,
-        },
-      },
-
-      {
-        templateType: 'VkfDatePicker',
-        prop: 'time',
-      },
-
-    ])
-    onMounted(() => {
-      console.log(elFormNode.value)
-    })
-
-    return {
-      formData,
-      formItems,
-      setData,
-      getValue,
-      elFormNode,
-    }
-    
+  {
+    prop: 'password',
+    templateType: 'VkfInput',
+    label: '密码',
   },
+
+  {
+    templateType: 'VkfSelect',
+    prop: 'size',
+    options: [
+      {
+        value: 1,
+      },
+      {
+        value: 2,
+      },
+    ],
+    selectSlots: {
+      prefix: () => <div>213</div>,
+    },
+  },
+
+  {
+    templateType: 'VkfDatePicker',
+    prop: 'time',
+  },
+
+])
+onMounted(() => {
+  console.log(elFormNode.value)
 })
+const resetData = () => {
+  formData.value = {} as FormData
+}
 </script>
 <template>
-  <VkfForm 
-    :data="formData" 
-    :formItems="formItems" 
-    @setData="setData(formData, $event)"
-    :elRef="(elForm) => elFormNode = elForm"
-  >
+  <VkfForm :data="formData" :formItems="formItems" @setData="setData(formData, $event)"
+    :elRef="(elForm) => elFormNode = elForm">
+    <!-- default slot 中内容会继续渲染  -->
+    <ElFormItem>
+      <ElButton type="primary">提交</ElButton>
+      <ElButton @click="resetData">重置</ElButton>
+    </ElFormItem>
   </VkfForm>
 </template>
