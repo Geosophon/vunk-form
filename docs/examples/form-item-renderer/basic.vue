@@ -75,24 +75,22 @@ const change = () => {
       </VkfFormItemRendererTemplate>
 
       <VkfFormItemRendererTemplate :type="'ElRow'" v-if="rowFlag">
-        <template #default="{ data, Renderer, raw, k }">
+        <template #default="{ data, Renderer, raw }">
           <ElRow v-bind="data">
             <component
               :is="Renderer"
               :source="raw.templateSlots?.default"
-              :k="[...k, 'templateSlots', 'default']"
             ></component>
           </ElRow>
         </template>
       </VkfFormItemRendererTemplate>
 
       <VkfFormItemRendererTemplate :type="'ElCol'">
-        <template #default="{ data, Renderer, raw, k}">
+        <template #default="{ data, Renderer, raw }">
           <ElCol v-bind="data">
             <component
               :is="Renderer"
               :source="raw.templateSlots.default"
-              :k="[...k, 'templateSlots', 'default']"
             ></component>
           </ElCol>
         </template>

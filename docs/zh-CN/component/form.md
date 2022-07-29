@@ -14,4 +14,21 @@ Form 表单
 form/basic
 :::
 
-## Form 表单 其他
+## Form Props
+
+|prop|type|default|description|
+|-|-|-|-|
+|[ElForm](https://element-plus.org/zh-CN/component/form.html#form-%E5%B1%9E%E6%80%A7) | - | - |见 ElForm 可用 props|
+|data| Object | {} | 表单填写数据 |
+|formItems| Array | [] | 渲染表单项数据|
+|elRef| Func\<InstanceType\<typeof ElForm>> | - | 获取 ElFormRef |
+
+
+
+## Form Emits
+
+|name|arguments|description|
+|-|-|-|
+|[ElForm](https://element-plus.org/zh-CN/component/form.html#form-%E4%BA%8B%E4%BB%B6) | - |见 ElForm 可用 emits|
+|setData|SetDataEvent|修改data|
+

@@ -11,13 +11,13 @@ const VkfFormItemRenderer = defineComponent({
     const templateInstances = props.templateInstances ?? shallowReactive<Record<string, ComponentInternalInstance>>({})
     provide(S_TEMPLATE_INSTANCES, templateInstances)
 
-    const Renderer = defineComponent({
+    const createRenderer = (k: (string|number)[]) => defineComponent({
       props: oProps,
       setup (props) {
         return () => h(VkfFormItemRenderer, {
           templateInstances: templateInstances,
           source: props.source,
-          k: props.k,
+          k: props.k.length ? props.k : k,
         })
       },
     })
@@ -42,7 +42,7 @@ const VkfFormItemRenderer = defineComponent({
           const nodes = templateInstances[c.templateType].slots.default?.({
             data: slotData,
             raw: c,
-            Renderer,
+            Renderer: createRenderer(currentK),
             k: currentK,
           })
 

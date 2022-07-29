@@ -17,19 +17,9 @@ export default defineComponent({
     VkfForm,
   },
   setup () {
-    const formData = reactive({
-      'username': 'cx',
-      'time': '2022/1/1',
-    })
+    const formData = reactive({} as FormData)
     const elFormNode = ref(null as unknown as InstanceType<typeof ElForm>)
     const formItems = ref<RendererSource[]>([
-      // {
-      //   templateType: 'ElRow',
-      //   justify: 'end',
-
-      //   templateSlots: {
-      //     default: [
-
       {
         prop: 'username',
         templateType: 'VkfInput',
@@ -39,29 +29,31 @@ export default defineComponent({
         },
       },
 
-
       {
         prop: 'password',
         templateType: 'VkfInput',
         label: '密码',
       },
-
-      //     ],
-      //   },
-      // },
       
       {
         templateType: 'VkfSelect',
         prop: 'size',
-        
+        options: [
+          {
+            value: 1,
+          },
+          {
+            value: 2,
+          },
+        ],
         selectSlots: {
           prefix: () => <div>213</div>,
         },
       },
+
       {
         templateType: 'VkfDatePicker',
         prop: 'time',
-
       },
 
     ])
