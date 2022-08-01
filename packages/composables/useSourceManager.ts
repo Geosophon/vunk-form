@@ -12,7 +12,6 @@ export const useSourceManager = <T = FormItemRendererSource>(
   if (!isRef(source)) {
     source = ref(source) as Ref<T[]>
   }
-
   const op = {
     ...opts,
     slotsChildren: ['default'],
@@ -49,7 +48,7 @@ export const useSourceManager = <T = FormItemRendererSource>(
           }
 
 
-          // slotsChildren  指定了 SourceItem 在
+          // slotsChildren  指定了 SourceItem 在 templateSlots的何处
           op.slotsChildren.forEach(filed => {
             if (Array.isArray(item.templateSlots[filed])) {
               currentK.push('templateSlots', filed)
