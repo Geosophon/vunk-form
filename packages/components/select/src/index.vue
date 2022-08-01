@@ -2,7 +2,7 @@
 import { props, emits } from './ctx'
 import { computed, defineComponent } from 'vue'
 import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
-import { createSelectBindProps, createSelectOnEmits } from '@vunk-form/shared/element-plus/ctx'
+import { createSelectBindProps, createSelectOnEmits } from '@vunk-form/shared/element-plus'
 import { ElSelect, ElOption } from 'element-plus'
 import { isPlainObject } from '@vunk/core/shared/utils-object'
 import type { ComputedRef } from 'vue'
