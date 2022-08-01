@@ -3,7 +3,7 @@ import { props, emits } from './ctx'
 import { defineComponent } from 'vue'
 import { ElInput } from 'element-plus'
 import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
-import { createInputBindProps, createInputOnEmits } from '@vunk-form/shared/element-plus/ctx'
+import { createInputBindProps, createInputOnEmits } from '@vunk-form/shared/element-plus'
 
 import type {} from 'element-plus/es/utils'
 export default defineComponent({

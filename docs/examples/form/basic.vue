@@ -24,6 +24,18 @@ const formItems = ref<RendererSource[]>([
   },
 
   {
+    prop: 'opt',
+    templateType: 'VkfInputNumber',
+    label: '数字输入',
+    step: 5,
+  },
+
+  {
+    prop: 'opt',
+    templateType: 'VkfSwitch',
+    label: '开关',
+  },
+  {
     prop: 'password',
     templateType: 'VkfInput',
     label: '密码',
@@ -62,9 +74,12 @@ const resetData = () => {
   <VkfForm :data="formData" :formItems="formItems" @setData="setData(formData, $event)"
     :elRef="(elForm) => elFormNode = elForm">
     <!-- default slot 中内容会继续渲染  -->
-    <ElFormItem>
+    
+    <!-- <ElFormItem>
       <ElButton type="primary">提交</ElButton>
       <ElButton @click="resetData">重置</ElButton>
-    </ElFormItem>
+    </ElFormItem> -->
+
+
   </VkfForm>
 </template>
