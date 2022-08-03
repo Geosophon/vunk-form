@@ -22,13 +22,13 @@ lang: zh-CN
 # 选择一个你喜欢的包管理器
 
 # NPM
-$ npm install @vunk/core@alpha --save
+$ npm install @vunk/core@alpha @vunk/form@alpha --save
 
 # Yarn
-$ yarn add @vunk/core@alpha
+$ yarn add @vunk/core@alpha  @vunk/form@alpha
 
 # pnpm
-$ pnpm install @vunk/core@alpha
+$ pnpm install @vunk/core@alpha  @vunk/form@alpha
 ```
 
 通过包管理器安装，并希望配合打包工具使用，请阅读下一节：[快速上手](/zh-CN/guide/quickstart)。

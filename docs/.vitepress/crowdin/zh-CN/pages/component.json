@@ -1,10 +1,7 @@
 {
-  "basic": {
-    "text": "basic 基础组件",
-    "children": []
-  },
+
   "form": {
-    "text": "form 表单组件",
+    "text": "Form 表单组件",
     "children": [
       {
         "link": "/form",
@@ -13,7 +10,7 @@
     ]
   },
   "renderer": {
-    "text": "renderer 渲染组件",
+    "text": "Renderer 渲染组件",
     "children": [
       {
         "link": "/form-item-renderer",
