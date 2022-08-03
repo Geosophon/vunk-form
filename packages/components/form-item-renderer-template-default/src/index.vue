@@ -8,6 +8,7 @@ import { VkfSelect } from '@vunk-form/components/select'
 import { VkfDatePicker } from '@vunk-form/components/date-picker'
 import { getValue } from '@vunk/core/shared/helper'
 import { pinkObject } from '@vunk/core/shared/utils-object'
+import { VkfInputNumber } from '@vunk-form/components/input-number'
 export default defineComponent({
   name: 'VkfFormItemRendererTemplateDefault',
   components: {
@@ -16,6 +17,7 @@ export default defineComponent({
     VkfSwitch,
     VkfSelect,
     VkfDatePicker,
+    VkfInputNumber,
   },
   emits,
   props,
@@ -65,6 +67,20 @@ export default defineComponent({
         k: sourceData.prop,
         v: $event,
       })" v-bind="sourceData"></VkfDatePicker>
+    </template>
+  </VkfFormItemRendererTemplate>
+
+  <VkfFormItemRendererTemplate type="VkfInputNumber">
+    <template #default="{ data: sourceData }">
+      <VkfInputNumber
+        :modelValue="getValue(data, sourceData.prop)"
+        @update:modelValue="$emit('setData', {
+          k: sourceData.prop,
+          v: $event,
+        })"
+        v-bind="sourceData"
+       >
+      </VkfInputNumber>
     </template>
   </VkfFormItemRendererTemplate>
 
