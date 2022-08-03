@@ -5,7 +5,7 @@ lang: zh-CN
 
 # FormItemRendererTemplateLayout
 
-可以为 `FormItemRenderer` 添加 布局模板（`ElRow`, `ElCol`, `VkfFlex`）
+可以为  [FormItemRenderer](./form-item-renderer.md) 添加 布局模板（`ElRow`, `ElCol`, `VkfFlex`）
 
 
 ## 基础用法

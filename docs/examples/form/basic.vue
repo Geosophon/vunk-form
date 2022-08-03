@@ -31,7 +31,7 @@ const formItems = ref<RendererSource[]>([
   },
 
   {
-    prop: 'opt',
+    prop: 'switch',
     templateType: 'VkfSwitch',
     label: '开关',
   },

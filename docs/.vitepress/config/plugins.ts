@@ -6,7 +6,8 @@ import { highlight } from '../utils/highlight'
 import type Token from 'markdown-it/lib/token'
 import type Renderer from 'markdown-it/lib/renderer'
 import { docRoot } from '@lib-env/path'
-import { fixPath } from '@lib-env/build-utils'
+import { fixPath, restoreAlias } from '@lib-env/build-utils'
+
 
 const localMd = MarkdownIt()
 
@@ -28,10 +29,12 @@ const genSource = (filename: string, exPath = path.resolve(docRoot, 'examples'))
   const fileIndex = files.findIndex(item => fs.existsSync(item))
   if (fileIndex === -1) return ''
   return highlight(
-    fixPath(
-      fs.readFileSync(
-        path.resolve(docRoot, 'examples', `${files[fileIndex]}`),
-        'utf-8',
+    restoreAlias(
+      fixPath(
+        fs.readFileSync(
+          path.resolve(docRoot, 'examples', `${files[fileIndex]}`),
+          'utf-8',
+        ),
       ),
     ),
     suffix[fileIndex],
@@ -53,12 +56,14 @@ export const mdPlugin = (md: MarkdownIt) => {
         const sourceFile = sourceFileToken.children?.[0].content ?? ''
 
         if (sourceFileToken.type === 'inline') {
-          source = fixPath(
-            fs.readFileSync(
-              path.resolve(docRoot, 'examples', `${sourceFile}.vue`),
-              'utf-8',
-            ),
-          ) 
+          source =  restoreAlias(
+            fixPath(
+              fs.readFileSync(
+                path.resolve(docRoot, 'examples', `${sourceFile}.vue`),
+                'utf-8',
+              ),
+            ), 
+          )
         }
 
         // 在 container_demo_close 之前， 向下找到 blockquote_open 
