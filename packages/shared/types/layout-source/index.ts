@@ -48,7 +48,8 @@ interface VkfFlexItem {
 
 export interface VkfFlexSource<S> extends VkfFlex, VkfFlexItem {
   templateType: 'VkfFlex',
-  templateSlots: S[] 
+  templateSlots?: S[] 
+  [s: string]: any
 }
 
 export type LayoutSourceEnhance<S> =

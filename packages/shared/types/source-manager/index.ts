@@ -4,3 +4,4 @@ export interface ManagerInfo<I> {
   nextKey: (string|number)[]
   prop: string,
 }
+

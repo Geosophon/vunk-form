@@ -10,9 +10,7 @@ FormItemRenderer
 
 ## 基础用法
 
-:::demo 
-form-item-renderer/basic
-:::
+见 [FormItemRendererTemplateDefault](./form-item-renderer-template-default.md)
 
 ## FormItemRenderer Props
 |prop|type|default|description|
@@ -51,8 +49,6 @@ export interface RendererTreeData {
 |-|-|-|
 |default|DefaultArguments|template内容|
 
-:::details TS
-
 ```ts 
 type DefaultArguments =  {
  raw: RendererTreeData,
@@ -61,4 +57,3 @@ type DefaultArguments =  {
  Renderer: FormItemRenderer
 }
 ```
-:::
