@@ -5,14 +5,21 @@ import {
   ElColSource,
   ElRowSource,
   VkfFlexSource,
-  
+
+  VkfInputSource,
+  VkfSelectSource,
+  VkfSwitchSource,
+  VkfDatePickerSource,
+  VkfInputNumberSource,
+  ComponentSource,
+
 } from '@vunk-form/shared/types'
+
 const typesInfo = [
   {
     name: 'FormItemRendererSource',
     details: '内置渲染表单项数据的类型。 P: 定义表单 prop 字段类型',
   },
-
   {
     name: 'ElColSource',
     details: 'LayoutSourceEnhance. 添加 templateType: ElCol',
@@ -44,9 +51,6 @@ const formItems: RendererSource[] = []
 </script>
 <template>
   <ul>
-    <li v-for="item of typesInfo" :key="item.name">
-      <span>{{item.name}}: </span>
-      <span>{{item.details}}</span>
-    </li>
+    
   </ul>
 </template>

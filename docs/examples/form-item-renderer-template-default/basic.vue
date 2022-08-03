@@ -3,16 +3,18 @@ import { VkfFormItemRenderer } from '@vunk-form/components/form-item-renderer'
 import { VkfFormItemRendererTemplateDefault } from '@vunk-form/components/form-item-renderer-template-default'
 import { ElForm } from 'element-plus'
 import type { FormItemRendererSource } from '@vunk/form'
+import { h, ref } from 'vue'
+import { setData } from '@vunk/core/shared/helper'
 const source: FormItemRendererSource[] = [
   {
     templateType: 'VkfInput',
-    prop: 'name',
-    label: '名称',
+    prop: 'input',
+    label: 'input',
   },
   {
     templateType: 'VkfSelect',
-    prop: 'sex',
-    label: '性别',
+    prop: 'select',
+    label: 'select',
     options: [
       {
         value: 1,
@@ -20,12 +22,40 @@ const source: FormItemRendererSource[] = [
       },
     ],
   },
+  {
+    templateType: 'VkfSwitch',
+    prop: 'switch',
+    label: 'switch',
+  },
+  {
+    templateType: 'VkfDatePicker',
+    prop: 'datePick',
+    label: 'date-pick',
+  },
+  {
+    templateType: 'VkfInputNumber',
+    prop: 'inputNumber',
+    label: 'input-number',
+  },
+  {
+    templateType: 'Component',
+    is: () => h('div', null, 'component'),
+  },
 ]
+const formData = ref({})
+
 </script>
 <template>
+
+
+
 <ElForm>
+  formData: {{ formData }}
   <VkfFormItemRenderer :source="source">
-    <VkfFormItemRendererTemplateDefault />
+    <VkfFormItemRendererTemplateDefault 
+      :data="formData"
+      @setData="setData(formData, $event)"
+    />
   </VkfFormItemRenderer>
 </ElForm>
 

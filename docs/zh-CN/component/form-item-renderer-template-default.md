@@ -5,7 +5,8 @@ lang: zh-CN
 
 # FormItemRendererTemplateDefault
 
-可以为 FormItemRenderer 添加 内置表单项模板 (VkfInput, VkfSelect, VkfInput)
+可以为 FormItemRenderer 添加 内置表单项模板 
+(`VkfInput`, `VkfSelect`, `VkfSwitch`, `VkfDatePicker`, `VkfInputNumber`, `Component`)
 
 
 ## 基础用法
@@ -14,4 +15,14 @@ lang: zh-CN
 form-item-renderer-template-default/basic
 :::
 
-## FormItemRendererTemplateDefault 其他
+## FormItemRendererTemplateDefault Props
+|prop|type|default|description|
+|-|-|-|-|
+|:data|Object|-|表单填写的内容数据|
+
+
+## FormItemRendererTemplateDefault Emits
+|name|arguments|description|
+|-|-|-|
+|setData|SetDataEvent|修改data|
+

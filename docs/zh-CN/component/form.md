@@ -48,7 +48,7 @@ form/manager
 
 |name|arguments|description|
 |-|-|-|
-|[ElForm](https://element-plus.org/zh-CN/component/form.html#form-%E4%BA%8B%E4%BB%B6) | - |见 ElForm 可用 emits|
+|[ElForm](https://element-plus.org/zh-CN/component/form.html#form-%E4%BA%8B%E4%BB%B6)| - |见 ElForm 可用 emits|
 |setData|SetDataEvent|修改data|
 
 ## Form Slots
