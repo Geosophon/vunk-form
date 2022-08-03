@@ -5,7 +5,12 @@ lang: zh-CN
 
 # Form 表单
 
-Form 表单
+添加了 [FormItemRenderer](./form-item-renderer.md) 的 [ElForm](https://element-plus.org/zh-CN/component/form.html#form-%E5%B1%9E%E6%80%A7)
+
+`FormItemRenderer` 装载了 [FormItemRendererTemplateDefault](./form-item-renderer-template-default.md)
+
+prop `formItems` 作为 渲染数据
+
 
 
 ## 基础用法
@@ -50,4 +55,5 @@ form/manager
 
 |name|arguments|description|
 |-|-|-|
-|rendererTemplate| - | 扩展 FormItemRenderer |
+|rendererTemplate| - | 可以通过 [FormItemRendererTemplate](./form-item-renderer.md#formitemrenderertemplate-props) 扩展 渲染模板 |
+|default| - | FormItemRenderer 之后, ElForm default slot 内容 |
