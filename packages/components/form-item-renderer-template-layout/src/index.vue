@@ -2,7 +2,7 @@
 import { defineComponent } from 'vue'
 import { VkfFormItemRendererTemplate } from '@vunk-form/components/form-item-renderer-template'
 import { ElRow, ElCol } from 'element-plus'
-import { pinkObject } from '@vunk/core/shared/utils-object'
+import { pickObject } from '@vunk/core/shared/utils-object'
 export default defineComponent({
   name: 'VkfFormItemRendererTemplateLayout',
   components: {
@@ -11,7 +11,7 @@ export default defineComponent({
   },
   setup () {
     return {
-      pinkObject,
+      pickObject,
     }
   },
 })
@@ -56,7 +56,7 @@ export default defineComponent({
           'flex-shrink': data.shrink,
           'flex-basis': data.basis
         }"
-        v-bind="pinkObject(
+        v-bind="pickObject(
           data, 
           {
             excludes: ['justify', 'direction', 'align', 'overflow', 'grow', 'shrink', 'basis']

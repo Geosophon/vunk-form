@@ -16,7 +16,7 @@ importers:
       '@vunk-form/components': workspace:*
       '@vunk-form/composables': workspace:*
       '@vunk-form/shared': workspace:*
-      '@vunk/core': 0.0.0-alpha.8
+      '@vunk/core': 0.0.0-alpha.11
       '@vunk/form': workspace:*
       consola: ^2.15.3
       eslint: ^8.19.0
@@ -37,7 +37,7 @@ importers:
       '@vunk-form/components': link:packages/components
       '@vunk-form/composables': link:packages/composables
       '@vunk-form/shared': link:packages/shared
-      '@vunk/core': 0.0.0-alpha.8
+      '@vunk/core': 0.0.0-alpha.11
       '@vunk/form': link:packages/entry
     devDependencies:
       '@lib-env/build-constants': link:internal/build-constants
@@ -107,7 +107,7 @@ importers:
       '@vunk/form': link:../packages/entry
       axios: 0.27.2
       clipboard-copy: 4.0.1
-      element-plus: 2.2.11_vue@3.2.37
+      element-plus: 2.2.12_vue@3.2.37
       markdown-it: 13.0.1
       normalize.css: 8.0.1
       nprogress: 0.2.0
@@ -172,6 +172,9 @@ importers:
     specifiers: {}
 
   packages/components:
+    specifiers: {}
+
+  packages/composables:
     specifiers: {}
 
   packages/element-utils:
@@ -2710,8 +2713,8 @@ packages:
       vue-demi: 0.13.5_vue@3.2.37
     dev: false
 
-  /@vunk/core/0.0.0-alpha.8:
-    resolution: {integrity: sha512-eGDDLAruW88dPU9qwMA2CmH+ULLThgAQTQNXWB6mDOd/NdLDtkNtR3EhD+8xUok+1q/4+JRjNxi/L/wTGATo+Q==}
+  /@vunk/core/0.0.0-alpha.11:
+    resolution: {integrity: sha512-57O+sy6Hbt77AJnL9imcQn6bdXGT9/UqnTnCT1F/egz9zy2xyMyIO4GePE/jQGvbMrR7T6t4P/nzgbJHkjpQpA==}
     dev: false
 
   /acorn-jsx/5.3.2_acorn@8.7.1:
@@ -3760,8 +3763,8 @@ packages:
     resolution: {integrity: sha512-8nCXyIQY9An88NXAp+PuPy5h3/w5ZY7Iu2lag65Q0XREprcat5F8gKhoHsBUnQcFuCRnmevpR8yEBYRU3d2HDw==}
     dev: true
 
-  /element-plus/2.2.11_vue@3.2.37:
-    resolution: {integrity: sha512-JjOvz5DLBc4Jp9OHKXNcK/Cys4NX5/vxpZ+gYmH2V+pLkwJnyIOrNZ3QxfdyG6yE4+NkpoA6koEgUB7T+0Z5vQ==}
+  /element-plus/2.2.12_vue@3.2.37:
+    resolution: {integrity: sha512-g/hIHj3b+dND2R3YRvyvCJtJhQvR7lWvXqhJaoxaQmajjNWedoe4rttxG26fOSv9YCC2wN4iFDcJHs70YFNgrA==}
     peerDependencies:
       vue: ^3.2.0
     dependencies:
