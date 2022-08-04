@@ -11,8 +11,8 @@ type RendererSource = FormItemRendererSource
 const formItems: RendererSource[] = [
   {
     templateType: 'SelectGroup',
-    prop1: 'sTag',
-    prop2: 'lTag',
+    prop1: 'lTag',
+    prop2: 'sTag',
     options: [
       {
         label: '1',
