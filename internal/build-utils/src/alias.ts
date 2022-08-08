@@ -1,5 +1,8 @@
-import { LIB_NAME } from '@lib-env/build-constants'
 import { mergeImport } from '@lib-env/shared'
+import { LIB_NAME, LIB_ALIAS } from '@lib-env/build-constants'
+
+export const fixPath = (id: string) => id.replaceAll(`${LIB_ALIAS}`, LIB_NAME)
+
 
 /**
  * 还原别名
