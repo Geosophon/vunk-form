@@ -9,6 +9,14 @@ import { bindPropsFactory, onEmitsFactory } from '@vunk/core/shared/utils-vue'
 export const props = {
   ..._VkfFormItemCtx.props,
   ...inputProps,
+  maxlength: {
+    type: Number,
+    required: false,
+  },
+  minlength: {
+    type: Number,
+    required: false,
+  },
   inputSlots: {
     type: Object as PropType<InputSlots>,
     default: undefined,
