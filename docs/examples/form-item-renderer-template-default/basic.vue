@@ -26,6 +26,7 @@ const source: FormItemRendererSource[] = [
     templateType: 'VkfSwitch',
     prop: 'switch',
     label: 'switch',
+    defaultModelValue: true,
   },
   {
     templateType: 'VkfDatePicker',

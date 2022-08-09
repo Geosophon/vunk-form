@@ -13,7 +13,7 @@ export default defineComponent({
   props,
   setup (props, { emit }) {
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
-    const switchBindProps = createSwitchBindProps(props)
+    const switchBindProps = createSwitchBindProps(props, ['modelValue'])
     const switchOnEmits = createSwitchOnEmits(emit)
     return {
       formItemBindProps,
@@ -25,10 +25,12 @@ export default defineComponent({
 })
 </script>
 <template>
-<VkfFormItem 
+<VkfFormItem
   v-bind="formItemBindProps"
 >   
+
   <ElSwitch
+    :modelValue="modelValue ?? defaultModelValue"
     v-bind="switchBindProps"
     v-on="switchOnEmits"
   >
