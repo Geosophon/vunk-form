@@ -5,7 +5,7 @@ import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { createSelectBindProps, createSelectOnEmits } from '@vunk-form/shared/element-plus'
 import { ElSelect, ElOption } from 'element-plus'
 import { isPlainObject } from '@vunk/core/shared/utils-object'
-import type { ComputedRef } from 'vue'
+
 export default defineComponent({
   name: 'VkfSelect',
   components: {
@@ -15,10 +15,9 @@ export default defineComponent({
   props,
   setup (props, { emit }) {
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
-    /* [TODO] gen-type err */
-    const selectBindProps = createSelectBindProps(props) as ComputedRef<any>
-
+    const selectBindProps = createSelectBindProps(props)
     const selectOnEmits = createSelectOnEmits(emit)
+
     type OptionType = (typeof props.options)[number]
     const getKey = (item: OptionType) => isPlainObject(item.value) ? item.value[
       selectBindProps.value.valueKey

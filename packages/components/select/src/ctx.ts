@@ -4,6 +4,7 @@ import { selectProps, selectEmits } from '@vunk-form/shared/element-plus'
 import { PropType } from 'vue'
 import { SelectSlots } from './types'
 import type { VueComponentPropsType } from '@vunk/core'
+
 export const props = {
   ..._VkfFormItemCtx.props,
   ...selectProps,

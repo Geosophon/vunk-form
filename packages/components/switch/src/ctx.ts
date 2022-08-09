@@ -1,7 +1,8 @@
-import { formItemProps, switchProps, switchEmits } from 'element-plus'
+import { switchProps, switchEmits } from 'element-plus'
+import { _VkfFormItemCtx } from '@vunk-form/components/form-item'
 
 export const props = {
-  ...formItemProps,
+  ..._VkfFormItemCtx.props,
   ...switchProps,
   modelValue: {
     type: Boolean,

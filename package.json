@@ -27,7 +27,7 @@
 		"@vunk-form/components": "workspace:*",
 		"@vunk-form/composables": "workspace:*",
 		"@vunk-form/shared": "workspace:*",
-		"@vunk/core": "0.0.0-alpha.11",
+		"@vunk/core": "0.0.0-alpha.16",
 		"@vunk/form": "workspace:*"
 	},
 	"scripts": {
