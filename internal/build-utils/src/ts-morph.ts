@@ -29,6 +29,7 @@ export async function genTypes (opts = {} as {
       esModuleInterop: true,
       outDir: distTypesDir,
       baseUrl: workRoot,
+      strictNullChecks: true,
       preserveSymlinks: true,
       paths: {
         [`${LIB_NAME}/*`]: ['packages/*'],
