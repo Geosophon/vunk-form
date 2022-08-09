@@ -9,7 +9,7 @@ export const fixPath = (id: string) => id.replaceAll(`${LIB_ALIAS}`, LIB_NAME)
  * @param source 
  * @returns 
  */
-export const restoreAlias = (source: string) => {
+export const fixSourceCodeImport = (source: string) => {
   const componentRe = new RegExp(`import(.+)from\\s['"]${LIB_NAME.replace('/', '\\/')}\\/components\\/(.+)['"]`, 'g')
   source = source
     .replace(
