@@ -11,5 +11,5 @@ lang: zh-CN
 
 # 更新日志
 
-## 0.0.1-alpha.8
+## 0.0.1-alpha.9
 + `Switch` 添加 `defaultModelValue` 字段
