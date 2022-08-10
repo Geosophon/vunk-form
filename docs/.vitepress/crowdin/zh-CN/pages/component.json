@@ -13,8 +13,11 @@
       {
         "link": "/input",
         "text": "Input 输入框"
+      },
+      {
+        "link": "/select",
+        "text": "Select 选择器"
       }
-
     ]
   },
   "renderer": {

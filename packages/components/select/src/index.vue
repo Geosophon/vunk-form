@@ -1,10 +1,12 @@
 <script lang="ts">
 import { props, emits } from './ctx'
-import { computed, defineComponent } from 'vue'
+import { computed, defineComponent, ref, watch, nextTick } from 'vue'
 import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { createSelectBindProps, createSelectOnEmits } from '@vunk-form/shared/element-plus'
 import { ElSelect, ElOption } from 'element-plus'
 import { isPlainObject } from '@vunk/core/shared/utils-object'
+
+
 
 export default defineComponent({
   name: 'VkfSelect',
@@ -34,20 +36,32 @@ export default defineComponent({
         return a
       }, [] as (OptionType & { key: any })[])
     })
+    
+    const reshow = ref(true)
+    watch(() => selectBindProps.value.multiple, () => {
+      reshow.value = false
+      nextTick(() => {
+        reshow.value = true
+      })
+    })
 
     return {
       formItemBindProps,
       selectBindProps,
       selectOnEmits,
       selectOptions,
+      reshow,
     }
   },
 })
 </script>
 <template>
   <VkfFormItem v-bind="formItemBindProps">
-    <ElSelect v-bind="selectBindProps" v-on="selectOnEmits">
-
+    <ElSelect 
+      v-bind="selectBindProps" 
+      v-on="selectOnEmits" 
+      v-if="reshow"
+    >
       <ElOption 
         v-for="item of selectOptions" 
         v-bind="item"
