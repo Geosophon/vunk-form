@@ -55,5 +55,6 @@ type DefaultArguments =  {
  data: Omit<RendererTreeData, 'templateType' | 'templateSlots'>
  k: (string|number)[]
  Renderer: FormItemRenderer
+ isShow: (e?: NormalObject) => boolean // 根据 templateIf 生成的控制显隐事件
 }
 ```
