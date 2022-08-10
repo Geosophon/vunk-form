@@ -18,13 +18,13 @@ const formItems = ref<RendererSource[]>([
     rules: {
       required: true,
     },
-    templateIf: () => false,
+
   },
   {
     prop: 'password',
     templateType: 'VkfInput',
     label: '密码',
-
+    templateIf: () => !!formData.value.username,
   },
 ])
 </script>
