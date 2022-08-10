@@ -12,7 +12,10 @@ lang: zh-CN
 # 更新日志
 
 ## 0.0.1-alpha.9
-+ 组件 `Switch` 添加 (prop)`defaultModelValue` 
++ 组件 `Switch` 添加 (prop) `defaultModelValue` 
 
 ## 0.0.1-alpha.11
-+ 渲染数据源 添加 (字段)`templateIf` 
++ 渲染数据源 添加 (field) `templateIf` 
+
+## 0.0.1-alpha.12
++  组件 `Input` 补全 (prop) `rows`
