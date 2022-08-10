@@ -3,6 +3,7 @@ import { props as oProps } from './ctx'
 import { ComponentInternalInstance, defineComponent, h, provide, shallowReactive, VNode, nextTick } from 'vue'
 import { S_TEMPLATE_INSTANCES } from './symbols'
 import { RendererTreeData } from './types'
+import { NormalObject } from '@vunk/core'
 const VkfFormItemRenderer = defineComponent({
   name: 'VkfFormItemRenderer',
   props: oProps,
@@ -39,6 +40,21 @@ const VkfFormItemRenderer = defineComponent({
           const slotData = { ...c }
           Reflect.deleteProperty(slotData, 'templateType')
           Reflect.deleteProperty(slotData, 'templateSlots')
+          Reflect.deleteProperty(slotData, 'templateIf')
+
+
+          // 处理显隐逻辑
+          if (typeof c.templateIf === 'boolean') {
+            const flag = c.templateIf
+            Reflect.deleteProperty(c, 'templateIf')
+            if (!flag) { // 如果要隐藏 直接返回
+              return a
+            } 
+          } else if (typeof c.templateIf === 'string'){
+            const templateIf = new Function('data', c.templateIf) as ((data: NormalObject) => boolean)
+            c.templateIf = templateIf
+          } 
+
 
           const nodes = templateInstances[c.templateType].slots.default?.({
             data: slotData,

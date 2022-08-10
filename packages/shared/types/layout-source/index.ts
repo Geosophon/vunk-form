@@ -1,13 +1,14 @@
 import { VueComponentPropsType } from '@vunk/core'
 import { ElCol, ElRow } from 'element-plus'
+import { BasicSource } from '@vunk-form/shared/types/basic-source'
 
 
-export interface ElRowSource<S> extends VueComponentPropsType<typeof ElRow>{
+export interface ElRowSource<S> extends VueComponentPropsType<typeof ElRow>, BasicSource{
   templateType: 'ElRow' 
   templateSlots: S[] 
 }
 
-export interface ElColSource<S> extends VueComponentPropsType<typeof ElCol>{
+export interface ElColSource<S> extends VueComponentPropsType<typeof ElCol>, BasicSource{
   templateType: 'ElCol'
   templateSlots: S[] 
 }
@@ -46,7 +47,7 @@ interface VkfFlexItem {
 
 }
 
-export interface VkfFlexSource<S> extends VkfFlex, VkfFlexItem {
+export interface VkfFlexSource<S> extends VkfFlex, VkfFlexItem, BasicSource {
   templateType: 'VkfFlex',
   templateSlots?: S[] 
   [s: string]: any

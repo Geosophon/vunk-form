@@ -12,7 +12,7 @@ export * from './select'
 export *  from './switch'
 export * from './input-number'
 
-export type FormItemRendererSource<P = string> = 
+export type FormItemRendererSource<P extends string = string> = 
 VkfInputSource<P> 
 | VkfSwitchSource<P> 
 | VkfSelectSource<P>
