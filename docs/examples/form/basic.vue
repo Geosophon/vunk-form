@@ -24,7 +24,7 @@ const formItems = ref<RendererSource[]>([
     prop: 'password',
     templateType: 'VkfInput',
     label: '密码',
-    templateIf: () => !!formData.value.username,
+    templateIf: false,
   },
 ])
 </script>
