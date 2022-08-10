@@ -1,8 +1,9 @@
+import { NormalObject } from '@vunk/core'
 import { PropType } from 'vue'
 
 export const props = {
-  modelValue: {
-    type: Object as PropType<unknown>,
+  data: {
+    type: Object as PropType<NormalObject>,
     default: () => ({}),
   },
 }

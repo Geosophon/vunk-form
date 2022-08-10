@@ -1,10 +1,12 @@
 <script lang="ts">
+import { props } from './ctx'
 import { defineComponent } from 'vue'
 import { VkfFormItemRendererTemplate } from '@vunk-form/components/form-item-renderer-template'
 import { ElRow, ElCol } from 'element-plus'
 import { pickObject } from '@vunk/core/shared/utils-object'
 export default defineComponent({
   name: 'VkfFormItemRendererTemplateLayout',
+  props,
   components: {
     ElRow, ElCol,
     VkfFormItemRendererTemplate,
@@ -18,8 +20,8 @@ export default defineComponent({
 </script>
 <template>
   <VkfFormItemRendererTemplate :type="'ElRow'">
-    <template #default="{data, Renderer, raw, k}">
-      <ElRow v-bind="data">
+    <template #default="{data: props, Renderer, raw, k, isShow}">
+      <ElRow v-bind="props" v-if="isShow(data)">
         <component 
           :is="Renderer" 
           :source="raw.templateSlots"
@@ -29,9 +31,9 @@ export default defineComponent({
     </template>
   </VkfFormItemRendererTemplate>
 
-  <VkfFormItemRendererTemplate :type="'ElCol'">
-    <template #default="{data, Renderer, raw, k}">
-      <ElCol v-bind="data">
+  <VkfFormItemRendererTemplate :type="'ElCol'" >
+    <template #default="{data, Renderer, raw, k, isShow}">
+      <ElCol v-bind="data" v-if="isShow(data)">
         <component 
           :is="Renderer" 
           :source="raw.templateSlots"
@@ -43,8 +45,9 @@ export default defineComponent({
 
 
   <VkfFormItemRendererTemplate :type="'VkfFlex'">
-    <template #default="{data, Renderer, raw, k}">
+    <template #default="{data, Renderer, raw, k, isShow}">
       <div 
+        v-if="isShow(data)"
         class="vkf-flex"
         :style="{
           'justify-content': data.justify,
