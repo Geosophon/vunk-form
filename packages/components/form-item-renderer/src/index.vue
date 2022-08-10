@@ -53,7 +53,10 @@ const VkfFormItemRenderer = defineComponent({
             } else if (typeof c.templateIf === 'string'){
               const templateIf = new Function('data', c.templateIf) as ((data?: NormalObject) => boolean)
               return templateIf
-            } 
+
+            } else if (typeof c.templateIf === 'function') {
+              return c.templateIf
+            }
 
             return () => true
           }
