@@ -31,8 +31,9 @@ export default defineComponent({
 </script>
 <template>
   <VkfFormItemRendererTemplate type="VkfInput">
-    <template #default="{ data: sourceData }">
+    <template #default="{ data: sourceData, isShow }">
       <VkfInput 
+        v-if="isShow(data)"
         :modelValue="getValue(data, sourceData.prop)" 
         @update:modelValue="$emit('setData', {
           k: sourceData.prop,
@@ -44,17 +45,25 @@ export default defineComponent({
   </VkfFormItemRendererTemplate>
 
   <VkfFormItemRendererTemplate type="VkfSwitch">
-    <template #default="{ data: sourceData }">
-      <VkfSwitch :modelValue="getValue(data, sourceData.prop)" @update:modelValue="$emit('setData', {
-        k: sourceData.prop,
-        v: $event,
-      })" v-bind="sourceData"></VkfSwitch>
+    <template #default="{ data: sourceData, isShow }">
+      <VkfSwitch 
+        v-if="isShow(data)"
+        :modelValue="getValue(data, sourceData.prop)" 
+        @update:modelValue="$emit('setData', {
+          k: sourceData.prop,
+          v: $event,
+        })" v-bind="sourceData"
+      >
+      </VkfSwitch>
     </template>
   </VkfFormItemRendererTemplate>
 
   <VkfFormItemRendererTemplate type="VkfSelect">
-    <template #default="{ data: sourceData }">
-      <VkfSelect :modelValue="getValue(data, sourceData.prop)" @update:modelValue="$emit('setData', {
+    <template #default="{ data: sourceData, isShow }">
+      <VkfSelect 
+      v-if="isShow(data)"
+      :modelValue="getValue(data, sourceData.prop)" 
+      @update:modelValue="$emit('setData', {
         k: sourceData.prop,
         v: $event,
       })" v-bind="sourceData"></VkfSelect>
@@ -62,8 +71,10 @@ export default defineComponent({
   </VkfFormItemRendererTemplate>
 
   <VkfFormItemRendererTemplate type="VkfDatePicker">
-    <template #default="{ data: sourceData }">
-      <VkfDatePicker :modelValue="getValue(data, sourceData.prop)" @update:modelValue="$emit('setData', {
+    <template #default="{ data: sourceData, isShow }">
+      <VkfDatePicker 
+      v-if="isShow(data)"
+      :modelValue="getValue(data, sourceData.prop)" @update:modelValue="$emit('setData', {
         k: sourceData.prop,
         v: $event,
       })" v-bind="sourceData"></VkfDatePicker>
@@ -71,8 +82,9 @@ export default defineComponent({
   </VkfFormItemRendererTemplate>
 
   <VkfFormItemRendererTemplate type="VkfInputNumber">
-    <template #default="{ data: sourceData }">
+    <template #default="{ data: sourceData, isShow }">
       <VkfInputNumber
+        v-if="isShow(data)"
         :modelValue="getValue(data, sourceData.prop)"
         @update:modelValue="$emit('setData', {
           k: sourceData.prop,
@@ -85,8 +97,9 @@ export default defineComponent({
   </VkfFormItemRendererTemplate>
 
   <VkfFormItemRendererTemplate type="Component">
-    <template #default="{ data, raw }">
+    <template #default="{ data, raw, isShow }">
       <Component 
+        v-if="isShow(data)"
         v-bind="pickObject(data, { excludes: ['is'] })" 
         :is="typeof data.is === 'function' ? data.is(raw) : data.is"
       ></Component>

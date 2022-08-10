@@ -18,6 +18,7 @@ const formItems = ref<RendererSource[]>([
     rules: {
       required: true,
     },
+    templateIf: 'return !!data.password',
   },
   {
     prop: 'password',
