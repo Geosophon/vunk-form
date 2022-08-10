@@ -5,7 +5,7 @@ lang: zh-CN
 
 # Input 输入框
 
-[Input](https://element-plus.org/zh-CN/component/input.html) With [FormItem](https://element-plus.org/zh-CN/component/form.html#form-item-%E5%B1%9E%E6%80%A7)
+[Input](https://element-plus.org/zh-CN/component/input.html) With [FormItem](./form-item.md)
 
 
 ## 基础用法
@@ -18,7 +18,6 @@ input/basic
 
 |prop|type|default|description|
 |-|-|-|-|
-|[ElFormItem](https://element-plus.org/zh-CN/component/form.html#form-item-%E5%B1%9E%E6%80%A7) | - | - |见 ElFormItem 可用 props|
+|[FormItem](./form-item.md#formitem-props) | - | - |见 FormItem 可用 props|
 |[ElInput](https://element-plus.org/zh-CN/component/input.html#input-%E5%B1%9E%E6%80%A7)| - | - | 见 ElInput 可用 props |
-|formItems| Array | [] | 渲染表单项数据|
-|elRef| Func\<InstanceType\<typeof ElForm>> | - | 获取 ElFormRef |
+|inputSlots| prefix?: Func <br>suffix?: Func<br>prepend?: Func<br>append?: Func | - | ElInput插槽 |
