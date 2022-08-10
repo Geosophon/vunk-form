@@ -19,3 +19,5 @@ lang: zh-CN
 
 ## 0.0.1-alpha.12
 +  组件 `Input` 补全 (prop) `rows`
+
++  组件 `Select` 修复 (prop) `multiple`: 动态切换
