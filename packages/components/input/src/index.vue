@@ -15,6 +15,7 @@ export default defineComponent({
   props,
   setup (props, { emit }) {
     const inputBindProps = createInputBindProps(props)
+   
     const inputOnEmits = createInputOnEmits(emit)
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
     return {
@@ -32,6 +33,8 @@ export default defineComponent({
   <ElInput
     :maxlength="maxlength"
     :minlength="minlength"
+    :rows="rows"
+
     v-bind="inputBindProps"
     v-on="inputOnEmits"
   >

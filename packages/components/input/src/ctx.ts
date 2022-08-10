@@ -21,6 +21,10 @@ export const props = {
     type: Object as PropType<InputSlots>,
     default: undefined,
   },
+  rows: {
+    type: Number,
+    default: undefined,
+  },
 }
 export const createBindProps = bindPropsFactory(props)
 
