@@ -6,8 +6,6 @@ import { createSelectBindProps, createSelectOnEmits } from '@vunk-form/shared/el
 import { ElSelect, ElOption } from 'element-plus'
 import { isPlainObject } from '@vunk/core/shared/utils-object'
 
-
-
 export default defineComponent({
   name: 'VkfSelect',
   components: {
@@ -36,9 +34,10 @@ export default defineComponent({
         return a
       }, [] as (OptionType & { key: any })[])
     })
-    
+
     const reshow = ref(true)
     watch(() => selectBindProps.value.multiple, () => {
+      emit('update:modelValue', undefined)
       reshow.value = false
       nextTick(() => {
         reshow.value = true

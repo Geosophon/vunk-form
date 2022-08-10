@@ -17,6 +17,7 @@ const options = [
   {{ value }}
   <VkfSelect 
     v-model="value"
+    :options="options"
     :multiple="multiple"
   >
   </VkfSelect>
