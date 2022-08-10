@@ -26,6 +26,7 @@ FormItemRenderer
 export interface RendererTreeData {
   templateType?: string, // 依此渲染对应 VkfFormItemRendererTemplate 
   templateSlots?: any // templateType不存在 templateSlots.default 中的数组将继续渲染 
+  templateIf?: string | ((e: NormalObject) => boolean) | boolean
   [k: string]: any
 }
 ```

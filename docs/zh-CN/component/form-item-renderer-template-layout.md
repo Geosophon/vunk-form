@@ -14,4 +14,7 @@ lang: zh-CN
 form-item-renderer-template-layout/basic
 :::
 
-## FormItemRendererTemplateLayout 其他
+## FormItemRendererTemplateLayout Props
+|prop|type|default|description|
+|-|-|-|-|
+|:data?|Object|-|表单填写的内容数据, (将用于  `rendererSource` templateIf 函数的传参)|
