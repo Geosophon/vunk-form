@@ -7,8 +7,8 @@
     "build": "gulp -f gulpfile.ts"
   },
   "dependencies": {
-		"@vunk/core": "0.0.0-alpha.18"
-	},
+    "@vunk/core": "^0.0.0-alpha.19"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC"

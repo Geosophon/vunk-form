@@ -16,7 +16,7 @@ importers:
       '@vunk-form/components': workspace:*
       '@vunk-form/composables': workspace:*
       '@vunk-form/shared': workspace:*
-      '@vunk/core': 0.0.0-alpha.18
+      '@vunk/core': 0.0.0-alpha.19
       '@vunk/form': workspace:*
       consola: ^2.15.3
       eslint: ^8.19.0
@@ -37,7 +37,7 @@ importers:
       '@vunk-form/components': link:packages/components
       '@vunk-form/composables': link:packages/composables
       '@vunk-form/shared': link:packages/shared
-      '@vunk/core': 0.0.0-alpha.18
+      '@vunk/core': 0.0.0-alpha.19
       '@vunk/form': link:packages/entry
     devDependencies:
       '@lib-env/build-constants': link:internal/build-constants
@@ -93,7 +93,7 @@ importers:
       unplugin-icons: ^0.14.6
       unplugin-vue-components: ^0.20.1
       unplugin-vue-define-options: ^0.6.1
-      vite: ^3.0.1
+      vite: ^3.0.5
       vite-plugin-inspect: ^0.5.0
       vite-plugin-mkcert: ^1.7.2
       vite-plugin-pwa: ^0.12.0
@@ -128,14 +128,14 @@ importers:
       octokit: 2.0.4
       prismjs: 1.28.0
       sass: 1.53.0
-      unocss: 0.33.5_vite@3.0.1
-      unplugin-icons: 0.14.7_vite@3.0.1
-      unplugin-vue-components: 0.20.1_vite@3.0.1+vue@3.2.37
-      unplugin-vue-define-options: 0.6.2_vite@3.0.1+vue@3.2.37
-      vite: 3.0.1_sass@1.53.0
-      vite-plugin-inspect: 0.5.1_vite@3.0.1
+      unocss: 0.33.5_vite@3.0.5
+      unplugin-icons: 0.14.7_vite@3.0.5
+      unplugin-vue-components: 0.20.1_vite@3.0.5+vue@3.2.37
+      unplugin-vue-define-options: 0.6.2_vite@3.0.5+vue@3.2.37
+      vite: 3.0.5_sass@1.53.0
+      vite-plugin-inspect: 0.5.1_vite@3.0.5
       vite-plugin-mkcert: 1.8.1_sass@1.53.0
-      vite-plugin-pwa: 0.12.3_vite@3.0.1
+      vite-plugin-pwa: 0.12.3_vite@3.0.5
       vitepress: 0.22.4_sass@1.53.0
 
   internal/build-constants:
@@ -185,9 +185,9 @@ importers:
 
   packages/entry:
     specifiers:
-      '@vunk/core': 0.0.0-alpha.18
+      '@vunk/core': ^0.0.0-alpha.19
     dependencies:
-      '@vunk/core': 0.0.0-alpha.18
+      '@vunk/core': 0.0.0-alpha.19
 
   packages/shared:
     specifiers:
@@ -2545,7 +2545,7 @@ packages:
       '@unocss/core': 0.33.5
     dev: true
 
-  /@unocss/vite/0.33.5_vite@3.0.1:
+  /@unocss/vite/0.33.5_vite@3.0.5:
     resolution: {integrity: sha512-q2Wc+/vCwIlarK3FfmdM3c9OwwmoiUjzMtdgK8Y6qNIq/26S7pEk5upplhswR6M9kjqjDbIQOKgaVrhQFlLeVQ==}
     peerDependencies:
       vite: ^2.9.0
@@ -2557,7 +2557,7 @@ packages:
       '@unocss/scope': 0.33.5
       '@unocss/transformer-directives': 0.33.5
       magic-string: 0.26.2
-      vite: 3.0.1_sass@1.53.0
+      vite: 3.0.5_sass@1.53.0
     dev: true
 
   /@vitejs/plugin-vue-jsx/1.3.10:
@@ -2716,8 +2716,8 @@ packages:
       vue-demi: 0.13.5_vue@3.2.37
     dev: false
 
-  /@vunk/core/0.0.0-alpha.18:
-    resolution: {integrity: sha512-ILotEBi78RSI+UQGHaRipKk09rpl5Fuuc64m/k1PqvxYPXrfiQzzidvrYqRhDH5SmWxN/mNIj4DYdORVNlNi4w==}
+  /@vunk/core/0.0.0-alpha.19:
+    resolution: {integrity: sha512-A1UT4CwrPCasmpES1i8mBUNx63GI5efcEAVZLhoRJNTvACulOQap4KFgzUz89p1/sO/YdyTSUTnLTyrB2+MaYA==}
     dev: false
 
   /acorn-jsx/5.3.2_acorn@8.7.1:
@@ -6392,6 +6392,15 @@ packages:
       picocolors: 1.0.0
       source-map-js: 1.0.2
 
+  /postcss/8.4.16:
+    resolution: {integrity: sha512-ipHE1XBvKzm5xI7hiHCZJCSugxvsdq2mPnsq5+UF+VHCjiBvtDrlxJfMBToWaP9D5XlgNmcFGqoHmUn0EYEaRQ==}
+    engines: {node: ^10 || ^12 || >=14}
+    dependencies:
+      nanoid: 3.3.4
+      picocolors: 1.0.0
+      source-map-js: 1.0.2
+    dev: true
+
   /preact/10.10.0:
     resolution: {integrity: sha512-fszkg1iJJjq68I4lI8ZsmBiaoQiQHbxf1lNq+72EmC/mZOsFF5zn3k1yv9QGoFgIXzgsdSKtYymLJsrJPoamjQ==}
 
@@ -7565,7 +7574,7 @@ packages:
     engines: {node: '>= 10.0.0'}
     dev: true
 
-  /unocss/0.33.5_vite@3.0.1:
+  /unocss/0.33.5_vite@3.0.5:
     resolution: {integrity: sha512-aSWxGP6LHWv9eKc0WrmuLnOG2V8jkYd6zvsvB3LhZtCBWFXHPJ25T+zZP1szLbejPgSVJVVpJhnIAjJOFXRM9g==}
     engines: {node: '>=14'}
     dependencies:
@@ -7582,13 +7591,13 @@ packages:
       '@unocss/transformer-compile-class': 0.33.5
       '@unocss/transformer-directives': 0.33.5
       '@unocss/transformer-variant-group': 0.33.5
-      '@unocss/vite': 0.33.5_vite@3.0.1
+      '@unocss/vite': 0.33.5_vite@3.0.5
     transitivePeerDependencies:
       - supports-color
       - vite
     dev: true
 
-  /unplugin-icons/0.14.7_vite@3.0.1:
+  /unplugin-icons/0.14.7_vite@3.0.5:
     resolution: {integrity: sha512-TrNnEdpaXMdiG5BsCgvU6cv/gSLYvIk1f8wGCGZmOo4wmi3nqYBuqIEuiXhmmyXdDZuRRpCaOzCnCYYZ5H7U8g==}
     peerDependencies:
       '@svgr/core': '>=5.5.0'
@@ -7611,7 +7620,7 @@ packages:
       debug: 4.3.4
       kolorist: 1.5.1
       local-pkg: 0.4.2
-      unplugin: 0.7.2_vite@3.0.1
+      unplugin: 0.7.2_vite@3.0.5
     transitivePeerDependencies:
       - esbuild
       - rollup
@@ -7620,7 +7629,7 @@ packages:
       - webpack
     dev: true
 
-  /unplugin-vue-components/0.20.1_vite@3.0.1+vue@3.2.37:
+  /unplugin-vue-components/0.20.1_vite@3.0.5+vue@3.2.37:
     resolution: {integrity: sha512-I70rKUvnJXxBvvTvKhjMV6jXh48BdiUNn2jcQiTdZjqBA3Xgkze31tdc4KBX46yryIy0y6pVaZ9gVBNPrF785g==}
     engines: {node: '>=14'}
     peerDependencies:
@@ -7639,7 +7648,7 @@ packages:
       magic-string: 0.26.2
       minimatch: 5.1.0
       resolve: 1.22.1
-      unplugin: 0.7.2_vite@3.0.1
+      unplugin: 0.7.2_vite@3.0.5
       vue: 3.2.37
     transitivePeerDependencies:
       - esbuild
@@ -7649,7 +7658,7 @@ packages:
       - webpack
     dev: true
 
-  /unplugin-vue-define-options/0.6.2_vite@3.0.1+vue@3.2.37:
+  /unplugin-vue-define-options/0.6.2_vite@3.0.5+vue@3.2.37:
     resolution: {integrity: sha512-0YAbugPnN57ZkUM0fygfp43Vm321vOUYy2s81O09SfCM08mSul4vMxOZxLj9VSa3NVPF/IN0FmGyTMB5exOdyQ==}
     engines: {node: '>=14.19.0'}
     peerDependencies:
@@ -7657,7 +7666,7 @@ packages:
     dependencies:
       '@rollup/pluginutils': 4.2.1
       '@vue/compiler-sfc': 3.2.37
-      unplugin: 0.7.2_vite@3.0.1
+      unplugin: 0.7.2_vite@3.0.5
       vue: 3.2.37
     transitivePeerDependencies:
       - esbuild
@@ -7666,7 +7675,7 @@ packages:
       - webpack
     dev: true
 
-  /unplugin/0.7.2_vite@3.0.1:
+  /unplugin/0.7.2_vite@3.0.5:
     resolution: {integrity: sha512-m7thX4jP8l5sETpLdUASoDOGOcHaOVtgNyrYlToyQUvILUtEzEnngRBrHnAX3IKqooJVmXpoa/CwQ/QqzvGaHQ==}
     peerDependencies:
       esbuild: '>=0.13'
@@ -7685,7 +7694,7 @@ packages:
     dependencies:
       acorn: 8.7.1
       chokidar: 3.5.3
-      vite: 3.0.1_sass@1.53.0
+      vite: 3.0.5_sass@1.53.0
       webpack-sources: 3.2.3
       webpack-virtual-modules: 0.4.4
     dev: true
@@ -7842,7 +7851,7 @@ packages:
       replace-ext: 1.0.1
     dev: true
 
-  /vite-plugin-inspect/0.5.1_vite@3.0.1:
+  /vite-plugin-inspect/0.5.1_vite@3.0.5:
     resolution: {integrity: sha512-cSVdNhVPAfH3OdVSV331/t/YWjg++HR/KiBkVST8pjLISna7O8gRwU8NN7KLrEBJqKKQqoRYLBb0RSdYurEyeg==}
     engines: {node: '>=14'}
     peerDependencies:
@@ -7853,7 +7862,7 @@ packages:
       kolorist: 1.5.1
       sirv: 2.0.2
       ufo: 0.8.5
-      vite: 3.0.1_sass@1.53.0
+      vite: 3.0.5_sass@1.53.0
     transitivePeerDependencies:
       - supports-color
     dev: true
@@ -7866,7 +7875,7 @@ packages:
       axios: 0.21.4_debug@4.3.4
       debug: 4.3.4
       picocolors: 1.0.0
-      vite: 3.0.1_sass@1.53.0
+      vite: 3.0.5_sass@1.53.0
     transitivePeerDependencies:
       - encoding
       - less
@@ -7876,7 +7885,7 @@ packages:
       - terser
     dev: true
 
-  /vite-plugin-pwa/0.12.3_vite@3.0.1:
+  /vite-plugin-pwa/0.12.3_vite@3.0.5:
     resolution: {integrity: sha512-gmYdIVXpmBuNjzbJFPZFzxWYrX4lHqwMAlOtjmXBbxApiHjx9QPXKQPJjSpeTeosLKvVbNcKSAAhfxMda0QVNQ==}
     peerDependencies:
       vite: ^2.0.0 || ^3.0.0-0
@@ -7885,7 +7894,7 @@ packages:
       fast-glob: 3.2.11
       pretty-bytes: 6.0.0
       rollup: 2.77.0
-      vite: 3.0.1_sass@1.53.0
+      vite: 3.0.5_sass@1.53.0
       workbox-build: 6.5.3
       workbox-window: 6.5.3
     transitivePeerDependencies:
@@ -7910,7 +7919,7 @@ packages:
         optional: true
     dependencies:
       esbuild: 0.14.49
-      postcss: 8.4.14
+      postcss: 8.4.16
       resolve: 1.22.1
       rollup: 2.77.0
       sass: 1.53.0
@@ -7945,8 +7954,8 @@ packages:
       fsevents: 2.3.2
     dev: true
 
-  /vite/3.0.1_sass@1.53.0:
-    resolution: {integrity: sha512-nefKSglkoEsDpYUkBuT2++L04ktcP8fz8dxLtmZdDdMyhubFSOLFw6BTh/46Fc6tIX/cibs/NVYWNrsqn0k6pQ==}
+  /vite/3.0.5_sass@1.53.0:
+    resolution: {integrity: sha512-bRvrt9Tw8EGW4jj64aYFTnVg134E8hgDxyl/eEHnxiGqYk7/pTPss6CWlurqPOUzqvEoZkZ58Ws+Iu8MB87iMA==}
     engines: {node: ^14.18.0 || >=16.0.0}
     hasBin: true
     peerDependencies:
@@ -7965,7 +7974,7 @@ packages:
         optional: true
     dependencies:
       esbuild: 0.14.49
-      postcss: 8.4.14
+      postcss: 8.4.16
       resolve: 1.22.1
       rollup: 2.77.0
       sass: 1.53.0
