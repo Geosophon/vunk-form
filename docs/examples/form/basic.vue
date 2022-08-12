@@ -18,17 +18,20 @@ const formItems = ref<RendererSource[]>([
     rules: {
       required: true,
     },
-
   },
   {
     prop: 'password',
     templateType: 'VkfInput',
     label: '密码',
-    templateIf: false,
+    templateIf: 'return !!data.username',
   },
 ])
 </script>
 <template>
-  <VkfForm :data="formData" :formItems="formItems" @setData="setData(formData, $event)">
+  <VkfForm 
+    :data="formData" 
+    :formItems="formItems" 
+    @setData="setData(formData, $event)"
+  >
   </VkfForm>
 </template>
