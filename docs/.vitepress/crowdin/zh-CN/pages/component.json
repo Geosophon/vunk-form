@@ -21,6 +21,10 @@
       {
         "link": "/radio",
         "text": "Radio 单选框"
+      },
+      {
+        "link": "/checkbox",
+        "text": "Checkbox 多选框"
       }
     ]
   },

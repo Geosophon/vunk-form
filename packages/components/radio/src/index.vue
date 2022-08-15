@@ -19,10 +19,8 @@ export default defineComponent({
     const coreOnEmits = createRadioGroupOnEmits(emit)
 
     const options = computed(() => {
-      return props.options.filter(item => 
-        item.value !== undefined
-        && item.value !== null,
-      )
+      return props.options.filter(item => item.value !== undefined
+        && item.value !== null)
     })
     return {
       formItemBindProps,
