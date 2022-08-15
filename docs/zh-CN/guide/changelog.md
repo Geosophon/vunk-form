@@ -11,13 +11,20 @@ lang: zh-CN
 
 # 更新日志
 
-## 0.0.1-alpha.9
-+ 组件 `Switch` 添加 (prop) `defaultModelValue` 
+## 0.0.1-alpha.14
++ `FormItemRendererTemplate` 插槽参数 `isShow` => `templateIf`
 
-## 0.0.1-alpha.11
-+ 渲染数据源 添加 (field) `templateIf` 
+## 0.0.1-alpha.13
++  组件 `Select` 修复 (prop) `multiple`: 动态切换
 
 ## 0.0.1-alpha.12
 +  组件 `Input` 补全 (prop) `rows`
 
-+  组件 `Select` 修复 (prop) `multiple`: 动态切换
+## 0.0.1-alpha.11
++ 渲染数据源 添加 (field) `templateIf` 
+
+
+## 0.0.1-alpha.9
++ 组件 `Switch` 添加 (prop) `defaultModelValue` 
+
+
