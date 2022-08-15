@@ -46,7 +46,7 @@ const VkfFormItemRenderer = defineComponent({
 
 
           // 处理显隐逻辑
-          const createIsShow:Func<[], (e?: NormalObject) => boolean> = () => {
+          const createTemplateIf:Func<[], (e?: NormalObject) => boolean> = () => {
             if (typeof c.templateIf === 'boolean') {
               const flag = c.templateIf
               return () => flag
@@ -66,7 +66,7 @@ const VkfFormItemRenderer = defineComponent({
             raw: c,
             Renderer,
             k: currentK,
-            isShow: createIsShow(),
+            templateIf: createTemplateIf(),
           })
 
           nodes && a.push(nodes)

@@ -20,8 +20,8 @@ export default defineComponent({
 </script>
 <template>
   <VkfFormItemRendererTemplate :type="'ElRow'">
-    <template #default="{data: props, Renderer, raw, k, isShow}">
-      <ElRow v-bind="props" v-if="isShow(data)">
+    <template #default="{data: props, Renderer, raw, k, templateIf}">
+      <ElRow v-bind="props" v-if="templateIf(data)">
         <component 
           :is="Renderer" 
           :source="raw.templateSlots"
@@ -32,8 +32,8 @@ export default defineComponent({
   </VkfFormItemRendererTemplate>
 
   <VkfFormItemRendererTemplate :type="'ElCol'" >
-    <template #default="{data, Renderer, raw, k, isShow}">
-      <ElCol v-bind="data" v-if="isShow(data)">
+    <template #default="{data, Renderer, raw, k, templateIf}">
+      <ElCol v-bind="data" v-if="templateIf(data)">
         <component 
           :is="Renderer" 
           :source="raw.templateSlots"
@@ -45,9 +45,9 @@ export default defineComponent({
 
 
   <VkfFormItemRendererTemplate :type="'VkfFlex'">
-    <template #default="{data, Renderer, raw, k, isShow}">
+    <template #default="{data, Renderer, raw, k, templateIf}">
       <div 
-        v-if="isShow(data)"
+        v-if="templateIf(data)"
         class="vkf-flex"
         :style="{
           'justify-content': data.justify,
