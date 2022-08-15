@@ -9,6 +9,8 @@ import { VkfDatePicker } from '@vunk-form/components/date-picker'
 import { getValue } from '@vunk/core/shared/helper'
 import { pickObject } from '@vunk/core/shared/utils-object'
 import { VkfInputNumber } from '@vunk-form/components/input-number'
+import { VkfRadio } from '@vunk-form/components/radio'
+
 export default defineComponent({
   name: 'VkfFormItemRendererTemplateDefault',
   components: {
@@ -18,6 +20,7 @@ export default defineComponent({
     VkfSelect,
     VkfDatePicker,
     VkfInputNumber,
+    VkfRadio,
   },
   emits,
   props,
@@ -30,6 +33,21 @@ export default defineComponent({
 })
 </script>
 <template>
+
+  <VkfFormItemRendererTemplate type="VkfRadio">
+    <template #default="{ data: sourceData, templateIf }">
+      <VkfRadio 
+        v-if="templateIf(data)"
+        :modelValue="getValue(data, sourceData.prop)" 
+        @update:modelValue="$emit('setData', {
+          k: sourceData.prop,
+          v: $event,
+        })" 
+        v-bind="sourceData"
+      ></VkfRadio>
+    </template>
+  </VkfFormItemRendererTemplate>
+
   <VkfFormItemRendererTemplate type="VkfInput">
     <template #default="{ data: sourceData, templateIf }">
       <VkfInput 
