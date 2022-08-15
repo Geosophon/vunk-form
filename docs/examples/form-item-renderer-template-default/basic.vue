@@ -54,6 +54,23 @@ const source: FormItemRendererSource[] = [
       },
     ],
   },
+
+  {
+    prop: 'checkbox',
+    label: 'checkbox',
+    templateType: 'VkfCheckbox',
+    type: 'button',
+    options: [
+      {
+        value: 1,
+        label: '男',
+      },
+      {
+        value: 0,
+        label: '女',
+      },
+    ],
+  },
   {
     templateType: 'Component',
     is: () => h('div', null, 'component'),
