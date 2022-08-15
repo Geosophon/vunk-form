@@ -6,6 +6,7 @@ import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { createInputBindProps, createInputOnEmits } from '@vunk-form/shared/element-plus'
 
 import type {} from 'element-plus/es/utils'
+
 export default defineComponent({
   name: 'VkfInput',
   components: {
@@ -26,6 +27,7 @@ export default defineComponent({
   },
 })
 </script>
+
 <template>
 <VkfFormItem 
   v-bind="formItemBindProps"

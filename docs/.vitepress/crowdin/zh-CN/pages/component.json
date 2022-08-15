@@ -17,6 +17,10 @@
       {
         "link": "/select",
         "text": "Select 选择器"
+      },
+      {
+        "link": "/radio",
+        "text": "Radio 单选框"
       }
     ]
   },

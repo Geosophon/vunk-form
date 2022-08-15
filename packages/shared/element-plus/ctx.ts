@@ -1,4 +1,4 @@
-import { inputProps, inputNumberProps, inputNumberEmits, inputEmits, formItemProps, formProps, formEmits, switchProps, switchEmits } from 'element-plus'
+import { inputProps, radioProps, inputNumberProps, inputNumberEmits, inputEmits, formItemProps, formProps, formEmits, switchProps, switchEmits, radioEmits, radioGroupProps, radioGroupEmits } from 'element-plus'
 import { bindPropsFactory, onEmitsFactory } from '@vunk/core/shared/utils-vue'
 import { selectEmits, selectProps, datePickerProps, datePickerEmits } from './instances'
 
@@ -23,3 +23,11 @@ export const createDatePickerOnEmits = onEmitsFactory(datePickerEmits)
 
 export const createInputNumberBindProps = bindPropsFactory(inputNumberProps)
 export const createInputNumberOnEmits = onEmitsFactory(inputNumberEmits)
+
+
+export const createRadioGroupBindProps = bindPropsFactory(radioGroupProps)
+export const createRadioGroupOnEmits = onEmitsFactory(radioGroupEmits)
+
+// export const createRadioBindProps = bindPropsFactory(radioProps)
+// export const createRadioOnEmits = onEmitsFactory(radioEmits)
+
