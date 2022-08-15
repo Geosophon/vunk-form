@@ -23,8 +23,5 @@ lang: zh-CN
 ## 0.0.1-alpha.11
 + 渲染数据源 添加 (field) `templateIf` 
 
-
 ## 0.0.1-alpha.9
 + 组件 `Switch` 添加 (prop) `defaultModelValue` 
-
-
