@@ -5,6 +5,7 @@ import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { ElCheckbox, ElCheckboxGroup, ElCheckboxButton } from 'element-plus'
 import { createCheckboxGroupBindProps, createCheckboxGroupOnEmits } from '@vunk-form/shared/element-plus'
 import { pickObject } from '@vunk/core/shared/utils-object'
+
 export default defineComponent({
   name: 'VkfCheckbox',
   components: {
@@ -54,7 +55,7 @@ export default defineComponent({
           excludes: ['label', 'value']
         })"
       >
-        
+        {{ item.label ?? item.value }}
       </component>
     </ElCheckboxGroup>
 
