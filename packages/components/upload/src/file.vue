@@ -104,9 +104,7 @@ export default defineComponent({
   >
     <a :class="nsUpload.be('list', 'item-name')" @click.prevent="onPreview(file)">
 
-      <el-icon :class="nsIcon.m('document')"
-        
-      >
+      <el-icon :class="nsIcon.m('document')">
         <Document />
       </el-icon>
 
