@@ -1,4 +1,4 @@
-import { PropType } from 'vue'
+
 import { _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { uploadProps } from 'element-plus'
 import { UploadFile } from 'element-plus'

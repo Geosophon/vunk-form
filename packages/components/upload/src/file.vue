@@ -28,6 +28,9 @@ export default defineComponent({
       default: () => NOOP,
     },
   },
+  emits: {
+    'remove': (e: UploadFile) => e,
+  },
   setup (props, { emit }) {
 
     const nsUpload = useNamespace('upload')

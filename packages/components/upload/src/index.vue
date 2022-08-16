@@ -1,9 +1,9 @@
 <script lang="ts">
 import { props, emits } from './ctx'
-import { defineComponent } from 'vue'
+import { defineComponent, shallowRef } from 'vue'
 import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { pickObject } from '@vunk/core/shared/utils-object'
-import { ElUpload, UploadFile, useLocale, useNamespace } from 'element-plus'
+import { ElUpload, ElButton, UploadFile } from 'element-plus'
 import { createUploadBindProps } from '@vunk-form/shared/element-plus'
 import FileVue from './file.vue'
 
@@ -13,27 +13,23 @@ export default defineComponent({
     VkfFormItem,
     ElUpload,
     FileVue,
-
+    ElButton,
   },
   emits,
   props,
-  setup (props, { emit }) {
+  setup (props) {
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
     const coreBindProps = createUploadBindProps(props)
-    const nsUpload = useNamespace('upload')
-    const nsIcon = useNamespace('icon')
-    const { t } = useLocale()
+    const uploadRef = shallowRef<{ handleRemove: AnyFunc }>()
     const handleRemove = (file: UploadFile) => {
-      emit('remove', file)
+      uploadRef.value?.handleRemove(file)
     }
 
     return {
       formItemBindProps,
       pickObject,
       coreBindProps,
-      nsUpload,
-      nsIcon,
-      t,
+      uploadRef,
       handleRemove,
     }
   },
@@ -46,6 +42,7 @@ export default defineComponent({
     <ElUpload
       v-bind="coreBindProps"
       @update:fileList="$emit('update:fileList', $event)"
+      ref="uploadRef"
     >
       <el-button type="text">+ 选择文件</el-button>
 
@@ -61,6 +58,7 @@ export default defineComponent({
           :listType="listType"
           :disabled="disabled"
           :onPreview="onPreview"
+          @remove="handleRemove"
         ></FileVue>
       </template>
 
