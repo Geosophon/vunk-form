@@ -11,6 +11,9 @@ lang: zh-CN
 
 # 更新日志
 
+## 0.0.1-alpha.15
++ 渲染数据源 添加 (templateType) `VkfRadio`、`VkfCheckbox` 
+
 ## 0.0.1-alpha.14
 + `FormItemRendererTemplate` 插槽参数 `isShow` => `templateIf`
 
