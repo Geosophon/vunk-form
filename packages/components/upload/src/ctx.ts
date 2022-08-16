@@ -1,7 +1,7 @@
 
 import { _VkfFormItemCtx } from '@vunk-form/components/form-item'
-import { uploadProps } from 'element-plus'
-import { UploadFile } from 'element-plus'
+import { uploadProps, UploadFile } from 'element-plus'
+
 export const props = {
   ..._VkfFormItemCtx.props,
   ...uploadProps,
@@ -9,6 +9,11 @@ export const props = {
     type: String,
     default: '',
   },
+  preview: {
+    type: String,
+    default: '',
+  },
+
 }
 
 export const emits = {

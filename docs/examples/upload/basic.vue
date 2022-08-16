@@ -7,7 +7,6 @@ const fileList = ref<UploadUserFile[]>([
   {
     name: 'element-plus-logo.svg',
     url: 'https://element-plus.org/images/element-plus-logo.svg',
-    
   },
   {
     name: 'element-plus-logo2.svg',
@@ -16,14 +15,13 @@ const fileList = ref<UploadUserFile[]>([
 ])
 
 const preview = (uploadFile: UploadFile) => {
-  console.log(uploadFile.percentage)
+  console.log(uploadFile)
 }
 
 </script>
 <template>
-  <!-- {{ fileList }} -->
   <VkfUpload
-    :listType="'picture-card'"
+    :listType="'text'"
     @preview="preview"
     :label="'upload'"
     v-model:file-list="fileList"

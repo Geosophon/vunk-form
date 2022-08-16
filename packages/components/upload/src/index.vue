@@ -3,7 +3,7 @@ import { props, emits } from './ctx'
 import { defineComponent, shallowRef } from 'vue'
 import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { pickObject } from '@vunk/core/shared/utils-object'
-import { ElUpload, ElButton, UploadFile } from 'element-plus'
+import { ElUpload, UploadFile, ElLink } from 'element-plus'
 import { createUploadBindProps } from '@vunk-form/shared/element-plus'
 import FileVue from './file.vue'
 
@@ -13,7 +13,7 @@ export default defineComponent({
     VkfFormItem,
     ElUpload,
     FileVue,
-    ElButton,
+    ElLink,
   },
   emits,
   props,
@@ -44,7 +44,7 @@ export default defineComponent({
       @update:fileList="$emit('update:fileList', $event)"
       ref="uploadRef"
     >
-      <el-button type="text">+ 选择文件</el-button>
+      <ElLink :type="'primary'">+ 选择文件</ElLink>
 
       <template #tip v-if="tip">
         <div class="el-upload__tip">
