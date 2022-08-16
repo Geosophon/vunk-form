@@ -51,11 +51,18 @@ export default defineComponent({
 </script>
 <template>
   <!-- picture -->
-  <img v-if="
+  <template v-if="
     listType === 'picture' ||
     (file.status !== 'uploading'
       && listType === 'picture-card')
-  " :class="nsUpload.be('list', 'item-thumbnail')" :src="file.url" alt="" />
+  " >
+
+    <img v-if="/\.(svg|png|jpg|jpeg)$/.test(file.name)"  :class="nsUpload.be('list', 'item-thumbnail')" 
+    :src="file.url" 
+    alt="" />
+    <Document v-else />
+  </template>
+
 
   <!-- text -->
   <div v-if="
