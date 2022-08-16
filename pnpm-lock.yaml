@@ -16,7 +16,7 @@ importers:
       '@vunk-form/components': workspace:*
       '@vunk-form/composables': workspace:*
       '@vunk-form/shared': workspace:*
-      '@vunk/core': 0.0.0-alpha.21
+      '@vunk/core': 0.0.0-alpha.22
       '@vunk/form': workspace:*
       consola: ^2.15.3
       eslint: ^8.19.0
@@ -37,7 +37,7 @@ importers:
       '@vunk-form/components': link:packages/components
       '@vunk-form/composables': link:packages/composables
       '@vunk-form/shared': link:packages/shared
-      '@vunk/core': 0.0.0-alpha.21
+      '@vunk/core': 0.0.0-alpha.22
       '@vunk/form': link:packages/entry
     devDependencies:
       '@lib-env/build-constants': link:internal/build-constants
@@ -2720,8 +2720,8 @@ packages:
     resolution: {integrity: sha512-A1UT4CwrPCasmpES1i8mBUNx63GI5efcEAVZLhoRJNTvACulOQap4KFgzUz89p1/sO/YdyTSUTnLTyrB2+MaYA==}
     dev: false
 
-  /@vunk/core/0.0.0-alpha.21:
-    resolution: {integrity: sha512-8/a36sv/HuRiTcZ4A58Af8zhVk4krdK0D+4SMYo2sIlv7GhYFCKhQHC/qLhod+lptuaz8e/nCoFtBgUgMN5ikA==}
+  /@vunk/core/0.0.0-alpha.22:
+    resolution: {integrity: sha512-jJipnAUoZTGtVMzfo6W6lfZGvx48lzKaC86ssrDdlUEMA1ylOTWUBnl+DfFHbHCdfPw9wRL023bXdJsTNg4F1w==}
     dev: false
 
   /acorn-jsx/5.3.2_acorn@8.7.1:

@@ -1,14 +1,20 @@
 <script lang="ts">
 import { UploadFile, useLocale, useNamespace } from 'element-plus'
 import { defineComponent, PropType } from 'vue'
-import { Check, ZoomIn, Delete, Close, CircleCheck, Document  } from '@element-plus/icons-vue'
+import { Check, ZoomIn, Delete, Close, CircleCheck, Document, Download  } from '@element-plus/icons-vue'
 import { Func } from '@vunk/core'
 import { NOOP } from '@vunk/core/shared/utils-function'
+import { RestFetch } from '@vunk/core/shared/utils-fetch'
 import { ElIcon, ElProgress } from 'element-plus'
+
+export const restFetch = new RestFetch({
+  baseURL: '',
+})
+
 export default defineComponent({
   components: {
     ElProgress, ElIcon,
-    Check, ZoomIn, Delete, Close, CircleCheck, Document, 
+    Check, ZoomIn, Delete, Close, CircleCheck, Document, Download,
   },
   props: {
     listType: {
@@ -39,12 +45,24 @@ export default defineComponent({
     const handleRemove = (file: UploadFile) => {
       emit('remove', file)
     }
+    const handleDownload = (file: UploadFile) => {
+      if (file.url) {
+        restFetch.download({
+          url: file.url,
+          fileName: file.name,
+        }, {
+          method: 'GET',
+        })
+      }
+
+    }
 
     return {
       handleRemove,
       t,
       nsIcon,
       nsUpload,
+      handleDownload,
     }
   },
 })
@@ -115,6 +133,16 @@ export default defineComponent({
         <zoom-in />
       </el-icon>
     </span>
+    <!-- 下载 -->
+    <span 
+      :class="nsUpload.be('list', 'item-download')" 
+      @click="handleDownload(file)"
+    >
+      <el-icon :class="nsIcon.m('download')">
+        <Download />
+      </el-icon>
+    </span>
+
     <span v-if="!disabled" :class="nsUpload.be('list', 'item-delete')" @click="handleRemove(file)">
       <el-icon :class="nsIcon.m('delete')">
         <Delete />

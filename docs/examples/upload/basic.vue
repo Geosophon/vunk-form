@@ -21,12 +21,11 @@ const preview = (uploadFile: UploadFile) => {
 
 </script>
 <template>
-  {{ fileList }}
+  <!-- {{ fileList }} -->
   <VkfUpload
-    :listType="'picture'"
+    :listType="'picture-card'"
     @preview="preview"
     :label="'upload'"
     v-model:file-list="fileList"
-    
   ></VkfUpload>
 </template>
