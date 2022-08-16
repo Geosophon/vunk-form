@@ -72,6 +72,12 @@ const source: FormItemRendererSource[] = [
     ],
   },
   {
+    prop: 'upload',
+    label: 'upload',
+    templateType: 'VkfUpload',
+    
+  },
+  {
     templateType: 'Component',
     is: () => h('div', null, 'component'),
   },

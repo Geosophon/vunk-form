@@ -197,7 +197,7 @@ export default defineComponent({
 .el-upload-list__item .el-icon--close{
   z-index: 1;
 }
-.el-icon.el-icon--download-primary{
+.el-upload-list__item-name .el-icon.el-icon--download-primary{
   color: var(--el-color-primary);
 }
 </style>

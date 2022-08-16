@@ -11,6 +11,7 @@ import { pickObject } from '@vunk/core/shared/utils-object'
 import { VkfInputNumber } from '@vunk-form/components/input-number'
 import { VkfRadio } from '@vunk-form/components/radio'
 import { VkfCheckbox } from '@vunk-form/components/checkbox'
+import { VkfUpload } from '@vunk-form/components/upload'
 
 export default defineComponent({
   name: 'VkfFormItemRendererTemplateDefault',
@@ -23,6 +24,7 @@ export default defineComponent({
     VkfInputNumber,
     VkfRadio,
     VkfCheckbox,
+    VkfUpload,
   },
   emits,
   props,
@@ -35,6 +37,20 @@ export default defineComponent({
 })
 </script>
 <template>
+  <VkfFormItemRendererTemplate type="VkfUpload">
+    <template #default="{ data: sourceData, templateIf }">
+      <VkfUpload 
+        v-if="templateIf(data)"
+        :fileList="getValue(data, sourceData.prop)" 
+        @update:fileList="$emit('setData', {
+          k: sourceData.prop,
+          v: $event,
+        })" 
+        v-bind="sourceData"
+      ></VkfUpload>
+    </template>
+  </VkfFormItemRendererTemplate>
+
   <VkfFormItemRendererTemplate type="VkfCheckbox">
     <template #default="{ data: sourceData, templateIf }">
       <VkfCheckbox 
