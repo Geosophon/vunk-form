@@ -25,6 +25,10 @@
       {
         "link": "/checkbox",
         "text": "Checkbox 多选框"
+      },
+      {
+        "link": "/upload",
+        "text": "Upload 上传"
       }
     ]
   },
