@@ -7,6 +7,7 @@ import type { VkfInputNumberSource } from './input-number'
 import type { VkfRadioSource } from './radio'
 import type { VkfCheckboxSource } from './checkbox'
 import type { VkfUploadSource } from './upload'
+import type { VkfColorPickerSource } from './color-picker'
 
 export * from './compoent'
 export * from './date-picker'
@@ -17,6 +18,7 @@ export * from './input-number'
 export * from './radio'
 export * from './checkbox'
 export * from './upload'
+export * from './color-picker'
 
 export type FormItemRendererSource<P extends string = string> = 
 VkfInputSource<P> 
@@ -27,5 +29,7 @@ VkfInputSource<P>
 | VkfRadioSource<P>
 | VkfCheckboxSource<P>
 | VkfUploadSource<P>
+| VkfColorPickerSource<P>
 | ComponentSource
+
 
