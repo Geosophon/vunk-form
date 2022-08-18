@@ -11,6 +11,9 @@ lang: zh-CN
 
 # 更新日志
 
+## 0.0.1-alpha.17
++ 渲染数据源 添加 (templateType) `VkfColorPicker` 
+
 ## 0.0.1-alpha.16
 + 渲染数据源 添加 (templateType) `VkfUpload` 
 
