@@ -11,6 +11,9 @@ lang: zh-CN
 
 # 更新日志
 
+## 0.0.1-alpha.18*
+修复生产环境下类型
+
 ## 0.0.1-alpha.17
 + 渲染数据源 添加 (templateType) `VkfColorPicker` 
 
