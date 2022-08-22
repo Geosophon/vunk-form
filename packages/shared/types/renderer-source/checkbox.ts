@@ -7,5 +7,3 @@ extends VueComponentPropsType<typeof VkfCheckbox>, BasicSource {
   prop: P,
   templateType: 'VkfCheckbox',
 }
-
-

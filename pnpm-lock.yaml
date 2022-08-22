@@ -185,7 +185,7 @@ importers:
 
   packages/entry:
     specifiers:
-      '@vunk/core': ^0.0.0-alpha.25
+      '@vunk/core': npm:@vunk/core@alpha
     dependencies:
       '@vunk/core': 0.0.0-alpha.25
 
