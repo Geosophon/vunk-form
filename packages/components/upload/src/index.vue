@@ -6,6 +6,7 @@ import { pickObject } from '@vunk/core/shared/utils-object'
 import { ElUpload, UploadFile, ElLink } from 'element-plus'
 import { createUploadBindProps } from '@vunk-form/shared/element-plus'
 import FileVue from './file.vue'
+import type { AnyFunc } from '@vunk/core'
 
 export default defineComponent({
   name: 'VkfUpload',
