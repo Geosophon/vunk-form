@@ -70,6 +70,7 @@ const source: FormItemRendererSource[] = [
         label: '女',
       },
     ],
+    defaultModelValue: [1, 0],
   },
   {
     prop: 'upload',

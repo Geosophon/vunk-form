@@ -13,7 +13,14 @@ export const props = {
     type: String as PropType<'button'|'default'>,
     default: 'default',
   },
-
+  defaultModelValue: {
+    type: Array as PropType<any[]>,
+    default: undefined,
+  },
+  modelValue: {
+    type: Array as PropType<(string | number)[]>,
+    default: undefined,
+  },
 }
 
 export const emits = {
