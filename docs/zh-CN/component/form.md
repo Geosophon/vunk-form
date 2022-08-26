@@ -66,3 +66,10 @@ form/custom/index
 |-|-|-|
 |rendererTemplate| - | 可以通过 [FormItemRendererTemplate](./form-item-renderer.md#formitemrenderertemplate-props) 扩展 渲染模板 |
 |default| - | FormItemRenderer 之后, ElForm default slot 内容 |
+
+## Form Provides
+
+|name|type|description|
+|-|-|-|
+|elFormRef| Ref<InstanceType\<typeof ElForm>>  | `ElForm` 实例 |
+
