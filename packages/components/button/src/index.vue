@@ -36,6 +36,8 @@ export default defineComponent({
       <template v-for="(item, key) of buttonSlots" #[key]="e" :key="key">
         <component :is="item?.(e)"></component>
       </template>
+      
+      <slot>{{ buttonLabel }}</slot>
     </ElButton>
   </VkfFormItem>
 </template>

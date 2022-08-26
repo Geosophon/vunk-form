@@ -10,6 +10,11 @@ export const props = {
     type: Object as PropType<ButtonSlots>,
     default: () => ({}),
   },
+  buttonLabel: {
+    type: String,
+    default: '',
+  },
+  
 }
 
 export const emits = {
