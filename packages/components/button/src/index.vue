@@ -16,6 +16,8 @@ export default defineComponent({
     const coreBindProps = createButtonBindProps(props)
     const coreOnEmits = createButtonOnEmits(emit)
     const formBindProps = _VkfFormItemCtx.createBindProps(props)
+    /* 验证可能的表单规则 */
+    
 
     return {
       formBindProps,

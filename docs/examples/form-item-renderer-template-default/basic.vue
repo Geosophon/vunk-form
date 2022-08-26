@@ -5,6 +5,7 @@ import { ElForm } from 'element-plus'
 import type { FormItemRendererSource } from '@vunk/form'
 import { h, ref } from 'vue'
 import { setData } from '@vunk/core/shared/helper'
+
 const source: FormItemRendererSource[] = [
   {
     templateType: 'VkfInput',
@@ -82,13 +83,24 @@ const source: FormItemRendererSource[] = [
     templateType: 'Component',
     is: () => h('div', null, 'component'),
   },
+
+  {
+    templateType: 'VkfButton',
+    buttonLabel: '提交',
+    onClick: cTestForm,
+    
+  },
 ]
 const formData = ref({})
 
+function cTestForm () {
+  // do submit
+  console.log('do submit')
+}
+
+
 </script>
 <template>
-
-
 
 <ElForm>
   formData: {{ formData }}
