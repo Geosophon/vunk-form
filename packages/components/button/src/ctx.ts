@@ -14,7 +14,10 @@ export const props = {
     type: String,
     default: '',
   },
-  
+  validate: {
+    type: Boolean,
+    default: true,
+  },
 }
 
 export const emits = {

@@ -26,6 +26,12 @@ form/basic
 form/layout
 :::
 
+## 验证表单
+
+:::demo 
+form/validate
+:::
+
 ## 管理数据
 
 :::demo 
@@ -71,5 +77,4 @@ form/custom/index
 
 |name|type|description|
 |-|-|-|
-|elFormRef| Ref<InstanceType\<typeof ElForm>>  | `ElForm` 实例 |
-
+| elFormRef | Ref<InstanceType\<typeof ElForm>>  | `ElForm` 实例 |
