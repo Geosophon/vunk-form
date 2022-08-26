@@ -1,0 +1,17 @@
+import { _VkfFormItemCtx } from '@vunk-form/components/form-item'
+import { buttonEmits, buttonProps } from 'element-plus'
+import { PropType } from 'vue'
+import { ButtonSlots } from './types'
+
+export const props = {
+  ..._VkfFormItemCtx.props,
+  ...buttonProps,
+  buttonSlots: {
+    type: Object as PropType<ButtonSlots>,
+    default: () => ({}),
+  },
+}
+
+export const emits = {
+  ...buttonEmits,
+}

@@ -33,6 +33,10 @@
       {
         "link": "/color-picker",
         "text": "ColorPicker 取色器"
+      },
+      {
+        "link": "/button",
+        "text": "Button 按钮"
       }
     ]
   },

@@ -1,4 +1,4 @@
-import { inputProps, inputNumberProps, inputNumberEmits, inputEmits, formItemProps, formProps, formEmits, switchProps, switchEmits, radioGroupProps, radioGroupEmits, useCheckboxGroupProps, checkboxGroupEmits, uploadProps } from 'element-plus'
+import { inputProps, inputNumberProps, inputNumberEmits, inputEmits, formItemProps, formProps, formEmits, switchProps, switchEmits, radioGroupProps, radioGroupEmits, useCheckboxGroupProps, checkboxGroupEmits, uploadProps, buttonProps, buttonEmits } from 'element-plus'
 import { bindPropsFactory, onEmitsFactory } from '@vunk/core/shared/utils-vue'
 import { selectEmits, selectProps, datePickerProps, datePickerEmits, colorPickerProps, colorPickerEmits } from './instances'
 
@@ -38,3 +38,7 @@ export const createUploadBindProps = bindPropsFactory(uploadProps)
 
 export const createColorPickerBindProps = bindPropsFactory(colorPickerProps)
 export const createColorPickerOnEmits = onEmitsFactory(colorPickerEmits)
+
+
+export const createButtonBindProps = bindPropsFactory(buttonProps)
+export const createButtonOnEmits = onEmitsFactory(buttonEmits)
