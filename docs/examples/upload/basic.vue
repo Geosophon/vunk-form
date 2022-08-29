@@ -26,4 +26,5 @@ const preview = (uploadFile: UploadFile) => {
     :label="'upload'"
     v-model:file-list="fileList"
   ></VkfUpload>
+  {{ fileList }}
 </template>
