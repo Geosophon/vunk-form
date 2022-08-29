@@ -17,6 +17,10 @@ const _props = {
     type: Function as PropType<any>,
     required: false,
   },
+  inline: {
+    type: Boolean,
+    default: false,
+  },
 }
 Reflect.deleteProperty(_props, 'size')
 

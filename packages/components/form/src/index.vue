@@ -36,7 +36,7 @@ export default defineComponent({
 })
 </script>
 <template>
-  <ElForm v-bind="formProps" v-on="formEmits" :model="model || data" :ref="getRef">
+  <ElForm  v-bind="formProps" v-on="formEmits" :model="model || data" :ref="getRef">
   
     <VkfFormItemRenderer :source="formItems">
 

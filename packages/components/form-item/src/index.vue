@@ -19,6 +19,9 @@ export default defineComponent({
 </script>
 <template>
 <ElFormItem 
+  :class="{
+    'vkf-form-item--inline': inline
+  }"
   v-bind="formItemBindProps"
   :size="formItemSize"
   :ref="elRef"
@@ -29,3 +32,8 @@ export default defineComponent({
   <slot></slot>
 </ElFormItem>
 </template>
+<style>
+.vkf-form-item--inline{
+  display: inline-flex;
+}
+</style>
