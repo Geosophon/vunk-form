@@ -10,6 +10,8 @@ lang: zh-CN
 </style>
 
 # 更新日志
+## 0.0.1-alpha.19
++ `shared` 添加 (var) `defaultRendererSource`
 
 ## 0.0.1-alpha.19
 + 组件 `Checkbox` 添加 (prop) `defaultModelValue`
