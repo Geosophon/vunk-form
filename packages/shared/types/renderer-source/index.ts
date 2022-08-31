@@ -32,7 +32,7 @@ VkfInputSource<P>
 | VkfCheckboxSource<P>
 | VkfUploadSource<P>
 | VkfColorPickerSource<P>
-| VkfButtonSource
+| VkfButtonSource<P>
 | ComponentSource
 
 
