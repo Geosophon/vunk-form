@@ -20,6 +20,9 @@ export const defaultRendererSource: {
     templateType: 'VkfInputNumber',
     prop: '',
     label: '', // 显示名称
+
+    // 小数点
+    // precision: 0,
   },
   
   VkfSwitch: { // boolean
@@ -115,6 +118,8 @@ export const defaultRendererSource: {
   },
   
 }
+
+
 
 // name 名称 -> 条件
 // const item  = defaultConfig.VkfInput
