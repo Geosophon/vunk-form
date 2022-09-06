@@ -54,7 +54,7 @@ export const formItems = [
     prop: 'checkbox',
     label: 'checkbox',
     templateType: 'VkfCheckbox',
-    type: 'button',
+    // type: 'button',
     options: [
       {
         value: 1,
