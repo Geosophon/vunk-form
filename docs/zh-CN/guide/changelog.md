@@ -10,6 +10,10 @@ lang: zh-CN
 </style>
 
 # 更新日志
+
+## 0.0.1-alpha.22
++ 组件 `Form` 添加 (prop) `readonly`
+
 ## 0.0.1-alpha.20
 + `shared` 添加 (var) `defaultRendererSource`
 
