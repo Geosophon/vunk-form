@@ -13,7 +13,7 @@ prop `formItems` 作为 渲染数据
 
 
 
-## 基础用法
+<!-- ## 基础用法
 
 :::demo 
 form/basic
@@ -45,6 +45,12 @@ form/custom/index
 >>>tabs
 [form/custom/select-group, form/custom/types]
 >>>
+::: -->
+
+## 只读
+
+:::demo 
+form/readonly/index
 :::
 
 

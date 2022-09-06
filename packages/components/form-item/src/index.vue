@@ -3,6 +3,7 @@ import { props } from './ctx'
 import { defineComponent } from 'vue'
 import { createFormItemBindProps } from '@vunk-form/shared/element-plus'
 import { ElFormItem } from 'element-plus'
+import { useComputedReadonly } from '@vunk-form/composables'
 export default defineComponent({
   name: 'VkfFormItem',
   components: {
@@ -10,9 +11,13 @@ export default defineComponent({
   },
   props,
   setup (props) {
+
     const formItemBindProps = createFormItemBindProps(props)
+    const readonly = useComputedReadonly(props)
+   
     return {
       formItemBindProps,
+      readonly,
     }
   },
 })
@@ -20,6 +25,7 @@ export default defineComponent({
 <template>
 <ElFormItem 
   :class="{
+    'is-readonly': readonly,
     'vkf-form-item--inline': inline
   }"
   v-bind="formItemBindProps"

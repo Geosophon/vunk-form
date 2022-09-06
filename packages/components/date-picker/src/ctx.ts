@@ -5,12 +5,14 @@ import { _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { datePickerEmits, datePickerProps } from '@vunk-form/shared/element-plus'
 
 export const props = {
-  ..._VkfFormItemCtx.props,
   ...datePickerProps,
+  ..._VkfFormItemCtx.props,
+
   datePickerSlots: {
     type: Object as PropType<DatePickerSlots>,
     default: undefined,
   },
+
 }
 
 

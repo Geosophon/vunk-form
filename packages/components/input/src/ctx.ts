@@ -7,8 +7,8 @@ import type {} from 'element-plus/es/utils'
 import { bindPropsFactory, onEmitsFactory } from '@vunk/core/shared/utils-vue'
 
 export const props = {
-  ..._VkfFormItemCtx.props,
   ...inputProps,
+  ..._VkfFormItemCtx.props,
   maxlength: {
     type: Number,
     required: false,
