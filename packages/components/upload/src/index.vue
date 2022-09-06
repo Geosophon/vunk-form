@@ -7,6 +7,7 @@ import { ElUpload, UploadFile, ElLink } from 'element-plus'
 import { createUploadBindProps } from '@vunk-form/shared/element-plus'
 import FileVue from './file.vue'
 import type { AnyFunc } from '@vunk/core'
+import { useComputedReadonly } from '@vunk-form/composables'
 
 export default defineComponent({
   name: 'VkfUpload',
@@ -20,11 +21,13 @@ export default defineComponent({
   props,
   setup (props) {
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
-    const coreBindProps = createUploadBindProps(props)
+    const coreBindProps = createUploadBindProps(props, ['disabled'])
     const uploadRef = shallowRef<{ handleRemove: AnyFunc }>()
     const handleRemove = (file: UploadFile) => {
       uploadRef.value?.handleRemove(file)
     }
+
+    const readonly = useComputedReadonly(props)
 
     return {
       formItemBindProps,
@@ -32,6 +35,7 @@ export default defineComponent({
       coreBindProps,
       uploadRef,
       handleRemove,
+      readonly,
     }
   },
 })
@@ -42,10 +46,15 @@ export default defineComponent({
   >
     <ElUpload
       class="vkf-upload"
+      :class="{
+        'is-readonly': readonly
+      }"
       v-bind="coreBindProps"
       @update:fileList="$emit('update:fileList', $event)"
       ref="uploadRef"
+      :disabled="readonly || disabled"
     >
+
       <ElLink :type="'primary'">+ 选择文件</ElLink>
 
       <template #tip v-if="tip">
@@ -58,9 +67,10 @@ export default defineComponent({
         <FileVue 
           :file="file"
           :listType="listType"
-          :disabled="disabled"
+          :disabled="readonly || disabled"
           :onPreview="onPreview"
           @remove="handleRemove"
+        
         ></FileVue>
       </template>
 
@@ -68,8 +78,15 @@ export default defineComponent({
     </ElUpload>
   </VkfFormItem>
 </template>
+
 <style>
-.vkf-upload{
-  width: 100%;
+
+.vkf-upload.is-readonly .el-upload,
+.vkf-upload.is-readonly .el-upload{
+  display: none;
 }
+.vkf-upload .el-upload-list{
+  min-width: 100px;
+}
+
 </style>

@@ -5,6 +5,7 @@ import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { ElCheckbox, ElCheckboxGroup, ElCheckboxButton } from 'element-plus'
 import { createCheckboxGroupBindProps, createCheckboxGroupOnEmits } from '@vunk-form/shared/element-plus'
 import { pickObject } from '@vunk/core/shared/utils-object'
+import { useComputedReadonly } from '@vunk-form/composables'
 
 export default defineComponent({
   name: 'VkfCheckbox',
@@ -19,7 +20,7 @@ export default defineComponent({
   setup (props, { emit }) {
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
     
-    const coreBindProps = createCheckboxGroupBindProps(props)
+    const coreBindProps = createCheckboxGroupBindProps(props, ['disabled'])
     const coreOnEmits = createCheckboxGroupOnEmits(emit)
 
 
@@ -30,12 +31,15 @@ export default defineComponent({
 
     !props.modelValue && props.defaultModelValue && emit('update:modelValue', props.defaultModelValue)
     
+    const readonly = useComputedReadonly(props)
+
     return {
       formItemBindProps,
       coreBindProps,
       coreOnEmits,
       options,
       pickObject,
+      readonly,
     }
   },
 })
@@ -45,8 +49,12 @@ export default defineComponent({
     v-bind="formItemBindProps"
   >
     <ElCheckboxGroup
+      :class="{
+        'is-readonly': readonly
+      }"
       v-bind="coreBindProps"
       v-on="coreOnEmits"
+      :disabled="readonly || disabled"
     >
       <component
         :is="type === 'button' ? 'ElCheckboxButton' : 'ElCheckbox'" 
@@ -64,3 +72,42 @@ export default defineComponent({
     
   </VkfFormItem>
 </template>
+<style>
+.el-checkbox-group.is-readonly .el-checkbox,
+.el-checkbox-group.is-readonly{
+  --el-readonly-cursor: auto;
+  --el-disabled-text-color: var(--el-checkbox-text-color);
+  --el-checkbox-disabled-checked-input-fill: var(--el-checkbox-bg-color);
+  --el-checkbox-disabled-checked-icon-color: var(--el-checkbox-checked-icon-color);
+}
+
+
+.el-checkbox-group.is-readonly .el-checkbox__input.is-checked+.el-checkbox__label {
+  color: var(--el-checkbox-checked-text-color);
+}
+.el-checkbox-group.is-readonly .el-checkbox__input.is-checked .el-checkbox__inner {
+    background-color: var(--el-checkbox-checked-bg-color);
+    border-color: var(--el-checkbox-checked-input-border-color);
+}
+.el-checkbox-group.is-readonly .el-checkbox__input.is-disabled+span.el-checkbox__label,
+.el-checkbox-group.is-readonly .el-checkbox__input.is-disabled .el-checkbox__inner {
+  cursor: var(--el-readonly-cursor);
+}
+
+
+
+.el-checkbox-group.is-readonly .el-checkbox-button.is-checked:first-child .el-checkbox-button__inner{
+  border-left-color: var(--el-checkbox-button-checked-border-color);
+}
+
+.el-checkbox-group.is-readonly .el-checkbox-button.is-checked .el-checkbox-button__inner {
+    color: var(--el-checkbox-button-checked-text-color);
+    background-color: var(--el-checkbox-button-checked-bg-color);
+    border-color: var(--el-checkbox-button-checked-border-color);
+    box-shadow: -1px 0 0 0 var(--el-color-primary-light-7);
+}
+
+.el-checkbox-group.is-readonly .el-checkbox-button.is-disabled .el-checkbox-button__inner{
+  cursor: var(--el-readonly-cursor);
+}
+</style>

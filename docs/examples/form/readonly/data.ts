@@ -1,6 +1,7 @@
+import { FormItemRendererSource } from '@vunk-form/shared'
 import { h } from 'vue'
 
-export const formItems = [
+export const formItems: FormItemRendererSource[] = [
   {
     templateType: 'VkfInput',
     prop: 'input',
@@ -65,13 +66,13 @@ export const formItems = [
         label: '女',
       },
     ],
-    defaultModelValue: [1, 0],
+    defaultModelValue: [1],
   },
   {
     prop: 'upload',
     label: 'upload',
     templateType: 'VkfUpload',
-    
+    listType: 'picture-card',
   },
   {
     templateType: 'Component',
