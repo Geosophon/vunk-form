@@ -5,6 +5,7 @@ import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { createSelectBindProps, createSelectOnEmits } from '@vunk-form/shared/element-plus'
 import { ElSelect, ElOption } from 'element-plus'
 import { isPlainObject } from '@vunk/core/shared/utils-object'
+import { useComputedReadonly } from '@vunk-form/composables'
 
 export default defineComponent({
   name: 'VkfSelect',
@@ -15,7 +16,7 @@ export default defineComponent({
   props,
   setup (props, { emit }) {
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
-    const selectBindProps = createSelectBindProps(props)
+    const selectBindProps = createSelectBindProps(props, ['disabled'])
     const selectOnEmits = createSelectOnEmits(emit)
 
     type OptionType = (typeof props.options)[number]
@@ -43,6 +44,8 @@ export default defineComponent({
         reshow.value = true
       })
     })
+    
+    const readonly = useComputedReadonly(props)
 
     return {
       formItemBindProps,
@@ -50,6 +53,7 @@ export default defineComponent({
       selectOnEmits,
       selectOptions,
       reshow,
+      readonly,
     }
   },
 })
@@ -59,12 +63,17 @@ export default defineComponent({
     <ElSelect 
       v-bind="selectBindProps" 
       v-on="selectOnEmits" 
+      :disabled="readonly || disabled"
+      :class="{
+        'is-readonly': readonly
+      }"
       v-if="reshow"
     >
       <ElOption 
         v-for="item of selectOptions" 
         v-bind="item"
         :key="item.key"
+        
       ></ElOption>
 
       <template v-for="(item, key) of selectSlots" #[key]="e" :key="key">
@@ -74,3 +83,16 @@ export default defineComponent({
     </ElSelect>
   </VkfFormItem>
 </template>
+
+<style>
+.el-select.is-readonly{
+  --el-readonly-cursor: text;
+  --el-disabled-bg-color: initial;
+  --el-disabled-text-color: var(--el-input-text-color);
+}
+.el-select.is-readonly .el-input.is-disabled .el-input__inner,
+.el-select.is-readonly .el-input.is-disabled .el-select__caret,
+.el-select.is-readonly .el-input.is-disabled .el-input__wrapper{
+  cursor: var(--el-readonly-cursor);
+}
+</style>

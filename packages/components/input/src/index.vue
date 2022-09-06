@@ -6,7 +6,7 @@ import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { createInputBindProps, createInputOnEmits } from '@vunk-form/shared/element-plus'
 
 import type {} from 'element-plus/es/utils'
-
+import { useComputedReadonly } from '@vunk-form/composables'
 export default defineComponent({
   name: 'VkfInput',
   components: {
@@ -15,14 +15,17 @@ export default defineComponent({
   emits,
   props,
   setup (props, { emit }) {
-    const inputBindProps = createInputBindProps(props)
+    const inputBindProps = createInputBindProps(props, ['readonly'])
     
     const inputOnEmits = createInputOnEmits(emit)
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
-    
+
+    const readonly = useComputedReadonly(props)
+
     return {
       inputBindProps,
       formItemBindProps,
+      readonly,
       inputOnEmits,
     }
   },
@@ -40,6 +43,7 @@ export default defineComponent({
 
     v-bind="inputBindProps"
     v-on="inputOnEmits"
+    :readonly="readonly"
   >
 
     <template v-for="(item, key) of inputSlots" #[key]="e" :key="key">
