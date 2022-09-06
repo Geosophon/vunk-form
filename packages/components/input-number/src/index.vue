@@ -4,6 +4,7 @@ import { defineComponent } from 'vue'
 import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { ElInputNumber } from 'element-plus'
 import { createInputNumberBindProps, createInputNumberOnEmits } from '@vunk-form/shared/element-plus'
+import { useComputedReadonly } from '@vunk-form/composables'
 
 export default defineComponent({
   name: 'VkfInputNumber',
@@ -14,13 +15,16 @@ export default defineComponent({
   emits,
   props,
   setup (props, { emit }) {
-    const iBindProps = createInputNumberBindProps(props)
+    const iBindProps = createInputNumberBindProps(props,  ['disabled'])
     const iOnEmits = createInputNumberOnEmits(emit)
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
+    const readonly = useComputedReadonly(props)
+
     return {
       formItemBindProps,
       iBindProps,
       iOnEmits,
+      readonly,
     }
   },
 })
@@ -30,9 +34,29 @@ export default defineComponent({
     v-bind="formItemBindProps"
   >
     <ElInputNumber
+      :class="{
+        'is-readonly': readonly
+      }"
       v-bind="iBindProps"
       v-on="iOnEmits"
+      :disabled="readonly || disabled"
     >
     </ElInputNumber>
   </VkfFormItem>
 </template>
+
+<style>
+.el-input-number.is-readonly{
+  --el-readonly-cursor: text;
+  --el-disabled-bg-color: initial;
+  --el-disabled-text-color: var(--el-input-text-color);
+}
+.el-input-number.is-readonly .el-input-number__decrease, 
+.el-input-number.is-readonly .el-input-number__increase{
+  display: none;
+}
+.el-input-number.is-readonly .el-input.is-disabled,
+.el-input-number.is-readonly .el-input.is-disabled .el-input__inner{
+  cursor: var(--el-readonly-cursor);
+}
+</style>

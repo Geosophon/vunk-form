@@ -41,6 +41,7 @@ export default defineComponent({
     v-bind="formItemBindProps"
   >
     <ElUpload
+      class="vkf-upload"
       v-bind="coreBindProps"
       @update:fileList="$emit('update:fileList', $event)"
       ref="uploadRef"
@@ -67,3 +68,8 @@ export default defineComponent({
     </ElUpload>
   </VkfFormItem>
 </template>
+<style>
+.vkf-upload{
+  width: 100%;
+}
+</style>

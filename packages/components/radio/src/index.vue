@@ -5,6 +5,7 @@ import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { ElRadio, ElRadioGroup, ElRadioButton } from 'element-plus'
 import { createRadioGroupBindProps, createRadioGroupOnEmits } from '@vunk-form/shared/element-plus'
 import { pickObject } from '@vunk/core/shared/utils-object'
+import { useComputedReadonly } from '@vunk-form/composables'
 export default defineComponent({
   name: 'VkfRadio',
   components: {
@@ -15,19 +16,22 @@ export default defineComponent({
   setup (props, { emit }) {
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
  
-    const coreBindProps = createRadioGroupBindProps(props)
+    const coreBindProps = createRadioGroupBindProps(props, ['disabled'])
     const coreOnEmits = createRadioGroupOnEmits(emit)
 
     const options = computed(() => {
       return props.options.filter(item => item.value !== undefined
         && item.value !== null)
     })
+    const readonly = useComputedReadonly(props)
+
     return {
       formItemBindProps,
       coreBindProps,
       coreOnEmits,
       options,
       pickObject,
+      readonly,
     }
 
   },
@@ -41,6 +45,7 @@ export default defineComponent({
     <ElRadioGroup
       v-bind="coreBindProps"
       v-on="coreOnEmits"
+      :disabled="readonly || disabled"
     >
       <component
         :is="type === 'button' ? 'ElRadioButton' : 'ElRadio'"

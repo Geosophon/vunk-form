@@ -4,6 +4,7 @@ import { defineComponent } from 'vue'
 import { ElDatePicker } from 'element-plus'
 import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { createDatePickerBindProps, createDatePickerOnEmits } from '@vunk-form/shared/element-plus'
+import { useComputedReadonly } from '@vunk-form/composables'
 export default defineComponent({
   name: 'VkfDatePicker',
   components: {
@@ -16,13 +17,18 @@ export default defineComponent({
 
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
 
-    const datePickerBindProps = createDatePickerBindProps(props, ['type'])
+    const datePickerBindProps = createDatePickerBindProps(props, [
+      'type',
+      'readonly',
+    ])
     const datePickerOnEmits = createDatePickerOnEmits(emit)
+    const readonly = useComputedReadonly(props)
 
     return {
       formItemBindProps,
       datePickerBindProps,
       datePickerOnEmits,
+      readonly,
     }
   },
 })
@@ -30,7 +36,12 @@ export default defineComponent({
 <template>
   <VkfFormItem v-bind="formItemBindProps">
 
-    <ElDatePicker v-bind="datePickerBindProps" :type="type" v-on="datePickerOnEmits">
+    <ElDatePicker
+       v-bind="datePickerBindProps" 
+      :type="type"
+      v-on="datePickerOnEmits"
+      :readonly="readonly"
+     >
 
       <template v-for="(item, key) of datePickerSlots" #[key]="e" :key="key">
         <component :is="item?.(e)"></component>
