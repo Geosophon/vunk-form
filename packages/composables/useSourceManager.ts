@@ -21,6 +21,7 @@ export const useSourceManager = <T = FormItemRendererSource>(
   const manager = computed(() => {
     const keyRecord = {} as Record<string, ManagerInfo<T>>
     const propRecord = {} as Record<string, ManagerInfo<T>>
+    const idRecord = {} as Record<string, ManagerInfo<T>>
 
     function intoData (list: any[], k: Array<number | string> = []) {
       list.forEach((item, index) => {
@@ -31,12 +32,16 @@ export const useSourceManager = <T = FormItemRendererSource>(
           key: currentK,
           nextKey: [...k, index + 1],
           prop: item.prop,
+          id: item.id,
         }
 
         keyRecord[currentK.join()] = managerInfo
 
         if (item.prop) {
           propRecord[item.prop] = managerInfo
+        }
+        if (item.id) {
+          idRecord[item.id] = managerInfo
         }
    
         if (item.templateSlots) {
@@ -63,10 +68,11 @@ export const useSourceManager = <T = FormItemRendererSource>(
     }
     
     intoData(unref(source))
-    
+
     return {
       keyRecord,
       propRecord,
+      idRecord,
     }
   })
 
@@ -75,7 +81,11 @@ export const useSourceManager = <T = FormItemRendererSource>(
   }
 
   const getManagerInfoByKey = <I = T>(key: (string|number)[]) => {
-    return manager.value.propRecord[key.join()] as unknown as ManagerInfo<I>
+    return manager.value.keyRecord[key.join()] as unknown as ManagerInfo<I>
+  }
+
+  const getManagerInfoById = <I = T>(id: string) => {
+    return manager.value.idRecord[id] as unknown as ManagerInfo<I>
   }
 
 
@@ -85,6 +95,7 @@ export const useSourceManager = <T = FormItemRendererSource>(
       manager,
       getManagerInfoByProp,
       getManagerInfoByKey,
+      getManagerInfoById,
     },
   ] as const
 }

@@ -27,11 +27,14 @@ const formSource = ref<FormItemRendererSource[]>([
     prop: 'name',
     templateType: 'VkfSelect',
     label: '名称',
+    id: 'cxName',
   },
 ])
+const cFormSource = computed(() => formSource.value)
 
 // url
-const [source, { getManagerInfoByProp } ] = useSourceManager(formSource)
+const [source, { getManagerInfoByProp, getManagerInfoByKey, getManagerInfoById } ] = useSourceManager(cFormSource)
+console.log(source)
 const piItem = getManagerInfoByProp<VkfInputSource>('pi')
 console.log(piItem)
 piItem.source.disabled = true
@@ -63,6 +66,11 @@ setData(source.value, {
   } as VkfInputSource,
   insert: true,
 })
+
+const fItem = getManagerInfoByKey([0])
+console.log(fItem)
+const nameItem = getManagerInfoById('cxName')
+console.log(nameItem)
 
 /* 添加布局操作 */
 // const rItem = getManagerInfoByProp<VkfInputSource>('r')

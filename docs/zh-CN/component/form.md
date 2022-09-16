@@ -30,7 +30,7 @@ form/layout
 
 :::demo 
 form/validate
-:::
+::: -->
 
 ## 管理数据
 
@@ -38,20 +38,20 @@ form/validate
 form/manager
 :::
 
-## 自定义
+<!-- ## 自定义
 
 :::demo 
 form/custom/index
 >>>tabs
 [form/custom/select-group, form/custom/types]
 >>>
-::: -->
+:::
 
 ## 只读
 
 :::demo 
 form/readonly/index
-:::
+::: -->
 
 
 ## Form Props
