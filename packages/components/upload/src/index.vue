@@ -21,7 +21,7 @@ export default defineComponent({
   props,
   setup (props) {
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
-    const coreBindProps = createUploadBindProps(props, ['disabled'])
+    const coreBindProps = createUploadBindProps(props, ['disabled', 'fileList'])
     const uploadRef = shallowRef<{ handleRemove: AnyFunc }>()
     const handleRemove = (file: UploadFile) => {
       uploadRef.value?.handleRemove(file)
@@ -50,6 +50,7 @@ export default defineComponent({
         'is-readonly': readonly
       }"
       v-bind="coreBindProps"
+      :fileList="fileList ?? []"
       @update:fileList="$emit('update:fileList', $event)"
       ref="uploadRef"
       :disabled="readonly || disabled"
