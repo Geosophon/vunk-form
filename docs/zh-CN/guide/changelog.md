@@ -11,6 +11,9 @@ lang: zh-CN
 
 # 更新日志
 
+## 0.0.1-alpha.24
++ 组件 `Select` fixed Icon direction
+
 ## 0.0.1-alpha.22
 + 组件 `Form` 添加 (prop) `readonly`
 
