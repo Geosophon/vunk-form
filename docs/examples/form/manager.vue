@@ -4,6 +4,7 @@ import { FormItemRendererSource, VkfInputSource } from '@vunk-form/shared/types'
 import { computed, reactive, ref } from 'vue'
 import { useSourceManager } from '@vunk-form/composables'
 import { setData } from '@vunk/core/shared/helper'
+
 const formData = reactive({
   'r': 0,
   'pi': 3.14,
@@ -40,6 +41,7 @@ console.log(piItem)
 piItem.source.disabled = true
 
 const mj = computed(() => formData.r ? formData.pi * formData.r * formData.r : 0)
+console.log(source.value, piItem.nextKey)
 setData(source.value, {
   k: piItem.nextKey,
   v: {
@@ -55,17 +57,17 @@ setData(source.value, {
 
 const mjItem = getManagerInfoByProp<VkfInputSource>('mj')
 const zc = computed(() => formData.r ? 2 * formData.pi * formData.r  : 0)
-setData(source.value, {
-  k: mjItem.nextKey,
-  v: {
-    prop: 'zc',
-    templateType: 'VkfInput',
-    disabled: true,
-    label: '周长',
-    modelValue: zc as unknown as number,
-  } as VkfInputSource,
-  insert: true,
-})
+// setData(source.value, {
+//   k: mjItem.nextKey,
+//   v: {
+//     prop: 'zc',
+//     templateType: 'VkfInput',
+//     disabled: true,
+//     label: '周长',
+//     modelValue: zc as unknown as number,
+//   } as VkfInputSource,
+//   insert: true,
+// })
 
 const fItem = getManagerInfoByKey([0])
 console.log(fItem)

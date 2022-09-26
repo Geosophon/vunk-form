@@ -15,7 +15,7 @@ export default defineComponent({
   emits,
   props,
   setup (props, { emit }) {
-    const iBindProps = createInputNumberBindProps(props,  ['disabled'])
+    const iBindProps = createInputNumberBindProps(props,  ['disabled', 'readonly'])
     const iOnEmits = createInputNumberOnEmits(emit)
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
     const readonly = useComputedReadonly(props)
@@ -33,19 +33,31 @@ export default defineComponent({
   <VkfFormItem
     v-bind="formItemBindProps"
   >
+
     <ElInputNumber
       :class="{
         'is-readonly': readonly
       }"
       v-bind="iBindProps"
       v-on="iOnEmits"
+      :readonly="readonly"
       :disabled="readonly || disabled"
+      
     >
+
     </ElInputNumber>
+
+    <span 
+      class="vkf-input-number-unit"
+      v-if="unit"
+    >{{ unit }}</span>
   </VkfFormItem>
 </template>
 
 <style>
+.vkf-input-number-unit{
+  margin-left: 6px;
+}
 .el-input-number.is-readonly{
   --el-readonly-cursor: text;
   --el-disabled-bg-color: initial;

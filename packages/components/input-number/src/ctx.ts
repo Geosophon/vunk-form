@@ -3,6 +3,14 @@ import { inputNumberProps, inputNumberEmits } from 'element-plus'
 export const props = {
   ..._VkfFormItemCtx.props,
   ...inputNumberProps,
+  readonly: {
+    type: Boolean,
+    default: undefined,
+  },
+  unit: {
+    type: String,
+    default: '',
+  },
 }
 // export const createBindProps = bindPropsFactory(props)
 

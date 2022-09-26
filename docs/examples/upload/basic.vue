@@ -4,17 +4,16 @@ import { UploadFile, UploadUserFile } from 'element-plus'
 import { ref } from 'vue'
 
 const fileList = ref<UploadUserFile[]>(
-  null,
-//   [
-//   {
-//     name: 'element-plus-logo.svg',
-//     url: 'https://element-plus.org/images/element-plus-logo.svg',
-//   },
-//   {
-//     name: 'element-plus-logo2.svg',
-//     url: 'https://element-plus.org/images/element-plus-logo.svg',
-//   },
-// ]
+  [
+    {
+      name: 'element-plus-logo.svg',
+      url: 'https://element-plus.org/images/element-plus-logo.svg',
+    },
+    {
+      name: 'element-plus-logo2.svg',
+      url: 'https://element-plus.org/images/element-plus-logo.svg',
+    },
+  ],
 )
 
 const preview = (uploadFile: UploadFile) => {
