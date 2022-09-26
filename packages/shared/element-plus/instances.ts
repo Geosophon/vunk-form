@@ -1,6 +1,6 @@
 import { timePickerDefaultProps, ComponentSize, tagProps, useTooltipContentProps } from 'element-plus'
 import { PropType, Component } from 'vue'
-import { CircleClose, ArrowUp } from '@element-plus/icons-vue'
+import { CircleClose, ArrowDown } from '@element-plus/icons-vue'
 import { isValidComponentSize } from '@element-plus/utils'
 
 export const datePickerProps = {
@@ -93,7 +93,7 @@ export const selectProps = {
   },
   suffixIcon: {
     type: [String, Object] as PropType<string | Component>,
-    default: ArrowUp,
+    default: ArrowDown,
   },
   // eslint-disable-next-line vue/require-prop-types
   tagType: { ...tagProps.type, default: 'info' },

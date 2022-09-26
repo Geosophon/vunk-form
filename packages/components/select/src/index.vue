@@ -60,6 +60,7 @@ export default defineComponent({
 </script>
 <template>
   <VkfFormItem v-bind="formItemBindProps">
+  {{ selectBindProps }}
     <ElSelect 
       v-bind="selectBindProps" 
       v-on="selectOnEmits" 
