@@ -1,5 +1,6 @@
 
 import { _VkfFormItemCtx } from '@vunk-form/components/form-item'
+import { bindPropsFactory, onEmitsFactory } from '@vunk/core/shared/utils-vue'
 import { uploadProps, UploadFile } from 'element-plus'
 
 export const props = {
@@ -13,10 +14,13 @@ export const props = {
     type: String,
     default: '',
   },
-
 }
+
+export const createBindProps = bindPropsFactory(props)
 
 export const emits = {
   'update:fileList': null,
   'remove': (e: UploadFile) => e,
 }
+
+export const createOnEmits = onEmitsFactory(emits)
