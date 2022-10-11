@@ -13,22 +13,26 @@ export type InferPropInfo = (item:
 
 const inferString: InferPropInfo = (item) => ({
   prop: item.prop,
-  type: 'string',
+  type: 'String',
 }) 
 const inferBoolean: InferPropInfo = (item) => ({
   prop: item.prop,
-  type: 'boolean',
+  type: 'Boolean',
 }) 
 const inferNumber: InferPropInfo = (item: VkfInputNumberSource) => {
   const info:NormalObject = {
     prop: item.prop,
-    type: 'int',
+    type: 'Number',
   }
   if (item.precision) {
     info.precision = item.precision
   }
   return info
 } 
+const inferDate: InferPropInfo = (item) => ({
+  prop: item.prop,
+  type: 'Date',
+})
 
 // type templateTypes = FormItemRendererSource['templateType']
 
@@ -40,5 +44,7 @@ export const propInfoAction = {
   VkfInputNumber: inferNumber,
   VkfSwitch: inferBoolean,
   VkfUpload: inferString,
+  VkfDatePicker: inferDate,
 }
+
  
