@@ -5,6 +5,7 @@ export type ComponentSource<C = undefined> = Merge<{
   templateType: 'Component',
   templateIf?: BasicSource['templateIf']
   is: any
+  prop?: string
 }, C> 
 
 
