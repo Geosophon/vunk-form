@@ -15,6 +15,11 @@ export const props = {
     default: 'default',
   },
 
+  modelValue: {
+    type: [String, Number] as PropType<string | number>,
+  },
+  defaultModelValue: null,
+
 }
 
 

@@ -23,7 +23,13 @@ export default defineComponent({
       return props.options.filter(item => item.value !== undefined
         && item.value !== null)
     })
+
     const readonly = useComputedReadonly(props)
+
+    !props.modelValue
+      && props.defaultModelValue 
+      && emit('update:modelValue', props.defaultModelValue)
+
 
     return {
       formItemBindProps,
