@@ -5,11 +5,9 @@ export const props = {
   ..._VkfFormItemCtx.props,
   ...switchProps,
   modelValue: {
-    type: Boolean,
     default: undefined,
   },
   defaultModelValue: {
-    type: Boolean,
     default: false,
   },
 }

@@ -39,6 +39,7 @@ export default defineComponent({
     :class="{
       'is-readonly': readonly
     }"
+
     :modelValue="modelValue ?? defaultModelValue"
     v-bind="switchBindProps"
     v-on="switchOnEmits"
