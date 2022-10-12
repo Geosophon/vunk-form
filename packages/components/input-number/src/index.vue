@@ -42,7 +42,6 @@ export default defineComponent({
       v-on="iOnEmits"
       :readonly="readonly"
       :disabled="readonly || disabled"
-      
     >
 
     </ElInputNumber>
