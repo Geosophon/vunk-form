@@ -47,7 +47,8 @@ export default defineComponent({
     <ElUpload
       class="vkf-upload"
       :class="{
-        'is-readonly': readonly
+        'is-readonly': readonly,
+        'is-empty': fileList.length === 0
       }"
       v-bind="coreBindProps"
       :fileList="fileList ?? []"
@@ -77,13 +78,26 @@ export default defineComponent({
 
       <slot></slot>
     </ElUpload>
+
+    <span class="vkf-upload-empty-tip" :class="{
+      'is-readonly': readonly,
+    }">暂无</span>
   </VkfFormItem>
 </template>
 
 <style>
+.vkf-upload-empty-tip{
+  display: none;
+}
+.vkf-upload-empty-tip.is-readonly{
+  display: block;
+}
 
 .vkf-upload.is-readonly .el-upload,
 .vkf-upload.is-readonly .el-upload{
+  display: none;
+}
+.vkf-upload.is-readonly.is-empty {
   display: none;
 }
 .vkf-upload .el-upload-list{

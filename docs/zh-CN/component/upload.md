@@ -14,4 +14,12 @@ Upload 上传
 upload/basic
 :::
 
+
+## readonly
+
+:::demo 
+upload/readonly
+:::
+
+
 ## Upload 上传 其他
