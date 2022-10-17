@@ -11,6 +11,9 @@ lang: zh-CN
 
 # 更新日志
 
+## 0.0.1-alpha.34
++ element-plus -> 2.2.18
+
 ## 0.0.1-alpha.24
 + 组件 `Select` fixed Icon direction
 
