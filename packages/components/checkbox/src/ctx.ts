@@ -1,10 +1,11 @@
 import { PropType } from 'vue'
 import { _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { CheckboxProps } from '@vunk-form/shared/types/form'
-import { checkboxGroupEmits, useCheckboxGroupProps } from 'element-plus'
+import { checkboxGroupEmits, checkboxGroupProps } from 'element-plus'
+
 export const props = {
   ..._VkfFormItemCtx.props,
-  ...useCheckboxGroupProps,
+  ...checkboxGroupProps,
   options: {
     type: Array as PropType<CheckboxProps[]>,
     default: () => [],
