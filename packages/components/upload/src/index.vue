@@ -79,8 +79,11 @@ export default defineComponent({
       <slot></slot>
     </ElUpload>
 
-    <span class="vkf-upload-empty-tip" :class="{
+    <span  
+    class="vkf-upload-empty-tip" 
+    :class="{
       'is-readonly': readonly,
+      'is-empty': fileList.length === 0
     }">暂无</span>
   </VkfFormItem>
 </template>
@@ -89,7 +92,7 @@ export default defineComponent({
 .vkf-upload-empty-tip{
   display: none;
 }
-.vkf-upload-empty-tip.is-readonly{
+.vkf-upload-empty-tip.is-readonly.is-empty{
   display: block;
 }
 

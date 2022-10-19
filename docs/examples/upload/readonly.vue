@@ -5,7 +5,7 @@ import { ref } from 'vue'
 
 const fileList = ref<UploadUserFile[]>(
   [
-
+    { 'name': 'element-plus-logo.svg', 'url': 'https://element-plus.org/images/element-plus-logo.svg', 'uid': 1666160271420, 'status': 'success' }, 
   ],
 )
 
