@@ -18,14 +18,31 @@ export default defineComponent({
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
     const selectBindProps = createSelectBindProps(props, ['disabled'])
     const selectOnEmits = createSelectOnEmits(emit)
+    const readonly = useComputedReadonly(props)
 
+    /* set Options */
     type OptionType = (typeof props.options)[number]
+    const optionsFromUrl = ref<OptionType[]>([])
+    watch(() => props.optionsUrl, (url) => {
+      emit('update:modelValue', undefined)
+      if (url) {
+        fetch(url)
+          .then(res => res.json())
+          .then(data => {
+            optionsFromUrl.value = data
+          })
+      } else {
+        optionsFromUrl.value = []
+      }
+    }, { immediate: true })
+
     const getKey = (item: OptionType) => isPlainObject(item.value) ? item.value[
       selectBindProps.value.valueKey
     ] : item.value
-
     const selectOptions = computed(() => {
-      return props.options.reduce((a, c) => {
+      const options = optionsFromUrl.value.length ? optionsFromUrl.value : props.options
+      return options.reduce((a, c) => {
+        // set c[selectBindProps.value.valueKey] as key
         const k = getKey(c)
         if (!k && k !== 0) return a
         a.push({
@@ -35,6 +52,7 @@ export default defineComponent({
         return a
       }, [] as (OptionType & { key: any })[])
     })
+    /* set Options /> */
 
     const reshow = ref(true)
     watch(() => selectBindProps.value.multiple, () => {
@@ -44,8 +62,7 @@ export default defineComponent({
         reshow.value = true
       })
     })
-    
-    const readonly = useComputedReadonly(props)
+ 
 
     return {
       formItemBindProps,
@@ -73,7 +90,6 @@ export default defineComponent({
         v-for="item of selectOptions" 
         v-bind="item"
         :key="item.key"
-        
       ></ElOption>
 
       <template v-for="(item, key) of selectSlots" #[key]="e" :key="key">

@@ -13,8 +13,8 @@ const options = [
 ]
 </script>
 <template>
-  <ElButton @click="multiple = !multiple"></ElButton>
-  {{ value }}
+  <ElButton @click="multiple = !multiple"> !multiple </ElButton>
+  <p> value:  {{ value }}</p> 
   <VkfSelect 
     v-model="value"
     :options="options"

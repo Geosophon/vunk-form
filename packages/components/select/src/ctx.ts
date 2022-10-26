@@ -12,10 +12,17 @@ export const props = {
     type: Array as PropType<VueComponentPropsType<typeof ElOption>[]> ,
     default: () => [],
   },
+
   selectSlots: {
     type: Object as PropType<SelectSlots>,
     default: undefined,
   },
+
+  optionsUrl: {
+    type: String,
+    default: '',
+  },
+  
 }
 
 
