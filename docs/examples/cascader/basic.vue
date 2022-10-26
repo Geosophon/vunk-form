@@ -273,7 +273,8 @@ const options = [
 const value = ref([])
 </script>
 <template>
-  {{ value }}
+
+  <p> value:{{ value }} </p> 
   <VkfCascader
     v-model="value"
     :label="'Cascader'"

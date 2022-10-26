@@ -20,10 +20,16 @@ select/url-options
 :::
 
 
-## GeojsonLayer Props
+## Select Props
 
 |prop|type|default|description|
 |-|-|-|-|
-|[ElInput](https://element-plus.gitee.io/zh-CN/component/select.html#select-%E5%B1%9E%E6%80%A7)| - | - | 参考 |
+|[ElSelect](https://element-plus.gitee.io/zh-CN/component/select.html#select-%E5%B1%9E%E6%80%A7)| - | - | 参考 |
 | :optionsUrl | string | - | a url which's response is options  |
 | :selectSlots | __SelectSlots | - | 插槽 |
+
+## Select Emits
+|name|argument|description|
+|-|-|-|
+|[ElSelect](https://element-plus.gitee.io/zh-CN/component/select.html#select-%E4%BA%8B%E4%BB%B6)| - |- |
+

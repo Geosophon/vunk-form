@@ -6,7 +6,10 @@ import { cascaderEmits, cascaderProps } from '@vunk-form/shared/element-plus'
 export const props = {
   ...cascaderProps,
   ..._VkfFormItemCtx.props,
-
+  optionsUrl: {
+    type: String,
+    default: '',
+  },
 }
 export const createBindProps = bindPropsFactory(props)
 
