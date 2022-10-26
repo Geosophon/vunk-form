@@ -41,6 +41,10 @@
       {
         "link": "/cascader",
         "text": "Cascader"
+      },
+      {
+        "link": "/input-number",
+        "text": "InputNumber 数字输入框"
       }
     ]
   },
