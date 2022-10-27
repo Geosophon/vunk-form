@@ -48,7 +48,7 @@ export default defineComponent({
       class="vkf-upload"
       :class="{
         'is-readonly': readonly,
-        'is-empty': fileList.length === 0
+        'is-empty': fileList?.length === 0
       }"
       v-bind="coreBindProps"
       :fileList="fileList ?? []"
@@ -83,7 +83,7 @@ export default defineComponent({
     class="vkf-upload-empty-tip" 
     :class="{
       'is-readonly': readonly,
-      'is-empty': fileList.length === 0
+      'is-empty': fileList?.length === 0
     }">暂无</span>
   </VkfFormItem>
 </template>
