@@ -10,6 +10,10 @@ export const props = {
     type: String,
     default: '',
   },
+  readonly: {
+    type: Boolean,
+    default: undefined,
+  },
 }
 export const createBindProps = bindPropsFactory(props)
 
