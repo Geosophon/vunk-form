@@ -5,16 +5,16 @@ const multiple = ref(false)
 const value = ref('')
 const options = [
   {
-    value: 1,
+    value: '1',
   },
   {
-    value: 2,
+    value: '2',
   },
 ]
 </script>
 <template>
-  <ElButton @click="multiple = !multiple"> !multiple </ElButton>
-  <p> value:  {{ value }}</p> 
+  <ElButton @click="multiple = !multiple"> multiple is {{ multiple }} </ElButton>
+  <p> value: {{ typeof value }} | {{ value }}</p> 
   <VkfSelect 
     v-model="value"
     :options="options"

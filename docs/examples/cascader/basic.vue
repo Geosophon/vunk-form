@@ -274,7 +274,7 @@ const value = ref([])
 </script>
 <template>
 
-  <p> value:{{ value }} </p> 
+  <p> value: {{ typeof value }} | {{ value }} </p> 
   <VkfCascader
     v-model="value"
     :label="'Cascader'"

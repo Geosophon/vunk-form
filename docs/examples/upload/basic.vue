@@ -8,6 +8,7 @@ const fileList = ref<UploadUserFile[]>(
     {
       name: 'element-plus-logo.svg',
       url: 'https://element-plus.org/images/element-plus-logo.svg',
+      
     },
     {
       name: 'element-plus-logo2.svg',
@@ -22,6 +23,7 @@ const preview = (uploadFile: UploadFile) => {
 
 </script>
 <template>
+  <p>value: {{ typeof fileList }} | {{ fileList }}</p>
   <VkfUpload
     :listType="'picture-card'"
     @preview="preview"
@@ -29,5 +31,5 @@ const preview = (uploadFile: UploadFile) => {
     :limit="1"
     v-model:file-list="fileList"
   ></VkfUpload>
-  {{ fileList }}
+
 </template>

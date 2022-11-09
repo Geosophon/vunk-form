@@ -17,7 +17,7 @@ const options: VueComponentPropsType<typeof VkfCheckbox>['options'] = [
 ]
 </script>
 <template>
-  {{ data }}
+  <p>value: {{ typeof data }} | {{ data }}</p>
   <VkfCheckbox
     :type="'button'"
     v-model="data"

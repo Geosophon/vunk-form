@@ -4,7 +4,8 @@ import { ref } from 'vue'
 const data = ref()
 </script>
 <template>
-  {{ data }}
+  <p>value: {{ typeof data }} | {{ data }}</p>
+  
   <VkfColorPicker
     v-model="data"
   >

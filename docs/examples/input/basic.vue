@@ -4,6 +4,7 @@ import { ref } from 'vue'
 const data = ref('')
 </script>
 <template>
+  <p>value: {{ typeof data }} | {{ data }}  </p>
   <VkfInput
     :label="'test'"
     v-model="data"
