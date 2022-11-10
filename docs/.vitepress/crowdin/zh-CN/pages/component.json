@@ -11,6 +11,11 @@
         "text": "FormItem 表单项"
       },
       {
+        "link": "/button",
+        "text": "Button 按钮"
+      },
+      
+      {
         "link": "/input",
         "text": "Input 输入框"
       },
@@ -34,10 +39,7 @@
         "link": "/color-picker",
         "text": "ColorPicker 取色器"
       },
-      {
-        "link": "/button",
-        "text": "Button 按钮"
-      },
+
       {
         "link": "/cascader",
         "text": "Cascader"
@@ -45,6 +47,10 @@
       {
         "link": "/input-number",
         "text": "InputNumber 数字输入框"
+      },
+      {
+        "link": "/switch",
+        "text": "Switch"
       }
     ]
   },
