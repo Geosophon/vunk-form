@@ -14,17 +14,14 @@
         "link": "/button",
         "text": "Button 按钮"
       },
-      
       {
         "link": "/input",
         "text": "Input 输入框"
       },
-
       {
         "link": "/input-number",
         "text": "InputNumber 数字输入框"
       },
-
       {
         "link": "/select",
         "text": "Select 选择器"
@@ -41,17 +38,14 @@
         "link": "/upload",
         "text": "Upload 上传"
       },
-      
       {
         "link": "/color-picker",
         "text": "ColorPicker 取色器"
       },
-
       {
         "link": "/cascader",
         "text": "Cascader"
       },
-
       {
         "link": "/switch",
         "text": "Switch"
