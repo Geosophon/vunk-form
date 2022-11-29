@@ -49,6 +49,10 @@
       {
         "link": "/switch",
         "text": "Switch"
+      },
+      {
+        "link": "/date-picker",
+        "text": "DatePicker"
       }
     ]
   },
