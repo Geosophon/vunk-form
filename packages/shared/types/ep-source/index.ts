@@ -1,3 +1,4 @@
 import { ElLinkSource } from './el-link'
-
-export type EpSouce = ElLinkSource
+import { ElDividerSource } from './el-divider'
+export type EpSouce = ElLinkSource 
+  | ElDividerSource

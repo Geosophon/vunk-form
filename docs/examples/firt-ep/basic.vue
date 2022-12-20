@@ -14,8 +14,21 @@ const formItems: (FormItemRendererSource|EpSouce)[] = [
     type: 'primary',
     href: 'https://element.eleme.io/#/',
     target: '_blank',
-    class: 'mb-l',
+    class: 'el-form-item',
   },
+
+  {
+    templateType: 'ElDivider',
+    label: 'Divider',
+    contentPosition: 'left',
+  },
+
+  {
+    templateType: 'VkfInput',
+    label: 'Name',
+    prop: 'name',
+  },
+  
 ]
 </script>
 <template>

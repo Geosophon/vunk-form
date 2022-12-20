@@ -7,5 +7,5 @@ extends VueComponentPropsType<typeof ElLink>, BasicSource {
   templateType: 'ElLink',
   label: string,
   target?: '_blank'
-
 }
+
