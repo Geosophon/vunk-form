@@ -14,6 +14,12 @@ lang: zh-CN
 form-item-renderer-template-layout/basic
 :::
 
+## 标记位置
+
+:::demo 
+form-item-renderer-template-layout/k
+:::
+
 ## FormItemRendererTemplateLayout Props
 |prop|type|default|description|
 |-|-|-|-|
