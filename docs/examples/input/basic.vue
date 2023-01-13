@@ -8,5 +8,10 @@ const data = ref('')
   <VkfInput
     :label="'test'"
     v-model="data"
-  ></VkfInput>
+  >
+  
+    <template #formItem>
+      <p>xxx</p>
+    </template>
+  </VkfInput>
 </template>

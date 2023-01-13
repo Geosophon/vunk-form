@@ -52,6 +52,6 @@ export default defineComponent({
 
     <slot></slot>
   </ElInput>
-  
+  <slot name="formItem"></slot>
 </VkfFormItem>
 </template>
