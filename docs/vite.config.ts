@@ -49,6 +49,9 @@ export default defineConfig(async ({ mode }) => {
   )
 
   return {
+    ssr: {
+      noExternal: ['@vunk/core', 'lodash-es'],
+    },
     server: {
       host: true,
       https: !!env.HTTPS,
