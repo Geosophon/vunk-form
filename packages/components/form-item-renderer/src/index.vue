@@ -43,6 +43,7 @@ const VkfFormItemRenderer = defineComponent({
           Reflect.deleteProperty(slotData, 'templateType')
           Reflect.deleteProperty(slotData, 'templateSlots')
           Reflect.deleteProperty(slotData, 'templateIf')
+ 
 
 
           // 处理显隐逻辑
@@ -66,6 +67,7 @@ const VkfFormItemRenderer = defineComponent({
             raw: c,
             Renderer,
             k: currentK,
+            key: currentK.join(',') + '-' + c.templateType + '-' + c?.prop || 'no-prop',
             templateIf: createTemplateIf(),
           })
 

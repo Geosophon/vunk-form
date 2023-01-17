@@ -1,7 +1,7 @@
 
 import { fixPath } from  './alias'
 import { rollup, InputOptions, OutputOptions } from 'rollup'
-import vue from 'rollup-plugin-vue'
+import vue from '@vitejs/plugin-vue'
 import css from 'rollup-plugin-css-only'
 import { nodeResolve } from '@rollup/plugin-node-resolve'
 import esbuild from 'rollup-plugin-esbuild'
@@ -23,7 +23,7 @@ export function rollupComponents (opts: {
           output: 'index.css',
         }),
         vue({
-          preprocessStyles: false,
+          isProduction: true,
         }),
         nodeResolve({
           extensions: ['.json', '.js',  '.ts'],

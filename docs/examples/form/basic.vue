@@ -1,5 +1,5 @@
 
-<script lang="ts" setup>
+<script lang="tsx" setup>
 import { ref } from 'vue'
 import { VkfForm } from '@vunk-form/components/form'
 import { setData } from '@vunk/core/shared/helper'
@@ -17,6 +17,11 @@ const formItems = ref<RendererSource[]>([
     label: '名称',
     rules: {
       required: true,
+    },
+    formItemSlots: {
+      label: () => {
+        return <span>名称11</span>
+      },
     },
   },
   {
