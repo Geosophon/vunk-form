@@ -23,8 +23,7 @@ export default defineComponent({
     /* set Options */
     type OptionType = (typeof props.options)[number]
     const optionsFromUrl = ref<OptionType[]>([])
-    watch(() => props.optionsUrl, (url) => {
-      emit('update:modelValue', undefined)
+    const rUrlOptions = (url: string) => {
       if (url) {
         fetch(url)
           .then(res => res.json())
@@ -34,7 +33,14 @@ export default defineComponent({
       } else {
         optionsFromUrl.value = []
       }
-    }, { immediate: true })
+    }
+    if (props.optionsUrl) {
+      rUrlOptions(props.optionsUrl)
+    }
+    watch(() => props.optionsUrl, (url) => {
+      emit('update:modelValue', undefined)
+      rUrlOptions(url)
+    })
 
     const getKey = (item: OptionType) => isPlainObject(item.value) ? item.value[
       selectBindProps.value.valueKey
