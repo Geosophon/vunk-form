@@ -11,6 +11,9 @@ lang: zh-CN
 
 # 更新日志
 
+## 0.0.1-alpha.43
++ 组件`FormItemRendererTemplateLayout`: 删除样式 `.vkf-flex > .el-form-item`
+
 ## 0.0.1-alpha.42
 + select 初始化选中
 

@@ -82,7 +82,5 @@ export default defineComponent({
 .vkf-flex {
   display: flex;
 }
-.vkf-flex > .el-form-item {
-  width: 100%;
-}
+
 </style>
