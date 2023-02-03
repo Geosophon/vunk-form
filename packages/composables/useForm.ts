@@ -1,7 +1,7 @@
 import { ComponentInternalInstance, ComputedRef, inject } from 'vue'
 import { VkfForm } from '@vunk-form/components/form'
 import { VueComponentPropsType } from '@vunk/core'
-import { computed } from '@vue/reactivity'
+import { computed } from 'vue'
 
 export const useForm = () => {
   return inject<ComponentInternalInstance & {

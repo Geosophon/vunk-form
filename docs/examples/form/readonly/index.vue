@@ -1,5 +1,5 @@
 <script lang="ts">
-import { defineComponent, reactive } from 'vue'
+import { defineComponent, reactive, ref } from 'vue'
 import { VkfForm } from '@vunk-form/components/form'
 import { formItems } from './data'
 import { setData } from '@vunk/core/shared/helper'
@@ -18,20 +18,27 @@ export default defineComponent({
       'radia': 1, 
       'upload': [ { 'name': 'yzq.sbx', url: '/images/element-demo.jpeg'  } ], 
     })
+    const readonly = ref(false)
     return {
       data,
       formItems,
       setData,
+      readonly,
     }
   },
 })
 </script>
 <template>
   <!-- {{ data }} -->
+  <p>
+    <ElButton @click="readonly = !readonly">!readonly</ElButton>
+  </p>
+ 
+
   <VkfForm
     :data="data"
     @setData="setData(data, $event)"
-    :readonly="true"
+    :readonly="readonly"
     :formItems="formItems"
   ></VkfForm>
 </template>
