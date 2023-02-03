@@ -11,6 +11,9 @@ lang: zh-CN
 
 # 更新日志
 
+## 0.0.1-alpha.44
++`useComputedReadonly`: 修复 readonly 计算属性响应式
+
 ## 0.0.1-alpha.43
 + 组件`FormItemRendererTemplateLayout`: 删除样式 `.vkf-flex > .el-form-item`
 
