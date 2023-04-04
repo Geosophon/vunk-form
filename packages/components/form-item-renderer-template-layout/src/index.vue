@@ -32,8 +32,8 @@ export default defineComponent({
   </VkfFormItemRendererTemplate>
 
   <VkfFormItemRendererTemplate :type="'ElCol'" >
-    <template #default="{data, Renderer, raw, k, templateIf}">
-      <ElCol v-bind="data" v-if="templateIf(data)">
+    <template #default="{data:props, Renderer, raw, k, templateIf}">
+      <ElCol v-bind="props" v-if="templateIf(data)">
         <component 
           :is="Renderer" 
           :source="raw.templateSlots"
@@ -45,22 +45,22 @@ export default defineComponent({
 
 
   <VkfFormItemRendererTemplate :type="'VkfFlex'">
-    <template #default="{data, Renderer, raw, k, templateIf}">
+    <template #default="{data: props, Renderer, raw, k, templateIf}">
       <div 
         v-if="templateIf(data)"
         class="vkf-flex"
         :style="{
-          'justify-content': data.justify,
-          'flex-direction': data.direction,
-          'align-items': data.align,
-          'overflow': data.overflow,
+          'justify-content': props.justify,
+          'flex-direction': props.direction,
+          'align-items': props.align,
+          'overflow': props.overflow,
 
-          'flex-grow': data.grow,
-          'flex-shrink': data.shrink,
-          'flex-basis': data.basis
+          'flex-grow': props.grow,
+          'flex-shrink': props.shrink,
+          'flex-basis': props.basis
         }"
         v-bind="pickObject(
-          data, 
+          props, 
           {
             excludes: ['justify', 'direction', 'align', 'overflow', 'grow', 'shrink', 'basis']
           }
