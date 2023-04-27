@@ -6,12 +6,10 @@ import { pickObject } from '@vunk/core/shared/utils-object'
 import { ElUpload, UploadFile, ElLink, UploadFiles, UploadProgressEvent, UploadRawFile as _UploadRawFile } from 'element-plus'
 import { createUploadBindProps } from '@vunk-form/shared/element-plus'
 import FileVue from './file.vue'
-import type { AnyFunc, FirstParameter } from '@vunk/core'
+import type { AnyFunc } from '@vunk/core'
 import { useComputedReadonly } from '@vunk-form/composables'
-import progress from 'progress-it'
+import progress, { Effect, Setter } from '@vunk-form/shared/progress-it'
 
-type Effect = FirstParameter<progress>
-type Setter= ReturnType<progress>
 
 interface UploadRawFile extends _UploadRawFile {
   progress: Setter

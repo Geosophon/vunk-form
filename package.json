@@ -30,8 +30,7 @@
 		"@vunk/core": "npm:@vunk/core@alpha",
 		"@vunk/form": "workspace:*",
 		"@vunk/skzz": "0.0.0-alpha.81",
-		"element-plus": "npm:element-plus@latest",
-		"progress-it": "^1.1.1"
+		"element-plus": "npm:element-plus@latest"
 	},
 	"scripts": {
 		"dev": "pnpm run docs:dev",
