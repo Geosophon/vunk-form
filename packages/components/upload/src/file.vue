@@ -121,7 +121,6 @@ export default defineComponent({
         {{ file.name }}
       </span>
     </a>
-
     <el-progress 
       v-if="file.status === 'uploading'" 
       :type="listType === 'picture-card' ? 'circle' : 'line'"
