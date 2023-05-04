@@ -14,6 +14,10 @@ export const props = {
     type: String,
     default: '',
   },
+  beforeUpload: {
+    type: Function,
+    default: undefined,
+  },
 }
 
 export const createBindProps = bindPropsFactory(props)

@@ -26,7 +26,7 @@ export default defineComponent({
   props,
   setup (props) {
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
-    const coreBindProps = createUploadBindProps(props, ['disabled', 'fileList', 'beforeUpload'])
+    const coreBindProps = createUploadBindProps(props, ['disabled', 'fileList', 'beforeUpload', 'onSuccess'])
     const uploadRef = shallowRef<{ handleRemove: AnyFunc }>()
     const handleRemove = (file: UploadFile) => {
       uploadRef.value?.handleRemove(file)
@@ -36,21 +36,17 @@ export default defineComponent({
     const onSuccess = (
       response: any, 
       uploadFile: UploadFile, 
+      uploadFiles: UploadFiles,
     ) => {
       const raw = uploadFile.raw as UploadRawFile
       raw.progress(true)
       uploadFile.percentage = 100
       uploadFile.status = 'success'
-    }
-    const onProgress = (
-      evt: UploadProgressEvent, 
-      uploadFile: UploadFile,
-      uploadFiles: UploadFiles,
-    ) => {
-      console.log(evt, uploadFile, uploadFiles)
 
+      props.onSuccess?.(response, uploadFile, uploadFiles)
     }
-    const beforeUpload = (
+
+    const beforeUpload = async  (
       rawFile: UploadRawFile,
     ) => {
 
@@ -67,7 +63,11 @@ export default defineComponent({
       }
       
       rawFile.progress = progress(effect)(false)
-      props.beforeUpload?.(rawFile) 
+      if (props.beforeUpload) {
+        const res = await props.beforeUpload?.(rawFile) 
+        return res
+      }
+    
       return true
     }
 
@@ -80,7 +80,7 @@ export default defineComponent({
       readonly,
 
       onSuccess,
-      onProgress,
+      // onProgress,
       beforeUpload,
     }
   },
@@ -101,7 +101,6 @@ export default defineComponent({
       @update:fileList="$emit('update:fileList', $event)"
       ref="uploadRef"
       :on-success="onSuccess"
-      :on-progress="onProgress"
       :before-upload="beforeUpload"
       :disabled="readonly || disabled"
     >
