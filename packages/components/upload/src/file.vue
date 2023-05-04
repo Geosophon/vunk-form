@@ -146,7 +146,7 @@ export default defineComponent({
   <el-icon 
     v-if="!disabled" 
     :class="nsIcon.m('close')"
-    @click="handleRemove"
+    @click="handleRemove(file)"
    >
     <Close />
   </el-icon>

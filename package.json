@@ -29,7 +29,7 @@
 		"@vunk-form/shared": "workspace:*",
 		"@vunk/core": "npm:@vunk/core@alpha",
 		"@vunk/form": "workspace:*",
-		"@vunk/skzz": "0.0.0-alpha.81",
+		"@vunk/skzz": "0.0.0-alpha.82",
 		"element-plus": "npm:element-plus@latest"
 	},
 	"scripts": {

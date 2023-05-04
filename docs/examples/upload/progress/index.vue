@@ -2,6 +2,7 @@
 import { VkfUpload } from '@vunk-form/components/upload'
 import { NormalObject } from '@vunk/core'
 import { UploadFile, UploadUserFile, UploadRequestHandler } from 'element-plus'
+import { fi } from 'element-plus/es/locale'
 import { ref } from 'vue'
 import { upload } from './api'
 
@@ -15,12 +16,24 @@ const preview = (uploadFile: UploadFile) => {
 }
 
 const httpRequest: UploadRequestHandler = (e) => {
+  const controller = new AbortController()
+
   const promise = upload({
     dirId: '',
     uploads: e.file,
+  }, {
+    signal: controller.signal,
   }) 
   ;(e.file as NormalObject).promise = promise
+  ;(e.file as NormalObject).controller = controller
   return promise
+}
+const beforeRemove = (file: UploadFile) => {
+  console.log(file)
+  if (file.raw) {
+    (file.raw as NormalObject)?.controller.abort()
+  }
+  return true
 }
 
 
@@ -34,6 +47,7 @@ const httpRequest: UploadRequestHandler = (e) => {
     :limit="10"
     v-model:file-list="fileList"
     :httpRequest="httpRequest"
+    :before-remove="beforeRemove"
   ></VkfUpload>
 
 </template>

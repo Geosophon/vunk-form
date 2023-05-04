@@ -6,10 +6,11 @@ import type { R } from '@vunk/skzz/shared'
 export const restFetch = new RestFetch({
   baseURL: 'http://t1.zjsophon.com:10000/scene-server',
 })
-export const upload = (data: FirstParameter<typeof restFetch.upload>) => {
+export const upload = (data: FirstParameter<typeof restFetch.upload>, init?: RequestInit) => {
   return restFetch.upload(data, {
     msg: '上传成功',
-  })
+    err: false,
+  }, init)
 }
 
 

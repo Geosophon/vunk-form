@@ -27,9 +27,11 @@ export default defineComponent({
   setup (props, { emit }) {
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
     const coreBindProps = createUploadBindProps(props, ['disabled', 'fileList', 'beforeUpload', 'onSuccess'])
-    const uploadRef = shallowRef<{ handleRemove: AnyFunc }>()
+    const uploadRef = shallowRef<{ handleRemove: AnyFunc, abort: AnyFunc }>()
     const handleRemove = (file: UploadFile) => {
       uploadRef.value?.handleRemove(file)
+      uploadRef.value?.abort(file)
+
       emit('update:fileList', props.fileList)
     }
 
