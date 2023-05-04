@@ -24,12 +24,13 @@ export default defineComponent({
   },
   emits,
   props,
-  setup (props) {
+  setup (props, { emit }) {
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
     const coreBindProps = createUploadBindProps(props, ['disabled', 'fileList', 'beforeUpload', 'onSuccess'])
     const uploadRef = shallowRef<{ handleRemove: AnyFunc }>()
     const handleRemove = (file: UploadFile) => {
       uploadRef.value?.handleRemove(file)
+      emit('update:fileList', props.fileList)
     }
 
     const readonly = useComputedReadonly(props)
