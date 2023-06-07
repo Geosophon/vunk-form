@@ -2,7 +2,6 @@
 import { VkfUpload } from '@vunk-form/components/upload'
 import { NormalObject } from '@vunk/core'
 import { UploadFile, UploadUserFile, UploadRequestHandler } from 'element-plus'
-import { fi } from 'element-plus/es/locale'
 import { ref } from 'vue'
 import { upload } from './api'
 
@@ -36,6 +35,9 @@ const beforeRemove = (file: UploadFile) => {
   return true
 }
 
+const handleRemove = () => {
+  console.log('remove')
+}
 
 </script>
 <template>
@@ -48,6 +50,8 @@ const beforeRemove = (file: UploadFile) => {
     v-model:file-list="fileList"
     :httpRequest="httpRequest"
     :before-remove="beforeRemove"
+    :on-remove="handleRemove"
+    
   ></VkfUpload>
 
 </template>

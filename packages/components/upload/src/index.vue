@@ -97,7 +97,8 @@ export default defineComponent({
       class="vkf-upload"
       :class="{
         'is-readonly': readonly,
-        'is-empty': fileList?.length === 0
+        'is-empty': fileList?.length === 0,
+        'is-limit': limit && fileList?.length >= limit,
       }"
       v-bind="coreBindProps"
       :fileList="fileList ?? []"
@@ -156,6 +157,10 @@ export default defineComponent({
 }
 .vkf-upload .el-upload-list{
   min-width: 100px;
+}
+
+.vkf-upload.is-limit .el-upload{
+  display: none;
 }
 
 </style>

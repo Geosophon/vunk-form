@@ -20,7 +20,7 @@ importers:
       '@vunk/form': workspace:*
       '@vunk/skzz': 0.0.0-alpha.82
       consola: ^2.15.3
-      element-plus: npm:element-plus@latest
+      element-plus: 2.3.6
       eslint: ^8.19.0
       eslint-define-config: ^1.5.1
       eslint-plugin-vue: ^9.2.0
@@ -39,10 +39,10 @@ importers:
       '@vunk-form/components': link:packages/components
       '@vunk-form/composables': link:packages/composables
       '@vunk-form/shared': link:packages/shared
-      '@vunk/core': 0.0.0-alpha.75
+      '@vunk/core': 0.0.0-alpha.79
       '@vunk/form': link:packages/entry
       '@vunk/skzz': 0.0.0-alpha.82
-      element-plus: 2.3.4_vue@3.2.47
+      element-plus: 2.3.6_vue@3.2.47
     devDependencies:
       '@lib-env/build-constants': link:internal/build-constants
       '@lib-env/build-utils': link:internal/build-utils
@@ -111,7 +111,7 @@ importers:
       '@vunk/form': link:../packages/entry
       axios: 0.27.2
       clipboard-copy: 4.0.1
-      element-plus: 2.3.4_vue@3.2.47
+      element-plus: 2.3.6_vue@3.2.47
       markdown-it: 13.0.1
       normalize.css: 8.0.1
       nprogress: 0.2.0
@@ -191,7 +191,7 @@ importers:
     specifiers:
       '@vunk/core': npm:@vunk/core@alpha
     dependencies:
-      '@vunk/core': 0.0.0-alpha.75
+      '@vunk/core': 0.0.0-alpha.79
 
   packages/shared:
     specifiers:
@@ -3026,8 +3026,8 @@ packages:
       - vue
     dev: false
 
-  /@vunk/core/0.0.0-alpha.75:
-    resolution: {integrity: sha512-C/mG6+/a1bU8WFxLnk5vVt0hruW3N7GesSywv6izOx3n7IiTZSXAASyTQT5cDzEoKtvrA76BOSnh+dkSvrh8Ow==}
+  /@vunk/core/0.0.0-alpha.79:
+    resolution: {integrity: sha512-8LUvmk2tBZegQnEyYg9T2Z2mL0tT6vnBfISLRhe3k6xiNeQanLfo3BQ83/71fgDhoquBahpVInsSsdd/mcp6TQ==}
     dev: false
 
   /@vunk/skzz/0.0.0-alpha.82:
@@ -4028,8 +4028,8 @@ packages:
     resolution: {integrity: sha512-dNP9tQNTrjgVlSXMqGaj0BdrCS+9pcUvy5/emB6x8kh0YwCoDZ0Z4ce1+7aod+KhybHUd5o5LgKrc5al4kVmzQ==}
     dev: true
 
-  /element-plus/2.3.4_vue@3.2.47:
-    resolution: {integrity: sha512-SQr0J9z7N4z48WYk/l9NE2tizl8Q7j2OhqlpTc42k4pGncry3+rVX6dsmcsglFynn6vt3NzYxWJqmLFyDKQq+g==}
+  /element-plus/2.3.6_vue@3.2.47:
+    resolution: {integrity: sha512-GLz0pXUYI2zRfIgyI6W7SWmHk6dSEikP9yR++hsQUyy63+WjutoiGpA3SZD4cGPSXUzRFeKfVr8CnYhK5LqXZw==}
     peerDependencies:
       vue: ^3.2.0
     dependencies:
