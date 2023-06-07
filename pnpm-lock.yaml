@@ -20,7 +20,7 @@ importers:
       '@vunk/form': workspace:*
       '@vunk/skzz': 0.0.0-alpha.82
       consola: ^2.15.3
-      element-plus: 2.3.6
+      element-plus: npm:element-plus@latest
       eslint: ^8.19.0
       eslint-define-config: ^1.5.1
       eslint-plugin-vue: ^9.2.0
