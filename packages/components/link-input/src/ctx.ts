@@ -19,7 +19,10 @@ export const props = {
     type: String,
     default: '上传文件后, 将文件下载地址粘贴到此处',
   },
-
+  readonly: {
+    type: Boolean,
+    default: undefined,
+  },
 }
 
 export const emits = {

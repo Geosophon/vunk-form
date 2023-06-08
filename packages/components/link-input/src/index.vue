@@ -5,7 +5,7 @@ import { VkfInput, _VkfInputCtx } from '@vunk-form/components/input'
 import { ElButton, ElIcon, FormItemRule } from 'element-plus'
 import { Right } from '@element-plus/icons-vue'
 import { isPlainObject } from '@vunk/core/shared/utils-object'
-
+import { useComputedReadonly } from '@vunk-form/composables'
 export default defineComponent({
   name: 'VkfLinkInput',
   components: {
@@ -16,9 +16,9 @@ export default defineComponent({
   setup (props, { emit }) {
     const coreProps = _VkfInputCtx.createBindProps(props, ['disabled'])
     const coreEmits = _VkfInputCtx.createOnEmits(emit)
-
+    const readonly = useComputedReadonly(props)
     const disabled = computed(() => {
-      if (props.readonly) {
+      if (readonly.value) {
         return true
       }
       return props.disabled
@@ -61,6 +61,7 @@ export default defineComponent({
       createAppendEl,
       rules,
       disabled,
+      readonly, 
     }
   },
 })
