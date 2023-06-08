@@ -10,6 +10,7 @@ import type { VkfUploadSource } from './upload'
 import type { VkfColorPickerSource } from './color-picker'
 import type { VkfButtonSource } from './button'
 import type { VkfCascaderSource } from './cascader'
+import type { VkfLinkInputSource } from './link-input'
 
 export * from './compoent'
 export * from './date-picker'
@@ -23,6 +24,7 @@ export * from './upload'
 export * from './color-picker'
 export * from './button'
 export * from './cascader'
+export * from './link-input'
 
 export type FormItemRendererSource<P extends string = string> = 
 VkfInputSource<P> 
@@ -36,7 +38,9 @@ VkfInputSource<P>
 | VkfColorPickerSource<P>
 | VkfButtonSource<P>
 | VkfCascaderSource<P>
+| VkfLinkInputSource<P>
 | ComponentSource
+
 
 
 
