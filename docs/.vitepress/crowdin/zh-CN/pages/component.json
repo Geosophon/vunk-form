@@ -53,6 +53,10 @@
       {
         "link": "/date-picker",
         "text": "DatePicker"
+      },
+      {
+        "link": "/link-input",
+        "text": "LinkInput 链接输入框"
       }
     ]
   },
