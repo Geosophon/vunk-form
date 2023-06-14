@@ -2,7 +2,7 @@
 import { VkfFormItemRenderer } from '@vunk-form/components/form-item-renderer'
 import { VkfFormItemRendererTemplateLayout } from '@vunk-form/components/form-item-renderer-template-layout'
 import type { ElRowSource, ElColSource, VkfFlexSource, FormItemRendererSource } from '@vunk/form'
-import { VkfFormItemRendererTemplateDefault } from '@vunk-form/components/form-item-renderer-template-default'
+import { VkfTemplatesDefault } from '@vunk-form/components/templates-default'
 import { NormalObject, setData } from '@vunk/core'
 import { ref } from 'vue'
 type RendererSource = FormItemRendererSource | ElRowSource<RendererSource> 
@@ -52,10 +52,10 @@ const formData = ref<NormalObject>({})
 </script>
 <template>
   <VkfFormItemRenderer :source="source">
-    <VkfFormItemRendererTemplateDefault
+    <VkfTemplatesDefault
       :data="formData"
       @setData="setData(formData, $event)"
-    ></VkfFormItemRendererTemplateDefault>
+    ></VkfTemplatesDefault>
     <VkfFormItemRendererTemplateLayout></VkfFormItemRendererTemplateLayout>
   </VkfFormItemRenderer>
 </template>

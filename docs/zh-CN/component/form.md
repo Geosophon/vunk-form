@@ -7,7 +7,6 @@ lang: zh-CN
 
 添加了 [FormItemRenderer](./form-item-renderer.md) 的 [ElForm](https://element-plus.org/zh-CN/component/form.html#form-%E5%B1%9E%E6%80%A7)
 
-`FormItemRenderer` 装载了 [FormItemRendererTemplateDefault](./form-item-renderer-template-default.md)
 
 prop `formItems` 作为 渲染数据
 

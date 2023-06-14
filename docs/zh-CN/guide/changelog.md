@@ -15,6 +15,8 @@ lang: zh-CN
 + `FormItemRendererTemplateDefault` 修改为 `TemplatesDefault` 
 + `FormItemRendererTemplateLayout` 修改为 `TemplatesLayout`
 + `element-plus` 依赖 `v2.3.6`
++  单个`source`类型引用路径变更, 如: `VkfInputSource` => `__VkfInput.Source`
+
 
 ## 0.0.1-alpha.44
 + `useComputedReadonly`: 修复 readonly 计算属性响应式
