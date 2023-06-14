@@ -109,37 +109,7 @@ export const selectEmits = {
 }
 
 
-export const colorPickerProps = {
-  modelValue: String,
-  id: String,
-  showAlpha: Boolean,
-  colorFormat: String,
-  disabled: Boolean,
-  size: {
-    type: String as PropType<ComponentSize>,
-    validator: isValidComponentSize,
-  },
-  popperClass: String,
-  label: {
-    type: String,
-    default: undefined,
-  },
-  tabindex: {
-    type: [String, Number],
-    default: 0,
-  },
-  predefine: Array,
-  validateEvent: {
-    type: Boolean,
-    default: true,
-  },
-}
 
-export const colorPickerEmits = {
-  change: null,
-  'active-change': null,
-  'update:modelValue': null,
-}
 
 
 export const cascaderProps = {

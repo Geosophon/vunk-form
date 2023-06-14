@@ -14,7 +14,7 @@ lang: zh-CN
 ## 1.0.0
 + `FormItemRendererTemplateDefault` 修改为 `TemplatesDefault` 
 + `FormItemRendererTemplateLayout` 修改为 `TemplatesLayout`
-
++ `element-plus` 依赖 `v2.3.6`
 
 ## 0.0.1-alpha.44
 + `useComputedReadonly`: 修复 readonly 计算属性响应式
