@@ -78,6 +78,10 @@
       {
         "link": "/firt-ep",
         "text": "FirtEp"
+      },
+      {
+        "link": "/templates-default",
+        "text": "TemplatesDefault 默认模板"
       }
     ]
   },
