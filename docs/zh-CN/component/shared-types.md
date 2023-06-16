@@ -11,12 +11,6 @@ Types 类型
 ## About Source
 
 + FormItemRendererSource: 内置渲染表单项数据的类型。 P: 定义表单 prop 字段类型
-  - VkfInputSource: 添加 templateType: VkfInput
-  - VkfSelectSource: 添加 templateType: VkfSelect
-  - VkfSwitchSource: 添加 templateType: VkfSwitch
-  - VkfDatePickerSource: 添加 templateType: VkfDatePicker
-  - VkfInputNumberSource: 添加 templateType: VkfInputNumber
-  - ComponentSource: 添加 templateType: Component
 
 
 :::details 在项目中扩展 RendererSource 的类型

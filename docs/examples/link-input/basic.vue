@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { VkfLinkInput } from '@vunk-form/components/link-input'
+import { VkfInputLink } from '@vunk-form/components/input-link'
 import { reactive, ref } from 'vue'
 const data = reactive({
   fileUrl: '',
@@ -7,12 +7,12 @@ const data = reactive({
 </script>
 <template>
   <ElForm :model="data">
-    <VkfLinkInput
+    <VkfInputLink
       :prop="'fileUrl'"
       :label="'文件链接'"
       v-model="data.fileUrl"
     >
-    </VkfLinkInput>
+    </VkfInputLink>
   </ElForm>
 
 </template>

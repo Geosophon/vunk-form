@@ -10,7 +10,7 @@ import { __VkfCheckbox } from '@vunk-form/components/checkbox'
 import { __VkfUpload } from '@vunk-form/components/upload'
 import { __VkfColorPicker } from '@vunk-form/components/color-picker'
 import { __VkfCascader } from '@vunk-form/components/cascader'
-import { __VkfLinkInput } from '@vunk-form/components/link-input'
+import { __VkfInputLink } from '@vunk-form/components/input-link'
 
 
 export type VkfButtonSource<P extends string = string>  = __VkfButton.Source<P>
@@ -24,7 +24,7 @@ export type VkfCheckboxSource<P extends string = string>  = __VkfCheckbox.Source
 export type VkfUploadSource<P extends string = string>  = __VkfUpload.Source<P>
 export type VkfColorPickerSource<P extends string = string>  = __VkfColorPicker.Source<P>
 export type VkfCascaderSource<P extends string = string>  = __VkfCascader.Source<P>
-export type VkfLinkInputSource<P extends string = string>  = __VkfLinkInput.Source<P>
+export type VkfInputLinkSource<P extends string = string>  = __VkfInputLink.Source<P>
 
 
 export interface ComponentSource extends BasicSource {
@@ -44,6 +44,6 @@ export type CoreSource<P extends string = string> = VkfInputSource<P>
 | VkfColorPickerSource<P>
 | VkfButtonSource<P>
 | VkfCascaderSource<P>
-| VkfLinkInputSource<P>
+| VkfInputLinkSource<P>
 
 export type Source<P extends string = string> = CoreSource<P> | ComponentSource

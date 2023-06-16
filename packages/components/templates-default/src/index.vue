@@ -15,7 +15,7 @@ import { VkfUpload } from '@vunk-form/components/upload'
 import { VkfColorPicker } from '@vunk-form/components/color-picker'
 import { VkfButton } from '@vunk-form/components/button'
 import { VkfCascader } from '@vunk-form/components/cascader'
-import { VkfLinkInput } from '@vunk-form/components/link-input'
+import { VkfInputLink } from '@vunk-form/components/input-link'
 
 export default defineComponent({
   name: 'VkfTemplatesDefault',
@@ -32,7 +32,7 @@ export default defineComponent({
     VkfColorPicker,
     VkfButton,
     VkfCascader,
-    VkfLinkInput,
+    VkfInputLink,
   },
   emits,
   props,
@@ -192,9 +192,9 @@ export default defineComponent({
     </template>
   </VkfFormItemRendererTemplate>
 
-  <VkfFormItemRendererTemplate type="VkfLinkInput">
+  <VkfFormItemRendererTemplate type="VkfInputLink">
     <template #default="{ data: sourceData, templateIf }">
-      <VkfLinkInput
+      <VkfInputLink
         v-if="templateIf(data)"
         :modelValue="getValue(data, sourceData.prop)"
         @update:modelValue="$emit('setData', {
@@ -203,7 +203,7 @@ export default defineComponent({
         })"
          v-bind="sourceData"
       >
-      </VkfLinkInput>
+      </VkfInputLink>
     </template>
   </VkfFormItemRendererTemplate>
 

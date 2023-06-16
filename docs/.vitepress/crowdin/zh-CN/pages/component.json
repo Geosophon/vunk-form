@@ -55,8 +55,8 @@
         "text": "DatePicker"
       },
       {
-        "link": "/link-input",
-        "text": "LinkInput 链接输入框"
+        "link": "/input-link",
+        "text": "InputLink 链接输入框"
       }
     ]
   },

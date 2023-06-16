@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { VkfLinkInput } from '@vunk-form/components/link-input'
+import { VkfInputLink } from '@vunk-form/components/input-link'
 import { reactive } from 'vue'
 const data = reactive({
   fileUrl: 'https://pan.baidu.com/disk/main#/index?category=all',
@@ -7,13 +7,13 @@ const data = reactive({
 </script>
 <template>
   <ElForm :model="data">
-    <VkfLinkInput
+    <VkfInputLink
       :prop="'fileUrl'"
       :label="'文件链接'"
       :readonly="true"
       v-model="data.fileUrl"
     >
-    </VkfLinkInput>
+    </VkfInputLink>
   </ElForm>
 
 </template>

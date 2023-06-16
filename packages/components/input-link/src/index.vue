@@ -7,7 +7,7 @@ import { Right } from '@element-plus/icons-vue'
 import { isPlainObject } from '@vunk/core/shared/utils-object'
 import { useComputedReadonly } from '@vunk-form/composables'
 export default defineComponent({
-  name: 'VkfLinkInput',
+  name: 'VkfInputLink',
   components: {
     VkfInput,
   },
@@ -29,7 +29,7 @@ export default defineComponent({
         onClick: () => window.open(url),
       }, () => h(ElIcon,
         {
-          class: 'vkf-link-input-icon',
+          class: 'vkf-input-link-icon',
           size: 16,
         },
         () => h(Right),
@@ -68,7 +68,7 @@ export default defineComponent({
 </script>
 <template>
   
-  <div class="vkf-link-input">
+  <div class="vkf-input-link">
     <VkfInput 
       v-if="!readonly"
       :label="'上传地址'"
@@ -95,7 +95,7 @@ export default defineComponent({
 
 </template>
 <style>
-.vkf-link-input-icon{
+.vkf-input-link-icon{
   color: var(--el-color-primary);
   cursor: pointer;
 }

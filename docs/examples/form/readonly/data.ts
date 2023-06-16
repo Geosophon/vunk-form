@@ -75,9 +75,9 @@ export const formItems: FormItemRendererSource[] = [
     listType: 'picture-card',
   },
   {
-    templateType: 'VkfLinkInput',
-    prop: 'linkInput',
-    label: 'link-input',
+    templateType: 'VkfInputLink',
+    prop: 'InputLink',
+    label: 'input-link',
     
   },
   {
