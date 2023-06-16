@@ -1,5 +1,6 @@
 import { __VkfTemplatesDefault } from '@vunk-form/components/templates-default'
 import { __VkfTemplatesLayout } from '@vunk-form/components/templates-layout'
+import { __VkfTemplatesElementPlus } from '@vunk-form/components/templates-element-plus'
 import { NormalObject } from '@vunk/core'
 
 export interface BasicSource {
@@ -18,4 +19,5 @@ export type AllTemplatsSource<P extends string = string> =
 | __VkfTemplatesLayout.ElRowSource<AllTemplatsSource<P>> 
 | __VkfTemplatesLayout.ElColSource<AllTemplatsSource<P>> 
 | __VkfTemplatesLayout.VkfFlexSource<AllTemplatsSource<P>>
+| __VkfTemplatesElementPlus.Source
 

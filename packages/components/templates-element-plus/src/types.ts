@@ -16,4 +16,6 @@ extends VueComponentPropsType<typeof ElLink>, BasicSource {
   target?: '_blank'
 }
 
+export type Source = ElDividerSource | ElLinkSource
+
 

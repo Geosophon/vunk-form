@@ -37,7 +37,7 @@ export default series(
   }),
   taskWithName('publish', async () => {
     run(
-      'npm publish --tag --registry https://registry.npmjs.org --access public',
+      'npm publish --registry https://registry.npmjs.org --access public',
       distDir,
     )
   }),
