@@ -50,7 +50,7 @@ export default defineConfig(async ({ mode }) => {
 
   return {
     ssr: {
-      noExternal: ['@vunk/core', 'lodash-es'],
+      noExternal: [/^@vunk\/core/,  /^@vunk\/skzz/, 'lodash-es'],
     },
     server: {
       host: true,
