@@ -1,20 +1,20 @@
 <script lang="ts" setup>
 import { VkfFormItemRenderer } from '@vunk-form/components/form-item-renderer'
-import { VkfFormItemRendererTemplateLayout } from '@vunk-form/components/form-item-renderer-template-layout'
-import type { ElRowSource, ElColSource, VkfFlexSource, FormItemRendererSource } from '@vunk/form'
+import { VkfTemplatesLayout } from '@vunk-form/components/templates-layout'
 import { VkfTemplatesDefault } from '@vunk-form/components/templates-default'
-import { NormalObject, setData } from '@vunk/core'
+import { VkfFormItemRendererTemplate } from '@vunk-form/components/form-item-renderer-template'
+import { NormalObject, setData, getValue } from '@vunk/core'
 import { ref } from 'vue'
-type RendererSource = FormItemRendererSource | ElRowSource<RendererSource> 
-| ElColSource<RendererSource> 
-| VkfFlexSource<RendererSource>
+import { Source } from './types'
 
-const source: RendererSource[] = [
+const source: Source[] = [
+  
   {
     templateType: 'VkfInput',
     label: 'ttt',
     prop: 'ttt',
   },
+
   {
     templateType: 'ElRow',
     templateSlots: [
@@ -28,6 +28,10 @@ const source: RendererSource[] = [
             label: '姓名',
             prop: 'name',
 
+          },
+          {
+            templateType: 'TestTemplateK',
+            value: 'test',
           },
         ],
       },
@@ -52,11 +56,25 @@ const formData = ref<NormalObject>({})
 </script>
 <template>
   <VkfFormItemRenderer :source="source">
+
     <VkfTemplatesDefault
       :data="formData"
       @setData="setData(formData, $event)"
     ></VkfTemplatesDefault>
-    <VkfFormItemRendererTemplateLayout></VkfFormItemRendererTemplateLayout>
+
+    <VkfTemplatesLayout :data="formData">
+    </VkfTemplatesLayout>
+
+    <VkfFormItemRendererTemplate :type="'TestTemplateK'">
+      <template #default="{ k, raw }">
+        <p>当前位置是：  {{  k  }}</p> 
+        <p>当前value是： {{ raw.value  }} </p>
+       
+        <p>通过k获取当前source：</p>
+        <p>{{ getValue(source, k)  }}</p>
+      </template>
+    </VkfFormItemRendererTemplate>
+
   </VkfFormItemRenderer>
 </template>
 <style>

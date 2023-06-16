@@ -1,5 +1,5 @@
 import { Func, VueComponentPropsType } from '@vunk/core'
-import { BasicSource } from '@vunk-form/shared/types/basic-source'
+import { BasicSource } from '@vunk-form/shared'
 import VkfButton from './index.vue'
 
 export interface ButtonSlots  {

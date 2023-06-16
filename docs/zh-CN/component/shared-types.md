@@ -18,10 +18,6 @@ Types 类型
   - VkfInputNumberSource: 添加 templateType: VkfInputNumber
   - ComponentSource: 添加 templateType: Component
 
-+ LayoutSourceEnhance: [FormItemRendererTemplateLayout](./form-item-renderer-template-layout.md) 扩展类型。
-  - ElColSource:  添加 templateType: ElCol
-  - ElRowSource:  添加 templateType: ElRow
-  - VkfFlexSource:  添加 templateType: VkfFlex
 
 :::details 在项目中扩展 RendererSource 的类型
 
@@ -35,9 +31,9 @@ Types 类型
 // xxx/types.ts
 import type { FormItemRendererSource, ElColSource, ElRowSource, VkfFlexSource } from '@vunk/form'
 export type RendererSource = FormItemRendererSource<string>
-|ElColSource<RendererSource>
-|ElRowSource<RendererSource>
-|VkfFlexSource<RendererSource>
+| ElColSource<RendererSource>
+| ElRowSource<RendererSource>
+| VkfFlexSource<RendererSource>
 
 // xxx.vue
 import type { RendererSource } from 'xxx/types'

@@ -1,5 +1,5 @@
 import type { Func, VueComponentPropsType } from '@vunk/core'
-import { BasicSource } from '@vunk-form/shared/types/basic-source'
+import { BasicSource } from '@vunk-form/shared'
 import VkfInput from './index.vue'
 
 export type InputSlots = {

@@ -7,6 +7,7 @@ export * from '@vunk-form/shared'
 export * from '@vunk-form/composables'
 export * from '@vunk-form/components/form-item-renderer'
 export * from '@vunk-form/components/form-item-renderer-template'
-export * from '@vunk-form/components/form-item-renderer-template-layout'
+export * from '@vunk-form/components/templates-default'
+export * from '@vunk-form/components/templates-layout'
 export * from '@vunk-form/components/form'
 /* [PLACEHOLDER] components export */

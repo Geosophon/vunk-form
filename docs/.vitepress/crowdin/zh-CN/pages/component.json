@@ -68,16 +68,16 @@
         "text": "FormItemRenderer"
       },
       {
-        "link": "/form-item-renderer-template-layout",
-        "text": "FormItemRendererTemplateLayout"
-      },
-      {
-        "link": "/firt-ep",
-        "text": "FirtEp"
-      },
-      {
         "link": "/templates-default",
         "text": "TemplatesDefault 默认模板"
+      },
+      {
+        "link": "/templates-layout",
+        "text": "TemplatesLayout 布局模板"
+      },
+      {
+        "link": "/tempaltes-element-plus",
+        "text": "TemplatesElementPlus UI模板"
       }
     ]
   },

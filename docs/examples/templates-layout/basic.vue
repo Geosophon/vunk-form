@@ -1,12 +1,9 @@
 <script lang="ts" setup>
 import { VkfFormItemRenderer } from '@vunk-form/components/form-item-renderer'
-import { VkfFormItemRendererTemplateLayout } from '@vunk-form/components/form-item-renderer-template-layout'
-import type { ElRowSource, ElColSource, VkfFlexSource } from '@vunk/form'
-type RendererSource = ElRowSource<RendererSource> 
-| ElColSource<RendererSource> 
-| VkfFlexSource<RendererSource>
+import { VkfTemplatesLayout } from '@vunk-form/components/templates-layout'
+import type { AllTemplatsSource } from '@vunk/form'
 
-const source: RendererSource[] = [
+const source: AllTemplatsSource[] = [
   {
     templateType: 'ElRow',
     templateSlots: [
@@ -39,7 +36,7 @@ const source: RendererSource[] = [
 </script>
 <template>
   <VkfFormItemRenderer :source="source">
-    <VkfFormItemRendererTemplateLayout></VkfFormItemRendererTemplateLayout>
+    <VkfTemplatesLayout></VkfTemplatesLayout>
   </VkfFormItemRenderer>
 </template>
 <style>

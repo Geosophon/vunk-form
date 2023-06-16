@@ -5,7 +5,7 @@ import { VkfFormItemRendererTemplate } from '@vunk-form/components/form-item-ren
 import { ElRow, ElCol } from 'element-plus'
 import { pickObject } from '@vunk/core/shared/utils-object'
 export default defineComponent({
-  name: 'VkfFormItemRendererTemplateLayout',
+  name: 'VkfTemplatesLayout',
   props,
   components: {
     ElRow, ElCol,

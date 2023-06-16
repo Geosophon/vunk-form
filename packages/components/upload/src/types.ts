@@ -1,6 +1,6 @@
 import { VkfUpload } from '@vunk-form/components/upload'
 import { VueComponentPropsType } from '@vunk/core'
-import { BasicSource } from '@vunk-form/shared/types/basic-source'
+import { BasicSource } from '@vunk-form/shared'
 
 export interface Source<P extends string = string> 
 extends VueComponentPropsType<typeof VkfUpload>, BasicSource { 

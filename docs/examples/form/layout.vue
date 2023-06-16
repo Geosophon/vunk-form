@@ -2,9 +2,9 @@
 import { defineComponent, reactive, ref, h, onMounted } from 'vue'
 import { VkfForm } from '@vunk-form/components/form'
 import { setData, getValue } from '@vunk/core/shared/helper'
-import { FormItemRendererSource, ElColSource, ElRowSource, VkfFlexSource } from '@vunk-form/shared/types'
+import { AllTemplatsSource } from '@vunk-form/shared/types'
 import { ElForm } from 'element-plus'
-import { VkfFormItemRendererTemplateLayout } from '@vunk-form/components/form-item-renderer-template-layout'
+import { VkfTemplatesLayout } from '@vunk-form/components/templates-layout'
 
 interface FormData {
   username: string
@@ -13,19 +13,15 @@ interface FormData {
   time: string
   // [s: string]: any
 }
-type RendererSource = FormItemRendererSource<keyof FormData> // 构建 RendererSource
-  | ElColSource<RendererSource>
-  | ElRowSource<RendererSource>
-  | VkfFlexSource<RendererSource>
 
 export default defineComponent({
   components: {
-    VkfForm, VkfFormItemRendererTemplateLayout,
+    VkfForm, VkfTemplatesLayout,
   },
   setup () {
     const formData = reactive({} as FormData)
     const elFormNode = ref(null as unknown as InstanceType<typeof ElForm>)
-    const formItems = ref<RendererSource[]>([
+    const formItems = ref<AllTemplatsSource[]>([
       {
         templateType: 'ElRow',
         templateSlots: [
@@ -99,10 +95,6 @@ export default defineComponent({
         ],
       },
 
-
-
-
-
     ])
     onMounted(() => {
       console.log(elFormNode.value)
@@ -120,10 +112,14 @@ export default defineComponent({
 })
 </script>
 <template>
-  <VkfForm :data="formData" :formItems="formItems" @setData="setData(formData, $event)"
-    :elRef="(elForm) => elFormNode = elForm">
+  <VkfForm 
+    :data="formData" 
+    :formItems="formItems"  
+    @setData="setData(formData, $event)"
+    :elRef="(elForm) => elFormNode = elForm"
+  >
     <template #rendererTemplate>
-      <VkfFormItemRendererTemplateLayout></VkfFormItemRendererTemplateLayout>
+      <VkfTemplatesLayout></VkfTemplatesLayout>
     </template>
   </VkfForm>
 </template>

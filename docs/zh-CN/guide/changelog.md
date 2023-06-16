@@ -14,6 +14,7 @@ lang: zh-CN
 ## 1.0.0
 + `FormItemRendererTemplateDefault` 修改为 `TemplatesDefault` 
 + `FormItemRendererTemplateLayout` 修改为 `TemplatesLayout`
++ `FirtEp` 修改为 `TemplatesElementPlus`
 + `element-plus` 依赖 `v2.3.6`
 +  单个`source`类型引用路径变更, 如: `VkfInputSource` => `__VkfInput.Source`
 

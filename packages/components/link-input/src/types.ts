@@ -1,6 +1,6 @@
 import { VkfLinkInput } from '@vunk-form/components/link-input'
 import type { VueComponentPropsType } from '@vunk/core'
-import { BasicSource } from '@vunk-form/shared/types/basic-source'
+import { BasicSource } from '@vunk-form/shared'
 
 
 export interface Source<P extends string = string> extends VueComponentPropsType<typeof VkfLinkInput>, BasicSource { 

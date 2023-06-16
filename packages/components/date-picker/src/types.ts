@@ -1,5 +1,5 @@
 import type { Func, VueComponentPropsType } from '@vunk/core'
-import { BasicSource } from '@vunk-form/shared/types/basic-source'
+import { BasicSource } from '@vunk-form/shared'
 import VkfDatePicker from './index.vue'
 
 
@@ -23,5 +23,6 @@ export const datePickerEmits = {
 export interface Source<P extends string = string> 
 extends VueComponentPropsType<typeof VkfDatePicker>, BasicSource { 
   prop?: P,
-  templateType: 'VkfButton',
+  templateType: 'VkfDatePicker',
 }
+

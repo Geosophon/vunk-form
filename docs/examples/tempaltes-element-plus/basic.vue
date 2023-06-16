@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { VkfFirtEp } from '@vunk-form/components/firt-ep'
+import { VkfTemplatesElementPlus } from '@vunk-form/components/templates-element-plus'
 import { VkfForm } from '@vunk-form/components/form'
 import { FormItemRendererSource, EpSouce } from '@vunk-form/shared'
 const formItems: (FormItemRendererSource|EpSouce)[] = [
@@ -34,7 +34,7 @@ const formItems: (FormItemRendererSource|EpSouce)[] = [
 <template>
   <VkfForm :formItems="formItems">
     <template #rendererTemplate>
-      <VkfFirtEp />
+      <VkfTemplatesElementPlus />
     </template>
 
   </VkfForm>

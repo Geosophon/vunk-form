@@ -5,7 +5,7 @@ import { VkfFormItemRendererTemplate } from '@vunk-form/components/form-item-ren
 import { ElLink, ElDivider } from 'element-plus'
 import { pickObject } from '@vunk/core/shared/utils-object'
 export default defineComponent({
-  name: 'VkfFirtEp',
+  name: 'VkfTemplatesElementPlus',
   components: {
     VkfFormItemRendererTemplate,
     ElLink,

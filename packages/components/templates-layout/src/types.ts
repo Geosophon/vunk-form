@@ -1,6 +1,6 @@
 import { VueComponentPropsType } from '@vunk/core'
 import { ElCol, ElRow } from 'element-plus'
-import { BasicSource } from '@vunk-form/shared/types/basic-source'
+import { BasicSource } from '@vunk-form/shared'
 
 
 export interface ElRowSource<S> extends VueComponentPropsType<typeof ElRow>, BasicSource{
@@ -53,7 +53,9 @@ export interface VkfFlexSource<S> extends VkfFlex, VkfFlexItem, BasicSource {
   [s: string]: any
 }
 
-export type LayoutSourceEnhance<S> =
-  ElRowSource<S>
+export type Source<S> =
+ ElRowSource<S>
  | ElColSource<S>
  | VkfFlexSource<S>
+
+
