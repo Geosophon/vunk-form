@@ -2,7 +2,7 @@
 import { defineComponent, reactive, ref, h, onMounted } from 'vue'
 import { VkfForm } from '@vunk-form/components/form'
 import { setData, getValue } from '@vunk/core/shared/helper'
-import { AllTemplatsSource } from '@vunk-form/shared/types'
+import { AllTemplatesSource } from '@vunk-form/shared/types'
 import { ElForm } from 'element-plus'
 import { VkfTemplatesLayout } from '@vunk-form/components/templates-layout'
 
@@ -21,7 +21,7 @@ export default defineComponent({
   setup () {
     const formData = reactive({} as FormData)
     const elFormNode = ref(null as unknown as InstanceType<typeof ElForm>)
-    const formItems = ref<AllTemplatsSource[]>([
+    const formItems = ref<AllTemplatesSource[]>([
       {
         templateType: 'ElRow',
         templateSlots: [
