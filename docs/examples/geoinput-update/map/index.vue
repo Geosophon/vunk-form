@@ -1,5 +1,5 @@
 <script lang="tsx" setup>
-import { VkfGeoinput } from '@vunk-form/components/geoinput'
+import { VkfGeoinputUpdate } from '@vunk-form/components/geoinput-update'
 import type { FeatureCollection } from 'geojson'
 import { reactive, Ref, shallowRef } from 'vue'
 import { VkDuplex } from '@vunk/core'
@@ -17,7 +17,7 @@ const mapSlot = () => <TestLayer />
   <template #one>
     <div ref="mapXNode" class="map-x"></div>
   </template>
-  <VkfGeoinput 
+  <VkfGeoinputUpdate 
     :slots="{
       map: mapSlot
     }"
@@ -27,7 +27,7 @@ const mapSlot = () => <TestLayer />
     :dialogEditFullscreen="false"
     v-model="data.geo"
   >
-  </VkfGeoinput>
+  </VkfGeoinputUpdate>
   <div>111</div>
 </VkDuplex>
 
