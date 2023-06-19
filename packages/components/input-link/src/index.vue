@@ -68,7 +68,7 @@ export default defineComponent({
 </script>
 <template>
   
-  <div class="vkf-input-link">
+  <div class="vkf-form-item vkf-input-link">
     <VkfInput 
       v-if="!readonly"
       :label="'上传地址'"
