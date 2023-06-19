@@ -15,11 +15,11 @@ export interface BasicSource {
 
 export type FormItemRendererSource<P extends string = string> = __VkfTemplatesDefault.Source<P>
 
-export type AllTemplatsSource<P extends string = string> =
+export type AllTemplatesSource<P extends string = string> =
   __VkfTemplatesDefault.Source<P>
 | __VkfTemplatesMapbox.Source<P>
-| __VkfTemplatesLayout.ElRowSource<AllTemplatsSource<P>> 
-| __VkfTemplatesLayout.ElColSource<AllTemplatsSource<P>> 
-| __VkfTemplatesLayout.VkfFlexSource<AllTemplatsSource<P>>
+| __VkfTemplatesLayout.ElRowSource<AllTemplatesSource<P>> 
+| __VkfTemplatesLayout.ElColSource<AllTemplatesSource<P>> 
+| __VkfTemplatesLayout.VkfFlexSource<AllTemplatesSource<P>>
 | __VkfTemplatesElementPlus.Source
 

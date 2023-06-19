@@ -1,8 +1,8 @@
 <script lang="ts" setup>
 import { VkfTemplatesElementPlus } from '@vunk-form/components/templates-element-plus'
 import { VkfForm } from '@vunk-form/components/form'
-import { AllTemplatsSource } from '@vunk-form/shared'
-const formItems: AllTemplatsSource[] = [
+import { AllTemplatesSource } from '@vunk-form/shared'
+const formItems: AllTemplatesSource[] = [
   {
     templateType: 'VkfInput',
     label: 'Name',
