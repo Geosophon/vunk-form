@@ -4,7 +4,13 @@ import VPApp, { NotFound, globals } from '../vitepress'
 import { define } from '../utils/types'
 import 'uno.css'
 import './style.css'
+
+import 'mapbox-gl/dist/mapbox-gl.css'
+import '@mapbox/mapbox-gl-draw/dist/mapbox-gl-draw.css'
 import type { Theme } from 'vitepress'
+
+import mapboxgl from 'mapbox-gl'
+mapboxgl.accessToken = 'MAPBOX_PUBLIC_TOKEN_REMOVED'
 
 export default define<Theme>({
   NotFound,

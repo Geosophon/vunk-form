@@ -4,6 +4,9 @@ export const libExternal = [
   'vue',
   /^@vunk\/core/,
   'element-plus',
+  /^@vumap\/core/,
+  'mapbox-gl',
+  /^@vumap\/mapbox/,
   new RegExp(`^${LIB_NAME}`),
   new RegExp(`^${LIB_ALIAS}`),
 ]
