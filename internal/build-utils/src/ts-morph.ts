@@ -33,6 +33,7 @@ export async function genTypes (opts = {} as {
       baseUrl: workRoot,
       strictNullChecks: true,
       preserveSymlinks: true,
+      jsx: 1,
       paths: {
         [`${LIB_NAME}/*`]: ['packages/*'],
         [`${LIB_ALIAS}/*`]: ['packages/*'],

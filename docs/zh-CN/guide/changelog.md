@@ -11,6 +11,9 @@ lang: zh-CN
 
 # 更新日志
 
+## 1.1.1
++ 添加 `mapbox` 相关地图绘制控件
+
 ## 1.0.0
 + `FormItemRendererTemplateDefault` 修改为 `TemplatesDefault` 
 + `FormItemRendererTemplateLayout` 修改为 `TemplatesLayout`
