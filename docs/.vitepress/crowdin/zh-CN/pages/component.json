@@ -60,6 +60,15 @@
       }
     ]
   },
+  "mapbox": {
+    "text": "Mapbox 地图组件",
+    "children": [
+      {
+        "link": "/geoinput",
+        "text": "Geoinput 地信输入框"
+      }
+    ]
+  },
   "renderer": {
     "text": "Renderer 渲染组件",
     "children": [
