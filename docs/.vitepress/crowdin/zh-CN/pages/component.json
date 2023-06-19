@@ -95,6 +95,10 @@
       {
         "link": "/tempaltes-element-plus",
         "text": "TemplatesElementPlus UI模板"
+      },
+      {
+        "link": "/templates-mapbox",
+        "text": "TemplatesMapbox 地图模板"
       }
     ]
   },

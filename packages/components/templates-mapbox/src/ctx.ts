@@ -1,4 +1,4 @@
-import { NormalObject } from '@vunk/core'
+import { NormalObject, SetDataEvent } from '@vunk/core'
 import { PropType } from 'vue'
 
 export const props = {
@@ -9,4 +9,5 @@ export const props = {
 }
 
 export const emits = {
+  setData: (data: SetDataEvent) => data,
 }
