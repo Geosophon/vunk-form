@@ -48,5 +48,7 @@ const value = ref({
     :showMap="true"
     :dialogEditFullscreen="false"
     v-model="value"
+    :readonly="true"
+    :type="'line'"
   ></VkfGeoinput>
 </template>

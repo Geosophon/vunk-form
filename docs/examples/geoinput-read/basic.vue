@@ -1,7 +1,8 @@
 <script lang="ts" setup>
-import { VkfGeoinput } from '@vunk-form/components/geoinput'
-import { FeatureCollection } from 'geojson'
-import { reactive, ref } from 'vue'
+import { VkfGeoinputRead } from '@vunk-form/components/geoinput-read'
+import { VmMap, VmTdtLayers } from '@vumap/core'
+import { reactive } from 'vue'
+import type { FeatureCollection } from 'geojson'
 const data = reactive({
   geo: {
     type: 'FeatureCollection',
@@ -43,12 +44,16 @@ const data = reactive({
 })
 </script>
 <template>
-  <VkfGeoinput 
-    :mapCenter="[-122.483696, 37.833818]"
-    :dialogEdit="true"
-    :showMap="true"
-    :dialogEditFullscreen="false"
-    v-model="data.geo"
-    :spikSave="true"
-  ></VkfGeoinput>
+  <VmMap class="demo-geoinput-read-map">
+    <VmTdtLayers></VmTdtLayers>
+    
+    <VkfGeoinputRead
+      :modelValue="data.geo"
+    ></VkfGeoinputRead>
+  </VmMap>
 </template>
+<style>
+.demo-geoinput-read-map{
+  height: 300px;
+}
+</style>

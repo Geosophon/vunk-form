@@ -66,6 +66,14 @@
       {
         "link": "/geoinput",
         "text": "Geoinput 地信输入框"
+      },
+      {
+        "link": "/geoinput-read",
+        "text": "GeoinputRead 地信只读"
+      },
+      {
+        "link": "/geoinput-update",
+        "text": "GeoinputUpdate"
       }
     ]
   },

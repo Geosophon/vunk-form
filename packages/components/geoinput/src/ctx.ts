@@ -1,81 +1,27 @@
-import { _VkfInputCtx } from '@vunk-form/components/input'
-import { EMPTY_FEATURE_COLLECTION } from '@vumap/core/shared/static'
-import { PropType, RendererElement } from 'vue'
-import { FeatureCollection, Geometry } from 'geojson'
-import { __VmControlDraw } from '@vumap/core/components/control-draw'
-import { EditType, Slots } from './types'
-import type { LngLatLike } from 'mapbox-gl'
+import { _VkfGeoinputReadCtx } from '@vunk-form/components/geoinput-read'
+import { _VkfGeoinputUpdateCtx } from '@vunk-form/components/geoinput-update'
 
 export const props = {
-  ..._VkfInputCtx.props,
-  showMap: {
+  ..._VkfGeoinputReadCtx.props,
+  ..._VkfGeoinputUpdateCtx.props,
+  readonly: {
     type: Boolean,
-    default: false,
-  },
-
-  dialogEdit: {
-    type: Boolean,
-    default: true,
-  },
-  dialogEditFullscreen: {
-    type: Boolean,
-    default: true,
-  },
-  dialogEditTitle: {
-    type: String,
-    default: '绘制图斑',
-  },
-
-  modelValue: {
-    type: Object as PropType<
-      FeatureCollection<Geometry, any>
-    >,
-    default: () => EMPTY_FEATURE_COLLECTION,
-  },
-
-  editControls: {
-    type: Array as PropType<EditType[]>,
-    default: () =>  ['trash'],
-  },
-  editTypes: {
-    type: [Array, String] as PropType<EditType[]|EditType>,
-    default: () => 'polygon',
-  },
-
-  multiple: {
-    type: Boolean,
-    default: true,
-  },
-
-  mapTo: {
-    type: [Object, String] as PropType<RendererElement|string>,
     default: undefined,
   },
-  mapCenter: {
-    type: [Object, Array] as PropType<LngLatLike>, 
-    default: [120, 30],
-  },
-  editStyles: {
-    type: Array as PropType<__VmControlDraw.StyleLayer[]>,
-    default: () => [],
-  },
-
-  slots: {
-    type: Object as PropType<Slots>,
-    default: () => ({}),
-  },
-
-  spikSave: {
+  showMap: {
     type: Boolean,
-    default: false,
+    default: true,
   },
-  
+  /**
+   * @description geoinput-read GeojsonLayer 的 type
+   */
+  type: {
+    type: String,
+    default: '',
+  },
 }
 
-
-
 export const emits = {
-  ..._VkfInputCtx.emits,
-  'update:modelValue': (e: FeatureCollection) => e,
-  'editUpdate': (e: __VmControlDraw.UpdateEvent) => e,
+  ..._VkfGeoinputReadCtx.emits,
+  ..._VkfGeoinputUpdateCtx.emits,
 }
