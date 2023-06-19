@@ -148,7 +148,8 @@ export default defineComponent({
 })
 </script>
 <template>
-  <VkfInput 
+  <div class="vkf-form-item">
+    <VkfInput 
     :readonly="true"
     :modelValue="JSON.stringify(modelValue)"
     v-bind="inputBindProps"
@@ -158,58 +159,59 @@ export default defineComponent({
     }"
   ></VkfInput>
 
-  <VkAsyncTeleport :to="mapTo">
-    <VmMap 
-      :defaultOptions="mapOptions"
-      class="vk-geoinput-edit-map"
-      @load="mapDef.resolve($event.map)"
-    >
-      <VmTdtLayers></VmTdtLayers>
-
-      <slot name="map"></slot>
-
-      <component 
-        v-if="slots.map" 
-        :is="typeof slots.map === 'function' ? slots.map() : slots.map">
-      </component>
-
-      <VmControlDraw
-        :styles="editStyles"
-        :modelValue="currentDrawValue"
-        @update:modelValue="setCurrentDrawValue"
-        @update="$emit('editUpdate', $event)"
-        :controls="mapControls"
-        :multiple="multiple"
+    <VkAsyncTeleport :to="mapTo">
+      <VmMap 
+        :defaultOptions="mapOptions"
+        class="vk-geoinput-edit-map"
+        @load="mapDef.resolve($event.map)"
       >
-        <VmControlDrawUi v-if="!spikSave" @click.prevent="doSave">
-          <ElIcon>
-            <Checked></Checked>
-          </ElIcon>
-        </VmControlDrawUi>
-      </VmControlDraw>
+        <VmTdtLayers></VmTdtLayers>
 
-    </VmMap>
-  </VkAsyncTeleport>
 
-  <ElDialog 
-    v-model="dialogShow"
-    :title="dialogEditTitle"
-    :fullscreen="dialogEditFullscreen"
-    modalClass="vk-geoinput-edit-dialog-x"
-    :appendToBody="true"
-    @open="dialogOnOpen"
-    @close="dialogOnClose"
-    :closeOnClickModal="false"
-    :draggable="true"
-  >
 
-    <div class="geoinput-map-dialog" ref="geoInputMapDialogNode">
-  
-    </div>
-  </ElDialog>
-  
-  <div class="geoinput-map-x" ref="geoInputMapXNode" v-show="showMap">
+        <VmControlDraw
+          :styles="editStyles"
+          :modelValue="currentDrawValue"
+          @update:modelValue="setCurrentDrawValue"
+          @update="$emit('editUpdate', $event)"
+          :controls="mapControls"
+          :multiple="multiple"
+        >
+          <VmControlDrawUi v-if="!spikSave" @click.prevent="doSave">
+            <ElIcon>
+              <Checked></Checked>
+            </ElIcon>
+          </VmControlDrawUi>
+        </VmControlDraw>
+
+        <slot name="map"></slot>
+
+        <component 
+          v-if="slots.map" 
+          :is="typeof slots.map === 'function' ? slots.map() : slots.map">
+        </component>
+      </VmMap>
+    </VkAsyncTeleport>
+
+    <ElDialog 
+      v-model="dialogShow"
+      :title="dialogEditTitle"
+      :fullscreen="dialogEditFullscreen"
+      modalClass="vk-geoinput-edit-dialog-x"
+      :appendToBody="true"
+      @open="dialogOnOpen"
+      @close="dialogOnClose"
+      :closeOnClickModal="false"
+      :draggable="true"
+    >
+
+      <div class="geoinput-map-dialog" ref="geoInputMapDialogNode">
     
+      </div>
+    </ElDialog>
+    
+    <div class="geoinput-map-x" ref="geoInputMapXNode" v-show="showMap">
+    </div>
   </div>
 </template>
 <style>
