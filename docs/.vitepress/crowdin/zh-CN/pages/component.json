@@ -77,6 +77,15 @@
       }
     ]
   },
+  "external": {
+    "text": "External 外部组件",
+    "children": [
+      {
+        "link": "/vditor",
+        "text": "Vditor"
+      }
+    ]
+  },
   "renderer": {
     "text": "Renderer 渲染组件",
     "children": [
