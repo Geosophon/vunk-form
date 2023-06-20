@@ -34,7 +34,8 @@
 		"@vunk/form": "workspace:*",
 		"@vunk/skzz": "0.0.0-alpha.82",
 		"element-plus": "npm:element-plus@latest",
-		"mapbox-gl": "^2.15.0"
+		"mapbox-gl": "^2.15.0",
+		"vditor": "^3.9.3"
 	},
 	"scripts": {
 		"dev": "pnpm run docs:dev",
