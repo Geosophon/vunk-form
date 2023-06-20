@@ -20,7 +20,7 @@
 		"tsx": "^3.8.0",
 		"unbuild": "^0.7.4",
 		"vitest": "^0.18.1",
-		"vue": "^3.2.37"
+		"vue": "3.2.47"
 	},
 	"dependencies": {
 		"@element-plus/utils": "workspace:*",
@@ -30,7 +30,7 @@
 		"@vunk-form/components": "workspace:*",
 		"@vunk-form/composables": "workspace:*",
 		"@vunk-form/shared": "workspace:*",
-		"@vunk/core": "npm:@vunk/core@alpha",
+		"@vunk/core": "0.0.0-alpha.80",
 		"@vunk/form": "workspace:*",
 		"@vunk/skzz": "0.0.0-alpha.82",
 		"element-plus": "npm:element-plus@latest",
