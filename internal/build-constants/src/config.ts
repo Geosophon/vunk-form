@@ -6,6 +6,7 @@ export const libExternal = [
   'element-plus',
   /^@vumap\/core/,
   'mapbox-gl',
+  /^vditor/,
   /^@vumap\/mapbox/,
   new RegExp(`^${LIB_NAME}`),
   new RegExp(`^${LIB_ALIAS}`),
