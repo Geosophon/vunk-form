@@ -1,15 +1,8 @@
 import { SetDataEvent } from '@vunk/core/shared/types'
 import { PropType } from 'vue'
 import { CreateIntoUndefined } from './types'
+import { defaultIntoUndefined } from '@vunk/core'
 
-const defaultIntoUndefined = (currentData, currentK, nextK) => {
-  if (nextK === undefined) return
-  if (typeof nextK === 'number') {
-    currentData[currentK] = []
-  } else {
-    currentData[currentK] = {}
-  }
-}
 const createIntoUndefined: CreateIntoUndefined = () => defaultIntoUndefined
 
 export const props = {
