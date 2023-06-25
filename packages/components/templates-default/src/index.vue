@@ -16,6 +16,7 @@ import { VkfColorPicker } from '@vunk-form/components/color-picker'
 import { VkfButton } from '@vunk-form/components/button'
 import { VkfCascader } from '@vunk-form/components/cascader'
 import { VkfInputLink } from '@vunk-form/components/input-link'
+import { CoreSource } from './types'
 
 export default defineComponent({
   name: 'VkfTemplatesDefault',
@@ -36,10 +37,19 @@ export default defineComponent({
   },
   emits,
   props,
-  setup () {
+  setup (props) {
+    const getFormDataValue = (raw: CoreSource) => {
+      const prop = raw.prop as string
+      const intoUndefined = props.createIntoUndefined({
+        raw,
+        data: props.data,
+      })
+      return getValue(props.data, prop, intoUndefined)
+    }
+
     return {
       pickObject,
-      getValue,
+      getFormDataValue,
     }
   },
 })
@@ -56,10 +66,10 @@ export default defineComponent({
   </VkfFormItemRendererTemplate>
 
   <VkfFormItemRendererTemplate type="VkfColorPicker">
-    <template #default="{ data: sourceData, templateIf }">
+    <template #default="{ data: sourceData, templateIf, raw }">
       <VkfColorPicker 
         v-if="templateIf(data)"
-        :modelValue="getValue(data, sourceData.prop)" 
+        :modelValue="getFormDataValue(raw)" 
         @update:modelValue="$emit('setData', {
           k: sourceData.prop,
           v: $event,
@@ -70,10 +80,10 @@ export default defineComponent({
   </VkfFormItemRendererTemplate>
 
   <VkfFormItemRendererTemplate type="VkfUpload">
-    <template #default="{ data: sourceData, templateIf }">
+    <template #default="{ data: sourceData, templateIf, raw }">
       <VkfUpload 
         v-if="templateIf(data)"
-        :fileList="getValue(data, sourceData.prop)" 
+        :fileList="getFormDataValue(raw)" 
         @update:fileList="$emit('setData', {
           k: sourceData.prop,
           v: $event,
@@ -84,10 +94,10 @@ export default defineComponent({
   </VkfFormItemRendererTemplate>
 
   <VkfFormItemRendererTemplate type="VkfCheckbox">
-    <template #default="{ data: sourceData, templateIf }">
+    <template #default="{ data: sourceData, templateIf, raw }">
       <VkfCheckbox 
         v-if="templateIf(data)"
-        :modelValue="getValue(data, sourceData.prop)" 
+        :modelValue="getFormDataValue(raw)" 
         @update:modelValue="$emit('setData', {
           k: sourceData.prop,
           v: $event,
@@ -98,10 +108,10 @@ export default defineComponent({
   </VkfFormItemRendererTemplate>
   
   <VkfFormItemRendererTemplate type="VkfRadio">
-    <template #default="{ data: sourceData, templateIf }">
+    <template #default="{ data: sourceData, templateIf, raw }">
       <VkfRadio 
         v-if="templateIf(data)"
-        :modelValue="getValue(data, sourceData.prop)" 
+        :modelValue="getFormDataValue(raw)" 
         @update:modelValue="$emit('setData', {
           k: sourceData.prop,
           v: $event,
@@ -112,10 +122,10 @@ export default defineComponent({
   </VkfFormItemRendererTemplate>
 
   <VkfFormItemRendererTemplate type="VkfInput">
-    <template #default="{ data: sourceData, templateIf }">
+    <template #default="{ data: sourceData, templateIf, raw }">
       <VkfInput 
         v-if="templateIf(data)"
-        :modelValue="getValue(data, sourceData.prop)" 
+        :modelValue="getFormDataValue(raw)" 
         @update:modelValue="$emit('setData', {
           k: sourceData.prop,
           v: $event,
@@ -126,10 +136,10 @@ export default defineComponent({
   </VkfFormItemRendererTemplate>
 
   <VkfFormItemRendererTemplate type="VkfSwitch">
-    <template #default="{ data: sourceData, templateIf }">
+    <template #default="{ data: sourceData, templateIf, raw }">
       <VkfSwitch 
         v-if="templateIf(data)"
-        :modelValue="getValue(data, sourceData.prop)" 
+        :modelValue="getFormDataValue(raw)" 
         @update:modelValue="$emit('setData', {
           k: sourceData.prop,
           v: $event,
@@ -140,10 +150,10 @@ export default defineComponent({
   </VkfFormItemRendererTemplate>
 
   <VkfFormItemRendererTemplate type="VkfSelect">
-    <template #default="{ data: sourceData, templateIf }">
+    <template #default="{ data: sourceData, templateIf, raw }">
       <VkfSelect 
       v-if="templateIf(data)"
-      :modelValue="getValue(data, sourceData.prop)" 
+      :modelValue="getFormDataValue(raw)" 
       @update:modelValue="$emit('setData', {
         k: sourceData.prop,
         v: $event,
@@ -152,10 +162,11 @@ export default defineComponent({
   </VkfFormItemRendererTemplate>
 
   <VkfFormItemRendererTemplate type="VkfDatePicker">
-    <template #default="{ data: sourceData, templateIf }">
+    <template #default="{ data: sourceData, templateIf, raw }">
       <VkfDatePicker 
       v-if="templateIf(data)"
-      :modelValue="getValue(data, sourceData.prop)" @update:modelValue="$emit('setData', {
+      :modelValue="getFormDataValue(raw)" 
+      @update:modelValue="$emit('setData', {
         k: sourceData.prop,
         v: $event,
       })" v-bind="sourceData"></VkfDatePicker>
@@ -163,10 +174,10 @@ export default defineComponent({
   </VkfFormItemRendererTemplate>
 
   <VkfFormItemRendererTemplate type="VkfInputNumber">
-    <template #default="{ data: sourceData, templateIf }">
+    <template #default="{ data: sourceData, templateIf, raw }">
       <VkfInputNumber
         v-if="templateIf(data)"
-        :modelValue="getValue(data, sourceData.prop)"
+        :modelValue="getFormDataValue(raw)"
         @update:modelValue="$emit('setData', {
           k: sourceData.prop,
           v: $event,
@@ -178,10 +189,10 @@ export default defineComponent({
   </VkfFormItemRendererTemplate>
 
   <VkfFormItemRendererTemplate type="VkfCascader">
-    <template #default="{ data: sourceData, templateIf }">
+    <template #default="{ data: sourceData, templateIf, raw }">
       <VkfCascader
         v-if="templateIf(data)"
-        :modelValue="getValue(data, sourceData.prop)"
+        :modelValue="getFormDataValue(raw)"
         @update:modelValue="$emit('setData', {
           k: sourceData.prop,
           v: $event,
@@ -193,10 +204,10 @@ export default defineComponent({
   </VkfFormItemRendererTemplate>
 
   <VkfFormItemRendererTemplate type="VkfInputLink">
-    <template #default="{ data: sourceData, templateIf }">
+    <template #default="{ data: sourceData, templateIf, raw }">
       <VkfInputLink
         v-if="templateIf(data)"
-        :modelValue="getValue(data, sourceData.prop)"
+        :modelValue="getFormDataValue(raw)"
         @update:modelValue="$emit('setData', {
           k: sourceData.prop,
           v: $event,

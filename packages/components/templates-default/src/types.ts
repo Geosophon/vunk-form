@@ -11,6 +11,7 @@ import { __VkfUpload } from '@vunk-form/components/upload'
 import { __VkfColorPicker } from '@vunk-form/components/color-picker'
 import { __VkfCascader } from '@vunk-form/components/cascader'
 import { __VkfInputLink } from '@vunk-form/components/input-link'
+import { IntoUndefined, Func } from '@vunk/core'
 
 
 export type VkfButtonSource<P extends string = string>  = __VkfButton.Source<P>
@@ -47,3 +48,26 @@ export type CoreSource<P extends string = string> = VkfInputSource<P>
 | VkfInputLinkSource<P>
 
 export type Source<P extends string = string> = CoreSource<P> | ComponentSource
+
+/**
+ * @example 
+ * ```ts
+ * const createIntoUndefined = ({ raw }) => {
+ *    const objectFields = ['rules']
+ *    const isObjectFields = objectFields.includes(raw.prop)
+ *    return (currentData, currentK) => {
+ *    )
+ *      if (isObjectFields) {
+ *       currentData[currentK] = {}
+ *      }
+ *    }
+ * }
+ * ```
+ */
+export type CreateIntoUndefined = Func<
+  {
+    raw: any,
+    data: Record<string, any>,
+  },
+  IntoUndefined
+>
