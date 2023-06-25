@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { VkfFormItemRenderer } from '@vunk-form/components/form-item-renderer'
-import { VkfTemplatesDefault } from '@vunk-form/components/templates-default'
+import { VkfTemplatesDefault, __VkfTemplatesDefault } from '@vunk-form/components/templates-default'
 import { ElForm } from 'element-plus'
 import type { FormItemRendererSource } from '@vunk/form'
 import { h, ref } from 'vue'
@@ -89,6 +89,12 @@ const source: FormItemRendererSource[] = [
     buttonLabel: '提交',
     onClick: cTestForm,
     
+  },
+
+  {
+    templateType: 'VkfInput',
+    prop: ['rules', 0, 'message'] as unknown as string,
+    label: 'rulesMessage',
   },
 ]
 const formData = ref({})
