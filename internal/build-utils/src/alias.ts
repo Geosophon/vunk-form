@@ -3,6 +3,8 @@ import { LIB_NAME, LIB_ALIAS } from '@lib-env/build-constants'
 
 export const fixPath = (id: string) => id.replaceAll(`${LIB_ALIAS}`, LIB_NAME)
 
+export const fixVueDts  = (source: string) => source.replaceAll('/index.vue', '/index.vue.d')
+
 
 /**
  * 还原别名
