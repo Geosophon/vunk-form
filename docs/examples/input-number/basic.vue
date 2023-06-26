@@ -5,7 +5,8 @@ const value = ref(1)
 </script>
 <template>
   <p> value: {{ typeof value }} | {{ value }} </p>
-  <VkfInputNumber :label="'input number'"
+  <VkfInputNumber 
+    :label="'input number'"
     v-model="value"
   ></VkfInputNumber>
 </template>
