@@ -1,10 +1,11 @@
 <script lang="ts">
 import { props, emits } from './ctx'
-import { computed, defineComponent, ref, watch } from 'vue'
+import { defineComponent } from 'vue'
 import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { ElCascader } from 'element-plus'
 import { useComputedReadonly } from '@vunk-form/composables'
 import { createCascaderBindProps, createCascaderOnEmits } from '@vunk-form/shared/element-plus'
+import { useOptions } from './use'
 
 export default defineComponent({
   name: 'VkfCascader',
@@ -20,33 +21,8 @@ export default defineComponent({
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
     const readonly = useComputedReadonly(props)
 
-    /* set options */
-    type OptionType = (typeof props.options)[number]
-    const optionsFromUrl = ref<OptionType[]>([])
-    const rUrlOptions = (url: string) => {
-      if (url) {
-        fetch(url)
-          .then(res => res.json())
-          .then(data => {
-            optionsFromUrl.value = data
-          })
-      } else {
-        optionsFromUrl.value = []
-      }
-    }
-    if (props.optionsUrl) {
-      rUrlOptions(props.optionsUrl)
-    }
-    watch(() => props.optionsUrl, (url) => {
-      emit('update:modelValue', undefined)
-      rUrlOptions(url)
-    })
-    const options = computed(() => optionsFromUrl.value.length 
-      ? optionsFromUrl.value 
-      : props.options,
-    )
+    const options = useOptions(props, emit)
 
-    /* set options /> */
 
     return {
       coreBindProps,

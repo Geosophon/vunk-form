@@ -6,6 +6,7 @@ import { Cascader, Popup } from 'vant'
 import { ElSelect } from 'element-plus'
 import 'vant/es/cascader/style'
 import 'vant/es/popup/style'
+import { _VkfCascaderUse } from '@vunk-form/components/cascader'
 
 export default defineComponent({
   name: 'VkfVanCascader',
@@ -22,7 +23,7 @@ export default defineComponent({
     const popupShow = ref(false)
     const fieldValue = ref('')
     const cascaderValue = ref('')
-
+    const options = _VkfCascaderUse.useOptions(props, emit)
 
     watch(() => props.modelValue, (val) => {
       if (Array.isArray(val) && val.length) {
@@ -41,12 +42,15 @@ export default defineComponent({
       popupShow.value = false
       emit('update:modelValue', selectedOptions.map((item) => item.value))
     }
+
+
     return {
       formItemBindProps,
       fieldValue,
       popupShow,
       handleFinish,
       cascaderValue,
+      options,
     }
   },
 })
