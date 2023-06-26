@@ -101,8 +101,9 @@ export default defineComponent({
       <template v-for="(item, key) of selectSlots" #[key]="e" :key="key">
         <component :is="item?.(e)"></component>
       </template>
-      <slot></slot>
+
     </ElSelect>
+    <slot></slot>
   </VkfFormItem>
 </template>
 
