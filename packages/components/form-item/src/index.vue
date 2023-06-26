@@ -13,7 +13,7 @@ export default defineComponent({
   props,
   setup (props) {
 
-    const formItemBindProps = createFormItemBindProps(props)
+    const formItemBindProps = createFormItemBindProps(props, ['rules'])
     const readonly = useComputedReadonly(props)
 
     const rules = computed(() => {
@@ -43,6 +43,7 @@ export default defineComponent({
   v-bind="formItemBindProps"
   :size="formItemSize"
   :ref="elRef"
+  :rules="rules"
 >   
   <template v-for="(item, key) of formItemSlots" #[key]="e" :key="key">
     <component :is="item?.(e)"></component>

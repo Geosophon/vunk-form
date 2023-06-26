@@ -5,7 +5,7 @@ import { ElForm } from 'element-plus'
 import type { FormItemRendererSource } from '@vunk/form'
 import { h, ref } from 'vue'
 import { setData } from '@vunk/core/shared/helper'
-
+import { PATTERN } from '@vunk-form/shared/rules'
 const source: FormItemRendererSource[] = [
   {
     templateType: 'VkfInput',
@@ -69,6 +69,14 @@ const source: FormItemRendererSource[] = [
       {
         value: 0,
         label: '女',
+      },
+    ],
+    rules: [
+      {
+       
+      },
+      {
+        type: 'pattern',
       },
     ],
     defaultModelValue: [1, 0],
