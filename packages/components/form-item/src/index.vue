@@ -1,9 +1,10 @@
 <script lang="ts">
 import { props } from './ctx'
-import { defineComponent } from 'vue'
+import { computed, defineComponent } from 'vue'
 import { createFormItemBindProps } from '@vunk-form/shared/element-plus'
 import { ElFormItem } from 'element-plus'
 import { useComputedReadonly } from '@vunk-form/composables'
+import { isNotEmptyObject } from '@vunk/core/shared/utils-object'
 export default defineComponent({
   name: 'VkfFormItem',
   components: {
@@ -14,10 +15,21 @@ export default defineComponent({
 
     const formItemBindProps = createFormItemBindProps(props)
     const readonly = useComputedReadonly(props)
-   
+
+    const rules = computed(() => {
+      let data = props.rules
+      if (Array.isArray(data)) {
+        data = data.filter((rule) => {
+          return isNotEmptyObject(rule)
+        })
+      }
+      return data
+    })
+  
     return {
       formItemBindProps,
       readonly,
+      rules,
     }
   },
 })
