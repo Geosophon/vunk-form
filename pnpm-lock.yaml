@@ -19,7 +19,7 @@ importers:
       '@vunk-form/components': workspace:*
       '@vunk-form/composables': workspace:*
       '@vunk-form/shared': workspace:*
-      '@vunk/core': 0.0.0-alpha.84
+      '@vunk/core': 0.0.0-alpha.90
       '@vunk/form': workspace:*
       '@vunk/skzz': 0.0.0-alpha.82
       consola: ^2.15.3
@@ -47,7 +47,7 @@ importers:
       '@vunk-form/components': link:packages/components
       '@vunk-form/composables': link:packages/composables
       '@vunk-form/shared': link:packages/shared
-      '@vunk/core': 0.0.0-alpha.84
+      '@vunk/core': 0.0.0-alpha.90
       '@vunk/form': link:packages/entry
       '@vunk/skzz': 0.0.0-alpha.82
       element-plus: 2.3.7_vue@3.2.47
@@ -203,7 +203,7 @@ importers:
     specifiers:
       '@vunk/core': npm:@vunk/core@alpha
     dependencies:
-      '@vunk/core': 0.0.0-alpha.84
+      '@vunk/core': 0.0.0-alpha.90
 
   packages/shared:
     specifiers:
@@ -3148,8 +3148,8 @@ packages:
     resolution: {integrity: sha512-CjP6s9nrCEbJOMTKpynF+PF5TMycxsLrsf/P5ivVfJUW8zl9I5hOqSuO7Y0gCK1g3lb5nhry2ppgApmaLMXu0w==}
     dev: false
 
-  /@vunk/core/0.0.0-alpha.84:
-    resolution: {integrity: sha512-rR2Qlfdv5U137YGY6MZ8T0JsmMV0tnadb1UfgZPcRbIrn+AP8cq2XmEFxodbxCqlQWjSd60YY0eKjvK+o72ujg==}
+  /@vunk/core/0.0.0-alpha.90:
+    resolution: {integrity: sha512-C74KSyqM6Zz5FLZPRV9fhEqqsL2vNcAjTaAAeKaECRc5ajUXLMuZYxhA9KYoHhUyRwwBBLnNrLUwfPnjLGs4kA==}
     dev: false
 
   /@vunk/skzz/0.0.0-alpha.82:

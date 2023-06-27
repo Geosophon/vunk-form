@@ -44,7 +44,8 @@ export default defineComponent({
         raw,
         data: props.data,
       })
-      return getValue(props.data, prop, intoUndefined)
+
+      return getValue(props.data, prop, intoUndefined, true)
     }
 
     return {
