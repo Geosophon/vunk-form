@@ -15,8 +15,6 @@ lang: zh-CN
 + `shared/rules`: 添加表单正则验证预设
 + 依赖 `@vunk/core > 0.0.0-alpha.84`
 
-## 1.1.4
-+ 表单数据取数时，落入`undifined`的默认处理策略
 
 ## 1.1.1
 + 添加 `mapbox` 相关地图绘制控件
