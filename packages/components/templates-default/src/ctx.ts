@@ -1,9 +1,9 @@
 import { SetDataEvent } from '@vunk/core/shared/types'
 import { PropType } from 'vue'
 import { CreateIntoUndefined } from './types'
-import { defaultIntoUndefined } from '@vunk/core'
+import { NOOP } from '@vunk/core/shared/utils-function'
 
-const createIntoUndefined: CreateIntoUndefined = () => defaultIntoUndefined
+const createIntoUndefined: CreateIntoUndefined = () => NOOP
 
 export const props = {
   data: {

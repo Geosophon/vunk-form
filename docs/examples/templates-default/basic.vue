@@ -4,8 +4,8 @@ import { VkfTemplatesDefault, __VkfTemplatesDefault } from '@vunk-form/component
 import { ElForm } from 'element-plus'
 import type { FormItemRendererSource } from '@vunk/form'
 import { h, ref } from 'vue'
-import { setData } from '@vunk/core/shared/helper'
-import { PATTERN } from '@vunk-form/shared/rules'
+import { ensetData } from '@vunk/core/shared/helper'
+
 const source: FormItemRendererSource[] = [
   {
     templateType: 'VkfInput',
@@ -120,7 +120,7 @@ function cTestForm () {
   <VkfFormItemRenderer :source="source">
     <VkfTemplatesDefault 
       :data="formData"
-      @setData="setData(formData, $event)"
+      @setData="ensetData(formData, $event)"
     />
   </VkfFormItemRenderer>
 
