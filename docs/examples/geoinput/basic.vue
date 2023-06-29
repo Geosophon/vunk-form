@@ -38,7 +38,9 @@ const value = ref({
     },
   ],
 } as FeatureCollection) 
-
+const handleClick = () => {
+  console.log('click')
+}
 </script>
 <template>
   <p> value: {{typeof value}} | {{ value }} </p>
@@ -50,5 +52,6 @@ const value = ref({
     v-model="value"
     :readonly="true"
     :type="'line'"
+    @click="handleClick"
   ></VkfGeoinput>
 </template>
