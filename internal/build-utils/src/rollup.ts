@@ -6,6 +6,7 @@ import css from 'rollup-plugin-css-only'
 import { nodeResolve } from '@rollup/plugin-node-resolve'
 import esbuild from 'rollup-plugin-esbuild'
 import { libExternal } from '@lib-env/build-constants'
+import vueJsx from '@vitejs/plugin-vue-jsx'
 import commonjs from '@rollup/plugin-commonjs'
 
 export function rollupComponents (opts: {
@@ -25,6 +26,7 @@ export function rollupComponents (opts: {
         vue({
           isProduction: true,
         }),
+        vueJsx(),
         nodeResolve({
           extensions: ['.json', '.js',  '.ts'],
         }),
