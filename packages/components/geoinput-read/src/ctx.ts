@@ -7,6 +7,7 @@ import { __VmControlDraw } from '@vumap/core/components/control-draw'
 import { __VkfGeoinput } from '@vunk-form/components/geoinput'
 import { FillPaint, LinePaint } from 'mapbox-gl'
 import { bindPropsFactory, onEmitsFactory } from '@vunk/core/shared/utils-vue'
+import { pickObject } from '@vunk/core/shared/utils-object'
 
 
 export const props = {
@@ -52,11 +53,14 @@ export const createBindProps = bindPropsFactory(props)
 
 export const emits = {
 
-  ..._VmGeojsonLayerCtx.emits,
+  ...pickObject(_VmGeojsonLayerCtx.emits, {
+    excludes: ['click'],
+  }),
   ..._VkfInputCtx.emits,
   
   'layerChange': (layer: __VmGeojsonLayer.LoadEvent) => layer,
   'update:modelValue': (e: FeatureCollection) => e,
+  'layerClick': (e: __VmGeojsonLayer.ClickEvent) => e,
   
 }
 

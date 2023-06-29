@@ -122,9 +122,10 @@ export default defineComponent({
     v-bind="mapBindProps"
     :data="modelValue"
     :type="geoType"
-    @change="$emit('layerChange', $event)"
     :paint="paint || paintFromEditStyles"
     v-on="mapOnEmits"
+    @change="$emit('layerChange', $event)"
+    @click="$emit('layerClick', $event)"
   ></VmGeojsonLayer>
 
 
