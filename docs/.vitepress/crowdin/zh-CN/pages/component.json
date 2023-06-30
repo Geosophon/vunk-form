@@ -57,6 +57,10 @@
       {
         "link": "/input-link",
         "text": "InputLink 链接输入框"
+      },
+      {
+        "link": "/upload-plus",
+        "text": "UploadPlus"
       }
     ]
   },

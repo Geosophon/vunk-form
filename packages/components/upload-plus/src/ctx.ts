@@ -1,0 +1,12 @@
+import { _VkfFormItemCtx } from '@vunk-form/components/form-item'
+
+export const props = {
+  ..._VkfFormItemCtx.props,
+  size: {
+    type: Number,
+    default: 0.2 * 1024 * 1024,
+  },
+}
+
+export const emits = {
+}
