@@ -1,3 +1,5 @@
+import { Status } from './const'
+
 export interface FileContainer {
   file?: File
   hash?: string
@@ -23,6 +25,9 @@ export interface Chunk {
    * 分割大小
    */
   sliceSize: number
+
+
+  status: Status
 
 }
 
