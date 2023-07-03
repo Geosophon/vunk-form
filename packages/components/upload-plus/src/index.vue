@@ -1,13 +1,13 @@
 <script lang="ts">
 import { props, emits } from './ctx'
-import { defineComponent, reactive, ref } from 'vue'
+import { computed, defineComponent, reactive, ref } from 'vue'
 import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { FileContainer, Chunk } from './types'
 import { ElInput, ElButtonGroup, ElButton, ElMessage, ElIcon } from 'element-plus'
 import { Status } from './const'
 import { createFileChunk, calculateFileHashSample } from '@vunk-form/shared/upload'
-import { upload } from './api'
-import { SuccessFilled } from '@element-plus/icons-vue'
+import { upload, merge } from './api'
+import { SuccessFilled, CircleCloseFilled, UploadFilled } from '@element-plus/icons-vue'
 
 
 export default defineComponent({
@@ -19,11 +19,11 @@ export default defineComponent({
   emits,
   props,
   setup (props, { emit }) {
-
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
     const uuid = Math.random().toString(36).slice(-8)
 
     const container = reactive<FileContainer>({})
+    const fileStatus = ref<Status>(Status.wait)
     const chunks = ref<Chunk[]>([])
   
     const handleFileChange = (e: Event) => {
@@ -31,9 +31,10 @@ export default defineComponent({
       const file = target.files?.[0]
       if (file) {
         container.file = file
+        fileStatus.value = Status.wait
       }
     }
-    const fileStatus = ref<Status>(Status.wait)
+   
 
     const handleUpload = async () => {
       if (!container.file) return
@@ -80,20 +81,24 @@ export default defineComponent({
         }
       })
 
-      uploadChunks(uploadedList).then(() => {
+      cUploadedChunks(chunks.value).then(() => {
+        return cFile()
+      }).then(() => {
         fileStatus.value = Status.done
+      }).catch(() => {
+        fileStatus.value = Status.error
       })
 
 
     }
 
-    async function uploadChunks (uploadedList: string[] = []) {
-      const unuploadList = chunks.value
-        .filter(chunk => uploadedList.indexOf(chunk.hash) === -1)
-      await cUploadedChunks(unuploadList)
-    }
 
-    async function cUploadedChunks (urls: Chunk[], max = 4, retrys = 3) {
+
+    async function cUploadedChunks (
+      urls: Chunk[], 
+      max = 4,
+      retrys = 3,
+    ) {
 
       return new Promise((resolve, reject) => {
         const len = urls.length
@@ -154,6 +159,28 @@ export default defineComponent({
       })
       
     }
+   
+
+    function cFile () {
+      if (!container.file) return
+      if (!container.hash) return
+
+      return merge({
+        filename: container.file.name,
+        identifier: container.hash,
+      })
+    }
+
+    const filePrefixIcon =  computed(() => {
+      if (fileStatus.value === Status.done) {
+        return SuccessFilled
+      }
+      if (fileStatus.value === Status.error) {
+        return CircleCloseFilled
+      }
+      return UploadFilled
+    })
+    
 
     return {
       formItemBindProps,
@@ -164,6 +191,8 @@ export default defineComponent({
       fileStatus,
       chunks,
       Status,
+      filePrefixIcon,
+
     }
   },
 })
@@ -175,11 +204,17 @@ export default defineComponent({
   >
     <div class="vkf-upload-plus-main">
       <label :for="uuid" class="vkf-upload-plus-label">
+        
           <ElInput 
-            class="vkf-upload-plus"
+            :class="{
+              'is-success': fileStatus === Status.done,
+              'is-error': fileStatus === Status.error,
+            }"
             :modelValue="container.file?.name"
+            :prefixIcon="filePrefixIcon"
           >
           </ElInput>
+          
           <div 
             class="vkf-upload-plus-msg-x"
             v-if="fileStatus === Status.done"
@@ -273,10 +308,10 @@ export default defineComponent({
   align-items: center;
   justify-content: center;
   color: var(--el-color-success);
-
+  background: var(--el-bg-color);
   animation-name: hide; /* 指定使用hide关键帧动画 */
-  animation-duration: 2s; /* 动画持续时间为2秒 */
-  animation-delay: 2s; /* 延迟2秒后开始动画 */
+  animation-duration: 1s; /* 动画持续时间为2秒 */
+  animation-delay: 1s; /* 延迟2秒后开始动画 */
   animation-fill-mode: forwards; /* 动画结束后保持最后一帧的状态 */
 }
 .vkf-upload-plus-msg{
@@ -317,6 +352,12 @@ export default defineComponent({
 .vkf-upload-plus-label .el-input{
   pointer-events: none;
   --el-input-border-color: transparent;
+}
+.vkf-upload-plus-label .el-input.is-success .el-icon{
+   color: var(--el-color-success);
+}
+.vkf-upload-plus-label .el-input.is-error .el-icon{
+  color: var(--el-color-danger);
 }
 .vkf-upload-plus-input{
   display: none;

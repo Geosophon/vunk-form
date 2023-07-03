@@ -52,6 +52,7 @@ export const upload = async (
     form.append('chunkSize', data.sliceSize + '')
     form.append('currentChunkSize', data.chunk.size + '')
     form.append('totalSize', data.fileSize + '')
+    form.append('chunkHash', data.hash + '')
 
     xhr.send(form)
 
@@ -68,10 +69,28 @@ export const upload = async (
         }
       }
     }
-    xhr.timeout = 2 * 1000
-    xhr.ontimeout = (e) => {
-      reject(e)
-    }
+
+    // xhr.timeout = 5 * 1000
+    // xhr.ontimeout = (e) => {
+    //   reject(e)
+    // }
 
   })
 }
+
+export const merge = async (data: {
+  identifier: string,
+  filename: string,
+}) => {
+  return restFetch.request({
+    method: 'POST',
+    url: '/dict/hdfs/chunk/merge',
+    data,
+  }, {
+    err: false,
+    throwResErr: true,
+  }).then(res => {
+    return res.datas
+  })
+}
+
