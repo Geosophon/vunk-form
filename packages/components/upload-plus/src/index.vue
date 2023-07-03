@@ -3,18 +3,18 @@ import { props, emits } from './ctx'
 import { defineComponent, reactive, ref } from 'vue'
 import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { FileContainer, Chunk } from './types'
-import { ElInput, ElButtonGroup, ElButton, ElMessage } from 'element-plus'
+import { ElInput, ElButtonGroup, ElButton, ElMessage, ElIcon } from 'element-plus'
 import { Status } from './const'
 import { createFileChunk, calculateFileHashSample } from '@vunk-form/shared/upload'
-import { verify, upload } from './api'
-
+import { upload } from './api'
+import { SuccessFilled } from '@element-plus/icons-vue'
 
 
 export default defineComponent({
   name: 'VkfUploadPlus',
   components: {
     VkfFormItem,
-    ElInput, ElButtonGroup, ElButton,
+    ElInput, ElButtonGroup, ElButton, ElIcon, SuccessFilled,
   },
   emits,
   props,
@@ -33,12 +33,13 @@ export default defineComponent({
         container.file = file
       }
     }
-    const status = ref<Status>(Status.wait)
+    const fileStatus = ref<Status>(Status.wait)
 
     const handleUpload = async () => {
       if (!container.file) return
-      status.value = Status.uploading
+      fileStatus.value = Status.uploading
       const chunkFiles = createFileChunk(container.file, props.size)
+
       const hash = await calculateFileHashSample(container.file)
       container.hash = hash
 
@@ -58,6 +59,7 @@ export default defineComponent({
         return 
       }
       const sliceSize = chunkFiles[0].size
+      
       chunks.value = chunkFiles.map((chunk, index) => {
         const _container = container as Required<FileContainer>
         const chunkHash = _container.hash + '-' + index
@@ -74,21 +76,83 @@ export default defineComponent({
           // 其他
           chunksLength: chunkFiles.length,
           sliceSize: sliceSize,
-
+          status: Status.wait,
         }
       })
 
-      uploadChunks(uploadedList)
+      uploadChunks(uploadedList).then(() => {
+        fileStatus.value = Status.done
+      })
 
 
     }
 
-    function uploadChunks (uploadedList: string[] = []) {
-      chunks.value
+    async function uploadChunks (uploadedList: string[] = []) {
+      const unuploadList = chunks.value
         .filter(chunk => uploadedList.indexOf(chunk.hash) === -1)
-        .map(item => {
-          return upload(item)
-        })
+      await cUploadedChunks(unuploadList)
+    }
+
+    async function cUploadedChunks (urls: Chunk[], max = 4, retrys = 3) {
+
+      return new Promise((resolve, reject) => {
+        const len = urls.length
+        let counter = 0
+        const retryArr:number[] = []
+        const start = async () => {
+          while (counter < len && max > 0) {
+            max--
+            const i = urls.findIndex(v => v.status === Status.wait || v.status === Status.error)
+            const currentChunk = urls[i]
+            if (currentChunk) {
+              currentChunk.status = Status.uploading
+              upload(currentChunk, {
+                onprogress (ev) {
+                  chunks.value[currentChunk.index].progress =  parseInt((ev.loaded / ev.total * 100) + '') 
+                },
+              }).then(() => {
+                urls[i].status = Status.done
+                max++
+                counter++
+              }).then(() => {
+                if (counter === len) {
+                  resolve(undefined)
+                } else {
+                  start()
+                }
+              }).catch(() => {
+                const index = urls[i].index
+                
+                urls[i].status = Status.error
+                if (typeof retryArr[index] !== 'number'){
+                  retryArr[index] = 0
+                }
+                retryArr[index]++
+
+                // eslint-disable-next-line no-console
+                console.warn(
+                  index, 
+                  urls[i],
+                  retryArr[index], 
+                  '次报错',
+                )
+                chunks.value[index].progress = -1
+
+                if (retryArr[index] >= retrys){
+                  return reject() 
+                }
+
+                max++
+                start()
+              })
+            }
+          }
+        }
+
+        start()
+
+      })
+      
     }
 
     return {
@@ -97,7 +161,9 @@ export default defineComponent({
       uuid,
       container,
       handleUpload,
-      status,
+      fileStatus,
+      chunks,
+      Status,
     }
   },
 })
@@ -105,14 +171,59 @@ export default defineComponent({
 <template>
   <VkfFormItem
      v-bind="formItemBindProps"
+     class="vkf-upload-plus"
   >
     <div class="vkf-upload-plus-main">
       <label :for="uuid" class="vkf-upload-plus-label">
-        <ElInput 
-          class="vkf-upload-plus"
-          :modelValue="container.file?.name"
-        >
-        </ElInput>
+          <ElInput 
+            class="vkf-upload-plus"
+            :modelValue="container.file?.name"
+          >
+          </ElInput>
+          <div 
+            class="vkf-upload-plus-msg-x"
+            v-if="fileStatus === Status.done"
+          >
+
+              <ElIcon>
+                <SuccessFilled></SuccessFilled>
+              </ElIcon>
+              <span class="vkf-upload-plus-msg">
+                上传成功
+              </span>
+
+           
+          </div>
+
+          <div 
+            class="vkf-upload-plus-cube-x"   
+            v-if="fileStatus === Status.uploading"
+          >
+            <div class="vkf-upload-plus-cube" 
+              v-for="chunk in chunks" 
+              :key="chunk.hash"
+              :class="{
+                'error': chunk.status == Status.error,
+              }"
+              :style="{
+                width: 100 / chunk.chunksLength + '%',
+              }"
+            >
+              <div           
+                :class="{
+                'uploading':chunk.progress > 0 && chunk.progress < 100, 
+                'success':chunk.progress == 100,
+                }" 
+                :style="{ 
+                  height: chunk.progress + '%'
+                }"
+              >
+              </div>
+          </div>
+
+
+          
+        </div>
       </label>
       <input 
         type="file" 
@@ -130,12 +241,69 @@ export default defineComponent({
 
   </VkfFormItem>
 </template>
+
 <style>
+@keyframes hide {
+  0% {
+    opacity: 1; /* 初始状态为完全显示 */
+  }
+  100% {
+    opacity: 0; /* 最终状态为完全隐藏 */
+    display: none; /* 同时隐藏元素 */
+  }
+}
+
+.vkf-upload-plus{
+  --vkf-upload-plus-height: 34px;
+}
+.vkf-upload-plus-label{
+ position: relative;
+}
+.vkf-upload-plus-cube-x,
+.vkf-upload-plus-msg-x
+{
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+}
+.vkf-upload-plus-msg-x{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--el-color-success);
+
+  animation-name: hide; /* 指定使用hide关键帧动画 */
+  animation-duration: 2s; /* 动画持续时间为2秒 */
+  animation-delay: 2s; /* 延迟2秒后开始动画 */
+  animation-fill-mode: forwards; /* 动画结束后保持最后一帧的状态 */
+}
+.vkf-upload-plus-msg{
+  margin-left: 2px;
+}
+.vkf-upload-plus-cube {
+  float: left;
+  height: 100%;
+}
+.vkf-upload-plus-cube.error {
+  background: var(--el-color-danger);
+}
+.vkf-upload-plus-cube .success{
+  background: var(--el-color-success);
+}
+.vkf-upload-plus-cube .uploading{
+  background: var(--el-color-primary);
+}
+.vkf-upload-plus-cube .error{
+  background: var(--el-color-danger);
+}
+
 .vkf-upload-plus-btng >.el-button:first-child{
   border-radius: 0;
 }
 .vkf-upload-plus-btng >.el-button{
-  height: 34px;
+  height: var(--vkf-upload-plus-height);
 }
 .vkf-upload-plus-main{
   display: flex;

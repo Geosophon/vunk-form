@@ -4,7 +4,7 @@ export const props = {
   ..._VkfFormItemCtx.props,
   size: {
     type: Number,
-    default: 0.2 * 1024 * 1024,
+    default: (1024 / (16 * 16)) * 1024 * 1024,
   },
 }
 

@@ -3,7 +3,7 @@ import { R } from '@vunk/skzz'
 import { Chunk } from './types'
 
 export const restFetch = new RestFetch({
-  baseURL: 'http://192.168.110.209:36802',
+  baseURL: 'http://192.168.110.209:36800',
 })
 
 
@@ -55,17 +55,22 @@ export const upload = async (
 
     xhr.send(form)
 
-    xhr.onreadystatechange = (e: any) => {
+    xhr.onreadystatechange = (e) => {
+      const target = e.target as XMLHttpRequest
       if (xhr.readyState === 4) {
         if (xhr.status === 200){
           resolve({
-            data: e.target.response,
+            data: target.response,
           })
     
         } else if (xhr.status === 500){
-          reject(e.target.response)
+          reject(target.response)
         }
       }
+    }
+    xhr.timeout = 2 * 1000
+    xhr.ontimeout = (e) => {
+      reject(e)
     }
 
   })
