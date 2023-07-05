@@ -33,7 +33,7 @@ export const props = {
   },
 
   /**
-   * itemLayout为 true 时，
+   * layout 为 true 时，
    * 该值生效
    * el-row 添加额外属性
    */
@@ -44,7 +44,7 @@ export const props = {
 
 
   /**
-   * itemLayout为 true 时，
+   * layout 为 true 时，
    * 该值生效
    * el-col 添加额外属性
    */
