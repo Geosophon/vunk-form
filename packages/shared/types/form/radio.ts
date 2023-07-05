@@ -3,6 +3,6 @@ export interface RadioProps {
   name?: string
   size?: '' | 'default' | 'small' | 'large'
   disabled?: boolean
-  value?: string | number
+  value?: string | number | boolean
   label?: string
 }

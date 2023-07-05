@@ -11,8 +11,36 @@ lang: zh-CN
 
 # 更新日志
 
+## 1.1.5
++ `shared/rules`: 添加表单正则验证预设
++ 依赖 `@vunk/core > 0.0.0-alpha.84`
+
+
+## 1.1.1
++ 添加 `mapbox` 相关地图绘制控件
+
+## 1.0.0
++ `FormItemRendererTemplateDefault` 修改为 `TemplatesDefault` 
++ `FormItemRendererTemplateLayout` 修改为 `TemplatesLayout`
++ `FirtEp` 修改为 `TemplatesElementPlus`
++ `element-plus` 依赖 `v2.3.6`
++  单个`source`类型引用路径变更, 如: `VkfInputSource` => `__VkfInput.Source`
++ `LinkInput` => `InputLink`
++ 删除 `createDefaultSlots`
+   ```ts
+   // 如有需要, 请自行添加
+   export const createDefaultSlots = <T>(o: T | T[]) => {
+      return {
+        default: Array.isArray(o) ? o : [
+          o,
+        ],
+      }
+    }
+   ```
++ 删除 `defaultRendererSource`
+
 ## 0.0.1-alpha.44
-+`useComputedReadonly`: 修复 readonly 计算属性响应式
++ `useComputedReadonly`: 修复 readonly 计算属性响应式
 
 ## 0.0.1-alpha.43
 + 组件`FormItemRendererTemplateLayout`: 删除样式 `.vkf-flex > .el-form-item`

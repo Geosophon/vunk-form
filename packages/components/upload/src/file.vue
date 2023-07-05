@@ -121,7 +121,6 @@ export default defineComponent({
         {{ file.name }}
       </span>
     </a>
-
     <el-progress 
       v-if="file.status === 'uploading'" 
       :type="listType === 'picture-card' ? 'circle' : 'line'"
@@ -147,7 +146,7 @@ export default defineComponent({
   <el-icon 
     v-if="!disabled" 
     :class="nsIcon.m('close')"
-    @click="handleRemove"
+    @click="handleRemove(file)"
    >
     <Close />
   </el-icon>

@@ -1,6 +1,5 @@
 <script lang="ts" setup>
 import { VkfFormItemRenderer } from '@vunk-form/components/form-item-renderer'
-import { VkfFormItemRendererTemplateDefault } from '@vunk-form/components/form-item-renderer-template-default'
 import { Media, SetDataEvent } from '@vunk/core'
 import { pickObject } from '@vunk/core/shared/utils-object'
 import type { FormItemRendererSource } from '@vunk/form'

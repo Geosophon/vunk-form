@@ -6,7 +6,9 @@
 		"@lib-env/path": "workspace:*",
 		"@lib-env/shared": "workspace:*",
 		"@types/gulp": "^4.0.9",
+		"@types/mapbox-gl": "^2.7.11",
 		"@types/node": "^18.0.4",
+		"@types/spark-md5": "^3.0.2",
 		"consola": "^2.15.3",
 		"eslint": "^8.19.0",
 		"eslint-define-config": "^1.5.1",
@@ -19,17 +21,24 @@
 		"tsx": "^3.8.0",
 		"unbuild": "^0.7.4",
 		"vitest": "^0.18.1",
-		"vue": "^3.2.37"
+		"vue": "3.2.47"
 	},
 	"dependencies": {
 		"@element-plus/utils": "workspace:*",
+		"@mapbox/mapbox-gl-draw": "^1.4.1",
 		"@vueuse/core": "^8.7.5",
+		"@vumap/core": "0.0.0-alpha.23",
 		"@vunk-form/components": "workspace:*",
 		"@vunk-form/composables": "workspace:*",
 		"@vunk-form/shared": "workspace:*",
-		"@vunk/core": "npm:@vunk/core@alpha",
+		"@vunk/core": "0.0.0-alpha.90",
 		"@vunk/form": "workspace:*",
-		"element-plus": "npm:element-plus@latest"
+		"@vunk/skzz": "0.0.0-alpha.82",
+		"element-plus": "npm:element-plus@latest",
+		"mapbox-gl": "^2.15.0",
+		"spark-md5": "^3.0.2",
+		"vant": "^4.6.0",
+		"vditor": "^3.9.3"
 	},
 	"scripts": {
 		"dev": "pnpm run docs:dev",

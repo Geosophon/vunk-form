@@ -10,9 +10,9 @@ FormItemRenderer
 
 ## 基础用法
 
-见 [FormItemRendererTemplateDefault](./form-item-renderer-template-default.md)
 
 ## FormItemRenderer Props
+
 |prop|type|default|description|
 |-|-|-|-|
 |:source|RendererTreeData[] | []|渲染数据源|

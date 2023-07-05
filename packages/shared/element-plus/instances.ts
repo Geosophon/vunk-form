@@ -1,7 +1,6 @@
-import { timePickerDefaultProps, ComponentSize, tagProps, useTooltipContentProps, CommonProps, CascaderNode, UPDATE_MODEL_EVENT, CHANGE_EVENT } from 'element-plus'
+import { timePickerDefaultProps, ComponentSize, tagProps, useTooltipContentProps } from 'element-plus'
 import { PropType, Component } from 'vue'
 import { CircleClose, ArrowDown } from '@element-plus/icons-vue'
-import { isValidComponentSize } from '@element-plus/utils'
 
 export const datePickerProps = {
   ...timePickerDefaultProps,
@@ -109,97 +108,67 @@ export const selectEmits = {
 }
 
 
-export const colorPickerProps = {
-  modelValue: String,
-  id: String,
-  showAlpha: Boolean,
-  colorFormat: String,
-  disabled: Boolean,
-  size: {
-    type: String as PropType<ComponentSize>,
-    validator: isValidComponentSize,
-  },
-  popperClass: String,
-  label: {
-    type: String,
-    default: undefined,
-  },
-  tabindex: {
-    type: [String, Number],
-    default: 0,
-  },
-  predefine: Array,
-  validateEvent: {
-    type: Boolean,
-    default: true,
-  },
-}
-
-export const colorPickerEmits = {
-  change: null,
-  'active-change': null,
-  'update:modelValue': null,
-}
 
 
-export const cascaderProps = {
-  ...CommonProps,
-  size: {
-    type: String as PropType<ComponentSize>,
-    validator: isValidComponentSize,
-  },
-  placeholder: {
-    type: String,
-  },
-  disabled: Boolean,
-  clearable: Boolean,
-  filterable: Boolean,
-  filterMethod: {
-    type: Function as PropType<
-      (node: CascaderNode, keyword: string) => boolean
-    >,
-    default: (node: CascaderNode, keyword: string) =>
-      node.text.includes(keyword),
-  },
-  separator: {
-    type: String,
-    default: ' / ',
-  },
-  showAllLevels: {
-    type: Boolean,
-    default: true,
-  },
-  collapseTags: Boolean,
-  collapseTagsTooltip: {
-    type: Boolean,
-    default: false,
-  },
-  debounce: {
-    type: Number,
-    default: 300,
-  },
-  beforeFilter: {
-    type: Function as PropType<(value: string) => boolean | Promise<any>>,
-    default: () => true,
-  },
-  popperClass: {
-    type: String,
-    default: '',
-  },
-  teleported: useTooltipContentProps.teleported,
 
-  tagType: { ...tagProps.type, default: 'info' },
-  validateEvent: {
-    type: Boolean,
-    default: true,
-  },
-}
-export const cascaderEmits = {
-  [UPDATE_MODEL_EVENT]: null,
-  [CHANGE_EVENT]: null,
-  'focus': null,
-  'blur': null,
-  'visible-change': null,
-  'expand-change': null,
-  'remove-tag': null,
-}
+// export const cascaderProps = {
+//   ...CommonProps,
+//   size: {
+//     type: String as PropType<ComponentSize>,
+//     validator: isValidComponentSize,
+//   },
+//   placeholder: {
+//     type: String,
+//   },
+//   disabled: Boolean,
+//   clearable: Boolean,
+//   filterable: Boolean,
+//   filterMethod: {
+//     type: Function as PropType<
+//       (node: CascaderNode, keyword: string) => boolean
+//     >,
+//     default: (node: CascaderNode, keyword: string) =>
+//       node.text.includes(keyword),
+//   },
+//   separator: {
+//     type: String,
+//     default: ' / ',
+//   },
+//   showAllLevels: {
+//     type: Boolean,
+//     default: true,
+//   },
+//   collapseTags: Boolean,
+//   collapseTagsTooltip: {
+//     type: Boolean,
+//     default: false,
+//   },
+//   debounce: {
+//     type: Number,
+//     default: 300,
+//   },
+//   beforeFilter: {
+//     type: Function as PropType<(value: string) => boolean | Promise<any>>,
+//     default: () => true,
+//   },
+//   popperClass: {
+//     type: String,
+//     default: '',
+//   },
+//   teleported: useTooltipContentProps.teleported,
+
+//   tagType: { ...tagProps.type, default: 'info' },
+//   validateEvent: {
+//     type: Boolean,
+//     default: true,
+//   },
+// }
+// export const cascaderEmits = {
+//   [UPDATE_MODEL_EVENT]: null,
+//   [CHANGE_EVENT]: null,
+//   'focus': null,
+//   'blur': null,
+//   'visible-change': null,
+//   'expand-change': null,
+//   'remove-tag': null,
+// }
