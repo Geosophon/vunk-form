@@ -1,10 +1,9 @@
 <script lang="tsx">
 import { defineComponent, reactive, ref, h, onMounted } from 'vue'
-import { VkfForm } from '@vunk-form/components/form'
+import { VkfForm, __VkfForm } from '@vunk-form/components/form'
 import { setData, getValue } from '@vunk/core/shared/helper'
-import { AllTemplatesSource } from '@vunk-form/shared/types'
 import { ElForm } from 'element-plus'
-import { VkfTemplatesLayout } from '@vunk-form/components/templates-layout'
+
 
 interface FormData {
   username: string
@@ -16,46 +15,28 @@ interface FormData {
 
 export default defineComponent({
   components: {
-    VkfForm, VkfTemplatesLayout,
+    VkfForm,
   },
   setup () {
     const formData = reactive({} as FormData)
     const elFormNode = ref(null as unknown as InstanceType<typeof ElForm>)
-    const formItems = ref<AllTemplatesSource[]>([
+    const formItems = ref<__VkfForm.FormItem<keyof FormData>[]>([
       {
-        templateType: 'ElRow',
-        templateSlots: [
-          {
-            templateType: 'ElCol',
-            span: 11,
-            // push: 1,
-            templateSlots: [
-              {
-                prop: 'username',
-                templateType: 'VkfInput',
-                label: '名称',
-                rules: {
-                  required: true,
-                },
-              },
-
-            ],
-          },
-
-          {
-            templateType: 'ElCol',
-            span: 11,
-            offset: 1,
-            templateSlots: [
-              {
-                prop: 'password',
-                templateType: 'VkfInput',
-                label: '密码',
-              },
-            ],
-          },
-        ],
+        prop: 'username',
+        templateType: 'VkfInput',
+        label: '名称',
+        rules: {
+          required: true,
+        },
+        span: 12,
       },
+      {
+        prop: 'password',
+        templateType: 'VkfInput',
+        label: '密码',
+        span: 12,
+      },
+
 
       {
         templateType: 'VkfFlex',
@@ -117,10 +98,14 @@ export default defineComponent({
     :formItems="formItems"  
     @setData="setData(formData, $event)"
     :elRef="(elForm) => elFormNode = elForm"
+    :layout="true"
+    :rowSource="{
+      gutter: 20,
+    }"
+    :colSource="{
+      span: 12,
+    }"
   >
-    <template #rendererTemplate>
-      <VkfTemplatesLayout></VkfTemplatesLayout>
-    </template>
   </VkfForm>
 </template>
 <style>

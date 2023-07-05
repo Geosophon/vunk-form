@@ -4,6 +4,7 @@ import { bindPropsFactory, onEmitsFactory } from '@vunk/core/shared/utils-vue'
 import type {} from 'element-plus/es/utils'
 import type { Func, SetDataEvent } from '@vunk/core'
 import { NOOP } from '@vunk/core/shared/utils-function'
+import { ColItem, RowItem } from './types'
 
 export const props = {
   ...formProps,
@@ -22,6 +23,36 @@ export const props = {
     type: Function as PropType<Func<InstanceType<typeof ElForm>>>,
     default: () => NOOP,
   },
+
+  /**
+   * 是否开启布局模式
+   */
+  layout: {
+    type: Boolean,
+    default: false,
+  },
+
+  /**
+   * itemLayout为 true 时，
+   * 该值生效
+   * el-row 添加额外属性
+   */
+  rowSource: {
+    type: Object as PropType<Partial<RowItem>>,
+    default: () => ({}),
+  },
+
+
+  /**
+   * itemLayout为 true 时，
+   * 该值生效
+   * el-col 添加额外属性
+   */
+  colSource: {
+    type: Object as PropType<Partial<ColItem>>,
+    default: () => ({} as ColItem),
+  },
+
 }
 
 export const createBindProps = bindPropsFactory(props)

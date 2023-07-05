@@ -1,6 +1,6 @@
 {
-  "form": {
-    "text": "Form 表单组件",
+  "basic": {
+    "text": "Basic 基础组件",
     "children": [
       {
         "link": "/form",
@@ -9,7 +9,12 @@
       {
         "link": "/form-item",
         "text": "FormItem 表单项"
-      },
+      }
+    ]
+  },
+  "form": {
+    "text": "Form 表单组件",
+    "children": [
       {
         "link": "/button",
         "text": "Button 按钮"
@@ -103,17 +108,27 @@
     "text": "Renderer 渲染组件",
     "children": [
       {
-        "link": "/form-item-renderer",
-        "text": "FormItemRenderer"
-      },
-      {
         "link": "/templates-default",
         "text": "TemplatesDefault 默认模板"
       },
       {
         "link": "/templates-layout",
         "text": "TemplatesLayout 布局模板"
-      },
+      }
+    ]
+  },
+  "logic": {
+    "text": "Logic 逻辑组件",
+    "children": [
+      {
+        "link": "/form-item-renderer",
+        "text": "FormItemRenderer"
+      }
+    ]
+  },
+  "extension": {
+    "text": "Extension 扩展组件",
+    "children": [
       {
         "link": "/tempaltes-element-plus",
         "text": "TemplatesElementPlus UI模板"

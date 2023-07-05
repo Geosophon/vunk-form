@@ -5,7 +5,7 @@ lang: zh-CN
 
 # Form 表单
 
-添加了 [FormItemRenderer](./form-item-renderer.md) 的 [ElForm](https://element-plus.org/zh-CN/component/form.html#form-%E5%B1%9E%E6%80%A7)
+添加了 Renderer 渲染组件 的 [ElForm](https://element-plus.org/zh-CN/component/form.html#form-%E5%B1%9E%E6%80%A7)
 
 
 prop `formItems` 作为 渲染数据
@@ -18,12 +18,21 @@ prop `formItems` 作为 渲染数据
 form/basic
 :::
 
+## 表单项布局
 
-## 结合布局
-
-:::demo 
+:::demo
 form/layout
 :::
+
+
+## 自定义布局
+
+:::demo 
+form/layout2
+:::
+
+
+
 
 ## 验证表单
 

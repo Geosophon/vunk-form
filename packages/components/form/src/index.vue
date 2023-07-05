@@ -1,19 +1,24 @@
 <script lang="ts">
 import { props, emits } from './ctx'
-import { defineComponent, getCurrentInstance, provide, shallowRef } from 'vue'
+import { computed, defineComponent, getCurrentInstance, provide, shallowRef } from 'vue'
 import { VkfFormItemRenderer } from '@vunk-form/components/form-item-renderer'
 import { ElForm } from 'element-plus'
 import { createFormBindProps, createFormOnEmits } from '@vunk-form/shared/element-plus'
 import { getValue } from '@vunk/core/shared/helper'
 import type { } from 'element-plus/es/utils'
 import { VkfTemplatesDefault } from '@vunk-form/components/templates-default'
+import { VkfTemplatesLayout } from '@vunk-form/components/templates-layout'
+import { FormItem, RowItem } from './types'
+import { genColItem, genRowItem, getRowEmptySpan } from './utils'
+
 
 export default defineComponent({
   name: 'VkfForm',
   props,
   emits,
   components: {
-    ElForm, VkfFormItemRenderer, VkfTemplatesDefault,
+    ElForm, VkfFormItemRenderer, 
+    VkfTemplatesDefault, VkfTemplatesLayout,
   },
   setup (props, { emit }) {
     const formProps = createFormBindProps(props, ['model'])
@@ -28,26 +33,71 @@ export default defineComponent({
       formRef.value = e
       props.elRef(e)
     } 
+
+    const rendererSource = computed(() => {
+      if (props.layout) {
+        return props.formItems.reduce((a, c: FormItem) => {
+          // 1.先看最后一行是否有空位
+          const lastRow = a[a.length - 1] as RowItem
+
+          // 2. 当前 item 是否需要布局
+          const itemSpan = c.span ?? props.colSource.span
+          if (!itemSpan) {
+            a.push(c)
+            return a
+          }
+
+          const colItem = genColItem(c, props.colSource)
+
+          if (
+            !lastRow
+              || getRowEmptySpan(lastRow) < itemSpan
+          ) {
+            // 如果没有行, 或者行没有空位, 就新建一行
+            a.push(genRowItem(colItem, props.rowSource))
+          } else {
+            // 如果有空位, 就把当前 item 放到最后一行
+            lastRow.templateSlots.push(colItem)
+          }
+          return a
+
+        }, [] as FormItem[])
+      }
+      return props.formItems
+    })
     return {
       formProps,
       formEmits,
       getValue,
       getRef,
+      computed,
+      rendererSource,
     }
   },
 })
 </script>
 <template>
-  <ElForm :class="{
-    'is-readonly': readonly
-  }" v-bind="formProps" v-on="formEmits" :model="model || data" :ref="getRef">
+  <ElForm 
+    :class="{
+      'is-readonly': readonly
+    }" 
+    v-bind="formProps" 
+    v-on="formEmits" 
+    :model="model || data" 
+    :ref="getRef"
+  >
   
-    <VkfFormItemRenderer :source="formItems">
+    <VkfFormItemRenderer :source="rendererSource">
 
       <VkfTemplatesDefault
         :data="data"
         @setData="$emit('setData', $event)"
       ></VkfTemplatesDefault>
+
+      <VkfTemplatesLayout
+        :data="data"
+      >
+      </VkfTemplatesLayout>
 
       <slot name="rendererTemplate"></slot>
 
