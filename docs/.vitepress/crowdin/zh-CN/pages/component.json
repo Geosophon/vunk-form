@@ -53,6 +53,49 @@
       {
         "link": "/date-picker",
         "text": "DatePicker"
+      },
+      {
+        "link": "/input-link",
+        "text": "InputLink 链接输入框"
+      },
+      {
+        "link": "/upload-plus",
+        "text": "UploadPlus"
+      }
+    ]
+  },
+  "mapbox": {
+    "text": "Mapbox 地图组件",
+    "children": [
+      {
+        "link": "/geoinput",
+        "text": "Geoinput 地信输入框"
+      },
+      {
+        "link": "/geoinput-read",
+        "text": "GeoinputRead 地信只读"
+      },
+      {
+        "link": "/geoinput-update",
+        "text": "GeoinputUpdate"
+      }
+    ]
+  },
+  "external": {
+    "text": "External 外部组件",
+    "children": [
+      {
+        "link": "/vditor",
+        "text": "Vditor"
+      }
+    ]
+  },
+  "mobile": {
+    "text": "Mobile 移动端组件",
+    "children": [
+      {
+        "link": "/van-cascader",
+        "text": "VanCascader"
       }
     ]
   },
@@ -64,16 +107,20 @@
         "text": "FormItemRenderer"
       },
       {
-        "link": "/form-item-renderer-template-layout",
-        "text": "FormItemRendererTemplateLayout"
+        "link": "/templates-default",
+        "text": "TemplatesDefault 默认模板"
       },
       {
-        "link": "/form-item-renderer-template-default",
-        "text": "FormItemRendererTemplateDefault"
+        "link": "/templates-layout",
+        "text": "TemplatesLayout 布局模板"
       },
       {
-        "link": "/firt-ep",
-        "text": "FirtEp"
+        "link": "/tempaltes-element-plus",
+        "text": "TemplatesElementPlus UI模板"
+      },
+      {
+        "link": "/templates-mapbox",
+        "text": "TemplatesMapbox 地图模板"
       }
     ]
   },
@@ -83,10 +130,6 @@
       {
         "link": "/shared-types",
         "text": "Types 类型"
-      },
-      {
-        "link": "/shared-helper",
-        "text": "Helper"
       }
     ]
   }

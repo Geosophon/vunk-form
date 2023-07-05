@@ -1,4 +1,7 @@
-import type { Func } from '@vunk/core'
+import type { Func, VueComponentPropsType } from '@vunk/core'
+import { BasicSource } from '@vunk-form/shared'
+import VkfDatePicker from './index.vue'
+
 
 export type DatePickerSlots = {
   default?: Func
@@ -14,3 +17,12 @@ export const datePickerEmits = {
   'panel-change': null,
   'visible-change': null,
 }
+
+
+
+export interface Source<P extends string = string> 
+extends VueComponentPropsType<typeof VkfDatePicker>, BasicSource { 
+  prop?: P,
+  templateType: 'VkfDatePicker',
+}
+

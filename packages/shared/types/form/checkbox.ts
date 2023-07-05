@@ -1,7 +1,7 @@
 
 export interface CheckboxProps {
   
-  value?: string | number
+  value?: string | number | boolean
   label?: string
   
   'trueLabel'?: string | number

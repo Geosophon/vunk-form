@@ -1,5 +1,6 @@
-import { ComponentSource, FormItemRendererSource, VkfInputNumberSource } from '@vunk-form/shared/types'
 import { NormalObject } from '@vunk/core'
+import { __VkfTemplatesDefault } from '@vunk-form/components/templates-default'
+import { __VkfInputNumber } from '@vunk-form/components/input-number'
 
 export interface PropInfo {
   prop: string
@@ -8,7 +9,7 @@ export interface PropInfo {
 }
 
 export type InferPropInfo = (item: 
-  Exclude<FormItemRendererSource, ComponentSource> 
+  __VkfTemplatesDefault.CoreSource
 ) => Partial<PropInfo>
 
 const inferString: InferPropInfo = (item) => ({
@@ -19,7 +20,7 @@ const inferBoolean: InferPropInfo = (item) => ({
   prop: item.prop,
   type: 'Boolean',
 }) 
-const inferNumber: InferPropInfo = (item: VkfInputNumberSource) => {
+const inferNumber: InferPropInfo = (item: __VkfInputNumber.Source) => {
   const info:NormalObject = {
     prop: item.prop,
     type: 'Number',

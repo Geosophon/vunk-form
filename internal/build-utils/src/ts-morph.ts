@@ -6,7 +6,7 @@ import glob from 'fast-glob'
 import fs from 'fs/promises'
 import * as vueCompiler from '@vue/compiler-sfc'
 import { bold } from 'chalk'
-import { fixPath } from  './alias'
+import { fixPath, fixVueDts } from  './alias'
 import consola from 'consola'
 
 export async function genTypes (opts = {} as {
@@ -33,6 +33,7 @@ export async function genTypes (opts = {} as {
       baseUrl: workRoot,
       strictNullChecks: true,
       preserveSymlinks: true,
+      jsx: 1,
       paths: {
         [`${LIB_NAME}/*`]: ['packages/*'],
         [`${LIB_ALIAS}/*`]: ['packages/*'],
@@ -153,7 +154,7 @@ export async function fixDtsPaths (opts: {
       const fileStr = (await fs.readFile(file)).toString()
       await fs.writeFile(
         file,
-        fixPath(fileStr),
+        fixVueDts(fixPath(fileStr)),
         'utf8',
       )
     }),

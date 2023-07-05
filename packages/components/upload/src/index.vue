@@ -3,12 +3,17 @@ import { props, emits } from './ctx'
 import { defineComponent, shallowRef } from 'vue'
 import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { pickObject } from '@vunk/core/shared/utils-object'
-import { ElUpload, UploadFile, ElLink } from 'element-plus'
+import { ElUpload, UploadFile, ElLink, UploadFiles, UploadRawFile as _UploadRawFile } from 'element-plus'
 import { createUploadBindProps } from '@vunk-form/shared/element-plus'
 import FileVue from './file.vue'
 import type { AnyFunc } from '@vunk/core'
 import { useComputedReadonly } from '@vunk-form/composables'
+import progress, { Effect, Setter } from '@vunk-form/shared/progress-it'
 
+
+interface UploadRawFile extends _UploadRawFile {
+  progress: Setter
+}
 export default defineComponent({
   name: 'VkfUpload',
   components: {
@@ -19,15 +24,55 @@ export default defineComponent({
   },
   emits,
   props,
-  setup (props) {
+  setup (props, { emit }) {
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
-    const coreBindProps = createUploadBindProps(props, ['disabled', 'fileList'])
-    const uploadRef = shallowRef<{ handleRemove: AnyFunc }>()
+    const coreBindProps = createUploadBindProps(props, ['disabled', 'fileList', 'beforeUpload', 'onSuccess'])
+    const uploadRef = shallowRef<{ handleRemove: AnyFunc, abort: AnyFunc }>()
     const handleRemove = (file: UploadFile) => {
       uploadRef.value?.handleRemove(file)
+      uploadRef.value?.abort(file)
+
+      emit('update:fileList', props.fileList)
     }
 
     const readonly = useComputedReadonly(props)
+    const onSuccess = (
+      response: any, 
+      uploadFile: UploadFile, 
+      uploadFiles: UploadFiles,
+    ) => {
+      const raw = uploadFile.raw as UploadRawFile
+      raw.progress(true)
+      uploadFile.percentage = 100
+      uploadFile.status = 'success'
+
+      props.onSuccess?.(response, uploadFile, uploadFiles)
+    }
+
+    const beforeUpload = async  (
+      rawFile: UploadRawFile,
+    ) => {
+
+      const effect:Effect = (e, s) => {
+        const file = props.fileList.find(item => item.uid === rawFile.uid)
+        if (file) {
+          // 保留 2 位小数
+          file.percentage = Number((e * 100).toFixed(2))
+          if (s === false) {
+            file.status = 'uploading'
+          }
+        }
+     
+      }
+      
+      rawFile.progress = progress(effect)(false)
+      if (props.beforeUpload) {
+        const res = await props.beforeUpload?.(rawFile) 
+        return res
+      }
+    
+      return true
+    }
 
     return {
       formItemBindProps,
@@ -36,6 +81,10 @@ export default defineComponent({
       uploadRef,
       handleRemove,
       readonly,
+
+      onSuccess,
+      // onProgress,
+      beforeUpload,
     }
   },
 })
@@ -48,12 +97,15 @@ export default defineComponent({
       class="vkf-upload"
       :class="{
         'is-readonly': readonly,
-        'is-empty': fileList?.length === 0
+        'is-empty': fileList?.length === 0,
+        'is-limit': limit && fileList?.length >= limit,
       }"
       v-bind="coreBindProps"
       :fileList="fileList ?? []"
       @update:fileList="$emit('update:fileList', $event)"
       ref="uploadRef"
+      :on-success="onSuccess"
+      :before-upload="beforeUpload"
       :disabled="readonly || disabled"
     >
 
@@ -105,6 +157,10 @@ export default defineComponent({
 }
 .vkf-upload .el-upload-list{
   min-width: 100px;
+}
+
+.vkf-upload.is-limit .el-upload{
+  display: none;
 }
 
 </style>

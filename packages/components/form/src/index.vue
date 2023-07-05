@@ -6,14 +6,14 @@ import { ElForm } from 'element-plus'
 import { createFormBindProps, createFormOnEmits } from '@vunk-form/shared/element-plus'
 import { getValue } from '@vunk/core/shared/helper'
 import type { } from 'element-plus/es/utils'
-import { VkfFormItemRendererTemplateDefault } from '@vunk-form/components/form-item-renderer-template-default'
+import { VkfTemplatesDefault } from '@vunk-form/components/templates-default'
 
 export default defineComponent({
   name: 'VkfForm',
   props,
   emits,
   components: {
-    ElForm, VkfFormItemRenderer, VkfFormItemRendererTemplateDefault,
+    ElForm, VkfFormItemRenderer, VkfTemplatesDefault,
   },
   setup (props, { emit }) {
     const formProps = createFormBindProps(props, ['model'])
@@ -44,10 +44,10 @@ export default defineComponent({
   
     <VkfFormItemRenderer :source="formItems">
 
-      <VkfFormItemRendererTemplateDefault
+      <VkfTemplatesDefault
         :data="data"
         @setData="$emit('setData', $event)"
-      ></VkfFormItemRendererTemplateDefault>
+      ></VkfTemplatesDefault>
 
       <slot name="rendererTemplate"></slot>
 

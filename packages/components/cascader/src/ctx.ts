@@ -1,7 +1,7 @@
 import { _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import type {} from 'element-plus/es/utils'
 import { bindPropsFactory, onEmitsFactory } from '@vunk/core/shared/utils-vue'
-import { cascaderEmits, cascaderProps } from '@vunk-form/shared/element-plus'
+import { cascaderEmits, cascaderProps } from 'element-plus'
 
 export const props = {
   ...cascaderProps,

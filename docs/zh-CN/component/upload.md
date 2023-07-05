@@ -22,4 +22,16 @@ upload/readonly
 :::
 
 
+## progress
+
+:::demo 
+upload/progress/index
+>>>tabs
+[upload/progress/api]
+>>>
+:::
+
+
+
+
 ## Upload 上传 其他
