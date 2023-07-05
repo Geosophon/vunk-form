@@ -4,6 +4,7 @@ import { Chunk } from './types'
 
 export const restFetch = new RestFetch({
   baseURL: 'http://192.168.110.209:36800',
+  
 })
 
 /**
@@ -97,6 +98,7 @@ export const upload = async (
 export const merge = async (data: {
   identifier: string,
   filename: string,
+  dictId?: string,
 }) => {
   return restFetch.request({
     method: 'POST',
