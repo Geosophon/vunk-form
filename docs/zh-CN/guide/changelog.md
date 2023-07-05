@@ -11,6 +11,11 @@ lang: zh-CN
 
 # 更新日志
 
+## 1.1.12
++ 添加组件 `UploadPlus`
++ 依赖 `@vunk/core > 0.0.0-alpha.90`
+
+
 ## 1.1.5
 + `shared/rules`: 添加表单正则验证预设
 + 依赖 `@vunk/core > 0.0.0-alpha.84`
