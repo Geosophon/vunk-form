@@ -6,7 +6,7 @@ import { FileContainer, Chunk } from './types'
 import { ElInput, ElButtonGroup, ElButton, ElMessage, ElIcon } from 'element-plus'
 import { Status } from './const'
 import { createFileChunk, calculateFileHashSample } from '@vunk-form/shared/upload'
-import { upload, merge } from './api'
+import { upload, merge, verify } from './api'
 import { SuccessFilled, CircleCloseFilled, UploadFilled } from '@element-plus/icons-vue'
 
 
@@ -25,6 +25,16 @@ export default defineComponent({
     const container = reactive<FileContainer>({})
     const fileStatus = ref<Status>(Status.wait)
     const chunks = ref<Chunk[]>([])
+    const uploadingXhrs = ref<XMLHttpRequest[]>([])
+    const filePrefixIcon =  computed(() => {
+      if (fileStatus.value === Status.done) {
+        return SuccessFilled
+      }
+      if (fileStatus.value === Status.error) {
+        return CircleCloseFilled
+      }
+      return UploadFilled
+    })
   
     const handleFileChange = (e: Event) => {
       const target = e.target as HTMLInputElement
@@ -45,12 +55,12 @@ export default defineComponent({
       container.hash = hash
 
       // 判断文件是否在服务器上存在, 
-      // const { uploaded, uploadedList } = await verify({
-      //   filename: container.file.name,
-      //   hash,
-      // })
+      const uploadedList = await verify({
+        identifier: hash,
+      })
+
       const uploaded = false
-      const uploadedList:string[] = []
+
 
       if (uploaded) {
         ElMessage({
@@ -81,7 +91,15 @@ export default defineComponent({
         }
       })
 
-      cUploadedChunks(chunks.value).then(() => {
+
+
+      const needUpload = chunks.value
+        .filter(v => uploadedList.indexOf(v.hash) === -1)
+
+        
+      cUploadedChunks(
+        needUpload,
+      ).then(() => {
         return cFile()
       }).then(() => {
         fileStatus.value = Status.done
@@ -90,6 +108,15 @@ export default defineComponent({
       })
 
 
+    }
+
+    const handlePause = () => {
+    
+      uploadingXhrs.value.forEach(xhr => {
+        xhr.abort()
+      })
+      uploadingXhrs.value = []
+      fileStatus.value = Status.pause
     }
 
 
@@ -113,8 +140,9 @@ export default defineComponent({
               currentChunk.status = Status.uploading
               upload(currentChunk, {
                 onprogress (ev) {
-                  chunks.value[currentChunk.index].progress =  parseInt((ev.loaded / ev.total * 100) + '') 
+                  chunks.value[currentChunk.index].progress =  parseInt((ev.loaded / ev.total * 100) + '')
                 },
+                xhrs: uploadingXhrs.value,
               }).then(() => {
                 urls[i].status = Status.done
                 max++
@@ -171,15 +199,8 @@ export default defineComponent({
       })
     }
 
-    const filePrefixIcon =  computed(() => {
-      if (fileStatus.value === Status.done) {
-        return SuccessFilled
-      }
-      if (fileStatus.value === Status.error) {
-        return CircleCloseFilled
-      }
-      return UploadFilled
-    })
+
+
     
 
     return {
@@ -192,6 +213,7 @@ export default defineComponent({
       chunks,
       Status,
       filePrefixIcon,
+      handlePause,
 
     }
   },
@@ -212,6 +234,7 @@ export default defineComponent({
             }"
             :modelValue="container.file?.name"
             :prefixIcon="filePrefixIcon"
+            :placeholder="'请选择文件'"
           >
           </ElInput>
           
@@ -232,7 +255,11 @@ export default defineComponent({
 
           <div 
             class="vkf-upload-plus-cube-x"   
-            v-if="fileStatus === Status.uploading"
+            v-if="
+            fileStatus === Status.uploading 
+            || fileStatus === Status.pause 
+
+            "
           >
             <div class="vkf-upload-plus-cube" 
               v-for="chunk in chunks" 
@@ -267,10 +294,20 @@ export default defineComponent({
         @change="handleFileChange"
       />
       <el-button-group class="vkf-upload-plus-btng">
+
+        <ElButton
+          v-if="fileStatus === Status.uploading"
+          type="danger"
+          @click="handlePause"
+        >
+          暂停
+        </ElButton>
         <el-button 
+          v-else
           type="primary"
           @click="handleUpload"
         >上传</el-button>
+
       </el-button-group>
     </div>
 
