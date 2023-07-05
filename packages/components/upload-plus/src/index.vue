@@ -196,6 +196,7 @@ export default defineComponent({
       return merge({
         filename: container.file.name,
         identifier: container.hash,
+        dictId: props.dictId,
       })
     }
 

@@ -20,9 +20,9 @@ importers:
       '@vunk-form/components': workspace:*
       '@vunk-form/composables': workspace:*
       '@vunk-form/shared': workspace:*
-      '@vunk/core': 0.0.0-alpha.90
+      '@vunk/core': 0.0.0-alpha.91
       '@vunk/form': workspace:*
-      '@vunk/skzz': 0.0.0-alpha.82
+      '@vunk/skzz': 0.0.0-alpha.90
       consola: ^2.15.3
       element-plus: npm:element-plus@latest
       eslint: ^8.19.0
@@ -49,9 +49,9 @@ importers:
       '@vunk-form/components': link:packages/components
       '@vunk-form/composables': link:packages/composables
       '@vunk-form/shared': link:packages/shared
-      '@vunk/core': 0.0.0-alpha.90
+      '@vunk/core': 0.0.0-alpha.91
       '@vunk/form': link:packages/entry
-      '@vunk/skzz': 0.0.0-alpha.82
+      '@vunk/skzz': 0.0.0-alpha.90
       element-plus: 2.3.7_vue@3.2.47
       mapbox-gl: 2.15.0
       spark-md5: 3.0.2
@@ -207,7 +207,7 @@ importers:
     specifiers:
       '@vunk/core': npm:@vunk/core@alpha
     dependencies:
-      '@vunk/core': 0.0.0-alpha.90
+      '@vunk/core': 0.0.0-alpha.91
 
   packages/shared:
     specifiers:
@@ -3156,12 +3156,12 @@ packages:
     resolution: {integrity: sha512-CjP6s9nrCEbJOMTKpynF+PF5TMycxsLrsf/P5ivVfJUW8zl9I5hOqSuO7Y0gCK1g3lb5nhry2ppgApmaLMXu0w==}
     dev: false
 
-  /@vunk/core/0.0.0-alpha.90:
-    resolution: {integrity: sha512-C74KSyqM6Zz5FLZPRV9fhEqqsL2vNcAjTaAAeKaECRc5ajUXLMuZYxhA9KYoHhUyRwwBBLnNrLUwfPnjLGs4kA==}
+  /@vunk/core/0.0.0-alpha.91:
+    resolution: {integrity: sha512-YOvR3ZZjf6jxNZTF7XB/YYQV9Kksxgus2uP/BR0iR8pU+iLsapb8SAo/rT73IDdaigBje15A2kiSC1JPCBlQsA==}
     dev: false
 
-  /@vunk/skzz/0.0.0-alpha.82:
-    resolution: {integrity: sha512-3FXCfZBdo/GOsaQqMbfa9/lxHWCEEbZtxFgrkBrxh8ZQbZxuVkOs0o5dFiOIY+LGYx/kaDMEr2jWb34zlwwvOQ==}
+  /@vunk/skzz/0.0.0-alpha.90:
+    resolution: {integrity: sha512-N0YWfnMp77XsALcGfPblVPHYZrTM/uDn33oOqY8leh/18bLLAccTwjg56wSRwRDqebqRBIgfxtQ2QZwyyG1/QQ==}
     dev: false
 
   /acorn-jsx/5.3.2_acorn@8.8.2:
