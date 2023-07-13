@@ -2,9 +2,11 @@
 import { props } from './ctx'
 import { computed, defineComponent } from 'vue'
 import { createFormItemBindProps } from '@vunk-form/shared/element-plus'
-import { ElFormItem } from 'element-plus'
+import { ElFormItem, FormItemRule, useGlobalConfig } from 'element-plus'
 import { useComputedReadonly } from '@vunk-form/composables'
-import { isNotEmptyObject } from '@vunk/core/shared/utils-object'
+import { isNotEmptyObject, isPlainObject } from '@vunk/core/shared/utils-object'
+import { PATTERN_OPTIONS } from '@vunk-form/shared/rules'
+
 export default defineComponent({
   name: 'VkfFormItem',
   components: {
@@ -15,21 +17,82 @@ export default defineComponent({
 
     const formItemBindProps = createFormItemBindProps(props, ['rules'])
     const readonly = useComputedReadonly(props)
+    const globalConfig = useGlobalConfig()
 
-    const rules = computed(() => {
-      let data = props.rules
-      if (Array.isArray(data)) {
-        data = data.filter((rule) => {
-          return isNotEmptyObject(rule)
-        })
+    /**
+     * @example 'zh-cn'
+     */
+    const localeName = computed(() => {
+      return globalConfig.value?.locale?.name
+    })
+
+    /* set Message */
+    const requiredMessage = `${props.label || '该字段'}不能为空`
+    const setDefaultMessage = (rule: FormItemRule) => {
+      if (localeName.value === 'zh-cn')  {
+        if (rule.message) return
+        if (rule.required) {
+          rule.message = requiredMessage
+        } 
+
+        const ruleInfo = PATTERN_OPTIONS.find(i => i.value === rule.pattern)
+
+        if (ruleInfo) {
+          rule.message = `输入 ${props.label || '该字段'} ${ruleInfo.title}`
+        }
       }
+    }
+    const rules = computed(() => {
+    
+      let data: FormItemRule[] = []
+
+      if (!props.rules) {
+        if (props.required) {
+          data.push({
+            required: true,
+          })
+        }
+      }
+      if (isPlainObject(props.rules)) {
+        data = [props.rules as FormItemRule]
+      }
+
+      if (Array.isArray(props.rules)) {
+        data = props.rules as FormItemRule[]
+
+        // 如果 required 为 true，但是 rules 中没有 required 为 true 的，就添加一个
+        if (props.required) {
+          if (!props.rules.find(item => item.required)) {
+            data.push({
+              required: true,
+            })
+          }
+        }
+   
+  
+      }
+
+
+      data = data.filter((rule) => {
+        return isNotEmptyObject(rule)
+      })
+      data.forEach((rule) => {
+        setDefaultMessage(rule)
+      })
+
+
+
+
       return data
     })
-  
+    /* set Message end*/
+
+
     return {
       formItemBindProps,
       readonly,
       rules,
+      localeName,
     }
   },
 })
