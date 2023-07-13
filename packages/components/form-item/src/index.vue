@@ -99,9 +99,11 @@ export default defineComponent({
 </script>
 <template>
 <ElFormItem 
+  class="vkf-form-item"
   :class="{
     'is-readonly': readonly,
-    'vkf-form-item--inline': inline
+    'vkf-form-item--inline': inline,
+    'vkf-form-item--label-right': labelPosition === 'right',
   }"
   v-bind="formItemBindProps"
   :size="formItemSize"
@@ -115,6 +117,23 @@ export default defineComponent({
 </ElFormItem>
 </template>
 <style>
+
+.vkf-form-item.vkf-form-item--label-right.el-form-item{
+  display: flex;
+}
+.vkf-form-item.vkf-form-item--label-right.el-form-item .el-form-item__label{
+  display: inline-flex;
+
+
+}
+.vkf-form-item.vkf-form-item--label-right.el-form-item.el-form-item--default .el-form-item__label{
+  height: 32px;
+  line-height: 32px;
+  margin-bottom: 0;
+}
+
+
+
 .vkf-form-item--inline{
   display: inline-flex;
 }

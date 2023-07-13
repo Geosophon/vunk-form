@@ -25,6 +25,11 @@ const _props = {
     type: Boolean,
     default: undefined,
   },
+
+  labelPosition: {
+    type: String as PropType<'right'>,
+    default: '',
+  },
   
 }
 Reflect.deleteProperty(_props, 'size')

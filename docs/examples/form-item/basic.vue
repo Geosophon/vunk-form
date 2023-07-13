@@ -20,6 +20,7 @@ const formItems = ref<RendererSource[]>([
     rules: {
       required: true,
     },
+    labelPosition: 'right',
     formItemSlots: {
       label: () => {
         return <span>名称11</span>
@@ -36,6 +37,14 @@ const formItems = ref<RendererSource[]>([
 </script>
 <template>
   <ElConfigProvider :locale="zhCn">
+
+  <VkfForm 
+    :labelPosition="'top'"
+    :data="formData" 
+    :formItems="formItems" 
+    @setData="setData(formData, $event)"
+  >
+  </VkfForm>
 
   <VkfForm 
     :data="formData" 
