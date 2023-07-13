@@ -7,7 +7,7 @@ import { ElSelect } from 'element-plus'
 import 'vant/es/cascader/style'
 import 'vant/es/popup/style'
 import { _VkfCascaderUse } from '@vunk-form/components/cascader'
-
+import { useComputedReadonly } from '@vunk-form/composables'
 export default defineComponent({
   name: 'VkfVanCascader',
   components: {
@@ -24,6 +24,7 @@ export default defineComponent({
     const fieldValue = ref('')
     const cascaderValue = ref('')
     const options = _VkfCascaderUse.useOptions(props, emit)
+    const readonly = useComputedReadonly(props)
 
     watch(() => props.modelValue, (val) => {
       if (Array.isArray(val) && val.length) {
@@ -43,6 +44,10 @@ export default defineComponent({
       emit('update:modelValue', selectedOptions.map((item) => item.value))
     }
 
+    const preInput = () => {
+      if (readonly.value) return
+      popupShow.value = true
+    }
 
     return {
       formItemBindProps,
@@ -51,6 +56,7 @@ export default defineComponent({
       handleFinish,
       cascaderValue,
       options,
+      preInput,
     }
   },
 })
@@ -60,14 +66,13 @@ export default defineComponent({
     class="vkf-van-cascader"
     v-bind="formItemBindProps"
   >  
-    <ElSelect
-      :disabled="true"
-      :class="{
-        'is-readonly': true
-      }"
-      :model-value="fieldValue"
-      @click="popupShow = true"
-    ></ElSelect>
+
+      <ElSelect
+        :popper-class="'vkf-van-cascader-input'"
+        :model-value="fieldValue"
+        @click="preInput"
+      ></ElSelect>
+
 
     <Popup v-model:show="popupShow" round position="bottom">
       <Cascader
@@ -89,5 +94,8 @@ export default defineComponent({
 <style>
 .vkf-van-cascader .el-select{
   --el-readonly-cursor: pointer;
+}
+.vkf-van-cascader-input{
+  display: none;
 }
 </style>
