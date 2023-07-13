@@ -7,6 +7,12 @@ lang: zh-CN
 
 [ElFormItem](https://element-plus.org/zh-CN/component/form.html#%E8%A1%A8%E5%8D%95%E9%A1%B9%E7%9B%AE-api) Wrapper
 
+## 基础用法
+
+:::demo
+form-item/basic
+:::
+
 
 ## FormItem Props
 

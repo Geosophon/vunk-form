@@ -25,6 +25,7 @@ const _props = {
     type: Boolean,
     default: undefined,
   },
+  
 }
 Reflect.deleteProperty(_props, 'size')
 
