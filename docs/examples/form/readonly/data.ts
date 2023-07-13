@@ -80,6 +80,12 @@ export const formItems: FormItemRendererSource[] = [
     label: 'input-link',
     
   },
+
+  {
+    templateType: 'VkfCascader',
+    prop: 'cascader',
+    label: 'cascader',
+  },
   {
     templateType: 'Component',
     is: () => h('div', null, 'component'),
