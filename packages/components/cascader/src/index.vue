@@ -43,9 +43,24 @@ export default defineComponent({
     v-bind="coreBindProps"
     v-on="coreOnEmits"
     :readonly="readonly"
+    :disabled="readonly || disabled"
     :options="options"
+    :class="{
+      'is-readonly': readonly
+    }"
   >
   </ElCascader>
   
 </VkfFormItem>
 </template>
+<style>
+.el-cascader.is-readonly{
+  --el-readonly-cursor: text;
+  --el-disabled-bg-color: initial;
+  --el-disabled-text-color: var(--el-input-text-color);
+}
+.el-cascader.is-readonly .el-input.is-disabled .el-input__inner,
+.el-cascader.is-readonly .el-input.is-disabled{
+  cursor: var(--el-readonly-cursor);
+}
+</style>
