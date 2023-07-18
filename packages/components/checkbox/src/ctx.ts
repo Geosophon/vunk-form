@@ -2,6 +2,7 @@ import { PropType } from 'vue'
 import { _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { CheckboxProps } from '@vunk-form/shared/types/form'
 import { checkboxGroupEmits, checkboxGroupProps } from 'element-plus'
+import { bindPropsFactory, onEmitsFactory } from '@vunk/core/shared/utils-vue'
 
 export const props = {
   ..._VkfFormItemCtx.props,
@@ -24,6 +25,10 @@ export const props = {
   },
 }
 
+export const createBindProps = bindPropsFactory(props)
+
 export const emits = {
   ...checkboxGroupEmits,
 }
+
+export const createOnEmits = onEmitsFactory(emits)

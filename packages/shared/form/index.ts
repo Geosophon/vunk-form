@@ -8,7 +8,7 @@ import { ElMessage } from 'element-plus'
 export const validateCatch = (err, init: {
   prefix?: string
   suffix?: string
-}) => {
+} = {}) => {
   let msg = ''
   msg += init.prefix || ''
   for (const key in err) {
