@@ -1,6 +1,6 @@
 <script lang="ts">
 import { props, emits } from './ctx'
-import { computed, defineComponent, reactive, ref } from 'vue'
+import { computed, defineComponent, reactive, ref, watchEffect } from 'vue'
 import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { FileContainer, Chunk } from './types'
 import { ElInput, ElButtonGroup, ElButton, ElMessage, ElIcon } from 'element-plus'
@@ -8,6 +8,7 @@ import { Status } from './const'
 import { createFileChunk, calculateFileHashSample } from '@vunk-form/shared/upload'
 import { upload, merge, verify } from './api'
 import { SuccessFilled, CircleCloseFilled, UploadFilled } from '@element-plus/icons-vue'
+import { restFetch } from './api'
 
 
 export default defineComponent({
@@ -34,6 +35,11 @@ export default defineComponent({
         return CircleCloseFilled
       }
       return UploadFilled
+    })
+
+    watchEffect(() => {
+      if (props.url)
+        restFetch.baseURL = props.url
     })
   
     const handleFileChange = (e: Event) => {
