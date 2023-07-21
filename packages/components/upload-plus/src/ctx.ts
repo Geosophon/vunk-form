@@ -14,6 +14,11 @@ export const props = {
     type: String,
     default: '',
   },
+
+  url: {
+    type: String,
+    default: '',
+  },
 }
 
 export const emits = {
