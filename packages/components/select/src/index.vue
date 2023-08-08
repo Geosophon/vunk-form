@@ -16,7 +16,7 @@ export default defineComponent({
   props,
   setup (props, { emit }) {
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
-    const selectBindProps = createSelectBindProps(props, ['disabled'])
+    const selectBindProps = createSelectBindProps(props, ['disabled', 'modelValue'])
     const selectOnEmits = createSelectOnEmits(emit)
     const readonly = useComputedReadonly(props)
 
@@ -86,6 +86,7 @@ export default defineComponent({
     <ElSelect 
       v-bind="selectBindProps" 
       v-on="selectOnEmits" 
+      :modelValue="defaultModelValue ?? modelValue"
       :disabled="readonly || disabled"
       :class="{
         'is-readonly': readonly
