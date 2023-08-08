@@ -66,6 +66,10 @@
       {
         "link": "/upload-plus",
         "text": "UploadPlus"
+      },
+      {
+        "link": "/slider",
+        "text": "Slider"
       }
     ]
   },
