@@ -11,6 +11,9 @@ lang: zh-CN
 
 # 更新日志
 
+## 1.1.20
++ 添加组件 `Slider`
+
 ## 1.1.13
 + `Form` 默认装配 `TemplatesLayout`
 
