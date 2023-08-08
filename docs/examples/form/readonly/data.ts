@@ -92,7 +92,13 @@ export const formItems: FormItemRendererSource[] = [
   },
 
   {
+    templateType: 'VkfSlider',
+    prop: 'slider',
+  },
+
+  {
     templateType: 'VkfButton',
     buttonLabel: '提交',
   },
+
 ]
