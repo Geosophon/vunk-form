@@ -14,10 +14,16 @@ InputLink 链接输入框
 input-link/basic
 :::
 
-## readonly
+## Readonly
 
 :::demo 
 input-link/readonly
+:::
+
+## ReferenceOnly
+
+:::demo
+input-link/reference-only
 :::
 
 ## InputLink 链接输入框 其他
