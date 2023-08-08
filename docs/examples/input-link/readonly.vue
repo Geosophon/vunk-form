@@ -9,7 +9,7 @@ const data = reactive({
   <ElForm :model="data">
     <VkfInputLink
       :prop="'fileUrl'"
-      :label="'文件链接'"
+      :label="'下载地址'"
       :readonly="true"
       v-model="data.fileUrl"
     >
