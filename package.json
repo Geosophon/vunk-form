@@ -5,6 +5,7 @@
 		"@lib-env/eslint-config": "workspace:*",
 		"@lib-env/path": "workspace:*",
 		"@lib-env/shared": "workspace:*",
+		"@types/arcgis-js-api": "^4.27.0",
 		"@types/gulp": "^4.0.9",
 		"@types/mapbox-gl": "^2.7.11",
 		"@types/node": "^18.0.4",
@@ -24,8 +25,11 @@
 		"vue": "3.2.47"
 	},
 	"dependencies": {
+		"@arcgis/core": "^4.27.6",
 		"@element-plus/utils": "workspace:*",
 		"@mapbox/mapbox-gl-draw": "^1.4.1",
+		"@terraformer/arcgis": "^2.1.2",
+		"@vuesri/core": "^0.0.29",
 		"@vueuse/core": "^8.7.5",
 		"@vumap/core": "0.0.0-alpha.23",
 		"@vunk-form/components": "workspace:*",

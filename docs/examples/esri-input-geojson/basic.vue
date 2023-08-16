@@ -1,0 +1,58 @@
+<script lang="ts" setup>
+import { VkfEsriInputGeojson, EDIT_TYPE_OPTIONS } from '@vunk-form/components/esri-input-geojson'
+import { Ref, ref, reactive } from 'vue'
+import { FeatureCollection } from 'geojson'
+import { VkfForm, __VkfForm } from '@vunk-form/components/form'
+import { NormalObject, setData } from '@vunk/core'
+
+const geojson = ref() as Ref<FeatureCollection>
+const formData = reactive<NormalObject>({})
+const formItems: __VkfForm.FormItem[] = [
+  {
+    templateType: 'VkfSwitch',
+    prop: 'skipSave',
+    label: '跳过保存',
+  },
+  {
+    templateType: 'VkfRadio',
+    prop: 'editTypes',
+    label: '编辑类型',
+    options: EDIT_TYPE_OPTIONS,
+  },
+  {
+    templateType: 'VkfSwitch',
+    prop: 'dialogEditFullscreen',
+    label: '编辑对话框全屏',
+    defaultModelValue: true,
+  },
+
+  {
+    templateType: 'VkfSwitch',
+    prop: 'showMap',
+    label: '显示地图',
+
+  },
+
+  {
+    templateType: 'VkfSwitch',
+    prop: 'multiple',
+    label: '绘制多个',
+    defaultModelValue: true,
+  },
+]
+</script>
+<template>
+  <VkfForm
+    :formItems="formItems"
+    :data="formData"
+    @set-data="setData(formData, $event)"
+  >
+  </VkfForm>
+
+  <VkfEsriInputGeojson
+  
+    v-model="geojson"
+    v-bind="formData"
+  >
+  </VkfEsriInputGeojson>
+</template>

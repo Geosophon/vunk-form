@@ -1,0 +1,90 @@
+import { _VkfInputCtx } from '@vunk-form/components/input'
+import { EMPTY_FEATURE_COLLECTION } from '@vumap/core/shared/static'
+import { PropType, RendererElement } from 'vue'
+import { FeatureCollection, Geometry } from 'geojson'
+import { bindPropsFactory, onEmitsFactory } from '@vunk/core/shared/utils-vue'
+import { EDIT_TYPE } from './const'
+
+
+export const props = {
+  ..._VkfInputCtx.props,
+  view: {
+    type: Object as PropType<__esri.MapView>,
+  },
+  
+  editTypes: {
+    type: [Array, String] as PropType<EDIT_TYPE[]|EDIT_TYPE>,
+    default: () => 'polygon',
+  },
+
+  viewModelActiveFillSymbol: {
+    type: Object as PropType<any>,
+    default: () => ({ // 红色虚线，无色填充
+      type: 'simple-fill',
+      color: [0, 0, 0, 0],
+      style: 'solid',
+      outline: {
+        color: [255, 0, 0, 1],
+        width: 2,
+        style: 'dash',
+      },
+    }),
+  },
+  viewModelActiveLineSymbol: null,
+  viewModelActivePointSymbol: null,
+
+  modelValue: {
+    type: Object as PropType<
+      FeatureCollection<Geometry, any>
+    >,
+    default: () => EMPTY_FEATURE_COLLECTION,
+  },
+
+
+  multiple: {
+    type: Boolean,
+    default: true,
+  },
+
+  mapTo: {
+    type: [Object, String] as PropType<RendererElement|string>,
+    default: undefined,
+  },
+
+  skipSave: {
+    type: Boolean,
+    default: false,
+  },
+
+    
+  showMap: {
+    type: Boolean,
+    default: false,
+  },
+
+  dialogEdit: {
+    type: Boolean,
+    default: true,
+  },
+  dialogEditFullscreen: {
+    type: Boolean,
+    default: true,
+  },
+  dialogEditTitle: {
+    type: String,
+    default: '绘制图斑',
+  },
+  
+}
+
+export const createBindProps = bindPropsFactory(props)
+
+
+
+export const emits = {
+  ..._VkfInputCtx.emits,
+  'update:modelValue': (e: FeatureCollection) => e,
+ 
+}
+
+export const createOnEmits = onEmitsFactory(emits)

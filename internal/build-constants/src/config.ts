@@ -9,6 +9,8 @@ export const libExternal = [
   /^vditor/,
   /^@vumap\/mapbox/,
   /^vant/,
+  /^@vuesri\/core/,
+  /^@arcgis\/core/,
   new RegExp(`^${LIB_NAME}`),
   new RegExp(`^${LIB_ALIAS}`),
 ]

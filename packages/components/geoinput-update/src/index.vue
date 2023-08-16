@@ -149,7 +149,7 @@ export default defineComponent({
 </script>
 <template>
   <div class="vkf-form-item">
-    <VkfInput 
+   <VkfInput 
     :readonly="true"
     :modelValue="JSON.stringify(modelValue)"
     v-bind="inputBindProps"
