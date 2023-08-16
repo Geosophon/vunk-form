@@ -8,7 +8,7 @@ import { defineComponent, ref, Ref, shallowRef, computed } from 'vue'
 import { ElMessage, UploadFile } from 'element-plus'
 import { VkfInput, _VkfInputCtx } from '@vunk-form/components/input'
 import { toGeojson } from '@vunk/skzz/shared/utils-file'
-import { VaSketch, __VaSketch } from '@vuesri/core'
+import { VaSketch, __VaSketch, VaGraphicsLayer } from '@vuesri/core'
 import { arcgisToGeoJSON, geojsonToArcGIS } from '@terraformer/arcgis'
 import { VkAsyncTeleport } from '@vunk/core'
 import { DocumentChecked } from '@element-plus/icons-vue'
@@ -22,6 +22,7 @@ export default defineComponent({
     ViewerVue,
     VkAsyncTeleport,
     DocumentChecked,
+    VaGraphicsLayer,
   },
   emits,
   props,
@@ -97,6 +98,8 @@ export default defineComponent({
 
     const append = () => <AppendVue
       dialog={ props.dialogEdit }
+      upload={ !props.readonly }
+
       disabled={ props.disabled }
       onUpload={ onUpload }
       onEdit={ onEdit }
@@ -185,15 +188,21 @@ export default defineComponent({
       :modelValue="JSON.stringify(modelValue)"
       v-bind="inputBindProps"
       v-on="inputOnEmits"
-      :inputSlots="readonly ? {} : {
+      :inputSlots="{
         append
       }"
     ></VkfInput>
 
     <VkAsyncTeleport :to="mapTo">
       <ViewerVue :view="view">
+        <VaGraphicsLayer 
+          :graphics="sketchValue"
+          v-if="readonly"
+        >
+        </VaGraphicsLayer>
+
         <VaSketch
-          
+          v-else
           :viewModelActiveFillSymbol="viewModelActiveFillSymbol"
           :viewModelActiveLineSymbol="viewModelActiveLineSymbol"
           :viewModelActivePointSymbol="viewModelActivePointSymbol"
@@ -203,6 +212,7 @@ export default defineComponent({
           :modelValue="sketchValue"
           @update:modelValue="handleUpdateSketchValue"
           @load="sketchLoad"
+          
         >
 
           <VkAsyncTeleport
@@ -218,6 +228,8 @@ export default defineComponent({
           </VkAsyncTeleport>
 
         </VaSketch>
+
+
       </ViewerVue>
     </VkAsyncTeleport>
 

@@ -10,6 +10,10 @@ export default defineComponent({
   props: {
     disabled: Boolean,
     dialog: Boolean,
+    upload: {
+      type: Boolean,
+      default: true,
+    },
   },
   emits: {
     upload: (e: UploadFile) => e,
@@ -31,6 +35,7 @@ export default defineComponent({
 
   <ElButtonGroup>
       <ElUpload 
+        v-if="upload"
         class="el-button el-button--default vkf-esri-input-geojson__upload"
         :action="''" 
         :accept="'file'" 

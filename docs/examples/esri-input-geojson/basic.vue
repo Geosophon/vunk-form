@@ -39,6 +39,12 @@ const formItems: __VkfForm.FormItem[] = [
     label: '绘制多个',
     defaultModelValue: true,
   },
+
+  {
+    templateType: 'VkfSwitch',
+    prop: 'readonly',
+    label: '只读',
+  },
 ]
 </script>
 <template>
