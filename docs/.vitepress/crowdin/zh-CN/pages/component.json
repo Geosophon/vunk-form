@@ -90,6 +90,15 @@
       }
     ]
   },
+  "esri": {
+    "text": "Esri 地图组件",
+    "children": [
+      {
+        "link": "/esri-input-geojson",
+        "text": "EsriInputGeojson"
+      }
+    ]
+  },
   "external": {
     "text": "External 外部组件",
     "children": [

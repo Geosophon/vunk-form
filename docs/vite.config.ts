@@ -49,6 +49,9 @@ export default defineConfig(async ({ mode }) => {
   )
 
   return {
+    build: {
+      target: 'esnext',
+    },
     ssr: {
       noExternal: [/^@vunk\/core/,  /^@vunk\/skzz/, 'lodash-es', 
         /^@vumap\/core/, /^vant/],
