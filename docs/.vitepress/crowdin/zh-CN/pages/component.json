@@ -149,6 +149,10 @@
       {
         "link": "/templates-mapbox",
         "text": "TemplatesMapbox 地图模板"
+      },
+      {
+        "link": "/templates-esri",
+        "text": "TemplatesEsri"
       }
     ]
   },
