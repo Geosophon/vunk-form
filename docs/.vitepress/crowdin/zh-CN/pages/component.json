@@ -73,23 +73,6 @@
       }
     ]
   },
-  "mapbox": {
-    "text": "Mapbox 地图组件",
-    "children": [
-      {
-        "link": "/geoinput",
-        "text": "Geoinput 地信输入框"
-      },
-      {
-        "link": "/geoinput-read",
-        "text": "GeoinputRead 地信只读"
-      },
-      {
-        "link": "/geoinput-update",
-        "text": "GeoinputUpdate"
-      }
-    ]
-  },
   "esri": {
     "text": "Esri 地图组件",
     "children": [
@@ -145,10 +128,6 @@
       {
         "link": "/tempaltes-element-plus",
         "text": "TemplatesElementPlus UI模板"
-      },
-      {
-        "link": "/templates-mapbox",
-        "text": "TemplatesMapbox 地图模板"
       },
       {
         "link": "/templates-esri",
