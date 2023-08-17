@@ -11,6 +11,9 @@ lang: zh-CN
 
 # 更新日志
 
+## 1.1.24
++ 添加组件 `EsriInputGeojson`
+
 ## 1.1.20
 + 添加组件 `Slider`
 
