@@ -14,6 +14,7 @@ import { VkAsyncTeleport } from '@vunk/core'
 import { DocumentChecked } from '@element-plus/icons-vue'
 import { onMounted } from 'vue'
 import Graphic from '@arcgis/core/Graphic'
+import { useComputedReadonly } from '@vunk-form/composables'
 export default defineComponent({
   name: 'VkfEsriInputGeojson',
   components: {
@@ -33,6 +34,8 @@ export default defineComponent({
       'modelValue',
     ])
     const inputOnEmits = _VkfInputCtx.createOnEmits(emit, ['update:modelValue'])
+    const readonly = useComputedReadonly(props)
+
     const sketchRef = shallowRef() as Ref<__esri.Sketch>
     const shetchPanel = computed(() => {
       const container = sketchRef.value?.container as HTMLDivElement
@@ -98,7 +101,7 @@ export default defineComponent({
 
     const append = () => <AppendVue
       dialog={ props.dialogEdit }
-      upload={ !props.readonly }
+      upload={ !readonly.value }
 
       disabled={ props.disabled }
       onUpload={ onUpload }
@@ -177,6 +180,7 @@ export default defineComponent({
       dialogOnClose,
       mapTo,
       doSave,
+      readonly,
     }
   },
 })

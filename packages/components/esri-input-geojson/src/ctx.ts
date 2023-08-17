@@ -8,6 +8,12 @@ import { EDIT_TYPE } from './const'
 
 export const props = {
   ..._VkfInputCtx.props,
+
+  readonly: {
+    type: Boolean,
+    default: undefined,
+  },
+  
   view: {
     type: Object as PropType<__esri.MapView>,
   },
