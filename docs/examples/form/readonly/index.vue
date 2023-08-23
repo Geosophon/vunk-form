@@ -17,6 +17,7 @@ export default defineComponent({
       'inputNumber': 3, 
       'radia': 1, 
       'upload': [ { 'name': 'yzq.sbx', url: '/images/element-demo.jpeg'  } ], 
+      'slider': 1,
     })
     const readonly = ref(false)
     return {

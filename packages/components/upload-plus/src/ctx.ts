@@ -6,6 +6,19 @@ export const props = {
     type: Number,
     default: (1024 / (16 * 16)) * 1024 * 1024,
   },
+  
+  /**
+   * 上传目录
+   */
+  dictId: {
+    type: String,
+    default: '',
+  },
+
+  url: {
+    type: String,
+    default: '',
+  },
 }
 
 export const emits = {

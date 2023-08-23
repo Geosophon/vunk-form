@@ -11,6 +11,7 @@ import { __VkfUpload } from '@vunk-form/components/upload'
 import { __VkfColorPicker } from '@vunk-form/components/color-picker'
 import { __VkfCascader } from '@vunk-form/components/cascader'
 import { __VkfInputLink } from '@vunk-form/components/input-link'
+import { __VkfSlider } from '@vunk-form/components/slider'
 import { IntoUndefined, Func } from '@vunk/core'
 
 
@@ -26,6 +27,7 @@ export type VkfUploadSource<P extends string = string>  = __VkfUpload.Source<P>
 export type VkfColorPickerSource<P extends string = string>  = __VkfColorPicker.Source<P>
 export type VkfCascaderSource<P extends string = string>  = __VkfCascader.Source<P>
 export type VkfInputLinkSource<P extends string = string>  = __VkfInputLink.Source<P>
+export type VkfSliderSource<P extends string = string>  = __VkfSlider.Source<P>
 
 
 export interface ComponentSource extends BasicSource {
@@ -46,6 +48,7 @@ export type CoreSource<P extends string = string> = VkfInputSource<P>
 | VkfButtonSource<P>
 | VkfCascaderSource<P>
 | VkfInputLinkSource<P>
+| VkfSliderSource<P>
 
 export type Source<P extends string = string> = CoreSource<P> | ComponentSource
 

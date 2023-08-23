@@ -5,7 +5,7 @@ lang: zh-CN
 
 # Form 表单
 
-添加了 [FormItemRenderer](./form-item-renderer.md) 的 [ElForm](https://element-plus.org/zh-CN/component/form.html#form-%E5%B1%9E%E6%80%A7)
+添加了 Renderer 渲染组件 的 [ElForm](https://element-plus.org/zh-CN/component/form.html#form-%E5%B1%9E%E6%80%A7)
 
 
 prop `formItems` 作为 渲染数据
@@ -18,12 +18,21 @@ prop `formItems` 作为 渲染数据
 form/basic
 :::
 
+## 表单项布局
 
-## 结合布局
-
-:::demo 
+:::demo
 form/layout
 :::
+
+
+## 自定义布局
+
+:::demo 
+form/layout2
+:::
+
+
+
 
 ## 验证表单
 
@@ -61,7 +70,9 @@ form/readonly/index
 |data| Object | {} | 表单填写数据 |
 |formItems| Array | [] | 渲染表单项数据|
 |elRef| Func\<InstanceType\<typeof ElForm>> | - | 获取 ElFormRef |
-
+| layout | boolean | false | 若为true, 开启布局, `formItem` 中的`span`将生效 |
+| rowSource | RowItem | layout 为 true 时,  el-row 添加额外属性 |
+| colSource | ColItem | layout 为 true 时,  el-col 添加额外属性 |
 
 
 ## Form Emits

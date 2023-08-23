@@ -18,6 +18,12 @@
 
     "jsx": "preserve"
   },
-  "include": ["**/*", ".vitepress/**/*", "../typings/components.d.ts", "../typings/vue-shim.d.ts"],
+  "include": [
+  "**/*", ".vitepress/**/*", 
+  "../typings/components.d.ts", 
+  "../packages/components/**/*.vue", 
+  "../packages/components/**/*.ts",
+  "../typings/vue-shim.d.ts",
+  ],
   "exclude": ["node_modules"]
 }
