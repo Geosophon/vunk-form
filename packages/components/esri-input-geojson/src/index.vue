@@ -4,7 +4,7 @@ import { EDIT_TYPE_REFLECT } from './const'
 import { EditTypeMedia } from './types'
 import AppendVue from './append.vue'
 import ViewerVue from './viewer.vue'
-import { defineComponent, ref, Ref, shallowRef, computed } from 'vue'
+import { defineComponent, ref, Ref, shallowRef, computed, nextTick } from 'vue'
 import { ElMessage, UploadFile } from 'element-plus'
 import { VkfInput, _VkfInputCtx } from '@vunk-form/components/input'
 import { toGeojson } from '@vunk/skzz/shared/utils-file'
@@ -12,9 +12,10 @@ import { VaSketch, __VaSketch, VaGraphicsLayer } from '@vuesri/core'
 import { arcgisToGeoJSON, geojsonToArcGIS } from '@terraformer/arcgis'
 import { VkAsyncTeleport } from '@vunk/core'
 import { DocumentChecked } from '@element-plus/icons-vue'
-import { onMounted } from 'vue'
+import { onMounted, watch } from 'vue'
 import Graphic from '@arcgis/core/Graphic'
 import { useComputedReadonly } from '@vunk-form/composables'
+
 export default defineComponent({
   name: 'VkfEsriInputGeojson',
   components: {
@@ -59,11 +60,16 @@ export default defineComponent({
       }
     })
 
+    const sketchValueUpdating = ref(false)
     const sketchValue = shallowRef([]) as Ref<__esri.Graphic[]>
     /**
      * 初始化
      */
-    uSketchValue()
+    watch(() => props.modelValue, () => {
+      if (sketchValueUpdating.value) return
+      uSketchValue()
+    }, { immediate: true })
+
     const handleUpdateSketchValue = (e: __esri.Graphic[]) => {
       sketchValue.value = e
       if (props.skipSave) {
@@ -112,10 +118,9 @@ export default defineComponent({
       if (!e.raw) return
       toGeojson(e.raw).then(res => {
         emit('update:modelValue', res)
-      }).then(uSketchValue)
-        .then(() => {
-          ElMessage.success('上传成功')
-        })
+      }).then(() => {
+        ElMessage.success('上传成功')
+      })
         .then(async () =>  {
           const view = sketchRef.value?.view
           if (!view) return
@@ -129,6 +134,7 @@ export default defineComponent({
     }
 
     function u () {
+      sketchValueUpdating.value = true
       const features = sketchValue.value.map(item => {
         return arcgisToGeoJSON(item)
       })
@@ -137,8 +143,10 @@ export default defineComponent({
         type: 'FeatureCollection',
         features,
       })
-     
-
+      
+      nextTick(() => {
+        sketchValueUpdating.value = false
+      })
     }
 
     function uSketchValue () {
