@@ -2,9 +2,10 @@
 import { VkfFormItemRenderer } from '@vunk-form/components/form-item-renderer'
 import { Media, SetDataEvent } from '@vunk/core'
 import { pickObject } from '@vunk/core/shared/utils-object'
-import type { FormItemRendererSource } from '@vunk/form'
 import { computed, PropType } from 'vue'
 import { OptionNode } from './types'
+import { VkfTemplatesDefault, __VkfTemplatesDefault } from '@vunk-form/components/templates-default'
+
 const props = defineProps({
   prop1: { // 一级绑定的prop
     type: String,
@@ -61,13 +62,13 @@ const source = computed(() => {
       options: options2,
       label: '标签项',
     },
-  ] as FormItemRendererSource[]
+  ] as __VkfTemplatesDefault.Source[]
 })
 
 </script>
 <template>
   <VkfFormItemRenderer :source="source">
-    <VkfFormItemRendererTemplateDefault 
+    <VkfTemplatesDefault 
       :data="data"
       @setData="$emit('setData', $event)"
     />

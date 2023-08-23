@@ -22,6 +22,8 @@ export const props = {
     type: String,
     default: '',
   },
+
+  defaultModelValue: null,
   
 }
 

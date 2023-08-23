@@ -4,9 +4,7 @@ import { _VkfFormItemCtx } from '@vunk-form/components/form-item'
 export const props = {
   ..._VkfFormItemCtx.props,
   ...switchProps,
-  modelValue: {
-    default: undefined,
-  },
+  modelValue: null,
   defaultModelValue: {
     default: false,
   },

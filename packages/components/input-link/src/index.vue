@@ -14,15 +14,9 @@ export default defineComponent({
   emits,
   props,
   setup (props, { emit }) {
-    const coreProps = _VkfInputCtx.createBindProps(props, ['disabled'])
+    const coreProps = _VkfInputCtx.createBindProps(props)
     const coreEmits = _VkfInputCtx.createOnEmits(emit)
     const readonly = useComputedReadonly(props)
-    const disabled = computed(() => {
-      if (readonly.value) {
-        return true
-      }
-      return props.disabled
-    })
 
     const createAppendEl = (url: string) =>  () => h(
       ElButton, {
@@ -60,7 +54,6 @@ export default defineComponent({
       coreEmits,
       createAppendEl,
       rules,
-      disabled,
       readonly, 
     }
   },
@@ -70,21 +63,21 @@ export default defineComponent({
   
   <div class="vkf-form-item vkf-input-link">
     <VkfInput 
-      v-if="!readonly"
-      :label="'上传地址'"
+      :label="referenceLabel"
       :disabled="true"
-      :modelValue="uploadUrl"
+      :modelValue="referenceUrl ?? uploadUrl"
       :inputSlots="{
-        append: createAppendEl(uploadUrl),
+        append: createAppendEl(referenceUrl ?? uploadUrl),
       }"
     >
     </VkfInput>
 
     <VkfInput
+      v-if="!referenceOnly"
       v-bind="coreProps"
       v-on="coreEmits"
       :rules="rules"
-      :disabled="disabled"
+      :readonly="readonly"
       :type="readonly ? 'text' : type"
       :inputSlots="{
         append: readonly ? createAppendEl(modelValue + '') : undefined,

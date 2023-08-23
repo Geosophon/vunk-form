@@ -141,6 +141,9 @@ export default defineComponent({
 </template>
 
 <style>
+.vkf-upload {
+  width: 100%;
+}
 .vkf-upload-empty-tip{
   display: none;
 }

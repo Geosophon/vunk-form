@@ -1,9 +1,9 @@
-import { RestFetch } from '@vunk/skzz/shared/utils-fetch'
-import { R } from '@vunk/skzz'
+import { RestFetch } from '@vunk/core/shared/utils-fetch'
 import { Chunk } from './types'
 
 export const restFetch = new RestFetch({
   baseURL: 'http://192.168.110.209:36800',
+  
 })
 
 /**
@@ -14,13 +14,13 @@ export const restFetch = new RestFetch({
 export const verify = async (params: {
   identifier: string
 }) => {
-  return restFetch.request<R & {
-    data: { identifier: string  }[]
-  }>({
+  return restFetch.request({
     method: 'GET',
     url: '/dict/hdfs/getChunkList',
     params,
-  }).then(res => {
+  }).then((res: {
+    data: { identifier: string  }[]
+  }) => {
     return res.data.map(item => item.identifier)
   })
 }
@@ -97,14 +97,13 @@ export const upload = async (
 export const merge = async (data: {
   identifier: string,
   filename: string,
+  dictId?: string,
 }) => {
   return restFetch.request({
     method: 'POST',
     url: '/dict/hdfs/chunk/merge',
     data,
-  }, {
-    err: false,
-    throwResErr: true,
+
   }).then(res => {
     return res.datas
   })

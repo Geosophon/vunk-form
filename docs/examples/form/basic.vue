@@ -3,12 +3,12 @@
 import { ref } from 'vue'
 import { VkfForm } from '@vunk-form/components/form'
 import { setData } from '@vunk/core/shared/helper'
-import { FormItemRendererSource } from '@vunk-form/shared/types'
+import { AllTemplatesSource } from '@vunk-form/shared/types'
 interface FormData {
   username: string
   password: string
 }
-type RendererSource = FormItemRendererSource<keyof FormData>
+type RendererSource = AllTemplatesSource<keyof FormData>
 const formData = ref({} as FormData)
 const formItems = ref<RendererSource[]>([
   {

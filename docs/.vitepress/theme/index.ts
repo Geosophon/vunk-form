@@ -10,6 +10,8 @@ import '@mapbox/mapbox-gl-draw/dist/mapbox-gl-draw.css'
 import type { Theme } from 'vitepress'
 
 import mapboxgl from 'mapbox-gl'
+import '@arcgis/core/assets/esri/themes/light/main.css'
+import '@vuesri/core/index.css'
 mapboxgl.accessToken = 'MAPBOX_PUBLIC_TOKEN_REMOVED'
 
 export default define<Theme>({

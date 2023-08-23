@@ -3,7 +3,8 @@ import { props, emits } from './ctx'
 import { defineComponent, inject, Ref } from 'vue'
 import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { createButtonBindProps, createButtonOnEmits } from '@vunk-form/shared/element-plus'
-import { ElButton, ElForm, ElMessage } from 'element-plus'
+import { ElButton, ElForm } from 'element-plus'
+import { validateCatch } from '@vunk-form/shared/form'
 type ElFormRef = Ref<InstanceType<typeof ElForm>>
 export default defineComponent({
   name: 'VkfButton',
@@ -29,19 +30,7 @@ export default defineComponent({
           if (flag) {
             emit('click', e)
           }
-        }).catch(err => {
-
-          let msg = ''
-          for (const key in err) {
-            err[key].forEach((v) => {
-              msg += v.message + ';'
-            })
-          }
-          ElMessage({
-            type: 'warning',
-            message: msg,
-          })
-        })
+        }).catch(validateCatch)
     
     }
     

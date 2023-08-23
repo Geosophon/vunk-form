@@ -273,7 +273,9 @@ const options = [
 const value = ref([])
 </script>
 <template>
-
+  <ElButton @click="value = []">
+    Clear
+  </ElButton>
   <p> value: {{ typeof value }} | {{ value }} </p> 
   <VkfCascader
     v-model="value"
