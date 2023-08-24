@@ -28,3 +28,8 @@ export const EDIT_TYPE_REFLECT = EDIT_TYPE_OPTIONS.reduce((acc, cur) => {
   acc[cur.value] = cur
   return acc
 }, {} as Record<EDIT_TYPE, EditTypeMedia>)
+
+export const EMPTY_FEATURE_COLLECTION = {
+  type: 'FeatureCollection',
+  features: [],
+}

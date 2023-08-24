@@ -1,9 +1,8 @@
 import { _VkfInputCtx } from '@vunk-form/components/input'
-import { EMPTY_FEATURE_COLLECTION } from '@vumap/core/shared/static'
 import { PropType, RendererElement } from 'vue'
 import { FeatureCollection, Geometry } from 'geojson'
 import { bindPropsFactory, onEmitsFactory } from '@vunk/core/shared/utils-vue'
-import { EDIT_TYPE } from './const'
+import { EDIT_TYPE, EMPTY_FEATURE_COLLECTION } from './const'
 
 
 export const props = {
@@ -80,6 +79,11 @@ export const props = {
     type: String,
     default: '绘制图斑',
   },
+
+  flying: {
+    type: Boolean,
+    default: false,
+  },
   
 }
 
@@ -90,7 +94,7 @@ export const createBindProps = bindPropsFactory(props)
 export const emits = {
   ..._VkfInputCtx.emits,
   'update:modelValue': (e: FeatureCollection) => e,
- 
+  'update:flying': (e: boolean) => e,
 }
 
 export const createOnEmits = onEmitsFactory(emits)
