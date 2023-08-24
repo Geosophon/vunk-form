@@ -15,6 +15,7 @@ import { DocumentChecked } from '@element-plus/icons-vue'
 import { onMounted, watch } from 'vue'
 import Graphic from '@arcgis/core/Graphic'
 import { useComputedReadonly } from '@vunk-form/composables'
+import { Deferred } from '@vunk/core/shared/utils-promise'
 
 export default defineComponent({
   name: 'VkfEsriInputGeojson',
@@ -42,9 +43,11 @@ export default defineComponent({
       const container = sketchRef.value?.container as HTMLDivElement
       return container?.querySelector('.esri-sketch__panel') 
     })
+    const viewDef = new Deferred<__esri.MapView>()
     const sketchLoad:__VaSketch.OnLoad = async (e) => {
       await e.sketch.when()
       sketchRef.value = e.sketch
+      viewDef.resolve(sketchRef.value.view as __esri.MapView)
     }
 
 
@@ -65,9 +68,12 @@ export default defineComponent({
     /**
      * 初始化
      */
-    watch(() => props.modelValue, () => {
+    watch(() => props.modelValue, (v, ov) => {
       if (sketchValueUpdating.value) return
       uSketchValue()
+      if (!ov?.features.length) {
+        fly()
+      }
     }, { immediate: true })
 
     const handleUpdateSketchValue = (e: __esri.Graphic[]) => {
@@ -121,12 +127,7 @@ export default defineComponent({
       }).then(() => {
         ElMessage.success('上传成功')
       })
-        .then(async () =>  {
-          const view = sketchRef.value?.view
-          if (!view) return
-          await view.when()
-          view.goTo(sketchValue.value)
-        })
+        .then(fly)
      
     }
     function onEdit () {  // 编辑
@@ -167,6 +168,18 @@ export default defineComponent({
         return new Graphic(item)
       })
       sketchValue.value = graphics
+    }
+
+
+    async function fly () {
+      const view = await viewDef.promise
+
+      if (!view) return
+      emit('update:flying', true)
+      await view.when()
+      view.goTo(sketchValue.value).finally(() => {
+        emit('update:flying', false)
+      })
     }
 
 
