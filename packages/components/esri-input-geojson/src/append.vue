@@ -1,11 +1,11 @@
 <script lang="ts">
 import { defineComponent } from 'vue'
 import { ElButton, ElButtonGroup, ElIcon, ElUpload, UploadFile } from 'element-plus'
-import { Upload, Edit } from '@element-plus/icons-vue'
+import { Upload, Edit, MapLocation } from '@element-plus/icons-vue'
 export default defineComponent({
   components: {
     ElButton, ElIcon, ElButtonGroup,
-    Upload, Edit, ElUpload,
+    Upload, Edit, ElUpload, MapLocation,
   },
   props: {
     disabled: Boolean,
@@ -18,6 +18,7 @@ export default defineComponent({
   emits: {
     upload: (e: UploadFile) => e,
     edit: null,
+    fly: null,
   },
   methods: {
     getFile (file: UploadFile) {
@@ -60,6 +61,12 @@ export default defineComponent({
     <ElButton @click="$emit('edit')" :disabled="disabled" v-if="dialog">
       <ElIcon :color="'var(--el-color-primary)'">
         <Edit></Edit>
+      </ElIcon>
+    </ElButton>
+
+    <ElButton @click="$emit('fly')">
+      <ElIcon :color="'var(--el-color-primary)'">
+        <MapLocation></MapLocation>
       </ElIcon>
     </ElButton>
 
