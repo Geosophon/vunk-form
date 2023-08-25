@@ -118,6 +118,7 @@ export default defineComponent({
       disabled={ props.disabled }
       onUpload={ onUpload }
       onEdit={ onEdit }
+      onFly={ fly }
     ></AppendVue>
 
     async function onUpload (e: UploadFile) { // 上传
@@ -170,7 +171,9 @@ export default defineComponent({
       sketchValue.value = graphics
     }
 
-
+    watch(() => props.flying, (v) => {
+      v && fly()
+    })
     async function fly () {
       const view = await viewDef.promise
 

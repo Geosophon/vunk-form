@@ -5,10 +5,13 @@ import { FeatureCollection } from 'geojson'
 import { VkfForm, __VkfForm } from '@vunk-form/components/form'
 import { NormalObject, setData } from '@vunk/core'
 
-const geojson = ref(
-  {'type': 'FeatureCollection','features': [{'type': 'Feature','geometry': {'type': 'MultiPolygon','coordinates': [[[[115.3260759161922,26.67786569152754],[115.3260759161922,24.724488442209605],[116.8404919858881,24.724488442209605],[116.8404919858881,26.67786569152754],[115.3260759161922,26.67786569152754]]]]}}]},
-) as Ref<FeatureCollection>
-const formData = reactive<NormalObject>({})
+const geojson = ref() as Ref<FeatureCollection>
+window.setTimeout(() => {
+  geojson.value = {'type': 'FeatureCollection','features': [{'type': 'Feature','geometry': {'type': 'MultiPolygon','coordinates': [[[[115.3260759161922,26.67786569152754],[115.3260759161922,24.724488442209605],[116.8404919858881,24.724488442209605],[116.8404919858881,26.67786569152754],[115.3260759161922,26.67786569152754]]]]}}]}
+}, 1000)
+const formData = reactive<NormalObject>({
+  showMap: true,
+})
 const formItems: __VkfForm.FormItem[] = [
   {
     templateType: 'VkfSwitch',
@@ -48,8 +51,10 @@ const formItems: __VkfForm.FormItem[] = [
     label: '只读',
   },
 ]
+const flying = ref(false)
 </script>
 <template>
+  <ElButton @click="flying = true">flying {{  flying  }}</ElButton>
   <VkfForm
     :formItems="formItems"
     :data="formData"
@@ -58,7 +63,7 @@ const formItems: __VkfForm.FormItem[] = [
   </VkfForm>
 
   <VkfEsriInputGeojson
-  
+    v-model:flying="flying"
     v-model="geojson"
     v-bind="formData"
   >

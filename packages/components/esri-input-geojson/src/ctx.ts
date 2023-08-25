@@ -94,7 +94,7 @@ export const createBindProps = bindPropsFactory(props)
 export const emits = {
   ..._VkfInputCtx.emits,
   'update:modelValue': (e: FeatureCollection) => e,
-  'update:flying': (e: boolean) => e,
+  'update:flying': null,
 }
 
 export const createOnEmits = onEmitsFactory(emits)
