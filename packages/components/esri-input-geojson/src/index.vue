@@ -8,7 +8,7 @@ import { defineComponent, ref, Ref, shallowRef, computed, nextTick } from 'vue'
 import { ElMessage, UploadFile } from 'element-plus'
 import { VkfInput, _VkfInputCtx } from '@vunk-form/components/input'
 import { toGeojson } from '@vunk/skzz/shared/utils-file'
-import { VaSketch, __VaSketch, VaGraphicsLayer } from '@vuesri/core'
+import { VaSketch, __VaSketch, VaGraphicsLayer, __VaGraphicsLayer } from '@vuesri/core'
 import { arcgisToGeoJSON, geojsonToArcGIS } from '@terraformer/arcgis'
 import { VkAsyncTeleport } from '@vunk/core'
 import { DocumentChecked } from '@element-plus/icons-vue'
@@ -49,6 +49,11 @@ export default defineComponent({
       sketchRef.value = e.sketch
       viewDef.resolve(sketchRef.value.view as __esri.MapView)
     }
+    const layerLoad: __VaGraphicsLayer.OnLoad = async ({
+      view,
+    }) => {
+      viewDef.resolve(view as __esri.MapView)
+    }
 
 
     const availableCreatureTools = computed(() => {
@@ -71,6 +76,7 @@ export default defineComponent({
     watch(() => props.modelValue, (v, ov) => {
       if (sketchValueUpdating.value) return
       uSketchValue()
+      console.log('watch', v, ov)
       if (!ov?.features.length) {
         fly()
       }
@@ -176,7 +182,7 @@ export default defineComponent({
     })
     async function fly () {
       const view = await viewDef.promise
-
+      console.log('fly', view)
       if (!view) return
       emit('update:flying', true)
       await view.when()
@@ -205,6 +211,7 @@ export default defineComponent({
       mapTo,
       doSave,
       readonly,
+      layerLoad,
     }
   },
 })
@@ -224,8 +231,9 @@ export default defineComponent({
     <VkAsyncTeleport :to="mapTo">
       <ViewerVue :view="view">
         <VaGraphicsLayer 
-          :graphics="sketchValue"
           v-if="readonly"
+          :graphics="sketchValue"
+          @load="layerLoad"
         >
         </VaGraphicsLayer>
 
