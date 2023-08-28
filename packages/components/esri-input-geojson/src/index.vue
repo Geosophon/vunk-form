@@ -76,7 +76,6 @@ export default defineComponent({
     watch(() => props.modelValue, (v, ov) => {
       if (sketchValueUpdating.value) return
       uSketchValue()
-      console.log('watch', v, ov)
       if (!ov?.features.length) {
         fly()
       }
@@ -182,7 +181,6 @@ export default defineComponent({
     })
     async function fly () {
       const view = await viewDef.promise
-      console.log('fly', view)
       if (!view) return
       emit('update:flying', true)
       await view.when()
