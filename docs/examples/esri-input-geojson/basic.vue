@@ -11,6 +11,7 @@ window.setTimeout(() => {
 }, 1000)
 const formData = reactive<NormalObject>({
   showMap: true,
+  readonly: true,
 })
 const formItems: __VkfForm.FormItem[] = [
   {
@@ -51,7 +52,7 @@ const formItems: __VkfForm.FormItem[] = [
     label: '只读',
   },
 ]
-const flying = ref(false)
+const flying = ref(true)
 </script>
 <template>
   <ElButton @click="flying = true">flying {{  flying  }}</ElButton>
