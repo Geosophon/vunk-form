@@ -95,6 +95,11 @@ export const emits = {
   ..._VkfInputCtx.emits,
   'update:modelValue': (e: FeatureCollection) => e,
   'update:flying': null,
+  
+  /**
+   * 点击地图定位按钮
+   */
+  'appendFly': null,
 }
 
 export const createOnEmits = onEmitsFactory(emits)

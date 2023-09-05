@@ -33,32 +33,31 @@ export default defineComponent({
 })
 </script>
 <template>
-
   <ElButtonGroup>
-      <ElUpload 
-        v-if="upload"
-        class="el-button el-button--default vkf-esri-input-geojson__upload"
-        :action="''" 
-        :accept="'file'" 
-        :multiple="false" 
-        :show-file-list="false"
-        :auto-upload="false" 
-        :on-change="getFile" 
+    <ElUpload 
+      v-if="upload"
+      class="el-button el-button--default vkf-esri-input-geojson__upload"
+      :action="''" 
+      :accept="'file'" 
+      :multiple="false" 
+      :show-file-list="false"
+      :auto-upload="false" 
+      :on-change="getFile" 
         
-        :disabled="disabled"
-        @click="uploadClick"
-      >
-
-        <ElIcon :color="'var(--el-color-primary)'" 
-          
-        >
-          <Upload></Upload>
-        </ElIcon>
-
-      </ElUpload>
+      :disabled="disabled"
+      @click="uploadClick"
+    >
+      <ElIcon :color="'var(--el-color-primary)'">
+        <Upload></Upload>
+      </ElIcon>
+    </ElUpload>
 
 
-    <ElButton @click="$emit('edit')" :disabled="disabled" v-if="dialog">
+    <ElButton
+      v-if="dialog"
+      :disabled="disabled"
+      @click="$emit('edit')"
+    >
       <ElIcon :color="'var(--el-color-primary)'">
         <Edit></Edit>
       </ElIcon>
@@ -69,9 +68,7 @@ export default defineComponent({
         <MapLocation></MapLocation>
       </ElIcon>
     </ElButton>
-
   </ElButtonGroup>
-
 </template>
 <style>
 .el-button.vkf-esri-input-geojson__upload{
