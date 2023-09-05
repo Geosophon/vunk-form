@@ -4,7 +4,7 @@ import { EDIT_TYPE_REFLECT } from './const'
 import { EditTypeMedia } from './types'
 import AppendVue from './append.vue'
 import ViewerVue from './viewer.vue'
-import { defineComponent, ref, Ref, shallowRef, computed, nextTick } from 'vue'
+import { defineComponent, ref, Ref, shallowRef, computed, nextTick, onMounted, watch } from 'vue'
 import { ElMessage, UploadFile } from 'element-plus'
 import { VkfInput, _VkfInputCtx } from '@vunk-form/components/input'
 import { toGeojson } from '@vunk/skzz/shared/utils-file'
@@ -12,7 +12,6 @@ import { VaSketch, __VaSketch, VaGraphicsLayer, __VaGraphicsLayer } from '@vuesr
 import { arcgisToGeoJSON, geojsonToArcGIS } from '@terraformer/arcgis'
 import { VkAsyncTeleport } from '@vunk/core'
 import { DocumentChecked } from '@element-plus/icons-vue'
-import { onMounted, watch } from 'vue'
 import Graphic from '@arcgis/core/Graphic'
 import { useComputedReadonly } from '@vunk-form/composables'
 import { Deferred } from '@vunk/core/shared/utils-promise'
@@ -27,8 +26,8 @@ export default defineComponent({
     DocumentChecked,
     VaGraphicsLayer,
   },
-  emits,
   props,
+  emits,
   setup (props, { emit }) {
     const inputBindProps = _VkfInputCtx.createBindProps(props, [
       'inputSlots',
@@ -38,6 +37,7 @@ export default defineComponent({
     const inputOnEmits = _VkfInputCtx.createOnEmits(emit, ['update:modelValue'])
     const readonly = useComputedReadonly(props)
 
+    const sketchIf = ref(!props.view)
     const sketchRef = shallowRef() as Ref<__esri.Sketch>
     const shetchPanel = computed(() => {
       const container = sketchRef.value?.container as HTMLDivElement
@@ -113,17 +113,34 @@ export default defineComponent({
         type: 'success',
       })
       dialogShow.value = false
+      if (props.view) {
+        sketchIf.value = false
+      }
     }
 
-
+    /**
+     * 只读时，不需要上传
+     * 只读时，不需要编辑
+     */
     const append = () => <AppendVue
-      dialog={ props.dialogEdit }
+      dialog={ !readonly.value && props.dialogEdit }
       upload={ !readonly.value }
 
       disabled={ props.disabled }
       onUpload={ onUpload }
       onEdit={ onEdit }
-      onFly={ fly }
+      onFly={ () => {
+        // 如果没有 showMap 并且 没有 props.view 外界view，
+        // 则地图在弹窗里面, 打开弹窗
+        if (
+          !props.showMap
+          && !props.view
+        ) {
+          dialogShow.value = true
+        }
+        emit('appendFly')
+        fly()
+      } }
     ></AppendVue>
 
     async function onUpload (e: UploadFile) { // 上传
@@ -137,7 +154,14 @@ export default defineComponent({
      
     }
     function onEdit () {  // 编辑
-      dialogShow.value = true
+    
+      if (!props.view) {
+        dialogShow.value = true
+      } else {
+        sketchIf.value = true
+        
+      }
+      
     }
 
     function u () {
@@ -180,6 +204,8 @@ export default defineComponent({
       v && fly()
     })
     async function fly () {
+
+
       const view = await viewDef.promise
       if (!view) return
       emit('update:flying', true)
@@ -210,26 +236,27 @@ export default defineComponent({
       doSave,
       readonly,
       layerLoad,
+      sketchIf,
     }
   },
 })
 </script>
 <template>
-   <div class="vkf-form-item">
+  <div class="vkf-form-item">
     <VkfInput
       :readonly="true"
-      :modelValue="JSON.stringify(modelValue)"
+      :model-value="JSON.stringify(modelValue)"
       v-bind="inputBindProps"
-      v-on="inputOnEmits"
-      :inputSlots="{
+      :input-slots="{
         append
       }"
+      v-on="inputOnEmits"
     ></VkfInput>
 
     <VkAsyncTeleport :to="mapTo">
       <ViewerVue :view="view">
         <VaGraphicsLayer 
-          v-if="readonly"
+          v-if="readonly || !sketchIf"
           :graphics="sketchValue"
           @load="layerLoad"
         >
@@ -237,18 +264,17 @@ export default defineComponent({
 
         <VaSketch
           v-else
-          :viewModelActiveFillSymbol="viewModelActiveFillSymbol"
-          :viewModelActiveLineSymbol="viewModelActiveLineSymbol"
-          :viewModelActivePointSymbol="viewModelActivePointSymbol"
+          
+          :view-model-active-fill-symbol="viewModelActiveFillSymbol"
+          :view-model-active-line-symbol="viewModelActiveLineSymbol"
+          :view-model-active-point-symbol="viewModelActivePointSymbol"
         
           :multiple="multiple"
-          :availableCreatureTools="availableCreatureTools"
-          :modelValue="sketchValue"
+          :available-creature-tools="availableCreatureTools"
+          :model-value="sketchValue"
           @update:modelValue="handleUpdateSketchValue"
           @load="sketchLoad"
-          
         >
-
           <VkAsyncTeleport
             v-if="!skipSave && shetchPanel"
             :to="shetchPanel"
@@ -260,29 +286,26 @@ export default defineComponent({
               <DocumentChecked></DocumentChecked>
             </ElIcon>
           </VkAsyncTeleport>
-
         </VaSketch>
-
-
       </ViewerVue>
     </VkAsyncTeleport>
 
     <div 
       v-show="showMap"
-      class="vkf-esri-input-geojson__map"
       ref="normalMapRef"
+      class="vkf-esri-input-geojson__map"
     ></div>
 
     <ElDialog 
       v-model="dialogShow"
       :title="dialogEditTitle"
       :fullscreen="dialogEditFullscreen"
-      modalClass="vkf-esri-input-geojson-dialog"
-      :appendToBody="true"
+      modal-class="vkf-esri-input-geojson-dialog"
+      :append-to-body="true"
+      :close-on-click-modal="false"
+      :draggable="true"
       @open="dialogOnOpen"
       @close="dialogOnClose"
-      :closeOnClickModal="false"
-      :draggable="true"
     >
       <div 
         ref="dialogMapRef"
@@ -290,8 +313,7 @@ export default defineComponent({
       >
       </div>
     </ElDialog>
-
-   </div>
+  </div>
 </template>
 <style>
 .vkf-esri-input-geojson__map{
