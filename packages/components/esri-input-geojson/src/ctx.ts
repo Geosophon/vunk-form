@@ -84,6 +84,8 @@ export const props = {
     type: Boolean,
     default: false,
   },
+
+  
   
 }
 
@@ -100,6 +102,7 @@ export const emits = {
    * 点击地图定位按钮
    */
   'appendFly': null,
+  appendEdit: null,
 }
 
 export const createOnEmits = onEmitsFactory(emits)
