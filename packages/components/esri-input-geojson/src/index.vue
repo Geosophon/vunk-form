@@ -161,7 +161,7 @@ export default defineComponent({
         sketchIf.value = true
         
       }
-      
+      emit('appendEdit')
     }
 
     function u () {
