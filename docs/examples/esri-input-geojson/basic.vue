@@ -7,7 +7,7 @@ import { NormalObject, setData } from '@vunk/core'
 
 const geojson = ref() as Ref<FeatureCollection>
 window.setTimeout(() => {
-  geojson.value = {'type': 'FeatureCollection','features': [{'type': 'Feature','geometry': {'type': 'MultiPolygon','coordinates': [[[[115.3260759161922,26.67786569152754],[115.3260759161922,24.724488442209605],[116.8404919858881,24.724488442209605],[116.8404919858881,26.67786569152754],[115.3260759161922,26.67786569152754]]]]}}]}
+  geojson.value = {'type': 'FeatureCollection','features': [{'type': 'Feature','geometry': {'type': 'MultiPolygon','coordinates': [[[[115.3260759161922,26.67786569152754],[115.3260759161922,24.724488442209605],[116.8404919858881,24.724488442209605],[116.8404919858881,26.67786569152754],[115.3260759161922,26.67786569152754]]]]}}]} as any
 }, 1000)
 const formData = reactive<NormalObject>({
   showMap: true,
