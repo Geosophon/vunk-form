@@ -41,18 +41,20 @@ export default defineComponent({
     const sketchRef = shallowRef() as Ref<__esri.Sketch>
     const shetchPanel = computed(() => {
       const container = sketchRef.value?.container as HTMLDivElement
-      return container?.querySelector('.esri-sketch__panel') 
+      return container?.querySelector('.esri-sketch__panel')
     })
     const viewDef = new Deferred<__esri.MapView>()
-    const sketchLoad:__VaSketch.OnLoad = async (e) => {
+    const layerRef = shallowRef() as Ref<__esri.GraphicsLayer>
+    const sketchLoad: __VaSketch.OnLoad = async (e) => {
       await e.sketch.when()
       sketchRef.value = e.sketch
       viewDef.resolve(sketchRef.value.view as __esri.MapView)
     }
     const layerLoad: __VaGraphicsLayer.OnLoad = async ({
-      view,
+      view, layer,
     }) => {
       viewDef.resolve(view as __esri.MapView)
+      layerRef.value = layer
     }
 
 
@@ -96,6 +98,9 @@ export default defineComponent({
       mapTo.value = normalMapRef.value
     })
     const dialogShow = ref(false)
+    const setDialogShow = (v: boolean) => {
+      dialogShow.value = v
+    }
     const dialogOnOpen = async () => {
       //打开弹窗 将地图挂载到弹窗中
       mapTo.value = dialogMapRef.value
@@ -123,13 +128,13 @@ export default defineComponent({
      * 只读时，不需要编辑
      */
     const append = () => <AppendVue
-      dialog={ !readonly.value && props.dialogEdit }
-      upload={ !readonly.value }
+      dialog={!readonly.value && props.dialogEdit}
+      upload={!readonly.value}
 
-      disabled={ props.disabled }
-      onUpload={ onUpload }
-      onEdit={ onEdit }
-      onFly={ () => {
+      disabled={props.disabled}
+      onUpload={onUpload}
+      onEdit={onEdit}
+      onFly={() => {
         // 如果没有 showMap 并且 没有 props.view 外界view，
         // 则地图在弹窗里面, 打开弹窗
         if (
@@ -140,7 +145,7 @@ export default defineComponent({
         }
         emit('appendFly')
         fly()
-      } }
+      }}
     ></AppendVue>
 
     async function onUpload (e: UploadFile) { // 上传
@@ -151,15 +156,15 @@ export default defineComponent({
         ElMessage.success('上传成功')
       })
         .then(fly)
-     
+
     }
     function onEdit () {  // 编辑
-    
+
       if (!props.view) {
         dialogShow.value = true
       } else {
         sketchIf.value = true
-        
+
       }
       emit('appendEdit')
     }
@@ -174,7 +179,7 @@ export default defineComponent({
         type: 'FeatureCollection',
         features,
       })
-      
+
       nextTick(() => {
         sketchValueUpdating.value = false
       })
@@ -203,6 +208,7 @@ export default defineComponent({
     watch(() => props.flying, (v) => {
       v && fly()
     })
+
     async function fly () {
 
 
@@ -228,6 +234,7 @@ export default defineComponent({
       shetchPanel,
 
       dialogShow,
+      setDialogShow,
       normalMapRef,
       dialogMapRef,
       dialogOnOpen,
@@ -237,113 +244,92 @@ export default defineComponent({
       readonly,
       layerLoad,
       sketchIf,
+      fly,
+      layerRef,
     }
   },
 })
 </script>
 <template>
   <div class="vkf-form-item">
-    <VkfInput
-      :readonly="true"
-      :model-value="JSON.stringify(modelValue)"
-      v-bind="inputBindProps"
-      :input-slots="{
+    <slot name="custom" :modelValue="modelValue" :fly="fly" :setDialogShow="setDialogShow"
+      :layer="layerRef"
+      :showMap="showMap"
+      
+    >
+      <VkfInput :readonly="true" :model-value="JSON.stringify(modelValue)" v-bind="inputBindProps" :input-slots="{
         append
-      }"
-      v-on="inputOnEmits"
-    ></VkfInput>
+      }" v-on="inputOnEmits"></VkfInput>
+    </slot>
+
 
     <VkAsyncTeleport :to="mapTo">
       <ViewerVue :view="view">
-        <VaGraphicsLayer 
-          v-if="readonly || !sketchIf"
-          :graphics="sketchValue"
+        <VaGraphicsLayer  
+          :graphics="sketchValue" 
           @load="layerLoad"
         >
+
+          <VaSketch v-if="!(readonly || !sketchIf)" :view-model-active-fill-symbol="viewModelActiveFillSymbol"
+            :view-model-active-line-symbol="viewModelActiveLineSymbol"
+            :view-model-active-point-symbol="viewModelActivePointSymbol" :multiple="multiple"
+            :available-creature-tools="availableCreatureTools" :model-value="sketchValue"
+            @update:modelValue="handleUpdateSketchValue" @load="sketchLoad">
+            <VkAsyncTeleport v-if="!skipSave && shetchPanel" :to="shetchPanel">
+              <ElIcon class="esri-sketch-ui-save esri-widget--button" @click="doSave">
+                <DocumentChecked></DocumentChecked>
+              </ElIcon>
+            </VkAsyncTeleport>
+          </VaSketch>
         </VaGraphicsLayer>
 
-        <VaSketch
-          v-else
-          
-          :view-model-active-fill-symbol="viewModelActiveFillSymbol"
-          :view-model-active-line-symbol="viewModelActiveLineSymbol"
-          :view-model-active-point-symbol="viewModelActivePointSymbol"
-        
-          :multiple="multiple"
-          :available-creature-tools="availableCreatureTools"
-          :model-value="sketchValue"
-          @update:modelValue="handleUpdateSketchValue"
-          @load="sketchLoad"
-        >
-          <VkAsyncTeleport
-            v-if="!skipSave && shetchPanel"
-            :to="shetchPanel"
-          >  
-            <ElIcon
-              class="esri-sketch-ui-save esri-widget--button"
-              @click="doSave"
-            >
-              <DocumentChecked></DocumentChecked>
-            </ElIcon>
-          </VkAsyncTeleport>
-        </VaSketch>
+
+
+
       </ViewerVue>
     </VkAsyncTeleport>
 
-    <div 
-      v-show="showMap"
-      ref="normalMapRef"
-      class="vkf-esri-input-geojson__map"
-    ></div>
+    <div v-show="showMap" ref="normalMapRef" class="vkf-esri-input-geojson__map"></div>
 
-    <ElDialog 
-      v-model="dialogShow"
-      :title="dialogEditTitle"
-      :fullscreen="dialogEditFullscreen"
-      modal-class="vkf-esri-input-geojson-dialog"
-      :append-to-body="true"
-      :close-on-click-modal="false"
-      :draggable="true"
-      @open="dialogOnOpen"
-      @close="dialogOnClose"
-    >
-      <div 
-        ref="dialogMapRef"
-        class="vkf-esri-input-geojson-dialog__map"
-      >
+    <ElDialog v-model="dialogShow" :title="dialogEditTitle" :fullscreen="dialogEditFullscreen"
+      modal-class="vkf-esri-input-geojson-dialog" :append-to-body="true" :close-on-click-modal="false" :draggable="true"
+      @open="dialogOnOpen" @close="dialogOnClose">
+      <div ref="dialogMapRef" class="vkf-esri-input-geojson-dialog__map">
       </div>
     </ElDialog>
   </div>
 </template>
 <style>
-.vkf-esri-input-geojson__map{
+.vkf-esri-input-geojson__map {
   height: 350px;
 }
 
-.vkf-esri-input-geojson-dialog .el-dialog.is-fullscreen{
+.vkf-esri-input-geojson-dialog .el-dialog.is-fullscreen {
   height: 100%;
 }
-.vkf-esri-input-geojson-dialog .el-dialog{
+
+.vkf-esri-input-geojson-dialog .el-dialog {
   display: flex;
   flex-direction: column;
   min-height: 50%;
 }
-.vkf-esri-input-geojson-dialog .el-dialog__body{
+
+.vkf-esri-input-geojson-dialog .el-dialog__body {
   display: flex;
   flex-direction: column;
   flex: 1;
   overflow: hidden;
   padding: 0;
 }
-.vkf-esri-input-geojson-dialog__map{
+
+.vkf-esri-input-geojson-dialog__map {
   flex: 1;
   display: flex;
   flex-direction: column;
   overflow: hidden;
 }
 
-.vkf-esri-input-geojson-dialog__map > .va-map-view{
+.vkf-esri-input-geojson-dialog__map>.va-map-view {
   flex: 1;
 }
-
 </style>

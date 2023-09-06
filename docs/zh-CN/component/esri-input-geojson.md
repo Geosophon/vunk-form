@@ -14,4 +14,11 @@ EsriInputGeojson
 esri-input-geojson/basic
 :::
 
+
+## 自定义
+
+:::demo 
+esri-input-geojson/custom
+:::
+
 ## EsriInputGeojson 其他
