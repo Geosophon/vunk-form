@@ -266,6 +266,7 @@ export default defineComponent({
     <VkAsyncTeleport :to="mapTo">
       <ViewerVue :view="view">
         <VaGraphicsLayer  
+          :index="layerIndex"
           :graphics="sketchValue" 
           @load="layerLoad"
         >
