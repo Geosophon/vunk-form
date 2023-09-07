@@ -85,7 +85,10 @@ export const props = {
     default: false,
   },
 
-  
+  layerIndex: {
+    type: Number,
+    default: 100,
+  },
   
 }
 
