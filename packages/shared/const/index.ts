@@ -66,6 +66,6 @@ export const CORE_FORM_TEMPLATE_REFLECT = CORE_FORM_TEMPLATE_OPTIONS.reduce((acc
   acc[cur.value] = cur
   return acc
 }, {} as Record<
-  AllTemplatesSource['templateType'], 
+  string, 
   Media<AllTemplatesSource['templateType']>
 >)
