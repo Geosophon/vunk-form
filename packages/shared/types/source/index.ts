@@ -3,7 +3,7 @@ import { __VkfTemplatesLayout } from '@vunk-form/components/templates-layout'
 import { __VkfTemplatesElementPlus } from '@vunk-form/components/templates-element-plus'
 import { __VkfTemplatesMapbox } from '@vunk-form/components/templates-mapbox'
 import { __VkfTemplatesEsri } from '@vunk-form/components/templates-esri'
-import { NormalObject } from '@vunk/core'
+import { Media, NormalObject } from '@vunk/core'
 
 export interface BasicSource {
   templateIf?: ((data?: NormalObject) => boolean) | string | boolean,
@@ -29,5 +29,6 @@ export type AllTemplatesSource<P extends string = string> =
 | __VkfTemplatesLayout.ElColSource<AllTemplatesSource<P>> 
 | __VkfTemplatesLayout.VkfFlexSource<AllTemplatesSource<P>>
 | __VkfTemplatesElementPlus.Source
+
 
 
