@@ -4,7 +4,7 @@ import { computed, defineComponent } from 'vue'
 import { createFormItemBindProps } from '@vunk-form/shared/element-plus'
 import { ElFormItem, FormItemRule, useGlobalConfig } from 'element-plus'
 import { useComputedReadonly } from '@vunk-form/composables'
-import { isNotEmptyObject, isPlainObject } from '@vunk/core/shared/utils-object'
+import { isPlainObject } from '@vunk/core/shared/utils-object'
 import { PATTERN_OPTIONS } from '@vunk-form/shared/rules'
 
 export default defineComponent({
@@ -74,7 +74,16 @@ export default defineComponent({
 
 
       data = data.filter((rule) => {
-        return rule && isNotEmptyObject(rule)
+        if (!rule) return
+
+        if (isPlainObject(rule)) {
+          // 取出掉所有 data-* 的自定义属性
+          const enableKeys = Object.keys(rule)
+            .filter(key => key.startsWith('data-'))
+        
+          return enableKeys.length > 0
+        }
+
       })
       data.forEach((rule) => {
         setDefaultMessage(rule)
