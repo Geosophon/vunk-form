@@ -74,7 +74,7 @@ export default defineComponent({
 
 
       data = data.filter((rule) => {
-        return isNotEmptyObject(rule)
+        return rule && isNotEmptyObject(rule)
       })
       data.forEach((rule) => {
         setDefaultMessage(rule)
