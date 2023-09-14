@@ -79,12 +79,13 @@ export default defineComponent({
         if (isPlainObject(rule)) {
           // 取出掉所有 data-* 的自定义属性
           const enableKeys = Object.keys(rule)
-            .filter(key => key.startsWith('data-'))
-        
+            .filter(key => !key.startsWith('data-'))
+
           return enableKeys.length > 0
         }
 
       })
+
       data.forEach((rule) => {
         setDefaultMessage(rule)
       })
