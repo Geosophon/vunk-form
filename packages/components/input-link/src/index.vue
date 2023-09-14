@@ -21,6 +21,7 @@ export default defineComponent({
     const createAppendEl = (url: string) =>  () => h(
       ElButton, {
         onClick: () => window.open(url),
+        disabled: !url,
       }, () => h(ElIcon,
         {
           class: 'vkf-input-link-icon',
@@ -90,6 +91,6 @@ export default defineComponent({
 <style>
 .vkf-input-link-icon{
   color: var(--el-color-primary);
-  cursor: pointer;
+  cursor: inherit;
 }
 </style>
