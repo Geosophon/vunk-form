@@ -2,7 +2,8 @@
 import { VkfInputLink } from '@vunk-form/components/input-link'
 import { reactive } from 'vue'
 const data = reactive({
-  fileUrl: 'https://pan.baidu.com/disk/main#/index?category=all',
+  // fileUrl: 'https://pan.baidu.com/disk/main#/index?category=all',
+  fileUrl: null,
 })
 </script>
 <template>

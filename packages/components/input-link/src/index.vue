@@ -18,7 +18,7 @@ export default defineComponent({
     const coreEmits = _VkfInputCtx.createOnEmits(emit)
     const readonly = useComputedReadonly(props)
 
-    const createAppendEl = (url: string) =>  () => h(
+    const createAppendEl = (url?: string) =>  () => h(
       ElButton, {
         onClick: () => window.open(url),
         disabled: !url,
@@ -81,7 +81,7 @@ export default defineComponent({
       :readonly="readonly"
       :type="readonly ? 'text' : type"
       :inputSlots="{
-        append: readonly ? createAppendEl(modelValue + '') : undefined,
+        append: readonly ? createAppendEl(modelValue) : undefined,
       }"
     >
     </VkfInput>
