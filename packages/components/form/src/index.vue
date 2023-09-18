@@ -65,6 +65,13 @@ export default defineComponent({
       }
       return props.formItems
     })
+
+
+    const handleSubmit = (e: Event) => {
+      e.preventDefault()
+      emit('submit', e)
+    }
+    
     return {
       formProps,
       formEmits,
@@ -72,6 +79,7 @@ export default defineComponent({
       getRef,
       computed,
       rendererSource,
+      handleSubmit,
     }
   },
 })
@@ -85,6 +93,7 @@ export default defineComponent({
     v-on="formEmits" 
     :model="model || data" 
     :ref="getRef"
+    @submit="handleSubmit"
   >
   
     <VkfFormItemRenderer :source="rendererSource">

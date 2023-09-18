@@ -45,5 +45,6 @@ const formItems = ref<RendererSource[]>([
     :formItems="formItems" 
     @setData="setData(formData, $event)"
   >
+    <button>testbtn</button>
   </VkfForm>
 </template>

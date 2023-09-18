@@ -52,7 +52,6 @@ export const props = {
     type: Object as PropType<Partial<ColItem>>,
     default: () => ({} as ColItem),
   },
-
 }
 
 export const createBindProps = bindPropsFactory(props)
@@ -61,6 +60,7 @@ export const emits = {
   ...formEmits,
   setData: (e: SetDataEvent) => e,
   validate: null,
+  submit: null,
 }
 
 export const createOnEmits = onEmitsFactory(emits)
