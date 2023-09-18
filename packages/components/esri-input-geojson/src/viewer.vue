@@ -18,6 +18,10 @@ export default defineComponent({
       type: [Object, Function] as PropType<any>,
       default: () => DefaultView,
     },
+    viewComponentAttrs: {
+      type: Object as PropType<any>,
+      default: () => ({}),
+    },
   },
   setup (props) {
 
@@ -36,7 +40,11 @@ export default defineComponent({
 })
 </script>
 <template>
-  <component :is="viewComponent" v-if="!view">
+  <component 
+    v-if="!view"
+    :is="viewComponent" 
+    v-bind="viewComponentAttrs"
+  >
     <slot></slot>
   </component>
 
