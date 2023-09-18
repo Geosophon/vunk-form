@@ -252,10 +252,13 @@ export default defineComponent({
 </script>
 <template>
   <div class="vkf-form-item">
-    <slot name="custom" :modelValue="modelValue" :fly="fly" :setDialogShow="setDialogShow"
+    <slot 
+      name="custom" 
+      :modelValue="modelValue" 
+      :fly="fly" 
+      :setDialogShow="setDialogShow"
       :layer="layerRef"
       :showMap="showMap"
-      
     >
       <VkfInput :readonly="true" :model-value="JSON.stringify(modelValue)" v-bind="inputBindProps" :input-slots="{
         append
@@ -264,7 +267,7 @@ export default defineComponent({
 
 
     <VkAsyncTeleport :to="mapTo">
-      <ViewerVue :view="view">
+      <ViewerVue :view="view" :view-component="viewComponent">
         <VaGraphicsLayer  
           :index="layerIndex"
           :graphics="sketchValue" 

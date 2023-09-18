@@ -1,5 +1,5 @@
 import { _VkfInputCtx } from '@vunk-form/components/input'
-import { PropType, RendererElement } from 'vue'
+import { PropType } from 'vue'
 import { FeatureCollection, Geometry } from 'geojson'
 import { bindPropsFactory, onEmitsFactory } from '@vunk/core/shared/utils-vue'
 import { EDIT_TYPE, EMPTY_FEATURE_COLLECTION } from './const'
@@ -8,6 +8,7 @@ import { EDIT_TYPE, EMPTY_FEATURE_COLLECTION } from './const'
 export const props = {
   ..._VkfInputCtx.props,
 
+  viewComponent: null,
   readonly: {
     type: Boolean,
     default: undefined,
@@ -51,10 +52,6 @@ export const props = {
     default: true,
   },
 
-  mapTo: {
-    type: [Object, String] as PropType<RendererElement|string>,
-    default: undefined,
-  },
 
   skipSave: {
     type: Boolean,
