@@ -1,6 +1,7 @@
 <script lang="ts">
 import { PropType, defineComponent, provide } from 'vue'
 import { VaTdtBasemap, VaMapView } from '@vuesri/core'
+import DefaultView from './default-view.vue'
 import MapView from '@arcgis/core/views/MapView'
 import SceneView from '@arcgis/core/views/SceneView'
 export default defineComponent({
@@ -12,6 +13,10 @@ export default defineComponent({
     view: {
       type: Object as PropType<__esri.MapView>,
       default: undefined,
+    },
+    viewComponent: {
+      type: Object as PropType<any>,
+      default: () => DefaultView,
     },
   },
   setup (props) {
@@ -31,10 +36,9 @@ export default defineComponent({
 })
 </script>
 <template>
-  <VaMapView v-if="!view">
-    <VaTdtBasemap></VaTdtBasemap>
+  <component :is="viewComponent" v-if="!view">
     <slot></slot>
-  </VaMapView>
+  </component>
 
   <slot v-else></slot>
 </template>
