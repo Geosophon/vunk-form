@@ -15,7 +15,7 @@ export default defineComponent({
       default: undefined,
     },
     viewComponent: {
-      type: Object as PropType<any>,
+      type: [Object, Function] as PropType<any>,
       default: () => DefaultView,
     },
   },
