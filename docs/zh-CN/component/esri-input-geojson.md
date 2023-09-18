@@ -25,6 +25,7 @@ esri-input-geojson/custom
 |prop|type|default|description|
 |-|-|-|-|
 |viewComponent| Component | null | 地图组件 |
+|:viewComponentAttrs| Object | {} | 地图组件属性 |
 |:readonly| Boolean | undefined | 是否只读 |
 |view| __esri.MapView | - | 地图实例, 用于在也页面中已有的地图中绘制 |
 |:editTypes| EDIT_TYPE[]\|EDIT_TYPE | 'polygon' | 绘制类型 |

@@ -9,6 +9,7 @@ export const props = {
   ..._VkfInputCtx.props,
 
   viewComponent: null,
+  viewComponentAttrs: null,
   readonly: {
     type: Boolean,
     default: undefined,
@@ -86,6 +87,7 @@ export const props = {
     type: Number,
     default: 100,
   },
+  
   
 }
 
