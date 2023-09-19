@@ -44,6 +44,13 @@ const formItems = ref<RendererSource[]>([
     :data="formData" 
     :formItems="formItems" 
     @setData="setData(formData, $event)"
+    :layout="true"
+    :colSource="{
+      span: 12,
+    }"
+    :rowSource="{
+      gutter: 20,
+    }"
   >
     <button>testbtn</button>
   </VkfForm>
