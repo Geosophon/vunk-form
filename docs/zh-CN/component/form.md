@@ -71,8 +71,8 @@ form/readonly/index
 |formItems| Array | [] | 渲染表单项数据|
 |elRef| Func\<InstanceType\<typeof ElForm>> | - | 获取 ElFormRef |
 | layout | boolean | false | 若为true, 开启布局, `formItem` 中的`span`将生效 |
-| rowSource | RowItem | layout 为 true 时,  el-row 添加额外属性 |
-| colSource | ColItem | layout 为 true 时,  el-col 添加额外属性 |
+| rowSource | RowProps | - | layout 为 true 时,  el-row 添加额外属性 |
+| colSource | ColProps | - | layout 为 true 时,  el-col 添加额外属性 |
 
 
 ## Form Emits
