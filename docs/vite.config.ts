@@ -59,7 +59,7 @@ export default defineConfig(async ({ mode }) => {
     server: {
       host: true,
       https: !!env.HTTPS,
-      port: 9993,
+      port: 4444,
       fs: {
         allow: [projRoot],
       },
