@@ -35,6 +35,12 @@ export default defineComponent({
       'modelValue',
     ])
     const inputOnEmits = _VkfInputCtx.createOnEmits(emit, ['update:modelValue'])
+    const getInputModelValue = (v: typeof props.modelValue) => {
+      const emptyStr = '暂无数据'
+      if (!v) return emptyStr
+      if (!v.features.length) return emptyStr
+      return JSON.stringify(v)
+    }
     const readonly = useComputedReadonly(props)
 
     const sketchIf = ref(!props.view)
@@ -246,6 +252,7 @@ export default defineComponent({
       sketchIf,
       fly,
       layerRef,
+      getInputModelValue,
     }
   },
 })
@@ -260,9 +267,15 @@ export default defineComponent({
       :layer="layerRef"
       :showMap="showMap"
     >
-      <VkfInput :readonly="true" :model-value="JSON.stringify(modelValue)" v-bind="inputBindProps" :input-slots="{
-        append
-      }" v-on="inputOnEmits"></VkfInput>
+      <VkfInput 
+        :readonly="true" 
+        :model-value="getInputModelValue(modelValue)" 
+        v-bind="inputBindProps" 
+        :input-slots="{
+          append
+        }" 
+        v-on="inputOnEmits"
+      ></VkfInput>
     </slot>
 
 
