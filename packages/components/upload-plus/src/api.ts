@@ -16,7 +16,7 @@ export const verify = async (params: {
 }) => {
   return restFetch.request({
     method: 'GET',
-    url: '/dict/hdfs/getChunkList',
+    url: '/dict/nfs/getChunkList',
     params,
   }).then((res: {
     data: { identifier: string  }[]
@@ -42,7 +42,7 @@ export const upload = async (
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest()
     xhr.upload.onprogress = init?.onprogress || null
-    xhr.open('post', restFetch.baseURL + '/dict/hdfs/chunk/upload')
+    xhr.open('post', restFetch.baseURL + '/dict/nfs/chunk/upload')
     
 
     const form = new FormData()
@@ -101,7 +101,7 @@ export const merge = async (data: {
 }) => {
   return restFetch.request({
     method: 'POST',
-    url: '/dict/hdfs/chunk/merge',
+    url: '/dict/nfs/chunk/merge',
     data,
 
   }).then(res => {
