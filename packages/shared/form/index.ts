@@ -1,3 +1,4 @@
+import { Func, NormalObject } from '@vunk/core'
 import { ElMessage } from 'element-plus'
 
 /**
@@ -23,3 +24,27 @@ export const validateCatch = (err, init: {
   })
 }
 
+
+/**
+ * 根据 templateIf 生成 显隐函数
+ * @param templateIfRaw 
+ * @returns 
+ */
+export const genTemplateIfFunc: Func<
+  [any], 
+  (e?: NormalObject) => boolean
+> = (templateIfRaw: any) => {
+
+  if (typeof templateIfRaw === 'boolean') {
+    const flag = templateIfRaw
+    return () => flag
+  } else if (typeof templateIfRaw === 'string'){
+    const templateIf = new Function('data', templateIfRaw) as ((data?: NormalObject) => boolean)
+    return templateIf
+
+  } else if (typeof templateIfRaw === 'function') {
+    return templateIfRaw
+  }
+
+  return () => true
+}
