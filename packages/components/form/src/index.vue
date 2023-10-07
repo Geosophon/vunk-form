@@ -10,6 +10,7 @@ import { VkfTemplatesDefault } from '@vunk-form/components/templates-default'
 import { VkfTemplatesLayout } from '@vunk-form/components/templates-layout'
 import { FormItem, RowItem } from './types'
 import { genColItem, genRowItem, getRowEmptySpan } from './utils'
+import { genTemplateIfFunc } from '@vunk-form/shared/form'
 
 
 export default defineComponent({
@@ -47,6 +48,16 @@ export default defineComponent({
             return a
           }
 
+          // 3. 判断 templateIf 
+          if (Reflect.has(c, 'templateIf')) {
+            const templateIfFunc = genTemplateIfFunc(c.templateIf)
+            const flag = templateIfFunc(props.data)
+            if (!flag) {
+              return a
+            }
+          }
+   
+
           const colItem = genColItem(c, props.colSource)
 
           if (
@@ -61,7 +72,7 @@ export default defineComponent({
           }
           return a
 
-        }, [] as FormItem[])
+        }, [] as FormItem[])    
       }
       return props.formItems
     })

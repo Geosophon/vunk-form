@@ -7,6 +7,7 @@ import { AllTemplatesSource } from '@vunk-form/shared/types'
 interface FormData {
   username: string
   password: string
+  test: string
   age: number
 }
 type RendererSource = AllTemplatesSource<keyof FormData>
@@ -29,13 +30,20 @@ const formItems = ref<RendererSource[]>([
     prop: 'age',
     templateType: 'VkfInputNumber',
     label: '年龄',
-
   },
+
+  {
+    prop: 'test',
+    templateType: 'VkfInput',
+    label: '测试',
+    templateIf: 'return !!data.username',
+  },
+
   {
     prop: 'password',
     templateType: 'VkfInput',
     label: '密码',
-    templateIf: 'return !!data.username',
+    // templateIf: 'return !!data.username',
   },
 ])
 </script>
