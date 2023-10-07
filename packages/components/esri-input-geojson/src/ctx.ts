@@ -88,7 +88,10 @@ export const props = {
     default: 100,
   },
   
-  
+  visibleElements: {
+    type: Object as PropType<__esri.SketchProperties['visibleElements']>,
+    default: undefined,
+  },
 }
 
 export const createBindProps = bindPropsFactory(props)

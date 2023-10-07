@@ -291,11 +291,18 @@ export default defineComponent({
           @load="layerLoad"
         >
 
-          <VaSketch v-if="!(readonly || !sketchIf)" :view-model-active-fill-symbol="viewModelActiveFillSymbol"
+          <VaSketch 
+            v-if="!(readonly || !sketchIf)" 
+            :view-model-active-fill-symbol="viewModelActiveFillSymbol"
             :view-model-active-line-symbol="viewModelActiveLineSymbol"
-            :view-model-active-point-symbol="viewModelActivePointSymbol" :multiple="multiple"
-            :available-creature-tools="availableCreatureTools" :model-value="sketchValue"
-            @update:modelValue="handleUpdateSketchValue" @load="sketchLoad">
+            :view-model-active-point-symbol="viewModelActivePointSymbol" 
+            :multiple="multiple"
+            :available-creature-tools="availableCreatureTools" 
+            :model-value="sketchValue"
+            @update:modelValue="handleUpdateSketchValue" 
+            @load="sketchLoad"
+            :visibleElements="visibleElements"
+          >
             <VkAsyncTeleport v-if="!skipSave && shetchPanel" :to="shetchPanel">
               <ElIcon class="esri-sketch-ui-save esri-widget--button" @click="doSave">
                 <DocumentChecked></DocumentChecked>
