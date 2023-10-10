@@ -1,4 +1,5 @@
 import { _VkfFormItemCtx } from '@vunk-form/components/form-item'
+import { FileInfo } from './types'
 
 export const props = {
   ..._VkfFormItemCtx.props,
@@ -22,4 +23,5 @@ export const props = {
 }
 
 export const emits = {
+  success: (file: FileInfo) => file,
 }
