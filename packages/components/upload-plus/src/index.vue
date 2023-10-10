@@ -203,6 +203,13 @@ export default defineComponent({
         filename: container.file.name,
         identifier: container.hash,
         dictId: props.dictId,
+      }).then((res) => {
+        emit('success', res)
+      }).catch(() => {
+        ElMessage({
+          type: 'error',
+          message: '合并失败',
+        })
       })
     }
 

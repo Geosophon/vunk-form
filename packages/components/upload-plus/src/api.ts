@@ -1,5 +1,5 @@
 import { RestFetch } from '@vunk/core/shared/utils-fetch'
-import { Chunk } from './types'
+import { Chunk, FileInfo } from './types'
 
 export const restFetch = new RestFetch({
   baseURL: 'http://192.168.110.209:36800',
@@ -105,7 +105,7 @@ export const merge = async (data: {
     data,
 
   }).then(res => {
-    return res.datas
+    return res.data as FileInfo
   })
 }
 
