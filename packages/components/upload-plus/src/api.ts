@@ -103,7 +103,7 @@ export const merge = async (data: {
     method: 'POST',
     url: '/dict/nfs/chunk/merge',
     data,
-
+    
   }).then(res => {
     return res.data as FileInfo
   })

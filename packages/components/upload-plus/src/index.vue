@@ -43,6 +43,7 @@ export default defineComponent({
     })
   
     const handleFileChange = (e: Event) => {
+      handlePause()
       const target = e.target as HTMLInputElement
       const file = target.files?.[0]
       if (file) {
@@ -205,7 +206,9 @@ export default defineComponent({
         dictId: props.dictId,
       }).then((res) => {
         emit('success', res)
-      }).catch(() => {
+      }).catch((err) => {
+        console.error('合并失败', err)
+        
         ElMessage({
           type: 'error',
           message: '合并失败',
@@ -306,6 +309,8 @@ export default defineComponent({
         :id="uuid"
         class="vkf-upload-plus-input" 
         @change="handleFileChange"
+        :accept="accept"
+        
       />
       <el-button-group class="vkf-upload-plus-btng">
 
