@@ -20,6 +20,11 @@ export const props = {
     type: String,
     default: '',
   },
+
+  accept: {
+    type: String,
+    default: '',
+  },
 }
 
 export const emits = {
