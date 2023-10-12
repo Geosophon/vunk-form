@@ -131,7 +131,7 @@ export default defineComponent({
     async function cUploadedChunks (
       urls: Chunk[], 
       max = 4,
-      retrys = 3,
+      retrys = 10,
     ) {
 
       return new Promise((resolve, reject) => {
