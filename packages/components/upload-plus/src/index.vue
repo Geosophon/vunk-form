@@ -59,12 +59,21 @@ export default defineComponent({
       const chunkFiles = createFileChunk(container.file, props.size)
 
       const hash = await calculateFileHashSample(container.file)
+      const isSameFile = container.hash === hash
+      let uploadedList: string[] = []
       container.hash = hash
 
+
       // 判断文件是否在服务器上存在, 
-      const uploadedList = await verify({
-        identifier: hash,
-      })
+      if (isSameFile) {
+        uploadedList = chunks.value.filter(v => v.status === Status.done).map(v => v.hash)
+      } else {
+        uploadedList = await verify({
+          identifier: hash,
+        })
+      }
+
+   
 
       const uploaded = false
 
@@ -76,6 +85,8 @@ export default defineComponent({
         })
         return 
       }
+
+
       const sliceSize = chunkFiles[0].size
       
       chunks.value = chunkFiles.map((chunk, index) => {
