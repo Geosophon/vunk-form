@@ -336,6 +336,7 @@ export default defineComponent({
         <el-button 
           v-else
           type="primary"
+          :disabled="!container.file"
           @click="handleUpload"
         >上传</el-button>
 
