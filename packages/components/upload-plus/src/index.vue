@@ -218,6 +218,7 @@ export default defineComponent({
       }).then((res) => {
         emit('success', res)
       }).catch((err) => {
+        // eslint-disable-next-line no-console
         console.error('合并失败', err)
         
         ElMessage({
