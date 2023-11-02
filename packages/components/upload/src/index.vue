@@ -108,8 +108,9 @@ export default defineComponent({
       :before-upload="beforeUpload"
       :disabled="readonly || disabled"
     >
-
-      <ElLink :type="'primary'">+ 选择文件</ElLink>
+      <slot>
+        <ElLink :type="'primary'">+ 选择文件</ElLink>
+      </slot>
 
       <template #tip v-if="tip">
         <div class="el-upload__tip">
@@ -127,8 +128,7 @@ export default defineComponent({
         
         ></FileVue>
       </template>
-
-      <slot></slot>
+     
     </ElUpload>
 
     <span  
