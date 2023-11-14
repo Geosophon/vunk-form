@@ -49,6 +49,7 @@ const formItems = ref<RendererSource[]>([
 </script>
 <template>
   <VkfForm 
+    :size="'large'"
     :data="formData" 
     :formItems="formItems" 
     @setData="setData(formData, $event)"
