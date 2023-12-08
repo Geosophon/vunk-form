@@ -1,5 +1,6 @@
 import { _VkfFormItemCtx } from '@vunk-form/components/form-item'
-import { FileInfo } from './types'
+import { FileInfo, FileServiceType } from './types'
+import { PropType } from 'vue'
 
 export const props = {
   ..._VkfFormItemCtx.props,
@@ -24,6 +25,11 @@ export const props = {
   accept: {
     type: String,
     default: '',
+  },
+
+  fileServiceType: {
+    type: String as PropType<FileServiceType>,
+    default: undefined,
   },
 }
 

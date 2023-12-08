@@ -9,7 +9,7 @@ import { createFileChunk, calculateFileHashSample } from '@vunk-form/shared/uplo
 import { upload, merge, verify } from './api'
 import { SuccessFilled, CircleCloseFilled, UploadFilled } from '@element-plus/icons-vue'
 import { restFetch } from './api'
-
+import type {} from 'element-plus/es/utils'
 
 export default defineComponent({
   name: 'VkfUploadPlus',
@@ -60,7 +60,7 @@ export default defineComponent({
 
       const hash = await calculateFileHashSample(container.file)
       // const isSameFile = container.hash === hash
-      let uploadedList: string[] = []
+      // let uploadedList: string[] = []
       
       container.hash = hash
 
@@ -71,7 +71,7 @@ export default defineComponent({
       // } else {
 
       // 判断文件是否在服务器上存在, 
-      uploadedList = await verify({
+      const { uploadedList, uploaded } = await verify({
         identifier: hash,
       })
 
@@ -79,7 +79,7 @@ export default defineComponent({
 
    
       // [TODO] 秒传功能
-      const uploaded = false
+      // const uploaded = false
 
 
       if (uploaded) {
@@ -160,7 +160,7 @@ export default defineComponent({
             const currentChunk = urls[i]
             if (currentChunk) {
               currentChunk.status = Status.uploading
-              upload(currentChunk, {
+              upload(currentChunk, props.fileServiceType,{
                 onprogress (ev) {
                   chunks.value[currentChunk.index].progress =  parseInt((ev.loaded / ev.total * 100) + '')
                 },
@@ -218,6 +218,7 @@ export default defineComponent({
       return merge({
         filename: container.file.name,
         identifier: container.hash,
+        fileServiceType: props.fileServiceType,
         dictId: props.dictId,
       }).then((res) => {
         emit('success', res)

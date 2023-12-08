@@ -11,7 +11,18 @@ const log = (v: any) => {
 </script>
 <template>
   value:  {{ value }}
-  <VkfDatePicker v-model="value" @update:modelValue="log"
+  <VkfDatePicker 
+    v-model="value" 
+    @update:modelValue="log"
+    :valueFormat="'YYYY-MM-DDTHH:mm:ssZ'"
+  >
+
+  </VkfDatePicker>
+
+  <VkfDatePicker 
+    type="datetime"
+    v-model="value" 
+    @update:modelValue="log"
     :valueFormat="'YYYY-MM-DDTHH:mm:ssZ'"
   >
 

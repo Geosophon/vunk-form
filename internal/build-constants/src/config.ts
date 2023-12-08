@@ -8,7 +8,10 @@ export const libExternal = [
   'mapbox-gl',
   /^vditor/,
   /^@vumap\/mapbox/,
+  
   /^vant/,
+  /^@varlet\/ui/,
+
   /^@vuesri\/core/,
   /^@arcgis\/core/,
   new RegExp(`^${LIB_NAME}`),

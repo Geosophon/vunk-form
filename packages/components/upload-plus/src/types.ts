@@ -1,5 +1,8 @@
 import { Status } from './const'
 
+
+export type FileServiceType = 'mongodb' | 'local' | 'obs' | 'oss'
+
 export interface FileContainer {
   file?: File
   hash?: string
