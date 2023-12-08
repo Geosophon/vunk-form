@@ -97,6 +97,10 @@
       {
         "link": "/van-cascader",
         "text": "VanCascader"
+      },
+      {
+        "link": "/var-datetime-picker",
+        "text": "VarDatetimePicker"
       }
     ]
   },

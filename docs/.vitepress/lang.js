@@ -1,4 +1,4 @@
-;(() => {
+(() => {
   const supportedLangs = window.supportedLangs
   const cacheKey = 'preferred_lang'
   const defaultLang = 'en-US'
@@ -25,7 +25,7 @@
         ? toPath
         : toPath.concat('/')
   }
-  if (navigator && navigator.serviceWorker.controller) {
+  if (navigator && navigator.serviceWorker?.controller) {
     navigator.serviceWorker.controller.postMessage({
       type: 'LANG',
       lang: userPreferredLang,

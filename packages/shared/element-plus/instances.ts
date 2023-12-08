@@ -1,11 +1,11 @@
-import { timePickerDefaultProps, ComponentSize, tagProps, useTooltipContentProps } from 'element-plus'
+import { timePickerDefaultProps, ComponentSize, tagProps, useTooltipContentProps, DatePickType } from 'element-plus'
 import { PropType, Component } from 'vue'
 import { CircleClose, ArrowDown } from '@element-plus/icons-vue'
 
 export const datePickerProps = {
   ...timePickerDefaultProps,
   type: {
-    type: String as PropType<'year' | 'month' | 'date' | 'dates' | 'week' | 'datetime' | 'datetimerange' | 'daterange' | 'monthrange'>,
+    type: String as PropType<DatePickType>,
     default: 'date',
   },
 }
