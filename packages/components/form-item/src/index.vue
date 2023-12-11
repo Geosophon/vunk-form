@@ -7,6 +7,8 @@ import { useComputedReadonly } from '@vunk-form/composables'
 import { isPlainObject } from '@vunk/core/shared/utils-object'
 import { PATTERN_OPTIONS } from '@vunk-form/shared/rules'
 
+import type {} from 'element-plus/es/utils'
+
 export default defineComponent({
   name: 'VkfFormItem',
   components: {
