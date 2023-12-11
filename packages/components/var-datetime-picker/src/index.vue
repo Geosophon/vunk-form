@@ -2,11 +2,12 @@
 import { props, emits } from './ctx'
 import { defineComponent, ref, computed } from 'vue'
 import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
-import { VkfDatePicker } from '@vunk-form/components/date-picker'
+// import { VkfDatePicker } from '@vunk-form/components/date-picker'
+
 import { useComputedReadonly } from '@vunk-form/composables'
 import { Popup } from 'vant'
 import { DatePicker, TimePicker } from '@varlet/ui'
-import { ElTabPane, ElTabs, dayjs } from 'element-plus'
+import { ElTabPane, ElTabs, dayjs, ElDatePicker } from 'element-plus'
 
 import 'vant/es/popup/style'
 import '@varlet/ui/es/date-picker/style'
@@ -20,7 +21,7 @@ export default defineComponent({
   name: 'VkfVarDatetimePicker',
   components: {
     VkfFormItem,
-    VkfDatePicker,
+    ElDatePicker,
     DatePicker,
     TimePicker,
     Popup,
@@ -135,8 +136,9 @@ export default defineComponent({
 </script>
 <template>
   <VkfFormItem v-bind="formItemBindProps">
-    <VkfDatePicker :popper-class="'var-datetime-picker-el-popover'" :model-value="modelValue" @focus="preInput"
-      :type="type"></VkfDatePicker>
+    <ElDatePicker     :popper-class="'var-datetime-picker-el-popover'" :model-value="modelValue" @focus="preInput"
+      :type="type"
+      ></ElDatePicker>
 
     <Popup :position="'bottom'" v-model:show="popupShow" round>
       <ElTabs 
