@@ -108,11 +108,12 @@ export default defineComponent({
     const popupShow = ref(false)
     const currentTab = ref('date')
 
-    const preInput = (e: FocusEvent) => {
-
+    const inputBlur = (e: FocusEvent) => {
       const target = e.target as HTMLInputElement
       target.blur()
+    }
 
+    const preInput = () => {
       if (readonly.value) return
 
       // 如果填写了日期，就引导去选择时间
@@ -126,6 +127,7 @@ export default defineComponent({
 
     return {
       preInput,
+      inputBlur,
       popupShow,
       formItemBindProps,
       varDatePickerType,
@@ -140,12 +142,18 @@ export default defineComponent({
 </script>
 <template>
   <VkfFormItem v-bind="formItemBindProps">
-    <ElDatePicker     
-      :popper-class="'var-datetime-picker-el-popover'" :model-value="modelValue" 
-      @focus="preInput"
-      :type="type"
+    <div @click.capture="preInput">
+
+      <ElDatePicker     
+        :popper-class="'var-datetime-picker-el-popover'" :model-value="modelValue" 
+        @focus="inputBlur"
+        :type="type"
+        :readonly="readonly"
+        :value-format="valueFormat"
       
-    ></ElDatePicker>
+      ></ElDatePicker>
+
+    </div>
 
     <Popup :position="'bottom'" v-model:show="popupShow" round>
       <ElTabs 
@@ -175,6 +183,7 @@ export default defineComponent({
         >
           <TimePicker 
             v-model="valueTime"
+            format="24hr"
           >
 
           </TimePicker>
