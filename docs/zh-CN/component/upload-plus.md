@@ -14,4 +14,10 @@ UploadPlus
 upload-plus/basic
 :::
 
+## Multiple
+
+:::demo
+upload-plus/multiple
+:::
+
 ## UploadPlus 其他

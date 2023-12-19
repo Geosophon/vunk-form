@@ -11,10 +11,14 @@ const allowedDates = (date: string) => {
 }
 </script>
 <template>
+  <ElButton
+  @click="value = '2021-09-01 12:00'"
+  >change</ElButton>
   {{  value  }}
   <VkfVarDatetimePicker
     v-model="value"
     :type="'datetime'"
     :allowedDates="allowedDates"
+    :value-format="'YYYY-MM-DD HH:mm'"
   ></VkfVarDatetimePicker>
 </template>
