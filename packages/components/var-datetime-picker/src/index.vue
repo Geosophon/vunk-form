@@ -148,7 +148,7 @@ export default defineComponent({
         :popper-class="'var-datetime-picker-el-popover'" :model-value="modelValue" 
         @focus="inputBlur"
         :type="type"
-        :readonly="readonly"
+        :readonly="true"
         :value-format="valueFormat"
       
       ></ElDatePicker>
