@@ -10,7 +10,7 @@ import type { AnyFunc } from '@vunk/core'
 import { useComputedReadonly } from '@vunk-form/composables'
 import progress, { Effect, Setter } from '@vunk-form/shared/progress-it'
 
-
+import type {} from 'element-plus/es/utils'
 interface UploadRawFile extends _UploadRawFile {
   progress: Setter
 }
@@ -119,11 +119,13 @@ export default defineComponent({
       </template>
 
       <template #file="{file}">
+ 
         <FileVue 
           :file="file"
           :listType="listType"
           :disabled="readonly || disabled"
           :onPreview="onPreview"
+          :preview="preview"
           @remove="handleRemove"
         
         ></FileVue>

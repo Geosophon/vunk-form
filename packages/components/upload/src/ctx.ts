@@ -11,8 +11,8 @@ export const props = {
     default: '',
   },
   preview: {
-    type: String,
-    default: '',
+    type: Boolean,
+    default: false,
   },
   beforeUpload: {
     type: Function,
