@@ -11,6 +11,9 @@ lang: zh-CN
 
 # 更新日志
 
+## 1.1.63
++ 【fix】组件`upload`: `prop: preview` 生效
+
 ## 1.1.48
 + 组件`Form`: 开启 `layout` 下,  `templateIf` 结果为 `false` 时, 不会占用布局
 
