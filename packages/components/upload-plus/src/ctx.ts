@@ -31,8 +31,14 @@ export const props = {
     type: String as PropType<FileServiceType>,
     default: undefined,
   },
+
+  file: {
+    type: Object as PropType<File>,
+    default: undefined,
+  },
 }
 
 export const emits = {
+  'update:file': null,
   success: (file: FileInfo) => file,
 }
