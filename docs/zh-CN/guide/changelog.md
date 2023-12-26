@@ -11,6 +11,10 @@ lang: zh-CN
 
 # 更新日志
 
+## 1.1.64
+
++【feat】组件`upload plus`: 新增多文件上传示例
+
 ## 1.1.63
 + 【fix】组件`upload`: `prop: preview` 生效
 
