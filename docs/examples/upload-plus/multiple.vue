@@ -46,7 +46,10 @@ const pickFiles = () => {
 
 const doUpload = () => {
   files.value.forEach(file => {
-    file.status = _VkfUploadPlusConst.Status.doUpload
+    if (file.status !== _VkfUploadPlusConst.Status.done) {
+      file.status = _VkfUploadPlusConst.Status.doUpload
+    }
+   
   })
 }
 
