@@ -135,6 +135,9 @@ export const merge = async (data: {
     data,
     setRequestInit: setDefaultHeader,
   }).then(res => {
+    if (res.code !== 200) {
+      throw new Error(res.message)
+    }
     return res.datas as FileInfo
   })
 }
