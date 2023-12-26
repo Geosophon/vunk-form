@@ -145,8 +145,6 @@ export default defineComponent({
         }
       })
 
-      console.log('chunks', chunks.value)
-      console.log('uploadedList', uploadedList)
 
       const needUpload = chunks.value
         .filter(v => uploadedList.indexOf(v.hash) === -1)
