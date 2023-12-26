@@ -32,12 +32,13 @@ export const verify = async (params: {
       fileInfoList: {
         shardingMeta: {
           identifier: string,
+          chunkNumber: number
         }
       }[]
     }
   }).then(data => {
     return {
-      uploadedList: data.fileInfoList.map(item => item.shardingMeta.identifier),
+      uploadedList: data.fileInfoList.map(item => item.shardingMeta.identifier + '-' + item.shardingMeta.chunkNumber),
       uploaded: data.uploaded,
     } 
   })
