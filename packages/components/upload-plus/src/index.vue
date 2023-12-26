@@ -12,6 +12,7 @@ import { restFetch } from './api'
 import type {} from 'element-plus/es/utils'
 import { useModelComputed } from '@vunk/core/composables'
 import { onBeforeUnmount } from 'vue'
+import { watch } from 'vue'
 
 export default defineComponent({
   name: 'VkfUploadPlus',
@@ -29,8 +30,29 @@ export default defineComponent({
       key: 'file',
     },  props, emit)
 
-    // const container = reactive<FileContainer>({})
-    const fileStatus = ref<Status>(Status.wait)
+
+    const fileStatus = useModelComputed({
+      default: Status.wait,
+      key: 'fileStatus',
+    },  props, emit)
+
+    watch(() => fileStatus.value, (v, ov) => {
+ 
+      if (v === Status.doUpload) {
+        handleUpload()
+      }
+
+      if (v === Status.doPause) {
+        if (ov === Status.uploading) {
+          handlePause()
+        } else {
+          fileStatus.value = ov
+        }
+       
+      }
+
+    })
+
     const containerHash = ref('')
     const chunks = ref<Chunk[]>([])
     const uploadingXhrs = ref<XMLHttpRequest[]>([])
@@ -141,6 +163,7 @@ export default defineComponent({
 
 
     }
+
 
     const handlePause = () => {
     
