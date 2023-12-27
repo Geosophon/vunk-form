@@ -11,6 +11,9 @@ lang: zh-CN
 
 # 更新日志
 
+## 1.1.65
++ 【fix】组件`upload plus`: 修复断点续传
+
 ## 1.1.64
 
 +【feat】组件`upload plus`: 新增多文件上传示例
