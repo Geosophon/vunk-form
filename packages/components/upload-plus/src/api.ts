@@ -8,7 +8,7 @@ export const restFetch = new RestFetch({
 })
 
 /**
- * https://app.apifox.com/link/project/2335162/apis/api-92811427
+ * https://app.apifox.com/link/project/2475837/apis/api-126376501
  * @param data 
  * @returns 
  */
@@ -25,7 +25,7 @@ export const verify = async (params: {
       return config
     },
   }).then((res) => {
-    return res.datas as {
+    return (res.datas ?? res.data) as {
       totalChunks: string,
       totalSize: number,
       uploaded: boolean,
@@ -45,7 +45,7 @@ export const verify = async (params: {
 }
 
 /**
- * https://app.apifox.com/link/project/2335162/apis/api-92025462
+ * https://app.apifox.com/link/project/2475837/apis/api-126402563
  * @param data 
  * @param init 
  * @returns 
@@ -118,7 +118,7 @@ export const upload = async (
 }
 
 /**
- * https://app.apifox.com/link/project/2335162/apis/api-92729706
+ * https://app.apifox.com/link/project/2475837/apis/api-126971833
  * @param data 
  * @returns 
  */
@@ -139,7 +139,7 @@ export const merge = async (data: {
     if (res.code !== 200) {
       throw new Error(res.message)
     }
-    return res.datas as FileInfo
+    return (res.datas ?? res.data) as FileInfo
   })
 }
 
