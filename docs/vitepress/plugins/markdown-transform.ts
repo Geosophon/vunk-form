@@ -48,14 +48,14 @@ export function MarkdownTransform (): Plugin {
       })
 
 
-      console.log('vueExamples', vueExamples)
 
-  
       const demoRaws = vueExamples.map(path => {
     
         const relativePath = getRelativeDemoPath(
           path,  componentId,
         )
+
+        console.log('relativePath', relativePath)
 
 
         return {
