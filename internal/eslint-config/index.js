@@ -11,9 +11,11 @@ module.exports = defineConfig({
   },
   plugins: [
     '@typescript-eslint',
+    'import',
   ],
   extends: [
-    'plugin:vue/vue3-essential',
+    // 'plugin:vue/vue3-essential',
+    'plugin:vue/recommended',
     'plugin:@typescript-eslint/recommended',
   ],
   rules: {
@@ -28,21 +30,29 @@ module.exports = defineConfig({
       'named': 'always',
       'asyncArrow': 'always',
     }],
-    'func-call-spacing': ['error', 'never'],
     'keyword-spacing': ['error',{
       'before': true,
       'after': true,
     }],
     'space-infix-ops': ['error', { 'int32Hint': false }],
-    eqeqeq: ['error', 'smart'],
+    // eqeqeq: ['error', 'smart'],
     semi: ['error', 'never'],
     'no-whitespace-before-property': 'error',
     'key-spacing': ['error', { 'afterColon': true }],
     '@typescript-eslint/no-var-requires': 'off',
     // for ts
     '@typescript-eslint/no-explicit-any': 'off',
+    '@typescript-eslint/func-call-spacing': ['error', 'never'],
     // for vue
     'vue/multi-word-component-names': 'off',
     'vue/prefer-import-from-vue': 'off',
+    'vue/html-self-closing': 'off',
+    'vue/no-v-model-argument': 'off',
+    'vue/no-v-for-template-key': 'off',
+    'vue/no-multiple-template-root': 'off',
+
+    // for import
+    'import/no-duplicates': 'error', // 禁止重复 import 同一模块
+   
   },
 })
