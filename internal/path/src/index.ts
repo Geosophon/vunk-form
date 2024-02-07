@@ -18,6 +18,7 @@ export const distTypesDir = path.resolve(distDir, './types')
 
 // Docs
 export const docRoot = path.resolve(workRoot, DOCS_DIR_NAME)
+console.log('docRoot', docRoot)
 export const vpRoot = path.resolve(docRoot, '.vitepress')
 
 
