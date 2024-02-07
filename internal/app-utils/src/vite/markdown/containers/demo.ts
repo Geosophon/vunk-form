@@ -28,6 +28,10 @@ export const demoContainerPlugin = (
         let source = ''
         const sourceFile = sourceFileToken.children?.[0].content ?? ''
       
+        console.log('appRoot', appRoot)
+        console.log(' path.resolve',  
+          path.resolve(appRoot, 'examples', `${sourceFile}.vue`),
+        )
         if (sourceFileToken.type === 'inline') {
           source = fixPath(
             fs.readFileSync(
