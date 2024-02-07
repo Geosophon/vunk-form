@@ -1,66 +1,38 @@
-
 <script lang="tsx" setup>
 import { ref } from 'vue'
-import { VkfForm } from '@vunk-form/components/form'
-import { setData } from '@vunk/core/shared/helper'
-import { AllTemplatesSource } from '@vunk-form/shared/types'
-interface FormData {
+import { VkfForm, __VkfForm } from '@vunk-form/components/form'
+import { setData, SetDataEvent } from '@vunk/core'
+
+interface Row {
   username: string
   password: string
-  test: string
-  age: number
 }
-type RendererSource = AllTemplatesSource<keyof FormData>
+type FormItem = __VkfForm.FormItem<keyof Row>
+
 const formData = ref({} as FormData)
-const formItems = ref<RendererSource[]>([
+const formItems = ref<FormItem[]>([
   {
     prop: 'username',
     templateType: 'VkfInput',
     label: '名称',
-    rules: {
-      required: true,
-    },
-    formItemSlots: {
-      label: () => {
-        return <span>名称11</span>
-      },
-    },
-  },
-  {
-    prop: 'age',
-    templateType: 'VkfInputNumber',
-    label: '年龄',
-  },
-
-  {
-    prop: 'test',
-    templateType: 'VkfInput',
-    label: '测试',
-    templateIf: 'return !!data.username',
   },
 
   {
     prop: 'password',
     templateType: 'VkfInput',
     label: '密码',
-    // templateIf: 'return !!data.username',
   },
 ])
+const handleSetData = (data: SetDataEvent) => {
+  console.log(data) // { k: xxx, v: xxx }
+  setData(formData.value, data)
+}
 </script>
 <template>
   <VkfForm 
-    :size="'large'"
     :data="formData" 
-    :formItems="formItems" 
-    @setData="setData(formData, $event)"
-    :layout="true"
-    :colSource="{
-      span: 12,
-    }"
-    :rowSource="{
-      gutter: 20,
-    }"
+    :form-items="formItems" 
+    @setData="handleSetData"
   >
-    <button>testbtn</button>
   </VkfForm>
 </template>
