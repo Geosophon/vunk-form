@@ -46,6 +46,10 @@ export function MarkdownTransform (): Plugin {
         cwd: path.resolve(appRoot, './examples'),
         absolute: true,
       })
+
+
+      console.log('vueExamples', vueExamples)
+
   
       const demoRaws = vueExamples.map(path => {
     
