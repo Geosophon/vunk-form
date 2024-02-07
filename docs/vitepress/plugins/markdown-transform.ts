@@ -54,6 +54,7 @@ export function MarkdownTransform (): Plugin {
         const relativePath = getRelativeDemoPath(
           path,  componentId,
         )
+        console.log('componentId', componentId)
 
         console.log('relativePath', relativePath)
 
