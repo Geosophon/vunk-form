@@ -16,10 +16,6 @@
     "text": "Form 表单组件",
     "children": [
       {
-        "link": "/button",
-        "text": "Button 按钮"
-      },
-      {
         "link": "/input",
         "text": "Input 输入框"
       },

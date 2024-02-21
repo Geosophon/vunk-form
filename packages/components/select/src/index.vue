@@ -12,8 +12,8 @@ export default defineComponent({
   components: {
     VkfFormItem, ElSelect, ElOption,
   },
-  emits,
   props,
+  emits,
   setup (props, { emit }) {
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
     const selectBindProps = createSelectBindProps(props, ['disabled', 'modelValue'])
@@ -50,7 +50,7 @@ export default defineComponent({
       return options.reduce((a, c) => {
         // set c[selectBindProps.value.valueKey] as key
         const k = getKey(c)
-        if (!k && k !== 0) return a
+        if (!k && k !== 0 && k !== false) return a
         a.push({
           ...c,
           key: k,
@@ -84,14 +84,14 @@ export default defineComponent({
 <template>
   <VkfFormItem v-bind="formItemBindProps">
     <ElSelect 
+      v-if="reshow" 
       v-bind="selectBindProps" 
-      v-on="selectOnEmits" 
-      :modelValue="defaultModelValue ?? modelValue"
+      :model-value="defaultModelValue ?? modelValue"
       :disabled="readonly || disabled"
       :class="{
         'is-readonly': readonly
       }"
-      v-if="reshow"
+      v-on="selectOnEmits"
     >
       <ElOption 
         v-for="item of selectOptions" 
@@ -99,10 +99,13 @@ export default defineComponent({
         :key="item.key"
       ></ElOption>
 
-      <template v-for="(item, key) of selectSlots" #[key]="e" :key="key">
+      <template
+        v-for="(item, key) of selectSlots"
+        #[key]="e"
+        :key="key"
+      >
         <component :is="item?.(e)"></component>
       </template>
-
     </ElSelect>
     <slot></slot>
   </VkfFormItem>
