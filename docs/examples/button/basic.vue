@@ -4,7 +4,7 @@ import { VkfButton } from '@vunk-form/components/button'
 </script>
 <template>
   <ElRow>
-    <VkfButton :buttonLabel="'label1'" ></VkfButton>
-    <VkfButton :buttonLabel="'label2'" ></VkfButton>
+    <VkfButton :button-label="'label1'"></VkfButton>
+    <VkfButton :button-label="'label2'"></VkfButton>
   </ElRow>
 </template>
