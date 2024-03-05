@@ -22,8 +22,8 @@ export default defineComponent({
     FileVue,
     ElLink,
   },
-  emits,
   props,
+  emits,
   setup (props, { emit }) {
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
     const coreBindProps = createUploadBindProps(props, ['disabled', 'fileList', 'beforeUpload', 'onSuccess'])
@@ -94,51 +94,55 @@ export default defineComponent({
     v-bind="formItemBindProps"
   >
     <ElUpload
+      v-bind="coreBindProps"
+      ref="uploadRef"
       class="vkf-upload"
       :class="{
         'is-readonly': readonly,
         'is-empty': fileList?.length === 0,
         'is-limit': limit && fileList?.length >= limit,
       }"
-      v-bind="coreBindProps"
-      :fileList="fileList ?? []"
-      @update:fileList="$emit('update:fileList', $event)"
-      ref="uploadRef"
+      :file-list="fileList ?? []"
       :on-success="onSuccess"
       :before-upload="beforeUpload"
       :disabled="readonly || disabled"
+      @update:fileList="$emit('update:fileList', $event)"
     >
       <slot>
-        <ElLink :type="'primary'">+ 选择文件</ElLink>
+        <ElLink :type="'primary'">
+          + 选择文件
+        </ElLink>
       </slot>
 
-      <template #tip v-if="tip">
+      <template
+        v-if="tip"
+        #tip
+      >
         <div class="el-upload__tip">
           {{ tip }}
         </div>
       </template>
 
       <template #file="{file}">
- 
         <FileVue 
           :file="file"
-          :listType="listType"
+          :list-type="listType"
           :disabled="readonly || disabled"
-          :onPreview="onPreview"
+          :on-preview="onPreview"
           :preview="preview"
+          :on-download="onDownload"
           @remove="handleRemove"
-        
         ></FileVue>
       </template>
-     
     </ElUpload>
 
     <span  
-    class="vkf-upload-empty-tip" 
-    :class="{
-      'is-readonly': readonly,
-      'is-empty': fileList?.length === 0
-    }">暂无</span>
+      class="vkf-upload-empty-tip" 
+      :class="{
+        'is-readonly': readonly,
+        'is-empty': fileList?.length === 0
+      }"
+    >暂无</span>
   </VkfFormItem>
 </template>
 
