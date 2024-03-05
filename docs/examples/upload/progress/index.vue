@@ -51,7 +51,7 @@ const handleRemove = () => {
     :httpRequest="httpRequest"
     :before-remove="beforeRemove"
     :on-remove="handleRemove"
-    
-  ></VkfUpload>
+  >
+  </VkfUpload>
 
 </template>

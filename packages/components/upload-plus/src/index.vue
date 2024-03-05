@@ -1,15 +1,18 @@
 <script lang="ts">
 import { props, emits } from './ctx'
-import { computed, defineComponent, reactive, ref, watchEffect } from 'vue'
+import { computed, defineComponent, ref, watchEffect } from 'vue'
 import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
-import { FileContainer, Chunk } from './types'
+import { Chunk } from './types'
 import { ElInput, ElButtonGroup, ElButton, ElMessage, ElIcon } from 'element-plus'
 import { Status } from './const'
 import { createFileChunk, calculateFileHashSample } from '@vunk-form/shared/upload'
 import { upload, merge, verify } from './api'
 import { SuccessFilled, CircleCloseFilled, UploadFilled } from '@element-plus/icons-vue'
 import { restFetch } from './api'
-
+import type {} from 'element-plus/es/utils'
+import { useModelComputed } from '@vunk/core/composables'
+import { onBeforeUnmount } from 'vue'
+import { watch } from 'vue'
 
 export default defineComponent({
   name: 'VkfUploadPlus',
@@ -22,9 +25,35 @@ export default defineComponent({
   setup (props, { emit }) {
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
     const uuid = Math.random().toString(36).slice(-8)
+    const containerFile = useModelComputed({
+      default: null as unknown as File,
+      key: 'file',
+    },  props, emit)
 
-    const container = reactive<FileContainer>({})
-    const fileStatus = ref<Status>(Status.wait)
+
+    const fileStatus = useModelComputed({
+      default: Status.wait,
+      key: 'fileStatus',
+    },  props, emit)
+
+    watch(() => fileStatus.value, (v, ov) => {
+ 
+      if (v === Status.doUpload) {
+        handleUpload()
+      }
+
+      if (v === Status.doPause) {
+        if (ov === Status.uploading) {
+          handlePause()
+        } else {
+          fileStatus.value = ov
+        }
+       
+      }
+
+    })
+
+    const containerHash = ref('')
     const chunks = ref<Chunk[]>([])
     const uploadingXhrs = ref<XMLHttpRequest[]>([])
     const filePrefixIcon =  computed(() => {
@@ -43,47 +72,66 @@ export default defineComponent({
     })
   
     const handleFileChange = (e: Event) => {
+      handlePause()
       const target = e.target as HTMLInputElement
       const file = target.files?.[0]
       if (file) {
-        container.file = file
+        containerFile.value = file
+        // emit('update:file', file)
         fileStatus.value = Status.wait
       }
     }
    
 
     const handleUpload = async () => {
-      if (!container.file) return
+      if (!containerFile.value) return
       fileStatus.value = Status.uploading
-      const chunkFiles = createFileChunk(container.file, props.size)
+      const chunkFiles = createFileChunk(containerFile.value, props.size)
 
-      const hash = await calculateFileHashSample(container.file)
-      container.hash = hash
+      const hash = await calculateFileHashSample(containerFile.value)
+
+      // const isSameFile = container.hash === hash
+      // let uploadedList: string[] = []
+    
+      containerHash.value = hash
+
+
+      
+      // if (isSameFile) {
+      //   uploadedList = chunks.value.filter(v => v.status === Status.done).map(v => v.hash)
+      // } else {
 
       // 判断文件是否在服务器上存在, 
-      const uploadedList = await verify({
+      const { uploadedList, uploaded } = await verify({
         identifier: hash,
       })
 
-      const uploaded = false
+      // }
+
+   
+      // [TODO] 秒传功能
+      // const uploaded = false
 
 
       if (uploaded) {
+        
         ElMessage({
           type: 'success',
           message: '上传成功',
         })
         return 
       }
+
+
       const sliceSize = chunkFiles[0].size
       
       chunks.value = chunkFiles.map((chunk, index) => {
-        const _container = container as Required<FileContainer>
-        const chunkHash = _container.hash + '-' + index
+        // const _container = container as Required<FileContainer>
+        const chunkHash = containerHash.value + '-' + index
         return {
-          fileName: _container.file.name,
-          fileHash: _container.hash,
-          fileSize: _container.file.size,
+          fileName: containerFile.value.name,
+          fileHash: containerHash.value,
+          fileSize: containerFile.value.size,
 
           chunk: chunk,
           hash: chunkHash,
@@ -96,7 +144,6 @@ export default defineComponent({
           status: Status.wait,
         }
       })
-
 
 
       const needUpload = chunks.value
@@ -116,6 +163,7 @@ export default defineComponent({
 
     }
 
+
     const handlePause = () => {
     
       uploadingXhrs.value.forEach(xhr => {
@@ -130,7 +178,7 @@ export default defineComponent({
     async function cUploadedChunks (
       urls: Chunk[], 
       max = 4,
-      retrys = 3,
+      retrys = 10,
     ) {
 
       return new Promise((resolve, reject) => {
@@ -144,7 +192,7 @@ export default defineComponent({
             const currentChunk = urls[i]
             if (currentChunk) {
               currentChunk.status = Status.uploading
-              upload(currentChunk, {
+              upload(currentChunk, props.fileServiceType,{
                 onprogress (ev) {
                   chunks.value[currentChunk.index].progress =  parseInt((ev.loaded / ev.total * 100) + '')
                 },
@@ -196,17 +244,33 @@ export default defineComponent({
    
 
     function cFile () {
-      if (!container.file) return
-      if (!container.hash) return
+      if (!containerFile.value) return
+      if (!containerHash.value) return
 
       return merge({
-        filename: container.file.name,
-        identifier: container.hash,
+        filename: containerFile.value.name,
+        identifier: containerHash.value,
+        fileServiceType: props.fileServiceType,
         dictId: props.dictId,
+      }).then((res) => {
+        emit('success', res)
+      }).catch((err) => {
+        // eslint-disable-next-line no-console
+        console.error('合并失败', err)
+        
+        ElMessage({
+          type: 'error',
+          message: '合并失败',
+        })
+
+        throw err
       })
     }
 
 
+    onBeforeUnmount(() => {
+      handlePause()
+    })
 
     
 
@@ -214,7 +278,8 @@ export default defineComponent({
       formItemBindProps,
       handleFileChange,
       uuid,
-      container,
+      containerFile,
+
       handleUpload,
       fileStatus,
       chunks,
@@ -239,7 +304,7 @@ export default defineComponent({
               'is-success': fileStatus === Status.done,
               'is-error': fileStatus === Status.error,
             }"
-            :modelValue="container.file?.name"
+            :modelValue="containerFile?.name"
             :prefixIcon="filePrefixIcon"
             :placeholder="'请选择文件'"
           >
@@ -299,6 +364,8 @@ export default defineComponent({
         :id="uuid"
         class="vkf-upload-plus-input" 
         @change="handleFileChange"
+        :accept="accept"
+        
       />
       <el-button-group class="vkf-upload-plus-btng">
 
@@ -309,9 +376,19 @@ export default defineComponent({
         >
           暂停
         </ElButton>
+
+        <ElButton 
+          v-else-if="fileStatus === Status.done"
+          type="success"
+          disabled
+        >
+          已传
+        </ElButton>
+        
         <el-button 
           v-else
           type="primary"
+          :disabled="!containerFile"
           @click="handleUpload"
         >上传</el-button>
 

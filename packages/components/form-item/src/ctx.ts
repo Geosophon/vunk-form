@@ -7,7 +7,7 @@ const _props = {
   ...formItemProps,
   formItemSize: {
     type: String as PropType<'default' | 'small' | 'large'>,
-    default: 'default',
+    default: undefined as unknown as 'default' | 'small' | 'large',
   },
   formItemSlots: {
     type: Object as PropType<FormItemSlots>,

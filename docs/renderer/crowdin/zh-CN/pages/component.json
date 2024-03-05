@@ -1,0 +1,147 @@
+{
+  "basic": {
+    "text": "Basic 基础组件",
+    "children": [
+      {
+        "link": "/form",
+        "text": "Form 表单"
+      },
+      {
+        "link": "/form-item",
+        "text": "FormItem 表单项"
+      }
+    ]
+  },
+  "form": {
+    "text": "Form 表单组件",
+    "children": [
+      {
+        "link": "/input",
+        "text": "Input 输入框"
+      },
+      {
+        "link": "/input-number",
+        "text": "InputNumber 数字输入框"
+      },
+      {
+        "link": "/select",
+        "text": "Select 选择器"
+      },
+      {
+        "link": "/radio",
+        "text": "Radio 单选框"
+      },
+      {
+        "link": "/checkbox",
+        "text": "Checkbox 多选框"
+      },
+      {
+        "link": "/upload",
+        "text": "Upload 上传"
+      },
+      {
+        "link": "/color-picker",
+        "text": "ColorPicker 取色器"
+      },
+      {
+        "link": "/cascader",
+        "text": "Cascader"
+      },
+      {
+        "link": "/switch",
+        "text": "Switch"
+      },
+      {
+        "link": "/date-picker",
+        "text": "DatePicker"
+      },
+      {
+        "link": "/input-link",
+        "text": "InputLink 链接输入框"
+      },
+      {
+        "link": "/upload-plus",
+        "text": "UploadPlus"
+      },
+      {
+        "link": "/slider",
+        "text": "Slider"
+      }
+    ]
+  },
+  "esri": {
+    "text": "Esri 地图组件",
+    "children": [
+      {
+        "link": "/esri-input-geojson",
+        "text": "EsriInputGeojson"
+      }
+    ]
+  },
+  "external": {
+    "text": "External 外部组件",
+    "children": [
+      {
+        "link": "/vditor",
+        "text": "Vditor"
+      }
+    ]
+  },
+  "mobile": {
+    "text": "Mobile 移动端组件",
+    "children": [
+      {
+        "link": "/van-cascader",
+        "text": "VanCascader"
+      },
+      {
+        "link": "/var-datetime-picker",
+        "text": "VarDatetimePicker"
+      }
+    ]
+  },
+  "renderer": {
+    "text": "Renderer 渲染组件",
+    "children": [
+      {
+        "link": "/templates-default",
+        "text": "TemplatesDefault 默认模板"
+      },
+      {
+        "link": "/templates-layout",
+        "text": "TemplatesLayout 布局模板"
+      }
+    ]
+  },
+  "logic": {
+    "text": "Logic 逻辑组件",
+    "children": [
+      {
+        "link": "/form-item-renderer",
+        "text": "FormItemRenderer"
+      }
+    ]
+  },
+  "extension": {
+    "text": "Extension 扩展组件",
+    "children": [
+      {
+        "link": "/tempaltes-element-plus",
+        "text": "TemplatesElementPlus UI模板"
+      },
+      {
+        "link": "/templates-esri",
+        "text": "TemplatesEsri"
+      }
+    ]
+  },
+  "shared": {
+    "text": "Shared 共享",
+    "children": [
+      {
+        "link": "/shared-types",
+        "text": "Types 类型"
+      }
+    ]
+  }
+}

@@ -1,7 +1,9 @@
 
 import { _VkfFormItemCtx } from '@vunk-form/components/form-item'
+import { Func } from '@vunk/core'
 import { bindPropsFactory, onEmitsFactory } from '@vunk/core/shared/utils-vue'
 import { uploadProps, UploadFile } from 'element-plus'
+import { PropType } from 'vue'
 
 export const props = {
   ..._VkfFormItemCtx.props,
@@ -11,11 +13,15 @@ export const props = {
     default: '',
   },
   preview: {
-    type: String,
-    default: '',
+    type: Boolean,
+    default: false,
   },
   beforeUpload: {
     type: Function,
+    default: undefined,
+  },
+  onDownload: {
+    type: Function as PropType<Func<UploadFile>>,
     default: undefined,
   },
 }

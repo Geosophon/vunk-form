@@ -6,7 +6,15 @@ import path from 'path'
 import { createMd, createVue } from './temp'
 import fsp from 'fs/promises'
 import { camelize, capitalize } from 'vue'
-type MriDataP = keyof typeof import('../../../docs/.vitepress/crowdin/zh-CN/pages/component.json')
+type MriDataP = keyof typeof import(
+  '../../../docs/renderer/crowdin/zh-CN/pages/component.json'
+)
+
+const componentJsonFile = path.resolve(
+  docRoot, 
+  './renderer/crowdin/zh-CN/pages/component.json',
+)
+
 interface MriData {
   p: MriDataP // parent
   l: string // link aaa-bbb
@@ -14,13 +22,12 @@ interface MriData {
 }
 
 const argv = process.argv.slice(2)
-
 const mriData = mri<MriData>(argv)
 if (!mriData.l) {
   errorAndExit(new Error('请输入 link 和 title 作为参数'))
 }
-if (!mriData.t) {
 
+if (!mriData.t) {
   mriData.t = capitalize(camelize(mriData.l))
 }
 
@@ -28,7 +35,6 @@ export default series(
   
   taskWithName('crowdin pages add link', async () => {
     // 读到 crowdin pages 中的 component.json 目录
-    const componentJsonFile = path.resolve(docRoot, './.vitepress/crowdin/zh-CN/pages/component.json')
     const json = readJson(componentJsonFile)
   
     const whereAdd = json[mriData.p]
@@ -49,11 +55,28 @@ export default series(
   }),
 
   taskWithName('add md to docs', async () => {
-    const componentMdPath = path.resolve(docRoot, './zh-CN/component')
+    // pages\zh-CN\component\${mriData.l}\+Page.md
+    const componentMdRoot = path.resolve(docRoot, './pages/zh-CN/component')
+    
+    // 如果没有这个目录，就创建
+    try {
+      await fsp.mkdir(componentMdRoot, {
+        recursive: true,
+      })
+    } catch {}
+    
+
     const mdStr = createMd(mriData.t, mriData.l)
+    
+    // 新建组件文件夹
+    const componentDir = path.resolve(componentMdRoot, mriData.l)
+    await fsp.mkdir(componentDir, {
+      recursive: true,
+    })
+
 
     await fsp.writeFile(
-      path.resolve(componentMdPath, `${mriData.l}.md`),
+      path.resolve(componentDir, `+Page.md`),
       mdStr,
       {
         encoding: 'utf-8',

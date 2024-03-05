@@ -241,11 +241,11 @@ export default defineComponent({
 
 
   <VkfFormItemRendererTemplate type="Component">
-    <template #default="{ data, raw, templateIf }">
+    <template #default="{ data: props, raw, templateIf }">
       <Component 
         v-if="templateIf(data)"
-        v-bind="pickObject(data, { excludes: ['is'] })" 
-        :is="typeof data.is === 'function' ? data.is(raw) : data.is"
+        v-bind="pickObject(props, { excludes: ['is'] })" 
+        :is="typeof raw.is === 'function' ? raw.is(raw) : raw.is"
       ></Component>
     </template>
   </VkfFormItemRendererTemplate>

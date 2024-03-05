@@ -1,14 +1,15 @@
 import { _VkfInputCtx } from '@vunk-form/components/input'
-import { EMPTY_FEATURE_COLLECTION } from '@vumap/core/shared/static'
-import { PropType, RendererElement } from 'vue'
+import { PropType } from 'vue'
 import { FeatureCollection, Geometry } from 'geojson'
 import { bindPropsFactory, onEmitsFactory } from '@vunk/core/shared/utils-vue'
-import { EDIT_TYPE } from './const'
+import { EDIT_TYPE, EMPTY_FEATURE_COLLECTION } from './const'
 
 
 export const props = {
   ..._VkfInputCtx.props,
 
+  viewComponent: null,
+  viewComponentAttrs: null,
   readonly: {
     type: Boolean,
     default: undefined,
@@ -52,10 +53,6 @@ export const props = {
     default: true,
   },
 
-  mapTo: {
-    type: [Object, String] as PropType<RendererElement|string>,
-    default: undefined,
-  },
 
   skipSave: {
     type: Boolean,
@@ -80,7 +77,21 @@ export const props = {
     type: String,
     default: '绘制图斑',
   },
+
+  flying: {
+    type: Boolean,
+    default: false,
+  },
+
+  layerIndex: {
+    type: Number,
+    default: 100,
+  },
   
+  visibleElements: {
+    type: Object as PropType<__esri.SketchProperties['visibleElements']>,
+    default: undefined,
+  },
 }
 
 export const createBindProps = bindPropsFactory(props)
@@ -90,7 +101,13 @@ export const createBindProps = bindPropsFactory(props)
 export const emits = {
   ..._VkfInputCtx.emits,
   'update:modelValue': (e: FeatureCollection) => e,
- 
+  'update:flying': null,
+  
+  /**
+   * 点击地图定位按钮
+   */
+  'appendFly': null,
+  appendEdit: null,
 }
 
 export const createOnEmits = onEmitsFactory(emits)

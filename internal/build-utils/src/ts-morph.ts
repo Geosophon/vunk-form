@@ -6,8 +6,9 @@ import glob from 'fast-glob'
 import fs from 'fs/promises'
 import * as vueCompiler from '@vue/compiler-sfc'
 import { bold } from 'chalk'
-import { fixPath, fixVueDts } from  './alias'
+import { fixPath } from './alias'
 import consola from 'consola'
+import { JsxEmit } from 'typescript'
 
 export async function genTypes (opts = {} as {
   filesRoot: string
@@ -20,32 +21,33 @@ export async function genTypes (opts = {} as {
 
   const project = new Project({
     compilerOptions: {
-      target: ScriptTarget.ESNext,
-      moduleResolution: ModuleResolutionKind.NodeJs, 
       allowJs: true,
       declaration: true,
       emitDeclarationOnly: true,
       noEmitOnError: true,
       strict: false,
+      jsx: JsxEmit.Preserve,
       disableSizeLimit: true,
       esModuleInterop: true,
       outDir: distTypesDir,
       baseUrl: workRoot,
-      strictNullChecks: true,
       preserveSymlinks: true,
-      jsx: 1,
       paths: {
         [`${LIB_NAME}/*`]: ['packages/*'],
         [`${LIB_ALIAS}/*`]: ['packages/*'],
       },
+
+      moduleResolution: ModuleResolutionKind.Node10,
+      target: ScriptTarget.ESNext,
+
       skipLibCheck: true,
       skipDefaultLibCheck: true,
-
     },
+    
     tsConfigFilePath: path.resolve(workRoot, 'tsconfig.json'),
     skipAddingFilesFromTsConfig: true,
   })
-
+  
   const filePaths = await glob(_opts.source, {
     cwd: _opts.filesRoot,
     onlyFiles: true,
@@ -93,9 +95,13 @@ export async function genTypes (opts = {} as {
   ])
 
   const diagnostics = project.getPreEmitDiagnostics()
-  consola.warn(
-    project.formatDiagnosticsWithColorAndContext(diagnostics),
-  )
+
+  if (diagnostics.length > 0) {
+    consola.warn(
+      project.formatDiagnosticsWithColorAndContext(diagnostics),
+    )
+  }
+
 
   // 发射.d.ts 文件到内存
   await project.emit({
@@ -154,7 +160,7 @@ export async function fixDtsPaths (opts: {
       const fileStr = (await fs.readFile(file)).toString()
       await fs.writeFile(
         file,
-        fixVueDts(fixPath(fileStr)),
+        fixPath(fileStr),
         'utf8',
       )
     }),

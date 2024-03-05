@@ -8,6 +8,9 @@ import 'vant/es/cascader/style'
 import 'vant/es/popup/style'
 import { _VkfCascaderUse } from '@vunk-form/components/cascader'
 import { useComputedReadonly } from '@vunk-form/composables'
+import type {} from 'element-plus/es/utils'
+import type {} from 'element-plus/es/components/cascader-panel/src/node'
+
 export default defineComponent({
   name: 'VkfVanCascader',
   components: {
@@ -67,11 +70,11 @@ export default defineComponent({
     v-bind="formItemBindProps"
   >  
 
-      <ElSelect
-        :popper-class="'vkf-van-cascader-input'"
-        :model-value="fieldValue"
-        @click="preInput"
-      ></ElSelect>
+    <ElSelect
+      :popper-class="'vkf-van-cascader-input'"
+      :model-value="fieldValue"
+      @click="preInput"
+    ></ElSelect>
 
 
     <Popup v-model:show="popupShow" round position="bottom">
