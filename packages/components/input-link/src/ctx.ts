@@ -58,6 +58,11 @@ export const props = {
     default: '参考地址',
   },
 
+  modelValue: {
+    type: String,
+    default: '',
+  },
+
 }
 
 export const emits = {

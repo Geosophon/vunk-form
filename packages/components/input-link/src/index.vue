@@ -18,9 +18,10 @@ export default defineComponent({
     const coreEmits = _VkfInputCtx.createOnEmits(emit)
     const readonly = useComputedReadonly(props)
 
-    const createAppendEl = (url: string) =>  () => h(
+    const createAppendEl = (url?: string) =>  () => h(
       ElButton, {
         onClick: () => window.open(url),
+        disabled: !url,
       }, () => h(ElIcon,
         {
           class: 'vkf-input-link-icon',
@@ -80,7 +81,7 @@ export default defineComponent({
       :readonly="readonly"
       :type="readonly ? 'text' : type"
       :inputSlots="{
-        append: readonly ? createAppendEl(modelValue + '') : undefined,
+        append: readonly ? createAppendEl(modelValue) : undefined,
       }"
     >
     </VkfInput>
@@ -90,6 +91,6 @@ export default defineComponent({
 <style>
 .vkf-input-link-icon{
   color: var(--el-color-primary);
-  cursor: pointer;
+  cursor: inherit;
 }
 </style>

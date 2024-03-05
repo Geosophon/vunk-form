@@ -1,13 +1,17 @@
 
 import { fixPath } from  './alias'
 import { rollup, InputOptions, OutputOptions } from 'rollup'
-import vue from '@vitejs/plugin-vue'
+import vue from 'rollup-plugin-vue'
 import css from 'rollup-plugin-css-only'
 import { nodeResolve } from '@rollup/plugin-node-resolve'
-import esbuild from 'rollup-plugin-esbuild'
+import esbuild, { minify as minifyPlugin } from 'rollup-plugin-esbuild'
 import { libExternal } from '@lib-env/build-constants'
-import vueJsx from '@vitejs/plugin-vue-jsx'
 import commonjs from '@rollup/plugin-commonjs'
+import vueJsx from 'unplugin-vue-jsx/rollup'
+import alias from '@rollup/plugin-alias'
+import multiInput from 'rollup-plugin-multi-input'
+import replace from '@rollup/plugin-replace'
+
 
 export function rollupComponents (opts: {
   files: string[],
@@ -20,17 +24,37 @@ export function rollupComponents (opts: {
     const inputConfig: InputOptions = {
       input: entry,
       plugins: [
+        alias({
+          entries: [
+            { find: 'esri', replacement: '@arcgis/core' },
+          ],
+        }),
+        nodeResolve({
+          extensions: ['.json', '.js',  '.ts'],
+          browser: true,
+          preferBuiltins: false,
+        }),
+
+        replace({
+          'process.env.NODE_DEBUG': 'false',
+          'process.env.NODE_ENV': JSON.stringify('production'),
+          preventAssignment: true,
+        }),
         css({
           output: 'index.css',
         }),
+        
         vue({
-          isProduction: true,
+          preprocessStyles: false,
         }),
-        vueJsx(),
-        nodeResolve({
-          extensions: ['.json', '.js',  '.ts'],
-        }),
+        vueJsx({}),
+ 
         esbuild(),
+        commonjs(),
+        // minifyPlugin({
+        //   sourceMap: false,
+        //   target: 'esnext',
+        // }),
       ],
       external: [
         ...libExternal, 
@@ -50,15 +74,22 @@ export function rollupComponents (opts: {
 }
 
 export async function rollupFile (opts: {
-  inputFile: string,
-  outputFile: string
+  inputFile: string | string[],
+  outputFile?: string
+  outputDir?: string
   external?: (string|RegExp)[]
   format: 'umd'|'esm'
+  multi?: boolean
 }) {
   const inputConfig = {
     input: opts.inputFile,
     
     plugins: [
+      alias({
+        entries: [
+          { find: 'esri', replacement: '@arcgis/core' },
+        ],
+      }),
       nodeResolve({
         extensions: ['.js', '.json', '.ts'],
         browser: true,
@@ -69,17 +100,31 @@ export async function rollupFile (opts: {
       vue(),
       esbuild(), 
       commonjs(),
+      minifyPlugin({
+        sourceMap: false,
+        target: 'esnext',
+      }),
     ],
     external: [
       ...libExternal,
       ...opts.external ?? [],
     ],
+    
   }
+
+  opts.multi && inputConfig.plugins.push(multiInput())
+
   const outConfig: OutputOptions = {
     format: 'esm',
-    file: opts.outputFile,
     paths: fixPath,
-  } 
+    inlineDynamicImports: true,
+  }
+  opts.multi && (outConfig.inlineDynamicImports = false)
+
+  opts.outputFile && (outConfig.file = opts.outputFile)
+  opts.outputDir && (outConfig.dir = opts.outputDir)
+
+
   const bundle = await rollup(inputConfig)
   return bundle.write(outConfig)
 

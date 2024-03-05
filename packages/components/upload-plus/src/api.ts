@@ -1,5 +1,6 @@
 import { RestFetch } from '@vunk/core/shared/utils-fetch'
-import { Chunk } from './types'
+import { Chunk, FileInfo } from './types'
+import { setDefaultHeader } from '@vunk/skzz/shared/utils-fetch'
 
 export const restFetch = new RestFetch({
   baseURL: 'http://192.168.110.209:36800',
@@ -7,32 +8,51 @@ export const restFetch = new RestFetch({
 })
 
 /**
- * https://app.apifox.com/link/project/2335162/apis/api-92811427
+ * https://app.apifox.com/link/project/2475837/apis/api-126376501
  * @param data 
  * @returns 
  */
 export const verify = async (params: {
   identifier: string
+  fileServiceType?: string
 }) => {
   return restFetch.request({
     method: 'GET',
-    url: '/dict/hdfs/getChunkList',
+    url: '/dict/nfs/getChunkList',
     params,
-  }).then((res: {
-    data: { identifier: string  }[]
-  }) => {
-    return res.data.map(item => item.identifier)
+    setRequestInit (config) {
+      setDefaultHeader(config)
+      return config
+    },
+  }).then((res) => {
+    return (res.datas ?? res.data) as {
+      totalChunks: string,
+      totalSize: number,
+      uploaded: boolean,
+      fileInfoList: {
+        shardingMeta: {
+          identifier: string,
+          chunkNumber: number
+        }
+      }[]
+    }
+  }).then(data => {
+    return {
+      uploadedList: data.fileInfoList.map(item => item.shardingMeta.identifier + '-' + item.shardingMeta.chunkNumber),
+      uploaded: data.uploaded,
+    } 
   })
 }
 
 /**
- * https://app.apifox.com/link/project/2335162/apis/api-92025462
+ * https://app.apifox.com/link/project/2475837/apis/api-126402563
  * @param data 
  * @param init 
  * @returns 
  */
 export const upload = async (
   data: Chunk,
+  fileServiceType?: string,
   init?: {
     onprogress?: XMLHttpRequestEventTarget['onprogress']
     xhrs?: XMLHttpRequest[]
@@ -42,8 +62,11 @@ export const upload = async (
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest()
     xhr.upload.onprogress = init?.onprogress || null
-    xhr.open('post', restFetch.baseURL + '/dict/hdfs/chunk/upload')
-    
+    xhr.open('post', restFetch.baseURL + '/dict/nfs/chunk/upload')
+
+    // 添加header
+    xhr.setRequestHeader('Tenant', 'default')
+    xhr.setRequestHeader('Application', 'platform')
 
     const form = new FormData()
     form.append('file', data.chunk)
@@ -57,6 +80,11 @@ export const upload = async (
     form.append('chunkSize', data.sliceSize + '')
     form.append('currentChunkSize', data.chunk.size + '')
     form.append('totalSize', data.fileSize + '')
+
+    if (fileServiceType) {
+      form.append('fileServiceType', fileServiceType)
+    }
+   
 
 
     xhr.send(form)
@@ -90,7 +118,7 @@ export const upload = async (
 }
 
 /**
- * https://app.apifox.com/link/project/2335162/apis/api-92729706
+ * https://app.apifox.com/link/project/2475837/apis/api-126971833
  * @param data 
  * @returns 
  */
@@ -98,14 +126,20 @@ export const merge = async (data: {
   identifier: string,
   filename: string,
   dictId?: string,
+  fileServiceType?: string,
+
 }) => {
   return restFetch.request({
     method: 'POST',
-    url: '/dict/hdfs/chunk/merge',
-    data,
+    url: '/dict/nfs/chunk/merge',
 
+    data,
+    setRequestInit: setDefaultHeader,
   }).then(res => {
-    return res.datas
+    if (res.code !== 200) {
+      throw new Error(res.message)
+    }
+    return (res.datas ?? res.data) as FileInfo
   })
 }
 

@@ -18,9 +18,16 @@ export const distTypesDir = path.resolve(distDir, './types')
 
 // Docs
 export const docRoot = path.resolve(workRoot, DOCS_DIR_NAME)
+console.log('docRoot', docRoot)
 export const vpRoot = path.resolve(docRoot, '.vitepress')
 
 
 // package.json
 export const docPackage = path.resolve(docRoot, 'package.json')
 export const entryPackage = path.resolve(pkgsEntryDir, 'package.json')
+
+// app
+export const appRoot = path.resolve(workRoot, 'app')
+export const appRootDirs = [
+  path.resolve(workRoot, 'app'),
+]
