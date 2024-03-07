@@ -16,7 +16,7 @@ export const restFetch = new RestFetch({
 })
 
 /**
- * https://app.apifox.com/link/project/2475837/apis/api-126376501
+ * https://app.apifox.com/link/project/2475837/apis/api-142740756
  * @param data 
  * @returns 
  */
@@ -26,7 +26,7 @@ export const verify = async (params: {
 }) => {
   return restFetch.request({
     method: 'GET',
-    url: '/dict/nfs/getChunkList',
+    url: '/file/chunk/verify',
     params,
     setRequestInit (config) {
       setDefaultHeader(config)
@@ -36,24 +36,24 @@ export const verify = async (params: {
     return (res.datas ?? res.data) as {
       totalChunks: string,
       totalSize: number,
-      uploaded: boolean,
-      fileInfoList: {
-        shardingMeta: {
-          identifier: string,
-          chunkNumber: number
-        }
+      alreadyUploaded: boolean,
+      chunkList: {
+        identifier: string,
+        chunkNumber: number,
       }[]
+      mergedFile?: FileInfo
     }
   }).then(data => {
     return {
-      uploadedList: data.fileInfoList.map(item => item.shardingMeta.identifier + '-' + item.shardingMeta.chunkNumber),
-      uploaded: data.uploaded,
+      uploadedList: data.chunkList.map(item => item.identifier + '-' + item.chunkNumber),
+      uploaded: data.alreadyUploaded,
+      mergedFile: data.mergedFile,
     } 
   })
 }
 
 /**
- * https://app.apifox.com/link/project/2475837/apis/api-126402563
+ * https://app.apifox.com/link/project/2475837/apis/api-142738859
  * @param data 
  * @param init 
  * @returns 
@@ -70,7 +70,7 @@ export const upload = async (
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest()
     xhr.upload.onprogress = init?.onprogress || null
-    xhr.open('post', restFetch.baseURL + '/dict/nfs/chunk/upload')
+    xhr.open('post', restFetch.baseURL + '/file/chunk/upload')
 
     // 添加header
     xhr.setRequestHeader('Tenant', 'default')
@@ -127,7 +127,7 @@ export const upload = async (
 }
 
 /**
- * https://app.apifox.com/link/project/2475837/apis/api-126971833
+ * https://app.apifox.com/link/project/2475837/apis/api-142739330
  * @param data 
  * @returns 
  */
@@ -140,7 +140,7 @@ export const merge = async (data: {
 }) => {
   return restFetch.request({
     method: 'POST',
-    url: '/dict/nfs/chunk/merge',
+    url: '/file/chunk/merge',
 
     data,
     setRequestInit: setDefaultHeader,

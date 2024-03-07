@@ -2,7 +2,7 @@
 import { props, emits } from './ctx'
 import { computed, defineComponent, ref, watchEffect , onBeforeUnmount , watch } from 'vue'
 import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
-import { Chunk } from './types'
+import { Chunk, FileInfo } from './types'
 import { ElInput, ElButtonGroup, ElButton, ElMessage, ElIcon } from 'element-plus'
 import { Status } from './const'
 import { createFileChunk, calculateFileHashSample } from '@vunk-form/shared/upload'
@@ -99,7 +99,7 @@ export default defineComponent({
       // } else {
 
       // 判断文件是否在服务器上存在, 
-      const { uploadedList, uploaded } = await verify({
+      const { uploadedList, uploaded, mergedFile } = await verify({
         identifier: hash,
       })
 
@@ -116,6 +116,7 @@ export default defineComponent({
           type: 'success',
           message: '上传成功',
         })
+        emit('success', mergedFile as FileInfo)
         return 
       }
 
