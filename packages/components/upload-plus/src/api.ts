@@ -20,14 +20,14 @@ export const restFetch = new RestFetch({
  * @param data 
  * @returns 
  */
-export const verify = async (params: {
+export const verify = async (data: {
   identifier: string
   fileServiceType?: string
 }) => {
   return restFetch.request({
-    method: 'GET',
+    method: 'POST',
     url: '/file/chunk/verify',
-    params,
+    data,
     setRequestInit (config) {
       setDefaultHeader(config)
       return config
