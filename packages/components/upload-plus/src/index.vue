@@ -1,18 +1,15 @@
 <script lang="ts">
 import { props, emits } from './ctx'
-import { computed, defineComponent, ref, watchEffect } from 'vue'
+import { computed, defineComponent, ref, watchEffect , onBeforeUnmount , watch } from 'vue'
 import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { Chunk } from './types'
 import { ElInput, ElButtonGroup, ElButton, ElMessage, ElIcon } from 'element-plus'
 import { Status } from './const'
 import { createFileChunk, calculateFileHashSample } from '@vunk-form/shared/upload'
-import { upload, merge, verify } from './api'
+import { upload, merge, verify, restFetch } from './api'
 import { SuccessFilled, CircleCloseFilled, UploadFilled } from '@element-plus/icons-vue'
-import { restFetch } from './api'
 import type {} from 'element-plus/es/utils'
 import { useModelComputed } from '@vunk/core/composables'
-import { onBeforeUnmount } from 'vue'
-import { watch } from 'vue'
 
 export default defineComponent({
   name: 'VkfUploadPlus',
@@ -20,8 +17,8 @@ export default defineComponent({
     VkfFormItem,
     ElInput, ElButtonGroup, ElButton, ElIcon, SuccessFilled,
   },
-  emits,
   props,
+  emits,
   setup (props, { emit }) {
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
     const uuid = Math.random().toString(36).slice(-8)
@@ -293,66 +290,70 @@ export default defineComponent({
 </script>
 <template>
   <VkfFormItem
-     v-bind="formItemBindProps"
-     class="vkf-upload-plus"
+    v-bind="formItemBindProps"
+    class="vkf-upload-plus"
   >
     <div class="vkf-upload-plus-main">
-      <label :for="uuid" class="vkf-upload-plus-label">
+      <label
+        :for="uuid"
+        class="vkf-upload-plus-label"
+      >
         
-          <ElInput 
-            :class="{
-              'is-success': fileStatus === Status.done,
-              'is-error': fileStatus === Status.error,
-            }"
-            :modelValue="containerFile?.name"
-            :prefixIcon="filePrefixIcon"
-            :placeholder="'请选择文件'"
-          >
-          </ElInput>
+        <ElInput 
+          :class="{
+            'is-success': fileStatus === Status.done,
+            'is-error': fileStatus === Status.error,
+          }"
+          :model-value="containerFile?.name"
+          :prefix-icon="filePrefixIcon"
+          :placeholder="'请选择文件'"
+        >
+        </ElInput>
           
-          <div 
-            class="vkf-upload-plus-msg-x"
-            v-if="fileStatus === Status.done"
-          >
+        <div 
+          v-if="fileStatus === Status.done"
+          class="vkf-upload-plus-msg-x"
+        >
 
-              <ElIcon>
-                <SuccessFilled></SuccessFilled>
-              </ElIcon>
-              <span class="vkf-upload-plus-msg">
-                上传成功
-              </span>
+          <ElIcon>
+            <SuccessFilled></SuccessFilled>
+          </ElIcon>
+          <span class="vkf-upload-plus-msg">
+            上传成功
+          </span>
 
            
-          </div>
+        </div>
 
-          <div 
-            class="vkf-upload-plus-cube-x"   
-            v-if="
+        <div 
+          v-if="
             fileStatus === Status.uploading 
-            || fileStatus === Status.pause 
+              || fileStatus === Status.pause 
 
-            "
+          "   
+          class="vkf-upload-plus-cube-x"
+        >
+          <div
+            v-for="chunk in chunks" 
+            :key="chunk.hash" 
+            class="vkf-upload-plus-cube"
+            :class="{
+              'error': chunk.status == Status.error,
+            }"
+            :style="{
+              width: 100 / chunk.chunksLength + '%',
+            }"
           >
-            <div class="vkf-upload-plus-cube" 
-              v-for="chunk in chunks" 
-              :key="chunk.hash"
+            <div           
               :class="{
-                'error': chunk.status == Status.error,
-              }"
-              :style="{
-                width: 100 / chunk.chunksLength + '%',
-              }"
-            >
-              <div           
-                :class="{
                 'uploading':chunk.progress > 0 && chunk.progress < 100, 
                 'success':chunk.progress == 100,
-                }" 
-                :style="{ 
-                  height: chunk.progress + '%'
-                }"
-              >
-              </div>
+              }" 
+              :style="{ 
+                height: chunk.progress + '%'
+              }"
+            >
+            </div>
           </div>
 
 
@@ -360,15 +361,13 @@ export default defineComponent({
         </div>
       </label>
       <input 
-        type="file" 
-        :id="uuid"
+        :id="uuid" 
+        type="file"
         class="vkf-upload-plus-input" 
-        @change="handleFileChange"
         :accept="accept"
-        
+        @change="handleFileChange"
       />
       <el-button-group class="vkf-upload-plus-btng">
-
         <ElButton
           v-if="fileStatus === Status.uploading"
           type="danger"
@@ -390,11 +389,11 @@ export default defineComponent({
           type="primary"
           :disabled="!containerFile"
           @click="handleUpload"
-        >上传</el-button>
-
+        >
+          上传
+        </el-button>
       </el-button-group>
     </div>
-
   </VkfFormItem>
 </template>
 

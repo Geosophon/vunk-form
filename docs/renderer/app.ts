@@ -4,6 +4,7 @@ import type { Config, PageContext } from 'vike/types'
 import { setPageContext } from 'vike-vue/usePageContext'
 import { objectAssign } from '../vike-vue/utils/objectAssign'
 import { contentUpdatedCallbacks, ContentUpdatedCallbackHook } from './page'
+import { createPinia } from 'pinia'
 export { createVueApp }
 
 
@@ -77,6 +78,9 @@ async function createVueApp (
     : createApp(PageWithLayout)
 
   // We use `app.changePage()` to do Client Routing, see `onRenderClient.ts`
+  const store = createPinia()
+  app.use(store)
+  
   objectAssign(app, {
     changePage: async (pageContext: PageContext) => {
       let returned = false
