@@ -11,13 +11,13 @@ const fileServiceType = ref<__VkfUploadPlus.FileServiceType>()
 </script>
 <template>
   <VkfInput 
-    :label="'上传地址'"
     v-model="url"
+    :label="'上传地址'"
   ></VkfInput>
 
   <VkfInput 
-    :label="'文件服务类型'"
     v-model="fileServiceType"
+    :label="'文件服务类型'"
   ></VkfInput>
 
   <VkfUploadPlus

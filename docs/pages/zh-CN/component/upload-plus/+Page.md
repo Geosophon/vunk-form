@@ -20,4 +20,11 @@ upload-plus/basic
 upload-plus/multiple
 :::
 
+## Download
+
+:::demo
+upload-plus/download
+:::
+
+
 ## UploadPlus 其他

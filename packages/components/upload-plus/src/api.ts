@@ -1,10 +1,18 @@
 import { RestFetch } from '@vunk/core/shared/utils-fetch'
 import { Chunk, FileInfo } from './types'
 import { setDefaultHeader } from '@vunk/skzz/shared/utils-fetch'
+import { getToken } from '@vunk/skzz/shared/utils-auth'
 
 export const restFetch = new RestFetch({
   baseURL: 'http://192.168.110.209:36800',
-  
+  presetRequestInit: (config) => {
+    const header = config.headers as Headers
+    const token = getToken()
+    if (token) {
+      header.set('Token', token)
+    }
+    return config
+  },
 })
 
 /**
@@ -67,6 +75,7 @@ export const upload = async (
     // 添加header
     xhr.setRequestHeader('Tenant', 'default')
     xhr.setRequestHeader('Application', 'platform')
+    xhr.setRequestHeader('Token', getToken())
 
     const form = new FormData()
     form.append('file', data.chunk)
