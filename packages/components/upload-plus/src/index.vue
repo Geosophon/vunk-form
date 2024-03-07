@@ -250,6 +250,7 @@ export default defineComponent({
         identifier: containerHash.value,
         fileServiceType: props.fileServiceType,
         dictId: props.dictId,
+        totalChunk: chunks.value.length,
       }).then((res) => {
         emit('success', res)
       }).catch((err) => {
