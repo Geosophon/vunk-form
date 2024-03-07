@@ -136,7 +136,7 @@ export const merge = async (data: {
   filename: string,
   dictId?: string,
   fileServiceType?: string,
-
+  totalChunk: number,
 }) => {
   return restFetch.request({
     method: 'POST',
