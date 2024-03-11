@@ -6,9 +6,9 @@ import {
   __VkfForm as __SkAppForm,
 } from '@vunk-form/components/form'
 import { ref } from 'vue'
-import { useRouter } from 'vue-router'
 import CaptchaVue from './captcha.vue'
-import { dayjs } from 'element-plus'
+import { dayjs, ElMessage } from 'element-plus'
+
 type LoginFormData = FirstParameter<typeof loginByPassword>
 
 const emit = defineEmits({
@@ -16,7 +16,6 @@ const emit = defineEmits({
   login: (e: LoginFormData) => e,
 })
 /* --------------------- */
-const router = useRouter()
 
 
 
@@ -31,7 +30,7 @@ const login = () => {
     padValue: 'c9cfcb0ef7fc5987',
     padTime: dayjs().format('YYYY-MM-DD HH:mm:ss'),
   } as LoginFormData).then(() => {
-    
+    ElMessage.success('登录成功')
   })
 }
 

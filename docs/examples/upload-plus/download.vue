@@ -1,14 +1,8 @@
 <script lang="ts" setup>
-import { ref } from 'vue'
-// import { RestFetch } from '@vunk/core/shared/utils-fetch'
-import { restFetch } from '@skzz/platform/shared/fetch/platform'
-import { restFetch as publicRestFetch } from '@skzz/platform/shared/fetch/public'
 import { rFile } from '@skzz/platform/api/basic'
 import { ElButton } from 'element-plus'
 import ByPassword from './by-password/index.vue'
 
-publicRestFetch.baseURL = import.meta.env.VITE_BASE_URL + '/data'
-restFetch.baseURL = 'http://192.168.110.9:11000/api/space-manage'
 
 // const restFetch = new RestFetch({
 //   baseURL: 'http://192.168.110.9:11000',
