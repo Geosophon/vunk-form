@@ -8,7 +8,7 @@ declare global {
   namespace Vike {
     interface PageContext {
       crowdin: ApiReturnType<typeof rCrowdinFilesAsReflect>
-      lang: CrowdinFileLang
+      lang?: CrowdinFileLang | string
     }
   }
 

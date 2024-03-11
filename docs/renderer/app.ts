@@ -5,6 +5,7 @@ import { setPageContext } from 'vike-vue/usePageContext'
 import { objectAssign } from '../vike-vue/utils/objectAssign'
 import { contentUpdatedCallbacks, ContentUpdatedCallbackHook } from './page'
 import { createPinia } from 'pinia'
+import './api/init'
 export { createVueApp }
 
 

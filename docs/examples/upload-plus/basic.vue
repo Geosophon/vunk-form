@@ -2,7 +2,8 @@
 import { VkfUploadPlus, __VkfUploadPlus } from '@vunk-form/components/upload-plus'
 import { VkfInput } from '@vunk-form/components/input'
 import { ref } from 'vue'
-const url = ref('http://192.168.110.173:30200/zz-server/file')
+import { restFetch } from '@skzz/platform/shared/fetch/platform'
+
 const success = (res: __VkfUploadPlus.FileInfo) => {
   console.log(res)
 }
@@ -11,7 +12,7 @@ const fileServiceType = ref<__VkfUploadPlus.FileServiceType>()
 </script>
 <template>
   <VkfInput 
-    v-model="url"
+    :model-value="restFetch.baseURL"
     :label="'上传地址'"
   ></VkfInput>
 
@@ -21,7 +22,7 @@ const fileServiceType = ref<__VkfUploadPlus.FileServiceType>()
   ></VkfInput>
 
   <VkfUploadPlus
-    :url="url"
+    :url="restFetch.baseURL"
     :file-service-type="fileServiceType"
     @success="success"
   ></VkfUploadPlus>
