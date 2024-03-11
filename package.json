@@ -33,7 +33,7 @@
 	"dependencies": {
 		"@arcgis/core": "^4.27.6",
 		"@mapbox/mapbox-gl-draw": "^1.4.1",
-		"@skzz/platform": "0.0.0-alpha.71",
+		"@skzz/platform": "0.0.0-alpha.72",
 		"@terraformer/arcgis": "^2.1.2",
 		"@varlet/ui": "^2.19.3",
 		"@vuesri/core": "^1.0.8",

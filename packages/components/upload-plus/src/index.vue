@@ -3,19 +3,21 @@ import { props, emits } from './ctx'
 import { computed, defineComponent, ref, watchEffect , onBeforeUnmount , watch } from 'vue'
 import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { Chunk, FileInfo } from './types'
-import { ElInput, ElButtonGroup, ElButton, ElMessage, ElIcon } from 'element-plus'
+import { ElInput, ElButtonGroup, ElButton, ElMessage, ElIcon , vLoading as loading } from 'element-plus'
 import { Status } from './const'
 import { createFileChunk, calculateFileHashSample } from '@vunk-form/shared/upload'
 import { upload, merge, verify, restFetch } from './api'
 import { SuccessFilled, CircleCloseFilled, UploadFilled } from '@element-plus/icons-vue'
 import type {} from 'element-plus/es/utils'
 import { useModelComputed } from '@vunk/core/composables'
-
 export default defineComponent({
   name: 'VkfUploadPlus',
   components: {
     VkfFormItem,
     ElInput, ElButtonGroup, ElButton, ElIcon, SuccessFilled,
+  },
+  directives: {
+    loading,
   },
   props,
   emits,
@@ -26,8 +28,6 @@ export default defineComponent({
       default: null as unknown as File,
       key: 'file',
     },  props, emit)
-
-
     const fileStatus = useModelComputed({
       default: Status.wait,
       key: 'fileStatus',
@@ -241,10 +241,13 @@ export default defineComponent({
     }
    
 
+
+    const merging = ref(false)
     function cFile () {
       if (!containerFile.value) return
       if (!containerHash.value) return
 
+      merging.value = true
       return merge({
         filename: containerFile.value.name,
         identifier: containerHash.value,
@@ -263,6 +266,8 @@ export default defineComponent({
         })
 
         throw err
+      }).finally(() => {
+        merging.value = false
       })
     }
 
@@ -285,7 +290,7 @@ export default defineComponent({
       Status,
       filePrefixIcon,
       handlePause,
-
+      merging,
     }
   },
 })
@@ -371,7 +376,15 @@ export default defineComponent({
       />
       <el-button-group class="vkf-upload-plus-btng">
         <ElButton
-          v-if="fileStatus === Status.uploading"
+          v-if="merging"  
+          v-loading="merging"
+          type="success"
+        >
+          合并
+        </ElButton>
+
+        <ElButton
+          v-else-if="fileStatus === Status.uploading"
           type="danger"
           @click="handlePause"
         >

@@ -60,12 +60,17 @@
         "text": "InputLink 链接输入框"
       },
       {
-        "link": "/upload-plus",
-        "text": "UploadPlus"
-      },
-      {
         "link": "/slider",
         "text": "Slider"
+      }
+    ]
+  },
+  "skzz": {
+    "text": "Skzz 时空智子",
+    "children": [
+      {
+        "link": "/upload-plus",
+        "text": "UploadPlus"
       }
     ]
   },

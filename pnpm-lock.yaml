@@ -15,8 +15,8 @@ importers:
         specifier: ^1.4.1
         version: 1.4.1
       '@skzz/platform':
-        specifier: 0.0.0-alpha.71
-        version: 0.0.0-alpha.71
+        specifier: 0.0.0-alpha.72
+        version: 0.0.0-alpha.72
       '@terraformer/arcgis':
         specifier: ^2.1.2
         version: 2.1.2
@@ -2418,8 +2418,8 @@ packages:
     resolution: {integrity: sha512-+Fj43pSMwJs4KRrH/938Uf+uAELIgVBmQzg/q1YG10djyfA3TnrU8N8XzqCh/okZdszqBQTZf96idMfE5lnwTA==}
     dev: true
 
-  /@skzz/platform@0.0.0-alpha.71:
-    resolution: {integrity: sha512-1SZ6GAchQ9ll/8Z2dBE5MOHK8guhLVAPcPj7hBCf/O3AyRgdrnBunMcru2P121dR/8AKc5ryawx3aRK/rHX66w==}
+  /@skzz/platform@0.0.0-alpha.72:
+    resolution: {integrity: sha512-ZIbS6l7qE2CibPs6Z+zPALmGbhi94ZVquVEpM0lsjlQeo8MhhIUd2cGTXm1SWsXbNujHaCAdOKWRt9Ulfv7fcQ==}
     dev: false
 
   /@stencil/core@2.22.3:
