@@ -71,6 +71,10 @@
       {
         "link": "/upload-plus",
         "text": "UploadPlus"
+      },
+      {
+        "link": "/download-plus",
+        "text": "DownloadPlus"
       }
     ]
   },

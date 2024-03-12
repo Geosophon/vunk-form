@@ -37,11 +37,10 @@ upload-plus/basic
 upload-plus/multiple
 :::
 
-## Download
 
-:::demo
-upload-plus/download
+
+
+## UploadPlus Props
+:::props
+upload-plus/src/ctx
 :::
-
-
-## UploadPlus 其他
