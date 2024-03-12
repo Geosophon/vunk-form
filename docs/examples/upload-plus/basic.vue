@@ -22,6 +22,7 @@ const fileServiceType = ref<__VkfUploadPlus.FileServiceType>()
   ></VkfInput>
 
   <VkfUploadPlus
+    :label="'我的文件'"
     :url="restFetch.baseURL"
     :file-service-type="fileServiceType"
     @success="success"

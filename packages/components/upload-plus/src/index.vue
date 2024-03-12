@@ -83,7 +83,7 @@ export default defineComponent({
     const handleUpload = async () => {
       if (!containerFile.value) return
       fileStatus.value = Status.uploading
-      const chunkFiles = createFileChunk(containerFile.value, props.size)
+      const chunkFiles = createFileChunk(containerFile.value, props.chunkSize)
 
       const hash = await calculateFileHashSample(containerFile.value)
 
@@ -366,6 +366,7 @@ export default defineComponent({
 
           
         </div>
+        
       </label>
       <input 
         :id="uuid" 
@@ -487,6 +488,8 @@ export default defineComponent({
 .vkf-upload-plus-label .el-input{
   pointer-events: none;
   --el-input-border-color: transparent;
+  --el-input-focus-border-color: transparent;
+  --el-input-hover-border-color: transparent;
 }
 .vkf-upload-plus-label .el-input.is-success .el-icon{
    color: var(--el-color-success);
