@@ -1,14 +1,15 @@
 <script lang="ts">
 import { props, emits } from './ctx'
-import { defineComponent, onBeforeUnmount, ref, watch } from 'vue'
+import { defineComponent, onBeforeUnmount, ref, watch, watchEffect } from 'vue'
 import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { rFile as rFileApi } from '@skzz/platform/api/basic'
+import { restFetch as platformRestFetch } from '@skzz/platform/shared/fetch/platform'
 import { DownloadChunk, FileInfo } from './types'
 import { ElButtonGroup, ElButton, ElInput } from 'element-plus'
 import { Status } from './const'
-import { downChunk } from './api'
+import { downChunk, restFetch } from './api'
 import { useModelComputed } from '@vunk/core/composables'
-
+import { Download } from '@element-plus/icons-vue'
 export default defineComponent({
   name: 'VkfDownloadPlus',
   components: {
@@ -19,6 +20,10 @@ export default defineComponent({
   emits,
   setup (props, { emit }) {
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
+
+    watchEffect(() => {
+      restFetch.baseURL = props.url || platformRestFetch.baseURL
+    })
 
 
     /* 获取文件信息 */
@@ -254,6 +259,7 @@ export default defineComponent({
       Status,
       chunks,
       fileStatus,
+      Download,
     }
   },
 })
@@ -269,6 +275,7 @@ export default defineComponent({
       >
       
         <ElInput
+          :prefix-icon="Download"
           :model-value="fileInfo?.realName"
           readonly
         ></ElInput>

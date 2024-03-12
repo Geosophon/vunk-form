@@ -1,8 +1,7 @@
 import { _VkfFormItemCtx } from '@vunk-form/components/form-item'
-import { restFetch } from '@skzz/platform/shared/fetch/platform'
-import { PropType } from 'vue'
 import { FileServiceType } from './types'
 import { Status } from './const'
+import { PropType } from 'vue'
 export const props = {
   ..._VkfFormItemCtx.props,
   fileId: {
@@ -12,7 +11,7 @@ export const props = {
 
   url: {
     type: String,
-    default: restFetch.baseURL,
+    default: undefined,
   },
   /**
    * @description 分片大小
