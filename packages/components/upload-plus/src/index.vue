@@ -324,6 +324,9 @@ export default defineComponent({
       }
     })
     offlineToggle.add()
+    onBeforeUnmount(() => {
+      offlineToggle.remove()
+    })
     /* end of 断网重连逻辑 */
 
     

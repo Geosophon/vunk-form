@@ -1,15 +1,17 @@
 <script lang="ts">
 import { props, emits } from './ctx'
-import { defineComponent, onBeforeUnmount, ref, watch, watchEffect } from 'vue'
+import { computed, defineComponent, onBeforeUnmount, ref, watch, watchEffect } from 'vue'
 import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { rFile as rFileApi } from '@skzz/platform/api/basic'
 import { restFetch as platformRestFetch } from '@skzz/platform/shared/fetch/platform'
 import { DownloadChunk, FileInfo } from './types'
-import { ElButtonGroup, ElButton, ElInput } from 'element-plus'
+import { ElButtonGroup, ElButton, ElInput, ElMessage } from 'element-plus'
 import { Status } from './const'
 import { downChunk, restFetch } from './api'
 import { useModelComputed } from '@vunk/core/composables'
-import { Download } from '@element-plus/icons-vue'
+import { Download, CircleCloseFilled } from '@element-plus/icons-vue'
+import { ToggleHandler } from '@vunk/core/shared/utils-class'
+import { AnyFunc } from '@vunk/core'
 export default defineComponent({
   name: 'VkfDownloadPlus',
   components: {
@@ -26,6 +28,9 @@ export default defineComponent({
     })
 
 
+
+
+
     /* 获取文件信息 */
     const fileInfo = ref<FileInfo>()
     rFileInfo()
@@ -40,6 +45,14 @@ export default defineComponent({
         fileInfo.value = res
       })
     }
+
+    const filePrefixIcon =  computed(() => {
+
+      if (fileStatus.value === Status.error) {
+        return CircleCloseFilled
+      }
+      return Download
+    })
     /* end of 获取文件信息 */
 
 
@@ -125,6 +138,8 @@ export default defineComponent({
         fileStatus.value = Status.done
       }).catch(() => {
         fileStatus.value = Status.error
+
+        ElMessage.error('下载失败')
       })
     }
 
@@ -251,6 +266,33 @@ export default defineComponent({
     })
     /* end of 暂停下载 */
 
+
+    /* 断网继续下载 */
+    class OnlineToggle extends ToggleHandler {
+      private listener: AnyFunc
+      constructor (listener: AnyFunc) {
+        super()
+        this.listener = listener
+      }
+      add () {
+        window.addEventListener('online',this.listener)
+        this.removeHandler = () => {
+          window.removeEventListener('online', this.listener)
+        }
+      }
+    }
+    const onlineToggle = new OnlineToggle(() => {
+      if (fileStatus.value === Status.error) {
+        fileStatus.value = Status.doDownload
+      }
+    })
+
+    onlineToggle.add()
+    onBeforeUnmount(() => {
+      onlineToggle.remove()
+    })
+    /* end of 断网继续下载 */
+
     return {
       formItemBindProps,
       fileInfo,
@@ -259,7 +301,7 @@ export default defineComponent({
       Status,
       chunks,
       fileStatus,
-      Download,
+      filePrefixIcon,
     }
   },
 })
@@ -275,7 +317,10 @@ export default defineComponent({
       >
       
         <ElInput
-          :prefix-icon="Download"
+          :class="{
+            'is-error': fileStatus === Status.error,
+          }"
+          :prefix-icon="filePrefixIcon"
           :model-value="fileInfo?.realName"
           readonly
         ></ElInput>

@@ -85,7 +85,17 @@ export const downChunk =  (
     xhr.onerror = () => {
       reject(xhr.response)
     }
-    xhr.send()
+    
+
+    // send 报错
+    
+
+    try {
+      xhr.send()
+    } catch (err) {
+      reject(err)
+    }
+
     init?.xhrs?.push(xhr)
 
   })
