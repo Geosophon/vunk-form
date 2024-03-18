@@ -33,6 +33,10 @@ export const verify = async (data: {
       return config
     },
   }).then((res) => {
+    if (res.code !== 200) {
+      throw res
+    }
+
     return (res.datas ?? res.data) as {
       totalChunks: string,
       totalSize: number,
@@ -95,6 +99,10 @@ export const upload = async (
     }
    
 
+    // 断网抛出异常
+    xhr.onerror = (e) => {
+      reject(e)
+    }
 
     xhr.send(form)
 

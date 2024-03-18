@@ -15,6 +15,7 @@ export const libExternal = [
   /^@varlet\/ui/,
 
   /^@vuesri\/core/,
+  /^@skzz\/platform/,
   new RegExp(`^${LIB_NAME}`),
   new RegExp(`^${LIB_ALIAS}`),
 ]

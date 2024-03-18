@@ -14,4 +14,10 @@ DownloadPlus
 download-plus/basic
 :::
 
+## 上传与下载
+
+:::demo
+download-plus/upload-and-download
+:::
+
 ## DownloadPlus 其他
