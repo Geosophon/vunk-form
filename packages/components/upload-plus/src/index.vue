@@ -1,6 +1,6 @@
 <script lang="ts">
 import { props, emits } from './ctx'
-import { computed, defineComponent, ref, watchEffect , onBeforeUnmount , watch } from 'vue'
+import { computed, defineComponent, ref, watchEffect , onBeforeUnmount, watch } from 'vue'
 import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { Chunk, FileInfo } from './types'
 import { ElInput, ElButtonGroup, ElButton, ElMessage, ElIcon , vLoading as loading } from 'element-plus'
@@ -11,6 +11,8 @@ import { SuccessFilled, CircleCloseFilled, UploadFilled } from '@element-plus/ic
 import type {} from 'element-plus/es/utils'
 import { useModelComputed } from '@vunk/core/composables'
 import { restFetch as platformRestFetch } from '@skzz/platform/shared/fetch/platform'
+import { ToggleHandler } from '@vunk/core/shared/utils-class'
+import { AnyFunc } from '@vunk/core'
 
 export default defineComponent({
   name: 'VkfUploadPlus',
@@ -102,9 +104,26 @@ export default defineComponent({
       // } else {
 
       // 判断文件是否在服务器上存在, 
-      const { uploadedList, uploaded, mergedFile } = await verify({
-        identifier: hash,
-      })
+      let uploadedList: string[] = []
+      let uploaded = false
+      let mergedFile
+
+      try {
+        const res = await verify({
+          identifier: hash,
+        })
+        uploadedList = res.uploadedList
+        uploaded = res.uploaded
+        mergedFile = res.mergedFile
+      } catch (err) {
+        fileStatus.value = Status.error
+        ElMessage({
+          type: 'error',
+          message: '上传失败',
+        })
+        return
+      }
+
 
       // }
 
@@ -160,6 +179,10 @@ export default defineComponent({
         fileStatus.value = Status.done
       }).catch(() => {
         fileStatus.value = Status.error
+        ElMessage({
+          type: 'error',
+          message: '上传失败',
+        })  
       })
 
 
@@ -279,6 +302,29 @@ export default defineComponent({
     onBeforeUnmount(() => {
       handlePause()
     })
+
+
+    /* 断网重连逻辑 */
+    class OnlineToggle extends ToggleHandler {
+      private listener: AnyFunc
+      constructor (listener: AnyFunc) {
+        super()
+        this.listener = listener
+      }
+      add () {
+        window.addEventListener('online',this.listener)
+        this.removeHandler = () => {
+          window.removeEventListener('online', this.listener)
+        }
+      }
+    }
+    const offlineToggle = new OnlineToggle(() => {
+      if (fileStatus.value === Status.error) {
+        fileStatus.value = Status.doUpload
+      }
+    })
+    offlineToggle.add()
+    /* end of 断网重连逻辑 */
 
     
 
