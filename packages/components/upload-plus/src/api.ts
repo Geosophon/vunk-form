@@ -49,7 +49,7 @@ export const verify = async (data: {
     }
   }).then(data => {
     return {
-      uploadedList: data.chunkList.map(item => item.identifier + '-' + item.chunkNumber),
+      uploadedList: data.chunkList.map(item => item.identifier + '-' + (item.chunkNumber - 1)),
       uploaded: data.alreadyUploaded,
       mergedFile: data.mergedFile,
     } 
