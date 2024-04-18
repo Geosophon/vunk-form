@@ -27,7 +27,7 @@ export const PATTERN = {
   password: /^[a-zA-Z0-9~!@#$%^&*()_+|<>?:{}\.]{8,16}$/,
 
   /**
-   *  要求密码必须同时包含至少一个小写字母、一个大写字母和一个数字，且长度在8到16之间。
+   *  要求密码必须同时包含至少一个小写字母、大写字母和数字，且长度在8到16之间。
    */
   strictPassword: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[^]{8,16}$/,
 
@@ -46,7 +46,7 @@ export const PATTERN_OPTIONS = [
     title: '只能由 中文 和 英文 组成',
   },
   { label: '密码', value: PATTERN.password, title: '只能由字母、数字或特殊字符组成，且长度在8到16之间' },
-  { label: '严格密码', value: PATTERN.strictPassword,  title: '要求密码必须同时包含至少一个小写字母、一个大写字母和一个数字，且长度在8到16之间' },
+  { label: '严格密码', value: PATTERN.strictPassword,  title: '要求密码必须同时包含至少一个小写字母、大写字母和数字，且长度在8到16之间。' },
   { label: '手机号', value: PATTERN.phone, title: '正确的手机号码' },
   {
     label: '编码',
