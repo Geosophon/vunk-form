@@ -1,6 +1,6 @@
 {
   "name": "@vunk/form",
-  "version": "1.1.73",
+  "version": "1.1.75",
   "description": "",
   "main": "index.ts",
   "scripts": {
