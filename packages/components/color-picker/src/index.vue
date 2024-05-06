@@ -16,7 +16,7 @@ export default defineComponent({
   setup (props, { emit }) {
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
 
-    const coreBindProps = createColorPickerBindProps(props)
+    const coreBindProps = createColorPickerBindProps(props, ['label'])
     const coreOnEmits = createColorPickerOnEmits(emit)
 
     return {
