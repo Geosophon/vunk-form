@@ -3,10 +3,11 @@ import { props, emits } from './ctx'
 import { computed, defineComponent } from 'vue'
 import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { ElCheckbox, ElCheckboxGroup, ElCheckboxButton } from 'element-plus'
-import { createCheckboxGroupBindProps, createCheckboxGroupOnEmits } from '@vunk-form/shared/element-plus'
+import { createCheckboxGroupBindProps, createCheckboxGroupOnEmits, isGte2_6_0 } from '@vunk-form/shared/element-plus'
 import { pickObject } from '@vunk/core/shared/utils-object'
 import { useComputedReadonly } from '@vunk-form/composables'
-
+import type { CheckboxProps } from '@vunk-form/shared/types/form'
+import { NormalObject } from '@vunk/core'
 export default defineComponent({
   name: 'VkfCheckbox',
   components: {
@@ -20,7 +21,7 @@ export default defineComponent({
   setup (props, { emit }) {
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
     
-    const coreBindProps = createCheckboxGroupBindProps(props, ['disabled'])
+    const coreBindProps = createCheckboxGroupBindProps(props, ['disabled', 'label'])
     const coreOnEmits = createCheckboxGroupOnEmits(emit)
 
 
@@ -33,13 +34,32 @@ export default defineComponent({
     
     const readonly = useComputedReadonly(props)
 
+
+    
+    /* 
+      新 API value 在2.6.0 中已经可用，您可以使用 value API 来设置复选框的值。
+    */
+    const pickRadioProps = (item: CheckboxProps) => {
+      const obj = pickObject(item, {
+        excludes: ['label', 'value']
+      }) as NormalObject
+
+      if (isGte2_6_0) {
+        obj.value = item.value
+      } else {
+        obj.label = item.value
+      }
+
+      return obj as CheckboxProps
+    }
+    
     return {
       formItemBindProps,
       coreBindProps,
       coreOnEmits,
       options,
-      pickObject,
       readonly,
+      pickRadioProps
     }
   },
 })
@@ -61,9 +81,7 @@ export default defineComponent({
         v-for="item of options" 
         :key="item.value"
         :label="item.value"
-        v-bind="pickObject(item, {
-          excludes: ['label', 'value']
-        })"
+        v-bind="pickRadioProps(item)"
       >
         {{ item.label ?? item.value }}
       </component>
