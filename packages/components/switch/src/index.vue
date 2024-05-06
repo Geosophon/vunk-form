@@ -17,6 +17,7 @@ export default defineComponent({
     const switchBindProps = createSwitchBindProps(props, [
       'modelValue', 
       'disabled',
+      'label',
     ])
     const switchOnEmits = createSwitchOnEmits(emit)
     const readonly = useComputedReadonly(props)

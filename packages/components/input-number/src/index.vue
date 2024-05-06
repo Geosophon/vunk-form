@@ -15,7 +15,7 @@ export default defineComponent({
   emits,
   props,
   setup (props, { emit }) {
-    const iBindProps = createInputNumberBindProps(props,  ['disabled', 'readonly'])
+    const iBindProps = createInputNumberBindProps(props,  ['disabled', 'readonly', 'label'])
     const iOnEmits = createInputNumberOnEmits(emit)
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
     const readonly = useComputedReadonly(props)
