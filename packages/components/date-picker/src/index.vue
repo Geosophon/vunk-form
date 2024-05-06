@@ -24,6 +24,7 @@ export default defineComponent({
     const datePickerBindProps = createDatePickerBindProps(props, [
       'type',
       'readonly',
+      'label',
     ])
     const datePickerOnEmits = createDatePickerOnEmits(emit)
     const readonly = useComputedReadonly(props)
