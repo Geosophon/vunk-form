@@ -13,12 +13,11 @@ export const pkgsEntryFile = path.resolve(pkgsEntryDir, './main.ts')
 
 // dist
 export const distDir = path.resolve(workRoot, './dist')
-export const distTypesDir = path.resolve(distDir, './types')
+export const distTypesDir = path.resolve(distDir, './typings')
 
 
 // Docs
 export const docRoot = path.resolve(workRoot, DOCS_DIR_NAME)
-console.log('docRoot', docRoot)
 export const vpRoot = path.resolve(docRoot, '.vitepress')
 
 

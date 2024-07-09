@@ -1,6 +1,5 @@
 <script lang="ts" setup>
 import VpThemeToggler from '#/vitepress/components/navbar/vp-theme-toggler.vue'
-const base = import.meta.env.VITE_BASE_URL
 
 </script>
 <template>
@@ -9,7 +8,7 @@ const base = import.meta.env.VITE_BASE_URL
     class="h-full layout-default-navbar"
   >
     <div class="font-600 plr-l ptb-s text-primary">
-      <a :href="base">@vunk/form</a> 
+      @vunk/form
     </div>
     <VpThemeToggler></VpThemeToggler>
   </div>
