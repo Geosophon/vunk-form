@@ -11,3 +11,6 @@ import '@skzz/platform/index.css'
 import './vitepress'
 import './markdown'
 
+import '@arcgis/core/assets/esri/themes/light/main.css'
+import '@vuesri/core/index.css'
+
