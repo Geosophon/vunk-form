@@ -87,6 +87,15 @@
       }
     ]
   },
+  "variant": {
+    "text": "Variant 变体组件",
+    "children": [
+      {
+        "link": "/date-picker-range",
+        "text": "DatePickerRange"
+      }
+    ]
+  },
   "external": {
     "text": "External 外部组件",
     "children": [

@@ -1,0 +1,78 @@
+<script lang="ts">
+import { props, emits } from './ctx'
+import { computed, defineComponent, WritableComputedRef } from 'vue'
+import { VkfDatePicker, _VkfDatePickerCtx } from '@vunk-form/components/date-picker'
+import { FormItemRule } from 'element-plus'
+
+export default defineComponent({
+  name: 'VkfDatePickerRange',
+  components: {
+    VkfDatePicker,
+  },
+  props,
+  emits,
+  setup (props, { emit }) {
+    const coreProps = _VkfDatePickerCtx.createBindProps(props)
+    const coreEmits = _VkfDatePickerCtx.createOnEmits(emit)
+
+    const modelValue = computed({
+      get: () => [props.startValue, props.endValue],
+      set: (val) => {
+        emit('update:startValue', val[0])
+        emit('update:endValue', val[1])
+      },
+    }) as WritableComputedRef<[string, string]>
+
+    const prop = computed(() => {
+      const pArr: string[] = []
+      props.startProp && pArr.push(props.startProp)
+      props.endProp && pArr.push(props.endProp)
+      return pArr.join(',')
+    })
+
+    const rulesProp = computed(() => {
+      const rules = props.rules ?
+        Array.isArray(props.rules) 
+          ? props.rules 
+          : [props.rules]
+        : []
+
+      if (!rules.length && props.required) {
+        rules.push({ required: true })
+      }
+
+      rules.forEach((rule: FormItemRule) => {
+        if (rule.required) {
+          rule.validator = () => {
+            if (props.startValue && props.endValue) {
+              return true
+            } else {
+              return false
+            }
+          }
+        }
+      })
+
+      return rules
+    })
+
+  
+    return {
+      coreProps,
+      coreEmits,
+      modelValue,
+      rulesProp,
+      prop,
+    }
+  },
+})
+</script>
+<template>
+  <VkfDatePicker
+    v-model="modelValue"
+    :prop="prop"
+    v-bind="coreProps"
+    :rules="rulesProp"
+    v-on="coreEmits"
+  ></VkfDatePicker>
+</template>

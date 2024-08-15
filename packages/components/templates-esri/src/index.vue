@@ -11,8 +11,8 @@ export default defineComponent({
     VkfFormItemRendererTemplate,
     VkfEsriInputGeojson,
   },
-  emits,
   props,
+  emits,
   setup () {
     return {
       getValue,

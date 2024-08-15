@@ -15,8 +15,8 @@ export default defineComponent({
     VkfFormItem,
     ElDatePicker,
   },
-  emits,
   props,
+  emits,
   setup (props, { emit }) {
 
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
@@ -40,19 +40,15 @@ export default defineComponent({
 </script>
 <template>
   <VkfFormItem v-bind="formItemBindProps">
-
     <ElDatePicker
-       v-bind="datePickerBindProps" 
+      v-bind="datePickerBindProps" 
       :type="type"
-      v-on="datePickerOnEmits"
       :readonly="readonly"
-     >
-
+      v-on="datePickerOnEmits"
+    >
       <template v-for="(item, key) of datePickerSlots" #[key]="e" :key="key">
         <component :is="item?.(e)"></component>
       </template>
-
     </ElDatePicker>
-
   </VkfFormItem>
 </template>

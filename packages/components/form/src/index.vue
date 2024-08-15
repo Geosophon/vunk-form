@@ -15,12 +15,12 @@ import { genTemplateIfFunc } from '@vunk-form/shared/form'
 
 export default defineComponent({
   name: 'VkfForm',
-  props,
-  emits,
   components: {
     ElForm, VkfFormItemRenderer, 
     VkfTemplatesDefault, VkfTemplatesLayout,
   },
+  props,
+  emits,
   setup (props, { emit }) {
     const formProps = createFormBindProps(props, ['model'])
     const formEmits = createFormOnEmits(emit)
@@ -97,21 +97,19 @@ export default defineComponent({
 </script>
 <template>
   <ElForm 
+    v-bind="formProps" 
+    :ref="getRef" 
     :class="{
       'is-readonly': readonly
     }" 
-    v-bind="formProps" 
-    v-on="formEmits" 
     :model="model || data" 
-    :ref="getRef"
+    v-on="formEmits"
     @submit="handleSubmit"
   >
-  
     <VkfFormItemRenderer :source="rendererSource">
-
       <VkfTemplatesDefault
         :data="data"
-        @setData="$emit('setData', $event)"
+        @set-data="$emit('setData', $event)"
       ></VkfTemplatesDefault>
 
       <VkfTemplatesLayout
@@ -120,7 +118,6 @@ export default defineComponent({
       </VkfTemplatesLayout>
 
       <slot name="rendererTemplate"></slot>
-
     </VkfFormItemRenderer>
 
     <slot></slot>
