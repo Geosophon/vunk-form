@@ -32,10 +32,9 @@ const formItems: AllTemplatesSource[] = [
 ]
 </script>
 <template>
-  <VkfForm :formItems="formItems">
+  <VkfForm :form-items="formItems">
     <template #rendererTemplate>
       <VkfTemplatesElementPlus />
     </template>
-
   </VkfForm>
 </template>

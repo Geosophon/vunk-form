@@ -11,8 +11,8 @@ export default defineComponent({
     ElLink,
     ElDivider,
   },
-  emits,
   props,
+  emits,
   setup () {
     return {
       pickObject,
@@ -23,9 +23,11 @@ export default defineComponent({
 <template>
   <VkfFormItemRendererTemplate :type="'ElLink'">
     <template #default="{ data: props, templateIf }">
-      <ElLink v-bind="pickObject(props, {
-        excludes: ['label']
-      })" v-if="templateIf(data)">
+      <ElLink
+        v-if="templateIf(data)" v-bind="pickObject(props, {
+          excludes: ['label']
+        })"
+      >
         {{ props.label }}
       </ElLink>
     </template>
@@ -33,10 +35,12 @@ export default defineComponent({
   
   <VkfFormItemRendererTemplate :type="'ElDivider'">
     <template #default="{ data: props, templateIf }">
-      <ElDivider v-bind="pickObject(props, {
-        excludes: ['label']
-      })" v-if="templateIf(data)">
-       <span>{{  props.label  }}</span>
+      <ElDivider
+        v-if="templateIf(data)" v-bind="pickObject(props, {
+          excludes: ['label']
+        })"
+      >
+        <span>{{ props.label }}</span>
       </ElDivider>
     </template>
   </VkfFormItemRendererTemplate>

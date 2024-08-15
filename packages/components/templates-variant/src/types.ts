@@ -1,2 +1,8 @@
+import { __VkfDatePickerRange } from '@vunk-form/components/date-picker-range'
 
-export {}
+export type Source<P extends string = string> =
+__VkfDatePickerRange.Source<P>
+
+
+
+

@@ -1,2 +1,14 @@
+import { BasicSource } from '@vunk-form/shared'
+import { VueComponentPropsType } from '@vunk/shared'
+import type Core from './index.vue'
 
-export {}
+
+export interface Source<P extends string = string> 
+extends VueComponentPropsType<typeof Core>, BasicSource { 
+  endProp?: P,
+  startProp?: P,
+  templateType: 'VkfDatePickerRange',
+}
+
+
+

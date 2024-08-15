@@ -144,12 +144,16 @@
     "text": "Extension 扩展组件",
     "children": [
       {
-        "link": "/tempaltes-element-plus",
+        "link": "/templates-element-plus",
         "text": "TemplatesElementPlus UI模板"
       },
       {
         "link": "/templates-esri",
         "text": "TemplatesEsri"
+      },
+      {
+        "link": "/templates-variant",
+        "text": "TemplatesVariant"
       }
     ]
   },
