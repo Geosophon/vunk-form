@@ -7,6 +7,7 @@ import { VkfForm } from '@vunk-form/components/form'
 import { AllTemplatesSource } from '@vunk-form/shared'
 import { ref } from 'vue'
 import { setData } from '@vunk/core'
+import { dayjs } from 'element-plus'
 
 const formdata = ref({ 
   name: 'John Doe' ,
@@ -31,6 +32,46 @@ const formItems: AllTemplatesSource[] = [
     label: 'Date Range',
     startProp: 'start',
     endProp: 'end',
+    valueFormat: 'YYYY-MM-DD',
+    selectOptions: [
+      { 
+        label: '近三天',
+        value: [
+          dayjs().subtract(3, 'day').format('YYYY-MM-DD'),
+          dayjs().format('YYYY-MM-DD'),
+        ],
+      },
+      { 
+        label: '近一周',
+        value: [
+          dayjs().subtract(1, 'week').format('YYYY-MM-DD'),
+          dayjs().format('YYYY-MM-DD'),
+        ],
+      },
+      { 
+        label: '近一个月',
+        value: [
+          dayjs().subtract(1, 'month').format('YYYY-MM-DD'),
+          dayjs().format('YYYY-MM-DD'),
+        ],
+      },
+
+      {
+        label: '近半年',
+        value: [
+          dayjs().subtract(6, 'month').format('YYYY-MM-DD'),
+          dayjs().format('YYYY-MM-DD'),
+        ],
+      },
+
+      {
+        label: '近一年',
+        value: [
+          dayjs().subtract(1, 'year').format('YYYY-MM-DD'),
+          dayjs().format('YYYY-MM-DD'),
+        ],
+      },
+    ],
   },
   
 ]
