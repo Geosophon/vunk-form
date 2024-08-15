@@ -1,6 +1,7 @@
 import { PropType } from 'vue'
 import { _VkfDatePickerCtx } from '@vunk-form/components/date-picker'
 import { pickObject } from '@vunk/core/shared/utils-object'
+import { SelectMedia } from './types'
 
 export const props = {
   ...pickObject(
@@ -32,20 +33,21 @@ export const props = {
     type: String,
     default: '',
   },
-
   startProp: {
     type: String,
   },
-
   endProp: {
     type: String,
   },
-
   valueFormat: {
     type: String,
     default: 'YYYY-MM-DD',
   },
 
+  selectOptions: {
+    type: Array as PropType<SelectMedia[]>,
+    default: () => ([]),
+  },
 }
 
 export const emits = {

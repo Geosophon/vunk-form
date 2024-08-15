@@ -4,6 +4,7 @@ import { computed, defineComponent, WritableComputedRef } from 'vue'
 import { VkfDatePicker, _VkfDatePickerCtx } from '@vunk-form/components/date-picker'
 import { FormItemRule } from 'element-plus'
 
+
 export default defineComponent({
   name: 'VkfDatePickerRange',
   components: {
@@ -69,11 +70,50 @@ export default defineComponent({
 })
 </script>
 <template>
+  <div
+    v-show="selectOptions.length"
+    class="vkf-date-picker-range-select"
+  >
+    <div
+      v-for="item of selectOptions"
+      :key="item.label"
+      class="vkf-date-picker-range-select-item"
+      @click="modelValue = item.value"
+    >
+      {{ item.label }}
+    </div>
+  </div>
+
   <VkfDatePicker
     v-model="modelValue"
     :prop="prop"
     v-bind="coreProps"
     :rules="rulesProp"
     v-on="coreEmits"
-  ></VkfDatePicker>
+  >
+  </VkfDatePicker>
 </template>
+<style>
+.vkf-date-picker-range-select{
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.vkf-date-picker-range-select-item{
+  padding: 4px;
+  border: var(--el-border);
+  border-radius: var(--el-border-radius-base);
+  cursor: pointer;
+}
+
+.vkf-date-picker-range-select-item:hover{
+  background-color: var(--el-color-primary-light-9);
+  color: var(--el-color-primary);
+  
+  
+}
+
+.vkf-date-picker-range-select-item + .vkf-date-picker-range-select-item{
+  margin-left: 8px;
+}
+</style>
