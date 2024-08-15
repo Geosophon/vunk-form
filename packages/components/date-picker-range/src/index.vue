@@ -13,7 +13,8 @@ export default defineComponent({
   emits,
   setup (props, { emit }) {
     const coreProps = _VkfDatePickerCtx.createBindProps(props)
-    const coreEmits = _VkfDatePickerCtx.createOnEmits(emit)
+    const coreEmits = _VkfDatePickerCtx.createOnEmits(emit, ['update:modelValue'])
+
 
     const modelValue = computed({
       get: () => [props.startValue, props.endValue],

@@ -11,7 +11,7 @@ TemplatesElementPlus UI模板
 ## 基础用法
 
 :::demo 
-tempaltes-element-plus/basic
+templates-element-plus/basic
 :::
 
 ## TemplatesElementPlus UI模板 其他

@@ -41,6 +41,11 @@ export const props = {
     type: String,
   },
 
+  valueFormat: {
+    type: String,
+    default: 'YYYY-MM-DD',
+  },
+
 }
 
 export const emits = {
