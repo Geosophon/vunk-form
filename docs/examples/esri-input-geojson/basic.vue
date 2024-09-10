@@ -7,7 +7,7 @@ import { NormalObject, setData } from '@vunk/core'
 
 const geojson = ref() as Ref<FeatureCollection>
 window.setTimeout(() => {
-  geojson.value = {'type': 'FeatureCollection','features': [{'type': 'Feature','geometry': {'type': 'MultiPolygon','coordinates': [[[[115.3260759161922,26.67786569152754],[115.3260759161922,24.724488442209605],[116.8404919858881,24.724488442209605],[116.8404919858881,26.67786569152754],[115.3260759161922,26.67786569152754]]]]}}]} as any
+  // geojson.value = {'type': 'FeatureCollection','features': [{'type': 'Feature','geometry': {'type': 'MultiPolygon','coordinates': [[[[115.3260759161922,26.67786569152754],[115.3260759161922,24.724488442209605],[116.8404919858881,24.724488442209605],[116.8404919858881,26.67786569152754],[115.3260759161922,26.67786569152754]]]]}}]} as any
 }, 1000)
 const formData = reactive<NormalObject>({
   showMap: true,
@@ -53,19 +53,30 @@ const formItems: __VkfForm.FormItem[] = [
   },
 ]
 const flying = ref(true)
+
+const viewComponentAttrs = {
+  defaultOptions: {
+    center: [116.8404919858881, 25.70117706686857],
+    zoom: 8,
+  },
+}
+
+
 </script>
 <template>
-  <ElButton @click="flying = true">flying {{  flying  }}</ElButton>
+  <ElButton @click="flying = true">
+    flying {{ flying }}
+  </ElButton>
   <VkfForm
-    :formItems="formItems"
+    :form-items="formItems"
     :data="formData"
     @set-data="setData(formData, $event)"
   >
   </VkfForm>
 
   <VkfEsriInputGeojson
-    v-model:flying="flying"
     v-model="geojson"
+    :view-component-attrs="viewComponentAttrs"
     v-bind="formData"
   >
   </VkfEsriInputGeojson>
