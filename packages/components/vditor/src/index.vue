@@ -5,11 +5,13 @@ import { Ref, defineComponent, onMounted, provide, ref, shallowRef } from 'vue'
 import mitt from 'mitt'
 import { Mitter } from './types'
 import HandleValue from './handle-value.vue'
+import HandleFullscreen from './handle-fullscreen.vue'
 import { VkAsyncTeleport } from '@vunk/core'
 export default defineComponent({
   name: 'VkfVditor',
   components: {
     HandleValue,
+    HandleFullscreen,
     VkAsyncTeleport,
   },
   props,
@@ -46,6 +48,7 @@ export default defineComponent({
         },
 
         ctrlEnter (value) {
+          emit('update:modelValue', value)
           emit('ctrlEnter', value)
         },
 
@@ -63,6 +66,7 @@ export default defineComponent({
   
       })
     })
+
 
     return {
       vditorNode,
@@ -92,6 +96,12 @@ export default defineComponent({
     :model-value="modelValue"
     @update:model-value="$emit('update:modelValue', $event)"
   ></HandleValue>
+  <HandleFullscreen
+    v-if="ready"
+    :fullscreen="fullscreen"
+    @update:fullscreen="$emit('update:fullscreen', $event)"
+  >
+  </HandleFullscreen>
 
   <slot v-if="ready"></slot>
 </template>

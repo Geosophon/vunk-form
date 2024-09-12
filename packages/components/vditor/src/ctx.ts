@@ -48,10 +48,17 @@ export const props = {
     ],
   },
 
+
+  fullscreen: {
+    type: Boolean,
+    default: false,
+  },
+
 }
 
 export const emits = {
   load: (e: Vditor) => e,
   'update:modelValue': (e: string) => e,
   ctrlEnter: (e: string) => e,
+  'update:fullscreen': (e: boolean) => e,
 }
