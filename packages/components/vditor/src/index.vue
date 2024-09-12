@@ -107,10 +107,10 @@ export default defineComponent({
 </template>
 
 <style>
-.vkf-vditor ul,li {
+.vkf-vditor ul li {
   list-style: initial;
 }
-.vkf-vditor ol,li {
+.vkf-vditor ol li {
   list-style: decimal;
 }
 .vkf-vditor.vditor{
