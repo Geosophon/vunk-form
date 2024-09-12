@@ -58,9 +58,9 @@ export default defineComponent({
           isTextareaFocus.value = false
           props.defaultOptions.blur?.(v)
         },
-      
+
+        toolbar: props.toolbar,
   
-      
       })
     })
 
@@ -95,7 +95,14 @@ export default defineComponent({
 
   <slot v-if="ready"></slot>
 </template>
+
 <style>
+.vkf-vditor ul,li {
+  list-style: initial;
+}
+.vkf-vditor ol,li {
+  list-style: decimal;
+}
 .vkf-vditor.vditor{
   --textarea-background-color: var(--el-fill-color-extra-light);
 }
