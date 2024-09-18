@@ -1,13 +1,10 @@
 {
   "name": "@vunk/form",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "",
   "main": "index.ts",
   "scripts": {
     "build": "gulp -f gulpfile.ts"
-  },
-  "dependencies": {
-    "@vunk/core": "npm:@vunk/core@alpha"
   },
   "keywords": [],
   "author": "",
