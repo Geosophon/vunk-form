@@ -39,7 +39,7 @@
 		"@vunk-form/components": "workspace:*",
 		"@vunk-form/composables": "workspace:*",
 		"@vunk-form/shared": "workspace:*",
-		"@vunk/core": "0.0.0-alpha.129",
+		"@vunk/core": "1.2.0",
 		"@vunk/form": "workspace:*",
 		"@vunk/shared": "^0.5.8",
 		"@vunk/skzz": "0.0.0-alpha.111",

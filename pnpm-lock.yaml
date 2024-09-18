@@ -25,7 +25,7 @@ importers:
         version: 2.22.8(vue@3.4.26(typescript@5.4.5))
       '@vuesri/core':
         specifier: ^1.0.8
-        version: 1.0.21(@arcgis/core@4.29.10)(@vunk/core@0.0.0-alpha.129)(vue@3.4.26(typescript@5.4.5))
+        version: 1.0.21(@arcgis/core@4.29.10)(@vunk/core@1.2.0)(vue@3.4.26(typescript@5.4.5))
       '@vueuse/core':
         specifier: ^8.7.5
         version: 8.9.4(vue@3.4.26(typescript@5.4.5))
@@ -42,8 +42,8 @@ importers:
         specifier: workspace:*
         version: link:packages/shared
       '@vunk/core':
-        specifier: 0.0.0-alpha.129
-        version: 0.0.0-alpha.129
+        specifier: 1.2.0
+        version: 1.2.0
       '@vunk/form':
         specifier: workspace:*
         version: link:packages/entry
@@ -262,11 +262,7 @@ importers:
 
   packages/composables: {}
 
-  packages/entry:
-    dependencies:
-      '@vunk/core':
-        specifier: npm:@vunk/core@alpha
-        version: 0.0.0-alpha.116
+  packages/entry: {}
 
   packages/shared:
     dependencies:
@@ -2006,11 +2002,8 @@ packages:
   '@vumap/core@0.0.0-alpha.23':
     resolution: {integrity: sha512-CjP6s9nrCEbJOMTKpynF+PF5TMycxsLrsf/P5ivVfJUW8zl9I5hOqSuO7Y0gCK1g3lb5nhry2ppgApmaLMXu0w==}
 
-  '@vunk/core@0.0.0-alpha.116':
-    resolution: {integrity: sha512-P+LxhIC4mKOB3w6/AKppCp6b037u/FLJi9LOEDRuXUQd02unhnfyZ22dEw4YAvhyPWWU0XdLa6DTJnCn1yUh3A==}
-
-  '@vunk/core@0.0.0-alpha.129':
-    resolution: {integrity: sha512-H12v9m//jkgwvfd3Nusp1CDnB4F89Fms2zhIIQTORxqjtOQMrmg5KlZS6ue5qhdwOlEEk1DC40hs/a/Nid5x5A==}
+  '@vunk/core@1.2.0':
+    resolution: {integrity: sha512-5h2H5uUodppeob1tzyDmVUp3zq3mG29zpVg3khoeBd+g/ObZKz83BSMFC80fcGt9pdYUazYoywsoSGgY5ygJ+Q==}
 
   '@vunk/gsap@0.0.0-alpha.3':
     resolution: {integrity: sha512-UTyP4VmeAoMY+eab/OhFyyXrd21W4zgQuV2px4r/5x8iox187yf3AH42zuI//ub+loVTgE74iu9MQasTJ8NdMw==}
@@ -6751,11 +6744,11 @@ snapshots:
 
   '@vue/shared@3.4.31': {}
 
-  '@vuesri/core@1.0.21(@arcgis/core@4.29.10)(@vunk/core@0.0.0-alpha.129)(vue@3.4.26(typescript@5.4.5))':
+  '@vuesri/core@1.0.21(@arcgis/core@4.29.10)(@vunk/core@1.2.0)(vue@3.4.26(typescript@5.4.5))':
     dependencies:
       '@arcgis/core': 4.29.10
       '@vueuse/core': 10.9.0(vue@3.4.26(typescript@5.4.5))
-      '@vunk/core': 0.0.0-alpha.129
+      '@vunk/core': 1.2.0
       lodash-es: 4.17.21
       vue: 3.4.26(typescript@5.4.5)
     transitivePeerDependencies:
@@ -6850,9 +6843,7 @@ snapshots:
 
   '@vumap/core@0.0.0-alpha.23': {}
 
-  '@vunk/core@0.0.0-alpha.116': {}
-
-  '@vunk/core@0.0.0-alpha.129': {}
+  '@vunk/core@1.2.0': {}
 
   '@vunk/gsap@0.0.0-alpha.3': {}
 
