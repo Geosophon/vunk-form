@@ -24,6 +24,19 @@ export default parallel(
       outputDir: path.resolve(distDir, baseDirname),
       external,
     })
+
+    await rollupFiles({
+      input: filePaths,
+      outputDir: path.resolve(distDir, baseDirname),
+      external,
+      
+      outputExtname: '.cjs',
+      
+      outputOptions: {
+        format: 'cjs',
+      },
+      
+    })
   }),
   gulpTask(`gen ${baseDirname} types`, async () => {
     await genTypes({
