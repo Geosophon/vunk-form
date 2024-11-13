@@ -102,6 +102,10 @@
       {
         "link": "/vditor",
         "text": "Vditor"
+      },
+      {
+        "link": "/monaco-editor",
+        "text": "MonacoEditor"
       }
     ]
   },
