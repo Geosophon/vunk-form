@@ -4,6 +4,8 @@ import { LIB_ALIAS, LIB_NAME } from './name'
 export const libExternal = [
   'vue',
   /^@vunk\/core/,
+  /^@vunk\/shared/,
+  /^@vunk\/plus/,
   'element-plus',
   /^@vumap\/core/,
   'mapbox-gl',
