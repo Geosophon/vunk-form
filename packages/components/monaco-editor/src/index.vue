@@ -1,16 +1,32 @@
 <script lang="ts">
 import { props, emits } from './ctx'
 import { defineComponent } from 'vue'
-import {} from '@vunk/plus/components'
+import { VkMonacoEditor } from '@vunk/plus/components/monaco-editor'
+import { _VkfFormItemCtx, VkfFormItem } from '@vunk-form/components/form-item'
+import { useComputedReadonly } from '@vunk-form/composables'
 export default defineComponent({
   name: 'VkfMonacoEditor',
+  components: {
+    VkMonacoEditor,
+    VkfFormItem,
+  },
   props,
   emits,
   setup (props, { emit }) {
-    return {}
+    const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
+    const readonly = useComputedReadonly(props)
+
+    
+    return {
+      formItemBindProps,
+      readonly,
+    }
   },
 })
 </script>
 <template>
-  <div>MonacoEditor</div>
+  <VkfFormItem>
+    <VkMonacoEditor>
+    </VkMonacoEditor>
+  </VkfFormItem>
 </template>

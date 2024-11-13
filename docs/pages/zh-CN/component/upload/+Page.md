@@ -26,7 +26,7 @@ upload/readonly
 
 :::demo 
 upload/progress/index
->>>tabs
+>>>subs
 [upload/progress/api]
 >>>
 :::

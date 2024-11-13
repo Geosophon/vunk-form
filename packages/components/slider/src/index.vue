@@ -11,8 +11,8 @@ export default defineComponent({
     ElSlider,
     VkfFormItem,
   },
-  emits,
   props,
+  emits,
   setup (props, { emit }) {
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
     const readonly = useComputedReadonly(props)
@@ -32,20 +32,19 @@ export default defineComponent({
 })
 </script>
 <template>
-<VkfFormItem
-  v-bind="formItemBindProps"
->   
-  <ElSlider
-    :class="{
-      'is-readonly': readonly
-    }"
-    v-bind="coreProps"
-    v-on="coreEmits"
-    :model-value="modelValue ?? defaultModelValue"
-    :disabled="readonly || disabled"
-  >
-    <slot></slot>
-  </ElSlider>
-  
-</VkfFormItem>
+  <VkfFormItem
+    v-bind="formItemBindProps"
+  >   
+    <ElSlider
+      :class="{
+        'is-readonly': readonly
+      }"
+      v-bind="coreProps"
+      :model-value="modelValue ?? defaultModelValue"
+      :disabled="readonly || disabled"
+      v-on="coreEmits"
+    >
+      <slot></slot>
+    </ElSlider>
+  </VkfFormItem>
 </template>

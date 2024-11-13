@@ -14,4 +14,10 @@ lang: zh-CN
 vditor/basic
 :::
 
+## Form
+
+:::demo
+vditor/form
+:::
+
 

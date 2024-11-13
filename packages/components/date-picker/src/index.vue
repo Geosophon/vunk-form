@@ -6,8 +6,6 @@ import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { createDatePickerBindProps, createDatePickerOnEmits } from '@vunk-form/shared/element-plus'
 import { useComputedReadonly } from '@vunk-form/composables'
 
-import type {} from 'element-plus/es/utils'
-import type {} from 'element-plus/es/components/time-picker/src/props/shared'
 
 export default defineComponent({
   name: 'VkfDatePicker',
