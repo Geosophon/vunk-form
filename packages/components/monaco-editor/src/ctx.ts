@@ -1,11 +1,13 @@
-import { PropType } from 'vue'
+import { _VkfFormItemCtx } from '@vunk-form/components/form-item'
 
 export const props = {
-  modelValue: {
-    type: Object as PropType<unknown>,
-    default: () => ({}),
+  ..._VkfFormItemCtx.props,
+  readonly: {
+    type: Boolean,
+    default: undefined,
   },
 }
 
 export const emits = {
+
 }

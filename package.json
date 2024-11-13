@@ -41,7 +41,7 @@
 		"@vunk-form/shared": "workspace:*",
 		"@vunk/core": "1.2.0",
 		"@vunk/form": "workspace:*",
-		"@vunk/plus": "0.0.2",
+		"@vunk/plus": "0.0.4",
 		"@vunk/shared": "^0.5.37",
 		"@vunk/skzz": "0.0.0-alpha.111",
 		"compare-versions": "^6.1.0",
