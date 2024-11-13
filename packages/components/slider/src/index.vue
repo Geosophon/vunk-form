@@ -8,7 +8,7 @@ import { ElSlider } from 'element-plus'
 export default defineComponent({
   name: 'VkfSlider',
   components: {
-    ElSlider,
+    ElSlider: ElSlider as never,
     VkfFormItem,
   },
   props,
