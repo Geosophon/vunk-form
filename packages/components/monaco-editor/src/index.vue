@@ -51,5 +51,6 @@ export default defineComponent({
 <style>
 .vkf-form-item .vk-monaco-editor{
   margin-top: 0.5em;
+  width: 100%;
 }
 </style>
