@@ -145,6 +145,10 @@
       {
         "link": "/form-item-renderer",
         "text": "FormItemRenderer"
+      },
+      {
+        "link": "/template-instances-provider",
+        "text": "TemplateInstancesProvider"
       }
     ]
   },
