@@ -39,25 +39,27 @@ export default defineComponent({
               {
                 prop: [ $index, column.prop ].flat(),
                 templateType: column.templateType,
+                readonly: readonly.value,
               },
             ]}
           ></VkfFormItemRenderer>,
         } as __VkTableColumns.Source
       }) 
     })
-    const buttonsColumn = {
+    const buttonsColumn = computed(() => ({
       label: '操作',
       align: 'center',
       width: '120px',
+      hidden: readonly.value,
       slots: ({ $index }) => <>
         <ElButton size="small" icon={Plus} 
           onClick={() => handlePlus($index)}
-        ></ElButton>,
+        ></ElButton>
         <ElButton size="small" icon={Minus} 
           onClick={() => handleMinus($index)}
-        ></ElButton>,
+        ></ElButton>
       </>,
-    } as __VkTableColumns.Source
+    }) as __VkTableColumns.Source) 
 
 
     function handlePlus (index: number) {
@@ -107,7 +109,10 @@ export default defineComponent({
     <VkfFormItem
       v-bind="formItemBindProps"
     >
-      <div class="vkf-input-collection-options">
+      <div
+        v-if="!readonly"
+        class="vkf-input-collection-options"
+      >
         <ElButton type="primary" @click="addToFirst">
           添加
         </ElButton>
@@ -136,5 +141,9 @@ export default defineComponent({
 }
 .vkf-input-collection-table{
   margin-top: var(--gap-m, 8px);
+}
+
+.vkf-input-collection-table .vkf-form-item {
+  margin-bottom: 0;
 }
 </style>
