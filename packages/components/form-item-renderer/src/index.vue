@@ -1,30 +1,30 @@
 <script lang="ts">
 import { props as oProps } from './ctx'
-import { ComponentInternalInstance, defineComponent, h, provide, shallowReactive, VNode, nextTick } from 'vue'
-import { S_TEMPLATE_INSTANCES } from './symbols'
+import { ComponentInternalInstance, defineComponent, provide, shallowReactive, VNode, nextTick, inject } from 'vue'
+import { S_TEMPLATE_INSTANCES, parentTemplateInstancesSymbol } from './symbols'
 import { RendererTreeData } from './types'
 import { genTemplateIfFunc } from '@vunk-form/shared/form'
+ 
+
 const VkfFormItemRenderer = defineComponent({
   name: 'VkfFormItemRenderer',
   props: oProps,
   setup (props, ctx) {
+    const pTemplateInstances = inject(parentTemplateInstancesSymbol, null)
 
-    const templateInstances = props.templateInstances ?? shallowReactive<Record<string, ComponentInternalInstance>>({})
+    const templateInstances = props.templateInstances 
+      ?? pTemplateInstances
+      ?? shallowReactive<Record<string, ComponentInternalInstance>>({})
+
     provide(S_TEMPLATE_INSTANCES, templateInstances)
+    provide(parentTemplateInstancesSymbol, templateInstances)
 
-    const Renderer = defineComponent({
-      props: oProps,
-      setup (props) {
-        return () => h(VkfFormItemRenderer, {
-          templateInstances: templateInstances,
-          source: props.source,
-          k: props.k,
-        })
-      },
-    })
+    const Renderer = VkfFormItemRenderer
 
-    const renderFormItems = (data: RendererTreeData[], pK: (string | number)[] = []): Array<(VNode | undefined)[]> => {
-
+    const renderFormItems = (
+      data: RendererTreeData[], 
+      pK: (string | number)[] = [],
+    ): Array<(VNode | undefined)[]> => {
       return data.reduce((a, c, index) => {
 
         const currentK = [...props.k, ...pK, index]
