@@ -13,6 +13,11 @@ export const props = {
     type: Array as PropType<NormalObject[]>,
     default: () => [],
   },
+
+  readonly: {
+    type: Boolean,
+    default: undefined,
+  },
 }
 
 export const emits = {
