@@ -1,10 +1,16 @@
-<script lang="ts">
+<script lang="tsx">
 import { props, emits } from './ctx'
 import { computed, defineComponent } from 'vue'
 import { __VkTableColumns, VkTableColumns } from '@vunk/plus/components/table-columns'
 import { _VkfFormItemCtx, VkfFormItem } from '@vunk-form/components/form-item'
 import { ElButton, ElTable } from 'element-plus'
 import { useComputedReadonly } from '@vunk-form/composables'
+import { VkfTemplatesDefault } from '@vunk-form/components/templates-default'
+import { VkfTemplateInstancesProvider } from '@vunk-form/components/template-instances-provider'
+import { VkfFormItemRenderer } from '@vunk-form/components/form-item-renderer'
+import { ensetData, SetDataEvent } from '@vunk/core'
+import { cloneDeep } from 'lodash-es'
+import { Plus, Minus } from '@element-plus/icons-vue'
 
 export default defineComponent({
   name: 'VkfInputCollection',
@@ -13,6 +19,8 @@ export default defineComponent({
     ElButton,
     VkTableColumns,
     VkfFormItem,
+    VkfTemplateInstancesProvider,
+    VkfTemplatesDefault: VkfTemplatesDefault as never,
   },
   props,
   emits,
@@ -21,18 +29,49 @@ export default defineComponent({
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
     const readonly = useComputedReadonly(props)
 
+
     const fullColumns = computed(() => {
-      return props.columns.map((column, index) => {
+      return props.columns.map((column) => {
         return {
           ...column,
-          slots: () => {
-
-          },
+          slots: ({ $index }) => <VkfFormItemRenderer
+            source={[
+              {
+                prop: [ $index, column.prop ].flat(),
+                templateType: column.templateType,
+              },
+            ]}
+          ></VkfFormItemRenderer>,
         } as __VkTableColumns.Source
       }) 
     })
+    const buttonsColumn = {
+      label: '操作',
+      align: 'center',
+      width: '120px',
+      slots: ({ $index }) => <>
+        <ElButton size="small" icon={Plus} 
+          onClick={() => handlePlus($index)}
+        ></ElButton>,
+        <ElButton size="small" icon={Minus} 
+          onClick={() => handleMinus($index)}
+        ></ElButton>,
+      </>,
+    } as __VkTableColumns.Source
 
 
+    function handlePlus (index: number) {
+      const data = cloneDeep(props.modelValue)
+      data.splice(index + 1, 0, {})
+      emit('update:modelValue', data)
+     
+    }
+    function handleMinus (index: number) {
+      const data = cloneDeep(props.modelValue)
+      data.splice(index, 1)
+      emit('update:modelValue', data)
+    }
+    
     const addToFirst = () => {
       emit('update:modelValue', [
         {},
@@ -40,36 +79,54 @@ export default defineComponent({
       ])
     }
 
+    const handleFormSetData = (e: SetDataEvent) => {
+      const data = cloneDeep(props.modelValue)
+      ensetData(data, e)
+      emit('update:modelValue', data)
+    }
+
     return {
       addToFirst,
       formItemBindProps,
       readonly,
       fullColumns,
+      buttonsColumn,
+      handleFormSetData,
     }
 
   },
 })
 </script>
 <template>
-  <VkfFormItem
-    v-bind="formItemBindProps"
-  >
-    <div class="vkf-input-collection-options">
-      <ElButton type="primary" @click="addToFirst">
-        添加
-      </ElButton>
-    </div>
+  <VkfTemplateInstancesProvider>
+    <VkfTemplatesDefault
+      :data="modelValue"
+      @set-data="handleFormSetData"
+    ></VkfTemplatesDefault>
 
-    <ElTable 
-      :data="modelValue" 
-      class="vkf-input-collection-table"
+    <VkfFormItem
+      v-bind="formItemBindProps"
     >
-      <VkTableColumns
-        :source="fullColumns"
+      <div class="vkf-input-collection-options">
+        <ElButton type="primary" @click="addToFirst">
+          添加
+        </ElButton>
+      </div>
+
+      <ElTable 
+        :data="modelValue" 
+        class="vkf-input-collection-table"
       >
-      </VkTableColumns>
-    </ElTable>
-  </VkfFormItem>
+        <VkTableColumns
+          :source="[
+            ...fullColumns,
+            buttonsColumn,
+          ]"
+        >
+        </VkTableColumns>
+      </ElTable>
+    </VkfFormItem>
+  </VkfTemplateInstancesProvider>
 </template>
 <style>
 .vkf-input-collection-options{
