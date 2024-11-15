@@ -34,12 +34,14 @@ export default defineComponent({
       return props.columns.map((column) => {
         return {
           ...column,
-          slots: ({ $index }) => <VkfFormItemRenderer
+          slots: (e) => <VkfFormItemRenderer
             source={[
               {
-                prop: [ $index, column.prop ].flat(),
+                prop: [ e.$index, column.prop ].flat(),
                 templateType: column.templateType,
                 readonly: readonly.value,
+                ...column.templateProps,
+                ...column.createTemplateProps?.(e),
               },
             ]}
           ></VkfFormItemRenderer>,
@@ -50,7 +52,7 @@ export default defineComponent({
       label: '操作',
       align: 'center',
       width: '120px',
-      hidden: readonly.value,
+      hidden: readonly.value || !props.splicable,
       slots: ({ $index }) => <>
         <ElButton size="small" icon={Plus} 
           onClick={() => handlePlus($index)}
@@ -110,7 +112,7 @@ export default defineComponent({
       v-bind="formItemBindProps"
     >
       <div
-        v-if="!readonly"
+        v-if="!readonly && splicable"
         class="vkf-input-collection-options"
       >
         <ElButton type="primary" @click="addToFirst">

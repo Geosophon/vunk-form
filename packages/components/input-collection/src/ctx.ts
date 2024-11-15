@@ -6,7 +6,7 @@ import { NormalObject } from '@vunk/shared'
 export const props = {
   ..._VkfFormItemCtx.props,
   columns: {
-    type: Array as PropType<Column[]>,
+    type: Array as PropType<Column<any>[]>,
     default: () => [],
   },
   modelValue: {
@@ -18,6 +18,15 @@ export const props = {
     type: Boolean,
     default: undefined,
   },
+
+  /**
+   * @description 是否可以splice
+   */
+  splicable: {
+    type: Boolean,
+    default: true,
+  },
+
 }
 
 export const emits = {
