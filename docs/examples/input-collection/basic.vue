@@ -39,6 +39,10 @@ const columns: __VkfInputCollection.Column<Row>[] = [
 
 </script>
 <template>
+  <p>
+    {{ currentData }}
+  </p>
+
   <ElForm>
     <VkfInputCollection
       v-model="currentData"
