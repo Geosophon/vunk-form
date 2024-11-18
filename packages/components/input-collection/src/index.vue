@@ -37,7 +37,7 @@ export default defineComponent({
           slots: (e) => <VkfFormItemRenderer
             source={[
               {
-                prop: [ e.$index, column.prop ].flat(),
+                prop: [ props.prop, e.$index, column.prop ].flat(),
                 templateType: column.templateType,
                 readonly: readonly.value,
                 ...column.templateProps,
