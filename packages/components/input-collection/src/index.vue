@@ -8,9 +8,10 @@ import { useComputedReadonly } from '@vunk-form/composables'
 import { VkfTemplatesDefault } from '@vunk-form/components/templates-default'
 import { VkfTemplateInstancesProvider } from '@vunk-form/components/template-instances-provider'
 import { VkfFormItemRenderer } from '@vunk-form/components/form-item-renderer'
-import { ensetData, SetDataEvent } from '@vunk/core'
+import { ensetData, getValue, SetDataEvent } from '@vunk/core'
 import { cloneDeep } from 'lodash-es'
 import { Plus, Minus } from '@element-plus/icons-vue'
+import { NormalObject } from '@vunk/shared'
 
 export default defineComponent({
   name: 'VkfInputCollection',
@@ -29,15 +30,39 @@ export default defineComponent({
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
     const readonly = useComputedReadonly(props)
 
+    const formData = computed(() => {
+      if (!props.prop || props.prop.length === 0) {
+        return props.modelValue
+      }
+
+      const data = {} as NormalObject
+
+      ensetData(data, {
+        k: props.prop,
+        v: props.modelValue,
+      })
+      return data
+
+    })
+
+
+
 
     const fullColumns = computed(() => {
+      
       return props.columns.map((column) => {
+
         return {
           ...column,
           slots: (e) => <VkfFormItemRenderer
             source={[
               {
-                prop: [ props.prop, e.$index, column.prop ].flat(),
+                prop: [ 
+                  props.prop ?? [], 
+                  e.$index, 
+                  column.prop, 
+                ].flat(),
+                
                 templateType: column.templateType,
                 readonly: readonly.value,
                 ...column.templateProps,
@@ -84,9 +109,9 @@ export default defineComponent({
     }
 
     const handleFormSetData = (e: SetDataEvent) => {
-      const data = cloneDeep(props.modelValue)
+      const data = cloneDeep(formData.value)
       ensetData(data, e)
-      emit('update:modelValue', data)
+      emit('update:modelValue', getValue(data, props.prop))
     }
 
     return {
@@ -96,6 +121,7 @@ export default defineComponent({
       fullColumns,
       buttonsColumn,
       handleFormSetData,
+      formData,
     }
 
   },
@@ -104,7 +130,7 @@ export default defineComponent({
 <template>
   <VkfTemplateInstancesProvider>
     <VkfTemplatesDefault
-      :data="modelValue"
+      :data="formData"
       @set-data="handleFormSetData"
     ></VkfTemplatesDefault>
 

@@ -14,4 +14,9 @@ InputCollection
 input-collection/basic
 :::
 
-## InputCollection 其他
+## Prop
+
+:::demo 
+input-collection/prop
+:::
+
