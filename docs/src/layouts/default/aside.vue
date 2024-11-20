@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { useCrowdinFile, CrowdinFilePath } from '#s/composables/crowdin'
-import { ElMenu } from 'element-plus'
+import { ElMenu, ElCollapseTransition } from 'element-plus'
 import { VkRoutesMenuContent } from '@vunk/skzz/components/routes-menu-content'
 import type { RouteRecordRaw } from 'vue-router'
 import { Ref, computed, nextTick, onMounted, ref, shallowRef } from 'vue'
@@ -9,6 +9,13 @@ import { VkDuplex } from '@vunk/core'
 import { findDeep } from 'deepdash-es/standalone'
 import type { CrowdinFile } from '#/renderer/crowdin'
 
+
+defineProps({
+  search: {
+    type: Boolean,
+    default: true,
+  },
+})
 
 interface MenuRaw {
   text: string
@@ -154,6 +161,7 @@ function initOpenMenu () {
   <VkDuplex class="h-full">
     <template #one>
       <ElInput
+        v-show="search"
         v-model="filterTitle"
         :form="''"
         :size="'large'"
