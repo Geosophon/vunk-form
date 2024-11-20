@@ -7,8 +7,10 @@ import Toc from './toc.vue'
 import { nextTick, ref, shallowRef } from 'vue'
 import { onContentUpdated } from '@vunk/shared/vike/vue/hooks'
 import type { PageContext } from 'vike/types'
-import { ArrowLeft } from '@element-plus/icons-vue'
 import { VkCollapseTransitionHorizontal } from '@vunk/core/components/collapse-transition-horizontal'
+import IconExpand from '#s/components/icon-expand/index.vue'
+import IconFold from '#s/components/icon-fold/index.vue'
+import IconSearch from '#s/components/icon-search/index.vue'
 
 const scrollbarNode = shallowRef<InstanceType<typeof ElScrollbar>>()
 
@@ -41,10 +43,15 @@ onContentUpdated(() => {
 
 /* aside 收起 */
 const asideCollapsed = ref(false)
-const asideToggle = () => {
-  asideCollapsed.value = !asideCollapsed.value
-}
+
 /* end of aside 收起 */
+
+/* 搜索收起 */
+const searchCollapsed = ref(true)
+const searchCollapsedToggle = () => {
+  searchCollapsed.value = !searchCollapsed.value
+}
+/* endof 搜索收起 */
 </script>
 <template>
   <VkDuplex class="layout-default">
@@ -66,31 +73,24 @@ const asideToggle = () => {
               'is-collapsed': asideCollapsed,
             }"
           >
-            <Aside></Aside>
+            <div 
+              class="page-agent-main-top-options" 
+              sk-flex="row-between-center"
+              mlr-m
+              mt-m
+            >
+              <IconFold
+                @click="asideCollapsed = true"
+              ></IconFold>
+
+              <IconSearch
+                @click="searchCollapsedToggle"
+              ></IconSearch>
+            </div>
+
+            <Aside :search="!searchCollapsed" mt-m></Aside>
           </div>
         </VkCollapseTransitionHorizontal>
-     
-        <div 
-          bg-fill-light
-          border-r-1
-          border-l-1
-          border-t-0
-          border-b-0
-          border-solid
-          border-color-border-base
-          cursor-pointer
-          sk-flex="col-center2"
-          @click="asideToggle"
-        >
-          <ElIcon
-            :class="{
-              'rotate-180': asideCollapsed,
-              'transition-transform': true,
-            }"
-          >
-            <ArrowLeft></ArrowLeft>
-          </ElIcon>
-        </div>
       </div>
 
       <VkDuplex 
@@ -101,6 +101,12 @@ const asideToggle = () => {
           ref="scrollbarNode"
         >
           <main class="page-content">
+            <div v-show="asideCollapsed" position-absolute pt-m pl-m>
+              <IconExpand
+                @click="asideCollapsed = false"
+              ></IconExpand>
+            </div>
+
             <div class="doc-content-wrapper">
               <div
                 id="VPContent"
