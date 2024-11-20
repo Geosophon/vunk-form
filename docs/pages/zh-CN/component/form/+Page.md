@@ -46,7 +46,7 @@ form/manager
 
 :::demo 
 form/custom/index
->>>tabs
+>>>subs
 [form/custom/select-group, form/custom/types]
 >>>
 :::

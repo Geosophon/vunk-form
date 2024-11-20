@@ -29,6 +29,22 @@ export default parallel(
         ...createVuePlugins(),
       ],
     })
+    await rollupFiles({
+      input: filePaths,
+      outputDir: path.resolve(distDir, baseDirname),
+      external,
+      plugins: [
+        ...createTsPlugins(),
+        ...createVuePlugins(),
+      ],
+
+      outputExtname: '.cjs',
+      
+      outputOptions: {
+        format: 'cjs',
+      },
+    })
+
   }),
   gulpTask(`gen ${baseDirname} types`, async () => {
     await genTypes({

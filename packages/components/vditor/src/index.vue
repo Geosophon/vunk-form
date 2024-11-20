@@ -1,38 +1,45 @@
 <script lang="ts">
-import Vditor from 'vditor'
+import { defineComponent } from 'vue'
+import { VkVditor, _VkVditorCtx } from '@vunk/plus/components/vditor'
+import { _VkfFormItemCtx, VkfFormItem } from '@vunk-form/components/form-item'
 import { props, emits } from './ctx'
-import { Ref, defineComponent, onMounted, provide, ref } from 'vue'
+import { useComputedReadonly } from '@vunk-form/composables'
+
 export default defineComponent({
   name: 'VkfVditor',
-  emits,
+  components: {
+    VkfFormItem,
+    VkVditor,
+  },
   props,
+  emits,
   setup (props, { emit }) {
-    const vditorNode = ref() as Ref<HTMLDivElement>
-    const ready = ref(false)
-    onMounted(() => {
-      const vditor = new Vditor(vditorNode.value, {
-        ...props.defaultOptions,
-        cache: {
-          enable: true,
-          id: 'VkfVditorCache',
-          ...(props.defaultOptions.cache || {}),
-        },
-        after () {
-          ready.value = true
-          emit('load', vditor)
-          provide('vkfVditor', vditor)
-          props.defaultOptions.after?.()
-        },
-      })
-      
-      
-    })
+    const coreProps = _VkVditorCtx.createBindProps(props)
+    const coreEmits = _VkVditorCtx.createOnEmits(emit)
+
+    const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
+    const readonly = useComputedReadonly(props)
+
     return {
-      vditorNode,
+      formItemBindProps,
+      coreProps,
+      coreEmits,
+      readonly,
     }
   },
 })
 </script>
 <template>
-  <div ref="vditorNode"></div>
+  <VkfFormItem
+    v-bind="formItemBindProps"
+  >
+    <VkVditor 
+      v-bind="coreProps"
+      v-on="coreEmits"
+    >
+      <template #footer>
+        <slot name="footer"></slot>
+      </template>
+    </VkVditor>
+  </VkfFormItem>
 </template>

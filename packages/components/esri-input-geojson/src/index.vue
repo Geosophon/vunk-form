@@ -261,11 +261,11 @@ export default defineComponent({
   <div class="vkf-form-item">
     <slot 
       name="custom" 
-      :modelValue="modelValue" 
+      :model-value="modelValue" 
       :fly="fly" 
-      :setDialogShow="setDialogShow"
+      :set-dialog-show="setDialogShow"
       :layer="layerRef"
-      :showMap="showMap"
+      :show-map="showMap"
     >
       <VkfInput 
         :readonly="true" 
@@ -283,14 +283,13 @@ export default defineComponent({
       <ViewerVue 
         :view="view" 
         :view-component="viewComponent"
-        :viewComponentAttrs="viewComponentAttrs"
+        :view-component-attrs="viewComponentAttrs"
       >
         <VaGraphicsLayer  
           :index="layerIndex"
           :graphics="sketchValue" 
           @load="layerLoad"
         >
-
           <VaSketch 
             v-if="!(readonly || !sketchIf)" 
             :view-model-active-fill-symbol="viewModelActiveFillSymbol"
@@ -299,9 +298,9 @@ export default defineComponent({
             :multiple="multiple"
             :available-creature-tools="availableCreatureTools" 
             :model-value="sketchValue"
-            @update:modelValue="handleUpdateSketchValue" 
+            :visible-elements="visibleElements" 
+            @update:model-value="handleUpdateSketchValue"
             @load="sketchLoad"
-            :visibleElements="visibleElements"
           >
             <VkAsyncTeleport v-if="!skipSave && shetchPanel" :to="shetchPanel">
               <ElIcon class="esri-sketch-ui-save esri-widget--button" @click="doSave">
@@ -310,18 +309,16 @@ export default defineComponent({
             </VkAsyncTeleport>
           </VaSketch>
         </VaGraphicsLayer>
-
-
-
-
       </ViewerVue>
     </VkAsyncTeleport>
 
     <div v-show="showMap" ref="normalMapRef" class="vkf-esri-input-geojson__map"></div>
 
-    <ElDialog v-model="dialogShow" :title="dialogEditTitle" :fullscreen="dialogEditFullscreen"
+    <ElDialog
+      v-model="dialogShow" :title="dialogEditTitle" :fullscreen="dialogEditFullscreen"
       modal-class="vkf-esri-input-geojson-dialog" :append-to-body="true" :close-on-click-modal="false" :draggable="true"
-      @open="dialogOnOpen" @close="dialogOnClose">
+      @open="dialogOnOpen" @close="dialogOnClose"
+    >
       <div ref="dialogMapRef" class="vkf-esri-input-geojson-dialog__map">
       </div>
     </ElDialog>

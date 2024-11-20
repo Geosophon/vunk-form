@@ -8,6 +8,8 @@ import { isPlainObject } from '@vunk/core/shared/utils-object'
 import { PATTERN_OPTIONS } from '@vunk-form/shared/rules'
 
 import type {} from 'element-plus/es/utils'
+import type {} from 'async-validator'
+import type {} from '@vue/shared'
 
 export default defineComponent({
   name: 'VkfFormItem',
@@ -110,23 +112,23 @@ export default defineComponent({
 })
 </script>
 <template>
-<ElFormItem 
-  class="vkf-form-item"
-  :class="{
-    'is-readonly': readonly,
-    'vkf-form-item--inline': inline,
-    'vkf-form-item--label-right': labelPosition === 'right',
-  }"
-  v-bind="formItemBindProps"
-  :size="formItemSize"
-  :ref="elRef"
-  :rules="rules"
->   
-  <template v-for="(item, key) of formItemSlots" #[key]="e" :key="key">
-    <component :is="item?.(e)"></component>
-  </template>
-  <slot></slot>
-</ElFormItem>
+  <ElFormItem 
+    v-bind="formItemBindProps"
+    :ref="elRef"
+    class="vkf-form-item"
+    :class="{
+      'is-readonly': readonly,
+      'vkf-form-item--inline': inline,
+      'vkf-form-item--label-right': labelPosition === 'right',
+    }"
+    :size="formItemSize"
+    :rules="rules"
+  >   
+    <template v-for="(item, key) of formItemSlots" #[key]="e" :key="key">
+      <component :is="item?.(e)"></component>
+    </template>
+    <slot></slot>
+  </ElFormItem>
 </template>
 <style>
 

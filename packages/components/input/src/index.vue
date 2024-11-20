@@ -7,19 +7,19 @@ import { createInputBindProps, createInputOnEmits } from '@vunk-form/shared/elem
 
 import type {} from 'element-plus/es/utils'
 import { useComputedReadonly } from '@vunk-form/composables'
+
 export default defineComponent({
   name: 'VkfInput',
   components: {
     ElInput, VkfFormItem,
   },
-  emits,
   props,
+  emits,
   setup (props, { emit }) {
     const inputBindProps = createInputBindProps(props, ['readonly', 'label'])
-
     const inputOnEmits = createInputOnEmits(emit)
+    
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
-
     const readonly = useComputedReadonly(props)
 
     return {
@@ -33,25 +33,28 @@ export default defineComponent({
 </script>
 
 <template>
-<VkfFormItem 
-  v-bind="formItemBindProps"
->   
-  <ElInput
-    :maxlength="maxlength"
-    :minlength="minlength"
-    :rows="rows"
+  <VkfFormItem 
+    v-bind="formItemBindProps"
+  >   
+    <ElInput
+      :maxlength="maxlength"
+      :minlength="minlength"
+      :rows="rows"
 
-    v-bind="inputBindProps"
-    v-on="inputOnEmits"
-    :readonly="readonly"
-  >
+      v-bind="inputBindProps"
+      :readonly="readonly"
+      v-on="inputOnEmits"
+    >
+      <template 
+        v-for="(item, key) of inputSlots" 
+        :key="key"
+        #[key]="e"
+      >
+        <component :is="item?.(e)"></component>
+      </template>
 
-    <template v-for="(item, key) of inputSlots" #[key]="e" :key="key">
-      <component :is="item?.(e)"></component>
-    </template>
-
-    <slot></slot>
-  </ElInput>
-  <slot name="formItem"></slot>
-</VkfFormItem>
+      <slot></slot>
+    </ElInput>
+    <slot name="formItem"></slot>
+  </VkfFormItem>
 </template>

@@ -1,6 +1,12 @@
-import { NonVoidable } from '@vunk/core'
-import Vditor from 'vditor'
+import { VueComponentPropsType } from '@vunk/shared'
+import Core from './index.vue'
+import { BasicSource } from '@vunk-form/shared'
 
-export type DefaultOptions = NonVoidable<ConstructorParameters<typeof Vditor>[1]>
+export interface Source<P extends string = string> 
+extends VueComponentPropsType<typeof Core>, BasicSource { 
+  prop?: P,
+  templateType: 'VkfVditor',
+}
 
-export {}
+
+

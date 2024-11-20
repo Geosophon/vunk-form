@@ -1,19 +1,18 @@
-import { PropType } from 'vue'
-import { DefaultOptions } from './types'
-import Vditor from 'vditor'
+import { _VkfFormItemCtx } from '@vunk-form/components/form-item'
+import { _VkVditorCtx } from '@vunk/plus/components/vditor'
 
 export const props = {
-  modelValue: {
-    type: Object as PropType<unknown>,
-    default: () => ({}),
+  ..._VkfFormItemCtx.props,
+  ..._VkVditorCtx.props,
+  readonly: {
+    type: Boolean,
+    default: undefined,
   },
-  defaultOptions: {
-    type: Object as PropType<DefaultOptions>,
-    default: () => ({} as DefaultOptions),
-  },
-
 }
 
 export const emits = {
-  load: (e: Vditor) => e,
+  ..._VkVditorCtx.emits,
+
 }
+
+
