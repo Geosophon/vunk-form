@@ -7,6 +7,7 @@ import { Ref, computed, nextTick, onMounted, ref, shallowRef } from 'vue'
 import { SkAppIcon } from '@skzz/platform/components/app-icon'
 import { VkDuplex } from '@vunk/core'
 import { findDeep } from 'deepdash-es/standalone'
+import type { CrowdinFile } from '#/renderer/crowdin'
 
 
 interface MenuRaw {
@@ -20,12 +21,41 @@ const menuComponent = ref() as Ref<{
 }>
 
 const componentCrow = useCrowdinFile(CrowdinFilePath.component)
-const basePath = import.meta.env.BASE_URL + componentCrow.lang + '/component' 
+const guideCrow = useCrowdinFile(CrowdinFilePath.guide)
+const crow: Record<string, CrowdinFile> = {
+  component: componentCrow,
+  guide: guideCrow,
+}
 
+const basePath = import.meta.env.BASE_URL + componentCrow.lang
+const pathname = shallowRef('')
+onMounted(() => {
+  pathname.value = window.location.pathname
+  // 同步 pathname
+  setInterval(() => {
+    pathname.value = window.location.pathname
+  }, 400)
+})
+
+const currentCrowname = computed(() => {
+  if (!pathname.value) return
+  let current = pathname.value.replace(basePath, '')
+  let name = current.split('/').filter(Boolean).shift()
+  return name
+})
+const currentCrow = computed<CrowdinFile|undefined>(() => {
+  if (!currentCrowname.value) return
+  return crow[currentCrowname.value]
+})
 
 /* menu source */
-const source = componentCrow.source as Record<string, MenuRaw>
-const menu = genRoutes(Object.values(source))
+const source = computed(() => currentCrow.value?.source ?? {})
+const menu = computed(() => {
+  return genRoutes(
+    Object.values(source.value),
+    basePath + '/' + currentCrowname.value,
+  )
+})
 function genRoutes (menus: MenuRaw[], parentPath = basePath): RouteRecordRaw[] {
   return menus.map((menu) => {
     const path = parentPath + (menu.link ?? '')
@@ -56,7 +86,7 @@ const includesTitle = (route: RouteRecordRaw) => !!route.meta?.title?.toLocaleLo
 //根据标题过滤菜单
 const filterMenu = computed(() => {
   if (!filterTitle.value) {
-    return menu
+    return menu.value
   }
   function genRoutes (routes: RouteRecordRaw[]) {
     return routes.reduce((a, route) => {
@@ -83,11 +113,10 @@ const filterMenu = computed(() => {
       return a
     }, [] as RouteRecordRaw[])
   }
-  return genRoutes(menu)
+  return genRoutes(menu.value)
 })
 
 
-const pathname = shallowRef('')
 onMounted(() => {
   pathname.value = window.location.pathname
   initOpenMenu()
@@ -105,7 +134,10 @@ function initOpenMenu () {
       for (let i = parents.length - 2; i >= 0; i--) {
         const parent = parents[i]
         if (parent.value.meta?.subMenuIndex) {
-          menuComponent.value?.open(parent.value.meta.subMenuIndex)
+          nextTick(() => {
+            menuComponent.value?.open(parent.value.meta.subMenuIndex)
+          })
+     
           break
         }
       }
@@ -116,10 +148,7 @@ function initOpenMenu () {
 }
 /* end of menu event   */
 
-const linkCtrlClick = (e: Event) => {
-  // 阻止事件冒泡
-  e.stopPropagation()
-}
+
 </script>
 <template>
   <VkDuplex class="h-full">
@@ -148,7 +177,6 @@ const linkCtrlClick = (e: Event) => {
                 :href="href" 
                 class="layout-default-aside-menu-a"
                 :title="data.meta?.title"
-                @click.ctrl="linkCtrlClick"
               >
                 <ElIcon>
                   <SkAppIcon 
