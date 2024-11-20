@@ -1,19 +1,19 @@
 <template>
   <div>
-     import type { 
-        FormItemRendererSource, 
-        LayoutSourceEnhance,
-        ElColSource,
-        ElRowSource,
-        VkfFlexSource,
+    import type { 
+    FormItemRendererSource, 
+    LayoutSourceEnhance,
+    ElColSource,
+    ElRowSource,
+    VkfFlexSource,
 
-        VkfInputSource,
-        VkfSelectSource,
-        VkfSwitchSource,
-        VkfDatePickerSource,
-        VkfInputNumberSource,
-        ComponentSource
+    VkfInputSource,
+    VkfSelectSource,
+    VkfSwitchSource,
+    VkfDatePickerSource,
+    VkfInputNumberSource,
+    ComponentSource
 
-      } from '@vunk-form'
+    } from '@vunk-form'
   </div>
 </template>

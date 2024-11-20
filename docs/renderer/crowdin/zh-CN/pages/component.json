@@ -62,6 +62,10 @@
       {
         "link": "/slider",
         "text": "Slider"
+      },
+      {
+        "link": "/input-collection",
+        "text": "InputCollection"
       }
     ]
   },
@@ -102,6 +106,10 @@
       {
         "link": "/vditor",
         "text": "Vditor"
+      },
+      {
+        "link": "/monaco-editor",
+        "text": "MonacoEditor"
       }
     ]
   },
@@ -137,6 +145,10 @@
       {
         "link": "/form-item-renderer",
         "text": "FormItemRenderer"
+      },
+      {
+        "link": "/template-instances-provider",
+        "text": "TemplateInstancesProvider"
       }
     ]
   },

@@ -5,7 +5,7 @@ lang: zh-CN
 
 # DatePickerRange
 
-DatePickerRange
+将 startValue 和 endValue 放到两个 prop 中
 
 
 ## Basic
@@ -14,4 +14,8 @@ DatePickerRange
 date-picker-range/basic
 :::
 
-## DatePickerRange 其他
+## DatePickerRange Props
+
+:::props
+date-picker-range/src/ctx
+:::

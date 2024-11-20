@@ -139,7 +139,7 @@ function setCurrentLinkByScroll () {
 
 .content {
   position: relative;
-  border-left: 1px solid var(--vp-c-divider);
+  /* border-left: 1px solid var(--vp-c-divider); */
   /* padding-left: 16px; */
   margin-left: 16px;
   font-size: 13px;

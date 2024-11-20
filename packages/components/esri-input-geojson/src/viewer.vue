@@ -41,8 +41,8 @@ export default defineComponent({
 </script>
 <template>
   <component 
-    v-if="!view"
-    :is="viewComponent" 
+    :is="viewComponent"
+    v-if="!view" 
     v-bind="viewComponentAttrs"
   >
     <slot></slot>

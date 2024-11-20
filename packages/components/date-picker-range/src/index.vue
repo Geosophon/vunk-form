@@ -20,8 +20,8 @@ export default defineComponent({
     const modelValue = computed({
       get: () => [props.startValue, props.endValue],
       set: (val) => {
-        emit('update:startValue', val[0])
-        emit('update:endValue', val[1])
+        emit('update:startValue', val?.[0])
+        emit('update:endValue', val?.[1])
       },
     }) as WritableComputedRef<[string, string]>
 
