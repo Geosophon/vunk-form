@@ -1,4 +1,5 @@
 import { NormalObject } from '@vunk/core'
+import { Media } from '@vunk/shared'
 import path from 'path'
 
 export interface CrowdinFile<S extends NormalObject = NormalObject> {
@@ -36,10 +37,21 @@ export const CrowdinFileLangReflect = CrowdinFileLangOptions.reduce((acc, cur) =
 } , {} as Record<CrowdinFileLang, CrowdinFileLangMedia>)
 /* end of lang */
 
+/* nav */
+export interface NavRow extends Media {
+  value: string,
+  path: string,
+  redirect?: string
+} 
+/* endof  nav */
+
 
 export enum CrowdinFilePath {
-  component = 'pages/component.json'
+  component = 'pages/component.json',
+  nav = 'pages/nav.json',
+  guide = 'pages/guide.json',
 }
+
 
 export async function rCrowdinFiles (
   lang: CrowdinFileLang =  CrowdinFileLang.zhCN,
