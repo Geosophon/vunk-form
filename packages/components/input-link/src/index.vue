@@ -11,8 +11,8 @@ export default defineComponent({
   components: {
     VkfInput,
   },
-  emits,
   props,
+  emits,
   setup (props, { emit }) {
     const coreProps = _VkfInputCtx.createBindProps(props)
     const coreEmits = _VkfInputCtx.createOnEmits(emit)
@@ -61,13 +61,12 @@ export default defineComponent({
 })
 </script>
 <template>
-  
   <div class="vkf-form-item vkf-input-link">
     <VkfInput 
       :label="referenceLabel"
       :disabled="true"
-      :modelValue="referenceUrl ?? uploadUrl"
-      :inputSlots="{
+      :model-value="referenceUrl ?? uploadUrl"
+      :input-slots="{
         append: createAppendEl(referenceUrl ?? uploadUrl),
       }"
     >
@@ -76,17 +75,16 @@ export default defineComponent({
     <VkfInput
       v-if="!referenceOnly"
       v-bind="coreProps"
-      v-on="coreEmits"
       :rules="rules"
       :readonly="readonly"
       :type="readonly ? 'text' : type"
-      :inputSlots="{
+      :input-slots="{
         append: readonly ? createAppendEl(modelValue) : undefined,
       }"
+      v-on="coreEmits"
     >
     </VkfInput>
   </div>
-
 </template>
 <style>
 .vkf-input-link-icon{

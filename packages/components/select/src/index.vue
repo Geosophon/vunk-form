@@ -10,7 +10,9 @@ import { useComputedReadonly } from '@vunk-form/composables'
 export default defineComponent({
   name: 'VkfSelect',
   components: {
-    VkfFormItem, ElSelect, ElOption,
+    VkfFormItem, 
+    ElSelect: ElSelect as never, 
+    ElOption,
   },
   props,
   emits,

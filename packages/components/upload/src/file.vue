@@ -1,7 +1,7 @@
 <script lang="ts">
 import { UploadFile, useLocale, useNamespace , ElIcon, ElProgress } from 'element-plus'
 import { defineComponent, PropType } from 'vue'
-import { Check, ZoomIn, Delete, Close, CircleCheck, Document, Download  } from '@element-plus/icons-vue'
+import { Check, ZoomIn, Delete, Close, CircleCheck, Document, Download } from '@element-plus/icons-vue'
 import { Func } from '@vunk/core'
 import { NOOP } from '@vunk/core/shared/utils-function'
 import { RestFetch } from '@vunk/core/shared/utils-fetch'
