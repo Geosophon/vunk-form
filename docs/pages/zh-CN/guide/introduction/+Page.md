@@ -22,3 +22,13 @@ introduction/vunk-form
 
 
 ## 动态表单
+
+**使用数据** 渲染表单项带来最直观的好处是，可以动态的控制表单项。
+
+:::demo
+introduction/dynamic-form
+:::
+
+## 表单验证
+
+

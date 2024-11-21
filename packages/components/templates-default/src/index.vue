@@ -40,6 +40,7 @@ export default defineComponent({
   props,
   emits,
   setup (props) {
+    
     const getFormDataValue = (raw: CoreSource) => {
       const prop = raw.prop as string
       const intoUndefined = props.createIntoUndefined({
@@ -49,6 +50,7 @@ export default defineComponent({
 
       return getValue(props.data, prop, intoUndefined, true)
     }
+    
 
     return {
       pickObject,
@@ -208,7 +210,6 @@ export default defineComponent({
     </template>
   </VkfFormItemRendererTemplate>
 
-  <!-- VkfInputLink -->
   <VkfFormItemRendererTemplate type="VkfInputLink">
     <template #default="{ data: sourceData, templateIf, raw }">
       <VkfInputLink
@@ -224,7 +225,6 @@ export default defineComponent({
     </template>
   </VkfFormItemRendererTemplate>
 
-  <!-- VkfSlider -->
   <VkfFormItemRendererTemplate type="VkfSlider">
     <template #default="{ data: sourceData, templateIf, raw }">
       <VkfSlider
@@ -239,8 +239,6 @@ export default defineComponent({
       </VkfSlider>
     </template>
   </VkfFormItemRendererTemplate>
-
-
 
   <VkfFormItemRendererTemplate type="Component">
     <template #default="{ data: props, raw, templateIf }">

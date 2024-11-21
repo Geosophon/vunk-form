@@ -17,7 +17,8 @@ export default defineComponent({
   name: 'VkfForm',
   components: {
     ElForm, VkfFormItemRenderer, 
-    VkfTemplatesDefault, VkfTemplatesLayout,
+    VkfTemplatesDefault: VkfTemplatesDefault as never, 
+    VkfTemplatesLayout,
   },
   props,
   emits,
