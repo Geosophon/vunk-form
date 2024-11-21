@@ -18,6 +18,7 @@ import { VkfCascader } from '@vunk-form/components/cascader'
 import { VkfInputLink } from '@vunk-form/components/input-link'
 import { VkfSlider } from '@vunk-form/components/slider'
 import { CoreSource } from './types'
+
 export default defineComponent({
   name: 'VkfTemplatesDefault',
   components: {
@@ -32,8 +33,8 @@ export default defineComponent({
     VkfUpload,
     VkfColorPicker,
     VkfButton,
-    VkfCascader,
-    VkfInputLink,
+    VkfCascader: VkfCascader as never,
+    VkfInputLink: VkfInputLink as never,
     VkfSlider,
   },
   props,

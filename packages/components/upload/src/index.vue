@@ -3,17 +3,16 @@ import { props, emits } from './ctx'
 import { defineComponent, shallowRef } from 'vue'
 import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { pickObject } from '@vunk/core/shared/utils-object'
-import { ElUpload, UploadFile, ElLink, UploadFiles, UploadRawFile as _UploadRawFile } from 'element-plus'
+import { ElUpload, UploadFile, ElLink, UploadFiles } from 'element-plus'
 import { createUploadBindProps } from '@vunk-form/shared/element-plus'
 import FileVue from './file.vue'
 import type { AnyFunc } from '@vunk/core'
 import { useComputedReadonly } from '@vunk-form/composables'
-import progress, { Effect, Setter } from '@vunk-form/shared/progress-it'
+import progress, { Effect } from '@vunk-form/shared/progress-it'
 
 import type {} from 'element-plus/es/utils'
-interface UploadRawFile extends _UploadRawFile {
-  progress: Setter
-}
+import { UploadRawFile } from './types'
+
 export default defineComponent({
   name: 'VkfUpload',
   components: {
@@ -106,7 +105,7 @@ export default defineComponent({
       :on-success="onSuccess"
       :before-upload="beforeUpload"
       :disabled="readonly || disabled"
-      @update:fileList="$emit('update:fileList', $event)"
+      @update:file-list="$emit('update:fileList', $event)"
     >
       <slot>
         <ElLink :type="'primary'">
