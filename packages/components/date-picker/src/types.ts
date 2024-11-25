@@ -22,7 +22,7 @@ export const datePickerEmits = {
 
 export interface Source<P extends string = string> 
 extends VueComponentPropsType<typeof VkfDatePicker>, BasicSource { 
-  prop?: P,
+  prop?: P | P[],
   templateType: 'VkfDatePicker',
 }
 

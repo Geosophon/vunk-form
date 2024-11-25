@@ -10,7 +10,7 @@ import { TableColumnCtx } from 'element-plus'
 
 export interface Source<P extends string = string> 
 extends VueComponentPropsType<typeof Core>, BasicSource { 
-  prop?: P,
+  prop?: P | P[],
   templateType: 'VkfInputCollection',
 }
 

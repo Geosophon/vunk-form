@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { useCrowdinFile, CrowdinFilePath } from '#s/composables/crowdin'
-import { ElMenu, ElCollapseTransition } from 'element-plus'
+import { ElMenu } from 'element-plus'
 import { VkRoutesMenuContent } from '@vunk/skzz/components/routes-menu-content'
 import type { RouteRecordRaw } from 'vue-router'
 import { Ref, computed, nextTick, onMounted, ref, shallowRef } from 'vue'

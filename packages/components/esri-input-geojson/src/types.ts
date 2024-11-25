@@ -15,7 +15,7 @@ export interface EditTypeMedia extends Media {
 export interface Source<P extends string = string> 
 extends VueComponentPropsType<typeof VkfEsriInputGeojson>, 
 BasicSource { 
-  prop?: P,
+  prop?: P | P[],
   templateType: 'VkfEsriInputGeojson',
 }
 
