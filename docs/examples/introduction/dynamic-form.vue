@@ -5,19 +5,7 @@ import { computed, ref } from 'vue'
 const data = ref({
   type: 'username',
 })
-const userFormItems: __VkfForm.FormItem[] = [
-  {
-    label: '用户',
-    prop: 'username',
-    required: true,
-    templateType: 'VkfInput',
-  },
-  {
-    label: '密码',
-    prop: 'password',
-    templateType: 'VkfInput',
-  },
-]
+
 
 const emailFormItems: __VkfForm.FormItem[] = [
   {
@@ -63,6 +51,7 @@ const formItems = computed(() => [
       { label: '邮箱', value: 'email' },
       { label: '手机号', value: 'phone' },
     ],
+    
   },
   ...formMap[data.value.type] ?? [],
 ] satisfies __VkfForm.FormItem[]) 
