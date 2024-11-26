@@ -16,12 +16,12 @@ export default defineComponent({
     ElCheckboxGroup,
     ElCheckboxButton,
   },
-  emits,
   props,
+  emits,
   setup (props, { emit }) {
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
     
-    const coreBindProps = createCheckboxGroupBindProps(props, ['disabled', 'label'])
+    const coreBindProps = createCheckboxGroupBindProps(props, ['disabled'])
     const coreOnEmits = createCheckboxGroupOnEmits(emit)
 
 
@@ -41,7 +41,7 @@ export default defineComponent({
     */
     const pickRadioProps = (item: CheckboxProps) => {
       const obj = pickObject(item, {
-        excludes: ['label', 'value']
+        excludes: ['label', 'value'],
       }) as NormalObject
 
       if (isGte2_6_0) {
@@ -59,7 +59,7 @@ export default defineComponent({
       coreOnEmits,
       options,
       readonly,
-      pickRadioProps
+      pickRadioProps,
     }
   },
 })
@@ -73,8 +73,8 @@ export default defineComponent({
         'is-readonly': readonly
       }"
       v-bind="coreBindProps"
-      v-on="coreOnEmits"
       :disabled="readonly || disabled"
+      v-on="coreOnEmits"
     >
       <component
         :is="type === 'button' ? 'ElCheckboxButton' : 'ElCheckbox'" 
@@ -86,8 +86,6 @@ export default defineComponent({
         {{ item.label ?? item.value }}
       </component>
     </ElCheckboxGroup>
-
-    
   </VkfFormItem>
 </template>
 <style>

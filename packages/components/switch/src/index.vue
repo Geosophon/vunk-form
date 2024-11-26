@@ -10,14 +10,13 @@ export default defineComponent({
   components: {
     ElSwitch, VkfFormItem,
   },
-  emits,
   props,
+  emits,
   setup (props, { emit }) {
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
     const switchBindProps = createSwitchBindProps(props, [
       'modelValue', 
       'disabled',
-      'label',
     ])
     const switchOnEmits = createSwitchOnEmits(emit)
     const readonly = useComputedReadonly(props)
@@ -33,23 +32,22 @@ export default defineComponent({
 })
 </script>
 <template>
-<VkfFormItem
-  v-bind="formItemBindProps"
->   
-  <ElSwitch
-    :class="{
-      'is-readonly': readonly
-    }"
+  <VkfFormItem
+    v-bind="formItemBindProps"
+  >   
+    <ElSwitch
+      :class="{
+        'is-readonly': readonly
+      }"
 
-    :modelValue="modelValue ?? defaultModelValue"
-    v-bind="switchBindProps"
-    v-on="switchOnEmits"
-    :disabled="readonly || disabled"
-  >
-    <slot></slot>
-  </ElSwitch>
-  
-</VkfFormItem>
+      :model-value="modelValue ?? defaultModelValue"
+      v-bind="switchBindProps"
+      :disabled="readonly || disabled"
+      v-on="switchOnEmits"
+    >
+      <slot></slot>
+    </ElSwitch>
+  </VkfFormItem>
 </template>
 
 <style>
