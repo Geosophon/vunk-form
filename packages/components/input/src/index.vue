@@ -16,7 +16,7 @@ export default defineComponent({
   props,
   emits,
   setup (props, { emit }) {
-    const inputBindProps = createInputBindProps(props, ['readonly', 'label'])
+    const inputBindProps = createInputBindProps(props, ['readonly'])
     const inputOnEmits = createInputOnEmits(emit)
     
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
