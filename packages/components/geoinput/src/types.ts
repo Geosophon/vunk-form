@@ -10,7 +10,7 @@ export type Slots = {
 
 export interface Source<P extends string = string> 
 extends VueComponentPropsType<typeof VkfGeoinput>, BasicSource { 
-  prop?: P,
+  prop?: P | P[],
   templateType: 'VkfGeoinput',
 }
 

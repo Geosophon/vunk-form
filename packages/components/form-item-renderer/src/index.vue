@@ -26,6 +26,12 @@ const VkfFormItemRenderer = defineComponent({
       pK: (string | number)[] = [],
     ): Array<(VNode | undefined)[]> => {
       return data.reduce((a, c, index) => {
+        
+        c.key = c.key ?? (
+          Array.isArray(c.prop) 
+            ? c.prop.join() 
+            : c.prop
+        )
 
         const currentK = [...props.k, ...pK, index]
         const validateTemplateType = () => {

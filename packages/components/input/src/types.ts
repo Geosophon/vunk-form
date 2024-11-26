@@ -11,7 +11,7 @@ export type InputSlots = {
 
 export interface Source<P extends string = string> 
 extends VueComponentPropsType<typeof VkfInput>, BasicSource { 
-  prop?: P,
+  prop?: P | P[],
   templateType: 'VkfInput',
 }
 

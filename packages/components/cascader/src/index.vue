@@ -10,10 +10,11 @@ import { useOptions } from './use'
 export default defineComponent({
   name: 'VkfCascader',
   components: {
-    ElCascader, VkfFormItem,
+    ElCascader: ElCascader as never, 
+    VkfFormItem,
   },
-  emits,
   props,
+  emits,
   setup (props, { emit }) {
     const coreBindProps = createCascaderBindProps(props, ['options'])
     const coreOnEmits = createCascaderOnEmits(emit)
@@ -36,22 +37,21 @@ export default defineComponent({
 })
 </script>
 <template>
-<VkfFormItem 
-  v-bind="formItemBindProps"
->   
-  <ElCascader
-    v-bind="coreBindProps"
-    v-on="coreOnEmits"
-    :readonly="readonly"
-    :disabled="readonly || disabled"
-    :options="options"
-    :class="{
-      'is-readonly': readonly
-    }"
-  >
-  </ElCascader>
-  
-</VkfFormItem>
+  <VkfFormItem 
+    v-bind="formItemBindProps"
+  >   
+    <ElCascader
+      v-bind="coreBindProps"
+      :readonly="readonly"
+      :disabled="readonly || disabled"
+      :options="options"
+      :class="{
+        'is-readonly': readonly
+      }"
+      v-on="coreOnEmits"
+    >
+    </ElCascader>
+  </VkfFormItem>
 </template>
 <style>
 .el-cascader.is-readonly{

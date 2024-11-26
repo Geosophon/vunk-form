@@ -10,7 +10,7 @@ export interface ButtonSlots  {
 
 export interface Source<P extends string = string> 
 extends VueComponentPropsType<typeof VkfButton>, BasicSource { 
-  prop?: P,
+  prop?: P | P[],
   templateType: 'VkfButton',
 }
 

@@ -6,11 +6,11 @@ import { ElRow, ElCol } from 'element-plus'
 import { pickObject } from '@vunk/core/shared/utils-object'
 export default defineComponent({
   name: 'VkfTemplatesLayout',
-  props,
   components: {
     ElRow, ElCol,
     VkfFormItemRendererTemplate,
   },
+  props,
   setup () {
     return {
       pickObject,
@@ -21,7 +21,7 @@ export default defineComponent({
 <template>
   <VkfFormItemRendererTemplate :type="'ElRow'">
     <template #default="{data: props, Renderer, raw, k, templateIf}">
-      <ElRow v-bind="props" v-if="templateIf(data)">
+      <ElRow v-if="templateIf(data)" v-bind="props">
         <component 
           :is="Renderer" 
           :source="raw.templateSlots"
@@ -31,9 +31,9 @@ export default defineComponent({
     </template>
   </VkfFormItemRendererTemplate>
 
-  <VkfFormItemRendererTemplate :type="'ElCol'" >
+  <VkfFormItemRendererTemplate :type="'ElCol'">
     <template #default="{data:props, Renderer, raw, k, templateIf}">
-      <ElCol v-bind="props" v-if="templateIf(data)">
+      <ElCol v-if="templateIf(data)" v-bind="props">
         <component 
           :is="Renderer" 
           :source="raw.templateSlots"
@@ -74,9 +74,6 @@ export default defineComponent({
       </div>
     </template>
   </VkfFormItemRendererTemplate>
-
-
-
 </template>
 <style>
 .vkf-flex {

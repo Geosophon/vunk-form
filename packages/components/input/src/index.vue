@@ -37,10 +37,7 @@ export default defineComponent({
     v-bind="formItemBindProps"
   >   
     <ElInput
-      :maxlength="maxlength"
-      :minlength="minlength"
       :rows="rows"
-
       v-bind="inputBindProps"
       :readonly="readonly"
       v-on="inputOnEmits"

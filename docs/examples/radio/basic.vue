@@ -18,8 +18,8 @@ const options: VueComponentPropsType<typeof VkfRadio>['options'] = [
 <template>
   <p>value: {{ typeof data }} | {{ data }}</p>
   <VkfRadio
-    :type="'button'"
     v-model="data"
+    :type="'button'"
     :options="options"
   ></VkfRadio>
 </template>

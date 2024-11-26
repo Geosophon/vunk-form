@@ -94,7 +94,7 @@ const searchCollapsedToggle = () => {
       </div>
 
       <VkDuplex 
-        class="flex-1 overflow-hidden"
+        class="flex-1"
       >
         <ElScrollbar
           id="VPScrollView"
@@ -163,6 +163,7 @@ body, #app, #page-view {
 .layout-default-aside{
   /* min-width: var(--layout-aside-width); */
   height: 100%;
+  overflow: hidden;
 }
 
 .layout-default-aside.is-collapsed{

@@ -17,7 +17,8 @@ export default defineComponent({
   name: 'VkfForm',
   components: {
     ElForm, VkfFormItemRenderer, 
-    VkfTemplatesDefault, VkfTemplatesLayout,
+    VkfTemplatesDefault: VkfTemplatesDefault as never, 
+    VkfTemplatesLayout,
   },
   props,
   emits,
@@ -37,9 +38,9 @@ export default defineComponent({
 
     const rendererSource = computed(() => {
       if (props.layout) {
-        return props.formItems.reduce((a, c: FormItem) => {
+        return props.formItems.reduce((a:FormItem[], c: FormItem) => {
           // 1.先看最后一行是否有空位
-          const lastRow = a[a.length - 1] as RowItem
+          const lastRow = a.findLast(item => item.templateType === 'ElRow')  as RowItem
 
           // 2. 当前 item 是否需要布局
           const itemSpan = c.span ?? props.colSource.span
@@ -60,9 +61,10 @@ export default defineComponent({
 
           const colItem = genColItem(c, props.colSource)
 
+
           if (
-            !lastRow
-              || getRowEmptySpan(lastRow) < itemSpan
+            (!lastRow)
+            || getRowEmptySpan(lastRow) < itemSpan
           ) {
             // 如果没有行, 或者行没有空位, 就新建一行
             a.push(genRowItem(colItem, props.rowSource))
