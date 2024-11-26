@@ -14,8 +14,8 @@ export default defineComponent({
   components: {
     VkfFormItem, ElRadio, ElRadioGroup, ElRadioButton,
   },
-  emits,
   props,
+  emits,
   setup (props, { emit }) {
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
  
@@ -38,7 +38,7 @@ export default defineComponent({
     */
     const pickRadioProps = (item: RadioProps) => {
       const obj = pickObject(item, {
-        excludes: ['label', 'value']
+        excludes: ['label', 'value'],
       }) as NormalObject
 
       if (isGte2_6_0) {
@@ -60,7 +60,7 @@ export default defineComponent({
       coreOnEmits,
       options,
       readonly,
-      pickRadioProps
+      pickRadioProps,
     }
 
   },
@@ -70,14 +70,13 @@ export default defineComponent({
   <VkfFormItem
     v-bind="formItemBindProps"
   >
-
     <ElRadioGroup
       :class="{
         'is-readonly': readonly
       }"
       v-bind="coreBindProps"
-      v-on="coreOnEmits"
       :disabled="readonly || disabled"
+      v-on="coreOnEmits"
     >
       <component
         :is="type === 'button' ? 'ElRadioButton' : 'ElRadio'"
@@ -88,7 +87,6 @@ export default defineComponent({
         {{ item.label ?? item.value }}
       </component>
     </ElRadioGroup>
-
   </VkfFormItem>
 </template>
 <style>
