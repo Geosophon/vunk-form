@@ -55,17 +55,24 @@
         "link": "/date-picker",
         "text": "DatePicker"
       },
-      {
-        "link": "/input-link",
-        "text": "InputLink 链接输入框"
-      },
+
       {
         "link": "/slider",
         "text": "Slider"
-      },
+      }
+
+    ]
+  },
+  "backup": {
+    "text": "Backup 备用组件",
+    "children": [
       {
         "link": "/input-collection",
         "text": "InputCollection"
+      },
+      {
+        "link": "/input-link",
+        "text": "InputLink 链接输入框"
       }
     ]
   },
