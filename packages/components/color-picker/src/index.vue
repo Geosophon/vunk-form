@@ -9,10 +9,10 @@ export default defineComponent({
   name: 'VkfColorPicker',
   components: {
     VkfFormItem,
-    ElColorPicker,
+    ElColorPicker: ElColorPicker as never,
   },
-  emits,
   props,
+  emits,
   setup (props, { emit }) {
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
 

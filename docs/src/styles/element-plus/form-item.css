@@ -2,6 +2,9 @@
   font-weight: bold;
   font-size: var(--f-m);
 }
+.vkf-form-item.is-readonly .el-form-item__label {
+  font-weight: normal;
+}
 
 
 .el-form-item.is-btn-group{

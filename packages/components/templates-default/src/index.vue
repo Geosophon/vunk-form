@@ -18,6 +18,7 @@ import { VkfCascader } from '@vunk-form/components/cascader'
 import { VkfInputLink } from '@vunk-form/components/input-link'
 import { VkfSlider } from '@vunk-form/components/slider'
 import { CoreSource } from './types'
+
 export default defineComponent({
   name: 'VkfTemplatesDefault',
   components: {
@@ -32,13 +33,14 @@ export default defineComponent({
     VkfUpload,
     VkfColorPicker,
     VkfButton,
-    VkfCascader,
-    VkfInputLink,
+    VkfCascader: VkfCascader as never,
+    VkfInputLink: VkfInputLink as never,
     VkfSlider,
   },
   props,
   emits,
   setup (props) {
+    
     const getFormDataValue = (raw: CoreSource) => {
       const prop = raw.prop as string
       const intoUndefined = props.createIntoUndefined({
@@ -48,6 +50,7 @@ export default defineComponent({
 
       return getValue(props.data, prop, intoUndefined, true)
     }
+    
 
     return {
       pickObject,
@@ -207,7 +210,6 @@ export default defineComponent({
     </template>
   </VkfFormItemRendererTemplate>
 
-  <!-- VkfInputLink -->
   <VkfFormItemRendererTemplate type="VkfInputLink">
     <template #default="{ data: sourceData, templateIf, raw }">
       <VkfInputLink
@@ -223,7 +225,6 @@ export default defineComponent({
     </template>
   </VkfFormItemRendererTemplate>
 
-  <!-- VkfSlider -->
   <VkfFormItemRendererTemplate type="VkfSlider">
     <template #default="{ data: sourceData, templateIf, raw }">
       <VkfSlider
@@ -238,8 +239,6 @@ export default defineComponent({
       </VkfSlider>
     </template>
   </VkfFormItemRendererTemplate>
-
-
 
   <VkfFormItemRendererTemplate type="Component">
     <template #default="{ data: props, raw, templateIf }">
