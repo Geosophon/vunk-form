@@ -40,7 +40,7 @@ export default defineComponent({
       if (props.layout) {
         return props.formItems.reduce((a:FormItem[], c: FormItem) => {
           // 1.先看最后一行是否有空位
-          const lastRow = a.findLast(item => item.templateType === 'ElRow') 
+          const lastRow = a.findLast(item => item.templateType === 'ElRow')  as RowItem
 
           // 2. 当前 item 是否需要布局
           const itemSpan = c.span ?? props.colSource.span
