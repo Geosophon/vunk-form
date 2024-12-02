@@ -3,7 +3,7 @@ import { __VkfTemplatesDefault } from '@vunk-form/components/templates-default'
 import { __VkfInputNumber } from '@vunk-form/components/input-number'
 
 export interface PropInfo {
-  prop: string
+  prop?: string | string[]
   type: string
   precision?: number
 }
