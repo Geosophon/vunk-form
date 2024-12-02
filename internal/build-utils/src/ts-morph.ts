@@ -21,6 +21,7 @@ export async function genTypes (opts = {} as {
     
       outDir,
       target: ScriptTarget.ESNext,
+      skipLibCheck: true,
     },
     globSource,
     globCwd,
