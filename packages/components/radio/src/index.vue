@@ -19,7 +19,7 @@ export default defineComponent({
   setup (props, { emit }) {
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
  
-    const coreBindProps = createRadioGroupBindProps(props, ['disabled', 'label'])
+    const coreBindProps = createRadioGroupBindProps(props, ['disabled'])
     const coreOnEmits = createRadioGroupOnEmits(emit)
 
     const options = computed(() => {

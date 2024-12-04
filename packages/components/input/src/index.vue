@@ -16,7 +16,7 @@ export default defineComponent({
   props,
   emits,
   setup (props, { emit }) {
-    const inputBindProps = createInputBindProps(props, ['readonly', 'label'])
+    const inputBindProps = createInputBindProps(props, ['readonly'])
     const inputOnEmits = createInputOnEmits(emit)
     
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
@@ -37,7 +37,6 @@ export default defineComponent({
     v-bind="formItemBindProps"
   >   
     <ElInput
-      :rows="rows"
       v-bind="inputBindProps"
       :readonly="readonly"
       v-on="inputOnEmits"
