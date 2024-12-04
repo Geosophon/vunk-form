@@ -84,7 +84,7 @@ export type SetDataEvent<K = any> = {
 ```
 :::
 
-可以想象，如果你正在为 `@vunk/form` 扩展表单项, 我们可以通过 `emit('setData', [SetDataEvent])`  来修改表单数据。看起来就像这样：
+可以想象，如果你正在为 `@vunk/form` 扩展表单项, 我们可以通过 `emit('setData', SetDataEvent)`  来修改表单数据。看起来就像这样：
 
 ```vue
 <VkfInput 
@@ -105,4 +105,15 @@ export type SetDataEvent<K = any> = {
 :::demo
 form-data/basic
 :::
+
+
+
+## 下一步
+
+现在你可以使用 `@vunk/form`  默认表单项 [Form 表单组件](http://localhost:9995/vunk-form/zh-CN/component/input) 构建表单, 运用在你的项目中了。
+
+
+如果你希望扩展表单项，查看
+
+[RendererTemplate 扩展表单项](http://localhost:9995/vunk-form/zh-CN/guide/renderer-template)
 

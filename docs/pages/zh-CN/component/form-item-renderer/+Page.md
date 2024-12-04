@@ -53,7 +53,7 @@ export interface RendererTreeData {
 ```ts 
 type DefaultArguments =  {
  raw: RendererTreeData,
- data: Omit<RendererTreeData, 'templateType' | 'templateSlots'>
+ data: Omit<RendererTreeData, 'templateType' | 'templateIf'>
  k: (string|number)[]
  Renderer: FormItemRenderer
  templateIf: (e?: NormalObject) => boolean // 根据 templateIf 生成的控制显隐事件
