@@ -83,6 +83,7 @@ type DefaultArguments =  {
 # 补充 InputCollection 所需的依赖
 npm install @vunk/plus -S
 ```
+
 :::demo
 renderer-template/slots/index
 >>>subs
@@ -298,6 +299,18 @@ extends VueComponentPropsType<typeof VkfInput>, BasicSource {
 :::tip 
 当然你可以通过 [FormItemRenderer](../../component/form-item-renderer/+Page.md) 来完全自定义一个 Form 组件，而不受限于组件库。我会在后续的章节中详细介绍。
 :::
+
+
+
+## Component
+
+当然， `FormItem` 中有一个 特殊的 `templateType` 为 `component` , 用于渲染自定义组件， 它就像`<component>`。
+
+
+:::demo
+renderer-template/component
+:::
+
 
 
 
