@@ -1,6 +1,8 @@
 import { _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { bindPropsFactory, onEmitsFactory } from '@vunk/core/shared/utils-vue'
 import { inputNumberProps, inputNumberEmits } from 'element-plus'
+import { PropType } from 'vue'
+import { InputNumberSlots } from './types'
 export const props = {
   ..._VkfFormItemCtx.props,
   ...inputNumberProps,
@@ -11,6 +13,10 @@ export const props = {
   unit: {
     type: String,
     default: '',
+  },
+  inputNumberSlots: {
+    type: Object as PropType<InputNumberSlots>,
+    default: undefined,
   },
 }
 export const createBindProps = bindPropsFactory(props)
