@@ -6,10 +6,9 @@ const data = ref('')
 <template>
   <p>value: {{ typeof data }} | {{ data }}  </p>
   <VkfInput
-    :label="'test'"
     v-model="data"
+    :label="'test'"
   >
-  
     <template #formItem>
       <p>xxx</p>
     </template>
