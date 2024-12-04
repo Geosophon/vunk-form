@@ -2,9 +2,16 @@
 
 **@vunk/form** 是一套动态表单渲染引擎。
 
+
+## 安装
+
+```bash
+npm install @vunk/form @vunk/core --save
+```
+
 ## Basic
 
-我想先用一个简单的示例来说明这件事。使用 `ElementPlus` UI 组件库，来创建一个简单的表单
+我想先用一个简单的示例来说明 **动态表单渲染** 这件事。使用 `ElementPlus` UI 组件库，来创建一个简单的表单
 
 :::demo
 introduction/element-form

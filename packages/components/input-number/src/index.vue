@@ -1,6 +1,6 @@
-<script lang="ts">
+<script lang="tsx">
 import { props, emits } from './ctx'
-import { defineComponent } from 'vue'
+import { computed, defineComponent } from 'vue'
 import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { ElInputNumber } from 'element-plus'
 import { createInputNumberBindProps, createInputNumberOnEmits } from '@vunk-form/shared/element-plus'
@@ -20,11 +20,28 @@ export default defineComponent({
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
     const readonly = useComputedReadonly(props)
 
+    const theInputNumberSlots = computed(() => {
+      if (
+        // if there is no suffix slot and there is a unit
+        !props.inputNumberSlots?.suffix
+        && props.unit
+      ) {
+        return {
+          ...props.inputNumberSlots,
+          suffix: () => <span>{ props.unit }</span>,
+        }
+      }
+    
+
+      return props.inputNumberSlots
+    })
+
     return {
       formItemBindProps,
       iBindProps,
       iOnEmits,
       readonly,
+      theInputNumberSlots,
     }
   },
 })
@@ -42,19 +59,19 @@ export default defineComponent({
       :disabled="readonly || disabled"
       v-on="iOnEmits"
     >
+      <template 
+        v-for="(item, key) of theInputNumberSlots" 
+        :key="key"
+        #[key]="e"
+      >
+        <component :is="item?.(e)"></component>
+      </template>
     </ElInputNumber>
-
-    <span 
-      v-if="unit"
-      class="vkf-input-number-unit"
-    >{{ unit }}</span>
   </VkfFormItem>
 </template>
 
 <style>
-.vkf-input-number-unit{
-  margin-left: 6px;
-}
+
 .el-input-number.is-readonly{
   --el-readonly-cursor: text;
   --el-disabled-bg-color: initial;
