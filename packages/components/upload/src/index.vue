@@ -11,7 +11,7 @@ import { useComputedReadonly } from '@vunk-form/composables'
 import progress, { Effect } from '@vunk-form/shared/progress-it'
 
 import type {} from 'element-plus/es/utils'
-import { UploadRawFile } from './types'
+import type { UploadRawFile } from './types'
 
 export default defineComponent({
   name: 'VkfUpload',
