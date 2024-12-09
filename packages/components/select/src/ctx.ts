@@ -5,6 +5,7 @@ import { PropType } from 'vue'
 import { SelectSlots } from './types'
 import type { VueComponentPropsType } from '@vunk/core'
 
+
 export const props = {
   ..._VkfFormItemCtx.props,
   ...selectProps,
@@ -24,6 +25,15 @@ export const props = {
   },
 
   defaultModelValue: null,
+
+
+  /**
+   * multiple模式下，是否将选中的值转为字符串 
+   */
+  stringify: {
+    type: Boolean,
+    default: false,
+  },
   
 }
 

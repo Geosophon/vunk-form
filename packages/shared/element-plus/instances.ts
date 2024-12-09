@@ -94,7 +94,7 @@ export const selectProps = {
     type: [String, Object] as PropType<string | Component>,
     default: ArrowDown,
   },
-  // eslint-disable-next-line vue/require-prop-types
+   
   tagType: { ...tagProps.type, default: 'info' },
 }
 export const selectEmits = {

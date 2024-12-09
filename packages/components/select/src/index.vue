@@ -4,7 +4,7 @@ import { computed, defineComponent, ref, watch, nextTick } from 'vue'
 import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { createSelectBindProps, createSelectOnEmits } from '@vunk-form/shared/element-plus'
 import { ElSelect, ElOption } from 'element-plus'
-import { isPlainObject } from '@vunk/core/shared/utils-object'
+import { isNotEmptyObject, isPlainObject } from '@vunk/core/shared/utils-object'
 import { useComputedReadonly } from '@vunk-form/composables'
 
 export default defineComponent({
@@ -19,8 +19,56 @@ export default defineComponent({
   setup (props, { emit }) {
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
     const selectBindProps = createSelectBindProps(props, ['disabled', 'modelValue'])
-    const selectOnEmits = createSelectOnEmits(emit)
+    const selectOnEmits = createSelectOnEmits(emit, ['update:modelValue'])
     const readonly = useComputedReadonly(props)
+
+
+    /* modelValue */
+
+    const theModelValue = computed({
+      get: () => {
+        if (
+          props.multiple
+          && props.stringify
+          && typeof props.modelValue === 'string'
+        ) {
+          return props.modelValue ? props.modelValue.split(',') : []
+        } 
+
+        return props.modelValue ?? props.defaultModelValue
+      },
+      set: (modelValue) => {
+ 
+        if (
+          props.multiple
+          && props.stringify
+          && Array.isArray(modelValue)
+        ) {
+          const value = modelValue.reduce((a, v) => {
+            if (typeof v === 'string') {
+              a.push(v)
+            } else if (
+              isNotEmptyObject(v) && v[props.valueKey] !== undefined
+            ) {
+              a.push(v[props.valueKey])
+            }
+            return a
+          }, [] as string[]).join(',')
+
+          emit('update:modelValue', value)
+          return
+        } 
+
+        emit('update:modelValue', modelValue)
+      },
+    })
+
+    !props.modelValue && props.defaultModelValue 
+      && theModelValue.value === props.defaultModelValue
+
+    
+    /* endof modelValue */
+
 
     /* set Options */
     type OptionType = (typeof props.options)[number]
@@ -79,6 +127,7 @@ export default defineComponent({
       selectOptions,
       reshow,
       readonly,
+      theModelValue,
     }
   },
 })
@@ -88,7 +137,7 @@ export default defineComponent({
     <ElSelect 
       v-if="reshow" 
       v-bind="selectBindProps" 
-      :model-value="defaultModelValue ?? modelValue"
+      v-model="theModelValue"
       :disabled="readonly || disabled"
       :class="{
         'is-readonly': readonly
