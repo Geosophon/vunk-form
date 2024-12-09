@@ -63,7 +63,7 @@ export default defineComponent({
       },
     })
 
-    !props.modelValue && props.defaultModelValue 
+    props.modelValue === undefined && props.defaultModelValue 
       && theModelValue.value === props.defaultModelValue
 
     
