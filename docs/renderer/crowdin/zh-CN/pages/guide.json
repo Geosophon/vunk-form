@@ -29,6 +29,11 @@
       }
 
     ]
+  },
+
+  "changelog": {
+    "text": "Changelog 更新日志",
+    "link": "/changelog"
   }
   
 }
