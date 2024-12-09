@@ -36,7 +36,7 @@ select/stringify
 | :optionsUrl | string | - | a url which's response is options  |
 | :selectSlots | __SelectSlots | - | ElSelect 插槽 |
 | :stringify | boolean | false | multiple: true 下，是否将选中的值转为字符串  |
-| defaultModelValue | - | - | 若 modelValue为 falsy, 执行 'update:modelValue'赋予默认值 |
+| defaultModelValue | - | - | 若 modelValue为 undefined, 执行 'update:modelValue'赋予默认值 |
 
 ## Select Emits
 |name|argument|description|
