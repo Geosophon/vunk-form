@@ -47,30 +47,30 @@ export default defineComponent({
       }
     }
     const rules = computed(() => {
-    
       let data: FormItemRule[] = []
-
-      if (!props.rules) {
-        if (props.required) {
-          data.push({
-            required: true,
-          })
-        }
+      if (
+        !props.rules 
+        && props.required
+      ) {
+        data.push({
+          required: true,
+        })
       }
+      
       if (isPlainObject(props.rules)) {
         data = [props.rules as FormItemRule]
       }
 
       if (Array.isArray(props.rules)) {
         data = props.rules as FormItemRule[]
-
         // 如果 required 为 true，但是 rules 中没有 required 为 true 的，就添加一个
-        if (props.required) {
-          if (!props.rules.find(item => item.required)) {
-            data.push({
-              required: true,
-            })
-          }
+        if (
+          props.required
+          && !props.rules.find(item => item.required)
+        ) {
+          data.push({
+            required: true,
+          })
         }
    
   
@@ -81,7 +81,7 @@ export default defineComponent({
         if (!rule) return
 
         if (isPlainObject(rule)) {
-          // 取出掉所有 data-* 的自定义属性
+          // 去除出掉所有 data-* 的自定义属性
           const enableKeys = Object.keys(rule)
             .filter(key => !key.startsWith('data-'))
 
@@ -93,9 +93,6 @@ export default defineComponent({
       data.forEach((rule) => {
         setDefaultMessage(rule)
       })
-
-
-
 
       return data
     })
@@ -119,35 +116,22 @@ export default defineComponent({
     :class="{
       'is-readonly': readonly,
       'vkf-form-item--inline': inline,
-      'vkf-form-item--label-right': labelPosition === 'right',
     }"
     :size="formItemSize"
     :rules="rules"
   >   
-    <template v-for="(item, key) of formItemSlots" #[key]="e" :key="key">
+    <template 
+      v-for="(item, key) of formItemSlots" 
+      #[key]="e" 
+      :key="key"
+    >
       <component :is="item?.(e)"></component>
     </template>
+
     <slot></slot>
   </ElFormItem>
 </template>
 <style>
-
-.vkf-form-item.vkf-form-item--label-right.el-form-item{
-  display: flex;
-}
-.vkf-form-item.vkf-form-item--label-right.el-form-item .el-form-item__label{
-  display: inline-flex;
-
-
-}
-.vkf-form-item.vkf-form-item--label-right.el-form-item.el-form-item--default .el-form-item__label{
-  height: 32px;
-  line-height: 32px;
-  margin-bottom: 0;
-}
-
-
-
 .vkf-form-item--inline{
   display: inline-flex;
 }
