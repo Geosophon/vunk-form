@@ -1,5 +1,16 @@
 # Changelog 更新日志
 
+
+## 1.4.10
+
++ [FormItem] element-plus >= 2.7.7 已支持 FormItem labelPosition 属性。你可以单独控制某个表单项的 labelPosition [查看示例](../../component/form-item/+Page.md#labelposition)
+
++ [FormItem] 添加 prop `formItemTip`: 在表单下方的提示信息 [查看示例](../../component/form-item/+Page.md#formitemtip)
+
++ [FormItem] 添加 prop `formItemTipClass`: formItemTip 的样式类
+
++ [FormItem] 添加 prop `labelTip`: 在 label 后面的提示信息 [查看示例](../../component/form-item/+Page.md#labeltip)
+
 ## 1.4.9
 
 + [Select] 添加 prop `stringify`: multiple: true 下，是否将选中的值转为字符串
