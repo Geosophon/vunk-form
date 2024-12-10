@@ -13,12 +13,46 @@ lang: zh-CN
 form-item/basic
 :::
 
+## LabelPosition
+
+:::tip
+element-plus >= 2.7.7 支持 FormItem `labelPosition` 属性
+:::
+
+:::demo
+form-item/label-position
+:::
+
+
+
+## FormItemTip
+
+:::demo
+form-item/tip
+:::
+
+## LabelTip
+
+:::demo
+form-item/label-tip
+:::
+
+
+## Message
+
+:::demo
+form-item/message
+:::
+
 
 ## FormItem Props
 
 |prop|type|default|description|
 |-|-|-|-|
 |[ElFormItem](https://element-plus.org/zh-CN/component/form.html#form-item-%E5%B1%9E%E6%80%A7) | - | - |见 ElFormItem 可用 props。excludes: ['size']|
+|elRef| Func\<typeof ElFormItem> | - | ElFormItemRef |
 |formItemSize| 'large' \| 'default' \| 'small' | - | size |
 |formItemSlots| label: Func<{ label: string }> | - | 插槽 |
-|elRef| Func\<typeof ElFormItem> | - | ElFormItemRef |
+|:formItemTip| string | - | 在表单下方的提示信息 |
+|:formItemTipClass| - | - | formItemTip 的 class |
+|:labelTip| string | - | 在 label 后面的提示信息 |
