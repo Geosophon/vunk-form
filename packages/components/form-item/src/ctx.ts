@@ -26,7 +26,17 @@ const _props = {
     default: undefined,
   },
 
-  
+  formItemTip: {
+    type: String,
+    default: undefined,
+  },
+  formItemTipClass: null,
+
+  labelTip: {
+    type: String,
+    default: undefined,
+  },
+
 }
 Reflect.deleteProperty(_props, 'size')
 

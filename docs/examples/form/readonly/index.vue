@@ -32,14 +32,17 @@ export default defineComponent({
 <template>
   <!-- {{ data }} -->
   <p>
-    <ElButton @click="readonly = !readonly">!readonly</ElButton>
+    <ElButton @click="readonly = !readonly">
+      !readonly
+    </ElButton>
   </p>
  
 
   <VkfForm
     :data="data"
-    @setData="setData(data, $event)"
+    :label-width="'auto'"
     :readonly="readonly"
-    :formItems="formItems"
+    :form-items="formItems"
+    @set-data="setData(data, $event)"
   ></VkfForm>
 </template>
