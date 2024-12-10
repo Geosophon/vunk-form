@@ -13,6 +13,25 @@ lang: zh-CN
 form-item/basic
 :::
 
+## LabelPosition
+
+:::tip
+element-plus >= 2.7.7 已支持 FormItem `label-position` 属性
+:::
+
+:::demo
+form-item/label-position
+:::
+
+
+## Message
+
+:::demo
+form-item/message
+:::
+
+
+
 
 ## FormItem Props
 
