@@ -121,13 +121,18 @@ export default defineComponent({
     :class="{
       'is-readonly': readonly,
       'vkf-form-item--inline': inline,
+      'is-empty-label': !label,
     }"
     :size="formItemSize"
     :rules="rules"
   >
-    <template v-if="!formItemSlots?.label" #label>
+    <template
+      v-if="!formItemSlots?.label
+        && (label || labelTip)
+      " 
+      #label
+    >
       <span>{{ label }}</span>
-
       <ElTooltip
         v-if="labelTip" 
         :content="labelTip"
@@ -178,5 +183,9 @@ export default defineComponent({
 }
 .vkf-form-item-label-tip-icon:hover{
   color: var(--el-color-primary);
+}
+
+.vkf-form-item.is-empty-label .el-form-item__label:before{
+  display: none;
 }
 </style>
