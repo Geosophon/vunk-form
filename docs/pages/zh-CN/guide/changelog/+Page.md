@@ -1,6 +1,11 @@
 # Changelog 更新日志
 
 
+## 1.4.11
++ [FormItem] fix: 现在label为空时，* 号将不会显示
++ [FormItem] fix `labelTip`: 修复使用过气语法导致的 warning
+
+
 ## 1.4.10
 
 + [FormItem] element-plus >= 2.7.7 已支持 FormItem labelPosition 属性。你可以单独控制某个表单项的 labelPosition [查看示例](../../component/form-item/+Page.md#labelposition)

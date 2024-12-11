@@ -121,23 +121,24 @@ export default defineComponent({
     :class="{
       'is-readonly': readonly,
       'vkf-form-item--inline': inline,
+      'is-empty-label': !label,
     }"
     :size="formItemSize"
     :rules="rules"
   >
-    <template v-if="!formItemSlots?.label" #label>
+    <template
+      v-if="!formItemSlots?.label
+        && (label || labelTip)
+      " 
+      #label
+    >
       <span>{{ label }}</span>
-
       <ElTooltip
         v-if="labelTip" 
         :content="labelTip"
       >
-        <ElButton :type="'text'">
-          <ElIcon
-            class="vkf-form-item-label-tip-icon"
-          >
-            <Warning />
-          </ElIcon>
+        <ElButton text class="vkf-form-item-label-tip-button">
+          <ElIcon><Warning /></ElIcon>
         </ElButton>
       </ElTooltip>
     </template>
@@ -170,13 +171,18 @@ export default defineComponent({
   color: var(--el-text-color-secondary);
 }
 
-.vkf-form-item-label-tip-icon{
-  color: var(--el-text-color-secondary);
-  cursor: pointer;
-  margin-left: 5px;
-  margin-top: -.18em;
-}
-.vkf-form-item-label-tip-icon:hover{
+.vkf-form-item-label-tip-button:hover .el-icon {
   color: var(--el-color-primary);
+}
+.vkf-form-item-label-tip-button .el-icon {
+  margin-top: -0.18em;
+}
+.vkf-form-item-label-tip-button.el-button{
+  margin-left: 4px;
+  padding: 4px;
+}
+
+.vkf-form-item.is-empty-label .el-form-item__label:before{
+  display: none;
 }
 </style>

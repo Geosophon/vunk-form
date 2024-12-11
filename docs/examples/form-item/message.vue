@@ -11,8 +11,8 @@ const data = ref({} as NormalObject)
   >
     <VkfFormItem
       :prop="'username'"
-      :label="'名称'"
       :required="true"
+      label="名称"
       :rules="[
         {
           pattern: /^[a-zA-Z0-9_-]{4,16}$/,
