@@ -3,6 +3,7 @@
 
 ## 1.4.11
 + [FormItem] fix: 现在label为空时，* 号将不会显示
++ [FormItem] fix `labelTip`: 修复使用过气语法导致的 warning
 
 
 ## 1.4.10
