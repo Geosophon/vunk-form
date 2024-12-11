@@ -1,9 +1,9 @@
 import { PageContext } from 'vike/types'
 import { navigate } from 'vike/client/router'
-export { data }
+export { onHydrationEnd }
  
 
-async function data (pageContext: PageContext) {
+async function onHydrationEnd  (pageContext: PageContext) {
   const { urlOriginal } = pageContext
   if (urlOriginal.endsWith('/')) {
     navigate(urlOriginal.slice(0, -1))
