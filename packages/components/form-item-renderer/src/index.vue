@@ -1,25 +1,31 @@
 <script lang="ts">
 import { props as oProps } from './ctx'
-import { ComponentInternalInstance, defineComponent, provide, shallowReactive, VNode, nextTick, inject, h } from 'vue'
-import { S_TEMPLATE_INSTANCES, parentTemplateInstancesSymbol } from './symbols'
+import { defineComponent, provide, shallowReactive, VNode, nextTick, h } from 'vue'
 import { RendererTreeData } from './types'
 import { genTemplateIfFunc } from '@vunk-form/shared/form'
 import { NormalObject } from '@vunk/shared'
+import { useRendererData, useTemplateInstances } from '@vunk-form/composables'
+import { TemplateInstances } from '@vunk-form/shared'
  
 
 const VkfFormItemRenderer = defineComponent({
   name: 'VkfFormItemRenderer',
   props: oProps,
   setup (props, ctx) {
-    const pTemplateInstances = inject(parentTemplateInstancesSymbol, null)
+    const parentTemplateInstance = useTemplateInstances()
+    const { 
+      emitSetData, 
+      data: rendererData, 
+    } = useRendererData()
 
     const templateInstances = props.templateInstances 
-      ?? pTemplateInstances
-      ?? shallowReactive<Record<string, ComponentInternalInstance>>({})
+      ?? parentTemplateInstance
+      ?? shallowReactive<TemplateInstances>({})
 
-    provide(S_TEMPLATE_INSTANCES, templateInstances)
 
-     
+    provide('vkTemplateInstances', templateInstances)
+
+
     const Renderer = (props: NormalObject) =>{
       return h(VkfFormItemRenderer, {
         templateInstances: templateInstances,
@@ -32,6 +38,7 @@ const VkfFormItemRenderer = defineComponent({
       data: RendererTreeData[], 
       pK: (string | number)[] = [],
     ): Array<(VNode | undefined)[]> => {
+
       return data.reduce((a, c, index) => {
         
         c.key = c.key ?? (
@@ -43,42 +50,57 @@ const VkfFormItemRenderer = defineComponent({
         const currentK = [...props.k, ...pK, index]
         const validateTemplateType = () => {
           nextTick(() => {
-            if (c.templateType && !templateInstances[c.templateType]) {
+            if (
+              c.templateType 
+              && !templateInstances[c.templateType]
+            ) {
               // eslint-disable-next-line no-console
-              console.warn(c.templateType, 'templateType不存在将跳过')
+              console.warn(
+                c.templateType, 
+                'templateType不存在将跳过',
+              )
             }
           })
         }
 
-        if (c.templateType && templateInstances[c.templateType]) {
+        if (
+          c.templateType 
+          && templateInstances[c.templateType]
+        ) {
+          const templateIf = genTemplateIfFunc(c.templateIf)
+          const preTemplateVisible = rendererData 
+            ? templateIf(rendererData.value) 
+            : true
+        
+          if (!preTemplateVisible) return a
+
 
           const slotData = { ...c }
           Reflect.deleteProperty(slotData, 'templateType')
           Reflect.deleteProperty(slotData, 'templateSlots')
           Reflect.deleteProperty(slotData, 'templateIf')
- 
-          const nodes = templateInstances[c.templateType].slots.default?.({
-            data: slotData,
-            raw: c,
-            Renderer,
-            k: currentK,
-            key: currentK.join(',') + '-' + c.templateType + '-' + c?.prop || 'no-prop',
-            templateIf: genTemplateIfFunc(c.templateIf),
-          })
+
+          const nodeKey = currentK.join(',') 
+            + '-' + c.templateType 
+            + '-' + (c?.prop || 'no-prop')
+
+          const nodes = templateInstances[c.templateType]
+            .slots.default?.({
+              // for legacy
+              data: slotData,
+
+              raw: c,
+              props: slotData,
+              k: currentK,
+              key: nodeKey,
+
+              templateIf,
+
+              Renderer,
+              emitSetData,
+            })
 
           nodes && a.push(nodes)
-
-        } else if (c.templateSlots?.default) { 
-
-          // 如果templateType不存在则跳过, 开始渲染 templateSlots.default
-          validateTemplateType()
-
-          currentK.push('templateSlots', 'default')
-  
-          if (Array.isArray(c.templateSlots?.default)) {
-            const subNode = renderFormItems(c.templateSlots.default, currentK)
-            a = a.concat(subNode)
-          }
 
         } else {
           validateTemplateType()

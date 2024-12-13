@@ -40,20 +40,9 @@ renderer-template/basic/index
 
 :::details 完整的插槽参数
 ```ts
-type DefaultArguments =  {
-  /**
-   * 当前表单项的数据
-   */
-  raw: RendererTreeData,
+export interface DefaultSlotArguments {
 
-  /**
-   * 当前表单项的数据，排除渲染占用字段
-   */
-  data: Omit<RendererTreeData, 'templateType' | 'templateIf'>
-  /**
-   * 当前表单项，在整个 formItems 中的位置
-   */
-  k: (string|number)[]
+  raw: RendererTreeData
 
   /**
    * 根据 templateIf 生成的控制显隐事件
@@ -61,9 +50,21 @@ type DefaultArguments =  {
   templateIf: (e?: NormalObject) => boolean 
 
   /**
-   * FormItemRenderer 实例
+   * 当前表单项的数据，排除渲染占用字段
    */
-  Renderer: FormItemRenderer
+  props: Omit<RendererTreeData, 'templateType' | 'templateIf'>
+
+  /**
+   * 当前表单项，在整个 formItems 中的位置
+   */
+   k: (string|number)[]
+
+
+  /**
+   * FormItemRenderer 便于子组件使用
+   */
+  Renderer: typeof VkfFormItemRenderer
+
 }
 ```
 :::

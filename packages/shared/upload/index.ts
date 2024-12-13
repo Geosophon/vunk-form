@@ -33,14 +33,14 @@ export function calculateFileHashSample (file: File) {
       if (cur + offset >= size) {
         chunks.push(file.slice(cur, cur + offset))
       } else {
-        // 中间的 前中后去两个子杰
+        // 中间的 前中后去两个
         const mid = cur + offset / 2
         const end = cur + offset
         chunks.push(file.slice(cur, cur + 2))
         chunks.push(file.slice(mid, mid + 2))
         chunks.push(file.slice(end - 2, end))
       }
-      // 前取两个子杰
+      // 前取两个
       cur += offset
     }
     // 拼接

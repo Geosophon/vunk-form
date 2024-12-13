@@ -18,6 +18,7 @@ import { VkfCascader } from '@vunk-form/components/cascader'
 import { VkfInputLink } from '@vunk-form/components/input-link'
 import { VkfSlider } from '@vunk-form/components/slider'
 import { CoreSource } from './types'
+import { useRendererData } from '@vunk-form/composables'
 
 export default defineComponent({
   name: 'VkfTemplatesDefault',
@@ -40,6 +41,8 @@ export default defineComponent({
   props,
   emits,
   setup (props) {
+
+    const { data: rendererData } = useRendererData()
     
     const getFormDataValue = (raw: CoreSource) => {
       const prop = raw.prop as string
@@ -71,13 +74,17 @@ export default defineComponent({
   </VkfFormItemRendererTemplate>
 
   <VkfFormItemRendererTemplate type="VkfColorPicker">
-    <template #default="{ data: sourceData, templateIf, raw }">
+    <template
+      #default="{ 
+        props, templateIf, raw, emitSetData 
+      }"
+    >
       <VkfColorPicker 
         v-if="templateIf(data)"
         :model-value="getFormDataValue(raw)" 
-        v-bind="sourceData" 
-        @update:model-value="$emit('setData', {
-          k: sourceData.prop,
+        v-bind="props" 
+        @update:model-value="emitSetData({
+          k: props.prop,
           v: $event,
         })"
       ></VkfColorPicker>
@@ -127,13 +134,16 @@ export default defineComponent({
   </VkfFormItemRendererTemplate>
 
   <VkfFormItemRendererTemplate type="VkfInput">
-    <template #default="{ data: sourceData, templateIf, raw }">
+    <template
+      #default="{ 
+        props, raw, emitSetData 
+      }"
+    >
       <VkfInput 
-        v-if="templateIf(data)"
         :model-value="getFormDataValue(raw)" 
-        v-bind="sourceData" 
-        @update:model-value="$emit('setData', {
-          k: sourceData.prop,
+        v-bind="props" 
+        @update:model-value="emitSetData({
+          k: props.prop,
           v: $event,
         })"
       ></VkfInput>

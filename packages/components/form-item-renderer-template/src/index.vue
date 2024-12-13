@@ -1,12 +1,13 @@
 <script lang="ts">
+import { useTemplateInstances } from '@vunk-form/composables'
 import { props } from './ctx'
-import { defineComponent, getCurrentInstance, inject, onUnmounted } from 'vue'
-import { S_TEMPLATE_INSTANCES } from '@vunk-form/components/form-item-renderer'
+import { defineComponent, getCurrentInstance, onUnmounted } from 'vue'
+
 export default defineComponent({
   name: 'VkfFormItemRendererTemplate',
   props,
   setup (props) {
-    const templateInstances = inject(S_TEMPLATE_INSTANCES)
+    const templateInstances = useTemplateInstances()
     if (!templateInstances) throw new Error()
 
     const vm = getCurrentInstance()
