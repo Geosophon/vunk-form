@@ -1,2 +1,40 @@
 
-export {}
+import { __VkfFormItemRenderer } from '@vunk-form/components/form-item-renderer'
+import { NormalObject } from '@vunk/shared'
+import type { VkfFormItemRenderer } from '@vunk-form/components/form-item-renderer'
+
+type RendererTreeData = __VkfFormItemRenderer.RendererTreeData
+
+export interface DefaultSlotArguments {
+
+  raw: RendererTreeData
+
+  /**
+   * 根据 templateIf 生成的控制显隐事件
+   */
+  templateIf: (e?: NormalObject) => boolean 
+
+  /**
+   * @deprecated  use props
+   */
+  data: Omit<RendererTreeData, 'templateType' | 'templateIf'>
+
+  /**
+   * 当前表单项的数据，排除渲染占用字段
+   */
+  props: Omit<RendererTreeData, 'templateType' | 'templateIf'>
+
+  /**
+   * 当前表单项，在整个 formItems 中的位置
+   */
+   k: (string|number)[]
+
+
+  /**
+   * FormItemRenderer 便于子组件使用
+   */
+  Renderer: typeof VkfFormItemRenderer
+
+}
+
+

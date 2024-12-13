@@ -8,8 +8,6 @@ lang: zh-CN
 FormItemRenderer
 
 
-## 基础用法
-
 
 ## FormItemRenderer Props
 
@@ -48,14 +46,33 @@ export interface RendererTreeData {
 ## FormItemRendererTemplate Slots
 |name|arguments|description|
 |-|-|-|
-|default|DefaultArguments|template内容|
+|default|DefaultSlotArguments|template内容|
 
 ```ts 
-type DefaultArguments =  {
- raw: RendererTreeData,
- data: Omit<RendererTreeData, 'templateType' | 'templateIf'>
- k: (string|number)[]
- Renderer: FormItemRenderer
- templateIf: (e?: NormalObject) => boolean // 根据 templateIf 生成的控制显隐事件
+export interface DefaultSlotArguments {
+
+  raw: RendererTreeData
+
+  /**
+   * 根据 templateIf 生成的控制显隐事件
+   */
+  templateIf: (e?: NormalObject) => boolean 
+
+  /**
+   * 当前表单项的数据，排除渲染占用字段
+   */
+  props: Omit<RendererTreeData, 'templateType' | 'templateIf'>
+
+  /**
+   * 当前表单项，在整个 formItems 中的位置
+   */
+   k: (string|number)[]
+
+
+  /**
+   * FormItemRenderer 便于子组件使用
+   */
+  Renderer: typeof VkfFormItemRenderer
+
 }
 ```

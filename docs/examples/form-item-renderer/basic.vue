@@ -63,18 +63,18 @@ const change = () => {
 }
 </script>
 <template>
-  <el-button @click="change">change</el-button>
+  <el-button @click="change">
+    change
+  </el-button>
   <ElForm>
-
     <VkfFormItemRenderer :source="source">
-
       <VkfFormItemRendererTemplate :type="'VkfInput'">
         <template #default="{ data }">
           <VkfInput v-bind="data"></VkfInput>
         </template>
       </VkfFormItemRendererTemplate>
 
-      <VkfFormItemRendererTemplate :type="'ElRow'" v-if="rowFlag">
+      <VkfFormItemRendererTemplate v-if="rowFlag" :type="'ElRow'">
         <template #default="{ data, Renderer, raw }">
           <ElRow v-bind="data">
             <component
@@ -95,8 +95,6 @@ const change = () => {
           </ElCol>
         </template>
       </VkfFormItemRendererTemplate>
-
     </VkfFormItemRenderer>
-
   </ElForm>
 </template>

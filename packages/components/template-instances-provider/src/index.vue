@@ -1,15 +1,14 @@
 <script lang="ts">
-import { ComponentInternalInstance, defineComponent, provide, shallowReactive } from 'vue'
-import { parentTemplateInstancesSymbol, S_TEMPLATE_INSTANCES } from '@vunk-form/components/form-item-renderer'
+import { defineComponent } from 'vue'
+import { initTemplateInstances } from '@vunk-form/composables'
 export default defineComponent({
   name: 'VkfTemplateInstancesProvider',
   setup (_, { slots }) {
-    const templateInstances = shallowReactive<Record<string, ComponentInternalInstance>>({})
-
-    provide(parentTemplateInstancesSymbol, templateInstances)
-    provide(S_TEMPLATE_INSTANCES, templateInstances)
+    const templateInstances = initTemplateInstances()
     
-    return () => slots.default?.()
+    return () => slots.default?.({
+      templateInstances,
+    })
   },
 })
 </script>

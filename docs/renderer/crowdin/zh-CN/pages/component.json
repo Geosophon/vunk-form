@@ -55,12 +55,10 @@
         "link": "/date-picker",
         "text": "DatePicker"
       },
-
       {
         "link": "/slider",
         "text": "Slider"
       }
-
     ]
   },
   "backup": {
@@ -156,6 +154,10 @@
       {
         "link": "/template-instances-provider",
         "text": "TemplateInstancesProvider"
+      },
+      {
+        "link": "/renderer-data",
+        "text": "RendererData"
       }
     ]
   },
