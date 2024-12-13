@@ -1,9 +1,10 @@
 <script lang="ts">
 import { props as oProps } from './ctx'
-import { ComponentInternalInstance, defineComponent, provide, shallowReactive, VNode, nextTick, inject } from 'vue'
+import { ComponentInternalInstance, defineComponent, provide, shallowReactive, VNode, nextTick, inject, h } from 'vue'
 import { S_TEMPLATE_INSTANCES, parentTemplateInstancesSymbol } from './symbols'
 import { RendererTreeData } from './types'
 import { genTemplateIfFunc } from '@vunk-form/shared/form'
+import { NormalObject } from '@vunk/shared'
  
 
 const VkfFormItemRenderer = defineComponent({
@@ -17,9 +18,15 @@ const VkfFormItemRenderer = defineComponent({
       ?? shallowReactive<Record<string, ComponentInternalInstance>>({})
 
     provide(S_TEMPLATE_INSTANCES, templateInstances)
-    provide(parentTemplateInstancesSymbol, templateInstances)
 
-    const Renderer = VkfFormItemRenderer
+     
+    const Renderer = (props: NormalObject) =>{
+      return h(VkfFormItemRenderer, {
+        templateInstances: templateInstances,
+        ...props,
+      })
+    }
+
 
     const renderFormItems = (
       data: RendererTreeData[], 
@@ -50,10 +57,6 @@ const VkfFormItemRenderer = defineComponent({
           Reflect.deleteProperty(slotData, 'templateSlots')
           Reflect.deleteProperty(slotData, 'templateIf')
  
-
-
-          // 处理显隐逻辑
-
           const nodes = templateInstances[c.templateType].slots.default?.({
             data: slotData,
             raw: c,
@@ -65,10 +68,11 @@ const VkfFormItemRenderer = defineComponent({
 
           nodes && a.push(nodes)
 
+        } else if (c.templateSlots?.default) { 
 
-        } else if (c.templateSlots?.default) { // 如果templateType不存在则跳过, 开始渲染templateSlots.default
-
+          // 如果templateType不存在则跳过, 开始渲染 templateSlots.default
           validateTemplateType()
+
           currentK.push('templateSlots', 'default')
   
           if (Array.isArray(c.templateSlots?.default)) {
@@ -85,7 +89,6 @@ const VkfFormItemRenderer = defineComponent({
     }
 
     return () => {
-      // 预加载 temp 到 formItems
       const tempSlots = ctx.slots.default?.()
       return [
         tempSlots,

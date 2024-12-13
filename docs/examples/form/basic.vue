@@ -32,7 +32,7 @@ const handleSetData = (data: SetDataEvent) => {
   <VkfForm 
     :data="formData" 
     :form-items="formItems" 
-    @setData="handleSetData"
+    @set-data="handleSetData"
   >
   </VkfForm>
 </template>
