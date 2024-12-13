@@ -35,6 +35,11 @@ export interface DefaultSlotArguments {
    */
   Renderer: typeof VkfFormItemRenderer
 
+  /**
+   * 对应的表单数据（如果formItem提供prop)
+   */
+  modelValue?: never
+
 }
 
 

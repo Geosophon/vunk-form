@@ -1,6 +1,6 @@
 import { AnyFunc, NormalObject } from '@vunk/shared'
 import { computed, inject, provide } from 'vue'
-import { MaybeArray, SetDataEvent, defaultIntoUndefined } from '@vunk/core'
+import { MaybeArray, SetDataEvent, defaultIntoUndefined, getValue } from '@vunk/core'
 import { RendererData } from '@vunk-form/shared'
 
 export const initRendererData = (props: {
@@ -17,13 +17,14 @@ export const initRendererData = (props: {
   }
 
   const getDataValue = (key: MaybeArray<string|number>) => {
-    
-
+    return getValue(data.value, key, defaultIntoUndefined, true)
   }
+
 
   const rendererData = {
     data,
     emitSetData,
+    getDataValue,
   }
  
   provide('vkRendererData', rendererData)
