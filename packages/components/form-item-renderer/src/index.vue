@@ -6,6 +6,7 @@ import { genTemplateIfFunc } from '@vunk-form/shared/form'
 import { NormalObject } from '@vunk/shared'
 import { useRendererData, useTemplateInstances } from '@vunk-form/composables'
 import { TemplateInstances } from '@vunk-form/shared'
+// import { __VkfFormItemRendererTemplate } from '@vunk-form/components/form-item-renderer-template'
  
 
 const VkfFormItemRenderer = defineComponent({
@@ -15,7 +16,8 @@ const VkfFormItemRenderer = defineComponent({
     const parentTemplateInstance = useTemplateInstances()
     const { 
       emitSetData, 
-      data: rendererData, 
+      data: rendererData,
+      getDataValue, 
     } = useRendererData()
 
     const templateInstances = props.templateInstances 
@@ -82,7 +84,7 @@ const VkfFormItemRenderer = defineComponent({
 
           const nodeKey = currentK.join(',') 
             + '-' + c.templateType 
-            + '-' + (c?.prop || 'no-prop')
+            + '-' + (c.prop || 'no-prop')
 
           const nodes = templateInstances[c.templateType]
             .slots.default?.({
@@ -98,7 +100,12 @@ const VkfFormItemRenderer = defineComponent({
 
               Renderer,
               emitSetData,
+
+              modelValue: c.prop && getDataValue?.(c.prop),
+
             })
+            
+          console.log(getDataValue?.(c.prop))
 
           nodes && a.push(nodes)
 
