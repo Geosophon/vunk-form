@@ -168,6 +168,12 @@ export default defineComponent({
   --el-disabled-bg-color: initial;
   --el-disabled-text-color: var(--el-input-text-color);
 }
+
+.el-select.is-readonly .el-select__wrapper.is-disabled {
+  background-color: initial;
+  color: var(--el-input-text-color);
+  cursor: var(--el-readonly-cursor);
+}
 .el-select.is-readonly .el-input.is-disabled .el-input__inner,
 .el-select.is-readonly .el-input.is-disabled .el-select__caret,
 .el-select.is-readonly .el-input.is-disabled .el-input__wrapper{

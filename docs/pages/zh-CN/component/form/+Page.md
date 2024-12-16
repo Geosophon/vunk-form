@@ -14,6 +14,14 @@ prop `formItems` 作为 渲染数据
 form/basic
 :::
 
+
+## 验证表单
+
+:::demo 
+form/validate
+:::
+
+
 ## 表单项布局
 
 :::demo
@@ -30,17 +38,6 @@ form/layout2
 
 
 
-## 验证表单
-
-:::demo 
-form/validate
-:::
-
-## 管理数据
-
-:::demo 
-form/manager
-:::
 
 ## 自定义
 
@@ -57,11 +54,11 @@ form/custom/index
 form/readonly/index
 :::
 
-## 表单嵌套
+<!-- ## 表单嵌套
 
 :::demo
 form/nest/index
-:::
+::: -->
 
 
 ## Form Props
