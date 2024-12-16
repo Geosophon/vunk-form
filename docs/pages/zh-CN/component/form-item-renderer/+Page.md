@@ -91,5 +91,10 @@ export interface DefaultSlotArguments {
    */
   getDataValue: (key: MaybeArray<number | string>) => any
 
+  /**
+   * 更新表单数据
+   */
+  emitSetData: (e: SetDataEvent) => void
+
 }
 ```
