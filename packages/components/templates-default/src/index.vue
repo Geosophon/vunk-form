@@ -57,57 +57,45 @@ export default defineComponent({
   <VkfFormItemRendererTemplate type="VkfColorPicker">
     <template
       #default="{ 
-        props, emitSetData, modelValue
+        props, input, value
       }"
     >
       <VkfColorPicker 
-        :model-value="modelValue" 
+        :model-value="value" 
         v-bind="props" 
-        @update:model-value="emitSetData({
-          k: props.prop,
-          v: $event,
-        })"
+        @update:model-value="input"
       ></VkfColorPicker>
     </template>
   </VkfFormItemRendererTemplate>
 
   <VkfFormItemRendererTemplate type="VkfUpload">
-    <template #default="{ props, modelValue, emitSetData }">
+    <template #default="{ props, value, input }">
       <VkfUpload 
-        :file-list="modelValue" 
+        :file-list="value" 
         v-bind="props" 
-        @update:file-list="emitSetData({
-          k: props.prop,
-          v: $event,
-        })"
+        @update:file-list="input"
       ></VkfUpload>
     </template>
   </VkfFormItemRendererTemplate>
 
   <VkfFormItemRendererTemplate type="VkfCheckbox">
-    <template #default="{ props, modelValue, emitSetData }">
+    <template #default="{ props, value, input }">
       <VkfCheckbox 
         
-        :model-value="modelValue" 
+        :model-value="value" 
         v-bind="props" 
-        @update:model-value="emitSetData({
-          k: props.prop,
-          v: $event,
-        })"
+        @update:model-value="input"
       ></VkfCheckbox>
     </template>
   </VkfFormItemRendererTemplate>
   
   <VkfFormItemRendererTemplate type="VkfRadio">
-    <template #default="{ props, modelValue, emitSetData }">
+    <template #default="{ props, value, input }">
       <VkfRadio 
         
-        :model-value="modelValue" 
+        :model-value="value" 
         v-bind="props" 
-        @update:model-value="emitSetData({
-          k: props.prop,
-          v: $event,
-        })"
+        @update:model-value="input"
       ></VkfRadio>
     </template>
   </VkfFormItemRendererTemplate>
@@ -115,84 +103,68 @@ export default defineComponent({
   <VkfFormItemRendererTemplate type="VkfInput">
     <template
       #default="{ 
-        props, emitSetData, modelValue
+        props, value, input
       }"
     >
       <VkfInput 
-        :model-value="modelValue" 
-        v-bind="props" 
-        @update:model-value="emitSetData({
-          k: props.prop,
-          v: $event,
-        })"
+        :model-value="value"
+        v-bind="props"
+        @update:model-value="input"
       ></VkfInput>
     </template>
   </VkfFormItemRendererTemplate>
 
   <VkfFormItemRendererTemplate type="VkfSwitch">
-    <template #default="{ props, modelValue, emitSetData }">
+    <template #default="{ props, value, input }">
       <VkfSwitch 
         
-        :model-value="modelValue" 
-        v-bind="props" @update:model-value="emitSetData({
-          k: props.prop,
-          v: $event,
-        })"
+        :model-value="value" 
+        v-bind="props" 
+        @update:model-value="input"
       >
       </VkfSwitch>
     </template>
   </VkfFormItemRendererTemplate>
 
   <VkfFormItemRendererTemplate type="VkfSelect">
-    <template #default="{ props, modelValue, emitSetData }">
+    <template #default="{ props, value, input }">
       <VkfSelect 
         
-        :model-value="modelValue" 
-        v-bind="props" @update:model-value="emitSetData({
-          k: props.prop,
-          v: $event,
-        })"
+        :model-value="value" 
+        v-bind="props" 
+        @update:model-value="input"
       ></VkfSelect>
     </template>
   </VkfFormItemRendererTemplate>
 
   <VkfFormItemRendererTemplate type="VkfDatePicker">
-    <template #default="{ props, modelValue, emitSetData }">
+    <template #default="{ props, value, input }">
       <VkfDatePicker 
-        
-        :model-value="modelValue" 
-        v-bind="props" @update:model-value="emitSetData({
-          k: props.prop,
-          v: $event,
-        })"
+        :model-value="value" 
+        v-bind="props" 
+        @update:model-value="input"
       ></VkfDatePicker>
     </template>
   </VkfFormItemRendererTemplate>
 
   <VkfFormItemRendererTemplate type="VkfInputNumber">
-    <template #default="{ props, modelValue, emitSetData }">
+    <template #default="{ props, value, input }">
       <VkfInputNumber
         
-        :model-value="modelValue"
+        :model-value="value"
         v-bind="props"
-        @update:model-value="emitSetData({
-          k: props.prop,
-          v: $event,
-        })"
+        @update:model-value="input"
       >
       </VkfInputNumber>
     </template>
   </VkfFormItemRendererTemplate>
 
   <VkfFormItemRendererTemplate type="VkfCascader">
-    <template #default="{ props, modelValue, emitSetData }">
+    <template #default="{ props, value, input }">
       <VkfCascader
-        :model-value="modelValue"
+        :model-value="value"
         v-bind="props"
-        @update:model-value="emitSetData({
-          k: props.prop,
-          v: $event,
-        })"
+        @update:model-value="input"
       >
       </VkfCascader>
     </template>
@@ -200,14 +172,11 @@ export default defineComponent({
 
 
   <VkfFormItemRendererTemplate type="VkfSlider">
-    <template #default="{ props, modelValue, emitSetData }">
+    <template #default="{ props, value, input }">
       <VkfSlider
-        :model-value="modelValue"
+        :model-value="value"
         v-bind="props"
-        @update:model-value="emitSetData({
-          k: props.prop,
-          v: $event,
-        })"
+        @update:model-value="input"
       >
       </VkfSlider>
     </template>

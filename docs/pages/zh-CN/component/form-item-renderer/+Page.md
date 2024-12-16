@@ -78,7 +78,12 @@ export interface DefaultSlotArguments {
   /**
    * 对应的表单数据（如果formItem提供prop)
    */
-  modelValue?: never
+  value?: never
+
+  /**
+   * 更新表单数据（如果formItem提供prop)
+   */
+  input?: (v: any) => void
 
 
   /**

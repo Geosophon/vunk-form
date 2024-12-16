@@ -51,7 +51,7 @@ const append = () => {
     :input-slots="{
       append
     }"
-    @update:modelValue="$emit('setData', {
+    @update:model-value="$emit('setData', {
       k: 'captcha',
       v: $event
     })"

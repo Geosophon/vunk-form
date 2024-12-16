@@ -34,6 +34,11 @@
   "changelog": {
     "text": "Changelog 更新日志",
     "link": "/changelog"
+  },
+
+  "v2 Migration Guide": {
+    "text": "V2 迁移指南",
+    "link": "/v2-migration"
   }
   
 }

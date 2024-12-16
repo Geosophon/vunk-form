@@ -1,6 +1,6 @@
 <script lang="ts">
 import { props as oProps } from './ctx'
-import { defineComponent, provide, shallowReactive, VNode, nextTick, h } from 'vue'
+import { defineComponent, provide, shallowReactive, VNode, nextTick, h , computed } from 'vue'
 import { RendererTreeData } from './types'
 import { genTemplateIfFunc } from '@vunk-form/shared/form'
 import { NormalObject } from '@vunk/shared'
@@ -79,12 +79,20 @@ const VkfFormItemRenderer = defineComponent({
 
           const slotData = { ...c }
           Reflect.deleteProperty(slotData, 'templateType')
-          Reflect.deleteProperty(slotData, 'templateSlots')
           Reflect.deleteProperty(slotData, 'templateIf')
 
           const nodeKey = currentK.join(',') 
             + '-' + c.templateType 
             + '-' + (c.prop || 'no-prop')
+
+
+          const modelValue = computed({
+            get: () => c.prop && getDataValue?.(c.prop),
+            set: (v) => emitSetData?.({
+              k: c.prop,
+              v: v,
+            }),
+          })
 
           const nodes = templateInstances[c.templateType]
             .slots.default?.({
@@ -96,13 +104,16 @@ const VkfFormItemRenderer = defineComponent({
               k: currentK,
               key: nodeKey,
 
+              value: modelValue.value,
+              input: (v) => modelValue.value = v,
+
+
               templateIf,
 
               Renderer,
-              emitSetData,
-
-              modelValue: c.prop && getDataValue?.(c.prop),
+    
               getDataValue,
+              emitSetData,
 
             })
             
