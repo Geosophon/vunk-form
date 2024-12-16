@@ -82,6 +82,11 @@ export interface DefaultSlotArguments {
    */
   getDataValue: (key: MaybeArray<number | string>) => any
 
+  /**
+   * 更新表单数据
+   */
+  emitSetData: (e: SetDataEvent) => void
+
 }
 ```
 :::
@@ -138,18 +143,7 @@ Form 组件是基于 ElementPlus Form 组件的封装的。
   }
 
   ```
-+ 在 `VkfFormItemRendererTemplate` 插槽中使用 `v-if="templateIf(data)"` , 以便控制表单项的显隐。
-  ```vue
-  <VkfFormItemRendererTemplate type="YOUR_TEMPLATE_TYPE">
-    <template #default="{ data: props, templateIf }">
-      <VkfInput
-        v-bind="props"
-      >
-        <!-- ... -->
-      </VkfInput>
-    </template>
-  </VkfFormItemRendererTemplate>
-  ```
+
 
 + 使用 readonly 字段，使得 Form 控制所有表单项的只读状态。
   ```ts
@@ -170,7 +164,7 @@ Form 组件是基于 ElementPlus Form 组件的封装的。
  
   ```
 
-:::details 完整的 Input 表单项组件
+:::details 完整的 Input 表单项组件, 用于参考
 
 ```vue
 <script lang="ts">
