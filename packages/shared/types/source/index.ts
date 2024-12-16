@@ -1,7 +1,6 @@
 import { __VkfTemplatesDefault } from '@vunk-form/components/templates-default'
 import { __VkfTemplatesLayout } from '@vunk-form/components/templates-layout'
 import { __VkfTemplatesElementPlus } from '@vunk-form/components/templates-element-plus'
-import { __VkfTemplatesMapbox } from '@vunk-form/components/templates-mapbox'
 import { __VkfTemplatesEsri } from '@vunk-form/components/templates-esri'
 import { NormalObject } from '@vunk/core'
 import { __VkfTemplatesVariant } from '@vunk-form/components/templates-variant'
