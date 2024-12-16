@@ -23,7 +23,6 @@ export type FormItemRendererSource<P extends string = string> = __VkfTemplatesDe
 
 export type AllTemplatesSource<P extends string = string> =
   __VkfTemplatesDefault.Source<P>
-| __VkfTemplatesMapbox.Source<P>
 | __VkfTemplatesEsri.Source<P>
 | __VkfTemplatesLayout.ElRowSource<AllTemplatesSource<P>> 
 | __VkfTemplatesLayout.ElColSource<AllTemplatesSource<P>> 
