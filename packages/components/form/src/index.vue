@@ -11,11 +11,15 @@ import { VkfTemplatesLayout } from '@vunk-form/components/templates-layout'
 import { FormItem, RowItem } from './types'
 import { genColItem, genRowItem, getRowEmptySpan } from './utils'
 import { genTemplateIfFunc } from '@vunk-form/shared/form'
+import { VkfTemplateInstancesProvider } from '@vunk-form/components/template-instances-provider'
+import { VkfRendererData } from '@vunk-form/components/renderer-data'
 
 
 export default defineComponent({
   name: 'VkfForm',
   components: {
+    VkfTemplateInstancesProvider,
+    VkfRendererData,
     ElForm, VkfFormItemRenderer, 
     VkfTemplatesDefault: VkfTemplatesDefault as never, 
     VkfTemplatesLayout,
@@ -108,19 +112,21 @@ export default defineComponent({
     v-on="formEmits"
     @submit="handleSubmit"
   >
-    <VkfFormItemRenderer :source="rendererSource">
-      <VkfTemplatesDefault
+    <VkfTemplateInstancesProvider>
+      <VkfTemplatesDefault></VkfTemplatesDefault>
+      <VkfTemplatesLayout></VkfTemplatesLayout>
+      <slot name="rendererTemplate"></slot>
+
+      <VkfRendererData
         :data="data"
         @set-data="$emit('setData', $event)"
-      ></VkfTemplatesDefault>
-
-      <VkfTemplatesLayout
-        :data="data"
       >
-      </VkfTemplatesLayout>
+        <VkfFormItemRenderer :source="rendererSource">
+        </VkfFormItemRenderer>
+      </VkfRendererData>
+    </VkfTemplateInstancesProvider> 
 
-      <slot name="rendererTemplate"></slot>
-    </VkfFormItemRenderer>
+
 
     <slot></slot>
   </ElForm>
