@@ -1,6 +1,6 @@
 # Changelog 更新日志
 
-## 2.0.0
+## 2.0.2
 
 + [FormItemRenderer] feat: 渲染引擎更新 [v2 迁移指南](../v2-migration/+Page.md)
 
