@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { __VkfForm, VkfForm, VkfFormItemRendererTemplate } from '@vunk/form'
 import { VkfVditor, __VkfVditor } from '@vunk-form/components/vditor'
-import { NormalObject, setData, getValue } from '@vunk/core'
+import { NormalObject, setData } from '@vunk/core'
 
 type FormItem<T extends string = string> = __VkfForm.FormItem<T> 
   | __VkfVditor.Source<T>
@@ -36,12 +36,11 @@ const formItems: FormItem[] = [
   >
     <template #rendererTemplate>
       <VkfFormItemRendererTemplate :type="'VkfVditor'">
-        <template #default="{ templateIf, data: props }">
+        <template #default="{ props, modelValue, emitSetData }">
           <VkfVditor
-            v-if="templateIf(formData)"
-            :model-value="getValue(formData, props.prop)"
+            :model-value="modelValue"
             v-bind="props"
-            @update:model-value="setData(formData, {
+            @update:model-value="emitSetData({
               k: props.prop,
               v: $event,
             })"
