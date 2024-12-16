@@ -85,10 +85,7 @@ const formItems: AllTemplatesSource[] = [
   >
     <template #rendererTemplate>
       <VkfTemplatesElementPlus />
-      <VkfTemplatesVariant 
-        :data="formdata"
-        @set-data="setData(formdata, $event)"
-      />
+      <VkfTemplatesVariant />
     </template>
   </VkfForm>
 </template>

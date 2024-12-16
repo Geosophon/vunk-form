@@ -69,8 +69,13 @@ export interface DefaultSlotArguments {
   /**
    * 对应的表单数据（如果formItem提供prop)
    */
-  modelValue?: never
+  value?: never
 
+
+  /**
+   * 更新表单数据（如果formItem提供prop)
+   */
+  input?: (v: any) => void
 
   /**
    * 从表单数据中获取对应的值
@@ -136,9 +141,8 @@ Form 组件是基于 ElementPlus Form 组件的封装的。
 + 在 `VkfFormItemRendererTemplate` 插槽中使用 `v-if="templateIf(data)"` , 以便控制表单项的显隐。
   ```vue
   <VkfFormItemRendererTemplate type="YOUR_TEMPLATE_TYPE">
-    <template #default="{ data: props,  templateIf }">
+    <template #default="{ data: props, templateIf }">
       <VkfInput
-        v-if="templateIf(data)"
         v-bind="props"
       >
         <!-- ... -->
@@ -289,15 +293,11 @@ extends VueComponentPropsType<typeof VkfInput>, BasicSource {
 ```vue 
 <!-- 扩展 -->
 <VkfFormItemRendererTemplate type="VkfInput">
-  <template #default="{ data: props, templateIf, raw }">
+  <template #default="{ props, value, input }">
     <VkfInput 
-      v-if="templateIf(data)"
-      :model-value="getValue(raw, props.prop)" 
+      :model-value="value" 
       v-bind="props" 
-      @update:model-value="$emit('setData', {
-        k: props.prop,
-        v: $event,
-      })"
+      @update:model-value="input"
     ></VkfInput>
   </template>
 </VkfFormItemRendererTemplate>

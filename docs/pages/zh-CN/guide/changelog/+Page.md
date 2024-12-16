@@ -1,14 +1,19 @@
 # Changelog 更新日志
 
 ## 2.0.0
++ [FormItemRenderer] feat: 渲染引擎更新 [v2 迁移指南](../v2-migration/+Page.md)
 
-+ [TemplatesMapbox] 移除组件
-+ [Geoinput] 移除组件
-+ [Form] 更新验证表单用例 [查看示例](../../component/form/+Page.md#验证表单)
 
 + [Select] fix: readonly 样式与 disable 样式区分  [查看示例](../../component/form/+Page.md#只读)
 
-+ [TemplatesDefalut] `VkfInputLink` 从模板中移除
+
++ [FormItemRendererTemplate] feat: `slots.default` 插槽参数 `data` 重命名为 `props`
+
++ [Form] docs: 更新验证表单用例 [查看示例](../../component/form/+Page.md#验证表单)
+
++ [TemplatesMapbox] pref: 移除组件
++ [Geoinput] pref: 移除组件
++ [TemplatesDefalut] pref: `VkfInputLink` 从模板中移除
 
 
 ## 1.4.12

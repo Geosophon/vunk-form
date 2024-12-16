@@ -1,12 +1,12 @@
 <script lang="ts" setup>
 import { VkfForm } from '@vunk-form/components/form'
 import SelectGroup from './select-group.vue'
-import type { FormItemRendererSource } from '@vunk/form'
+import { __VkfTemplatesDefault } from '@vunk-form/components/templates-default'
 import { SelectGroupSource } from './types'
 import { setData } from '@vunk/core/shared/helper'
 import { ref } from 'vue'
 import { VkfFormItemRendererTemplate } from '@vunk-form/components/form-item-renderer-template'
-type RendererSource = FormItemRendererSource
+type RendererSource = __VkfTemplatesDefault.Source
 | SelectGroupSource
 const formItems: RendererSource[] = [
   {
@@ -51,19 +51,19 @@ const formData = ref({})
 </script>
 <template>
   {{ formData }}
-  <VkfForm :data="formData" :formItems="formItems" @setData="setData(formData, $event)">
-
+  <VkfForm 
+    :data="formData" 
+    :form-items="formItems" 
+    @set-data="setData(formData, $event)"
+  >
     <template #rendererTemplate>
       <VkfFormItemRendererTemplate :type="'SelectGroup'">
-        <template #default="{data}">
-         <SelectGroup 
-            v-bind="data"
-            :data="formData"
-            @setData="setData(formData, $event)"
-         ></SelectGroup>
+        <template #default="{ props }">
+          <SelectGroup 
+            v-bind="props"
+          ></SelectGroup>
         </template>
       </VkfFormItemRendererTemplate>
-      
     </template>
   </VkfForm>
 </template>
