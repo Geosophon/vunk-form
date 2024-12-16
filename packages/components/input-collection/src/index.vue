@@ -1,6 +1,6 @@
 <script lang="tsx">
 import { props, emits } from './ctx'
-import { computed, defineComponent } from 'vue'
+import { computed, defineComponent, Fragment } from 'vue'
 import { __VkTableColumns, VkTableColumns } from '@vunk/plus/components/table-columns'
 import { _VkfFormItemCtx, VkfFormItem } from '@vunk-form/components/form-item'
 import { ElButton, ElTable } from 'element-plus'
@@ -28,7 +28,6 @@ export default defineComponent({
   props,
   emits,
   setup (props, { emit }) {
-    
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
     const readonly = useComputedReadonly(props)
 
@@ -80,14 +79,14 @@ export default defineComponent({
       align: 'center',
       width: '120px',
       hidden: readonly.value || !props.splicable,
-      slots: ({ $index }) => <>
+      slots: ({ $index }) => <Fragment>
         <ElButton size="small" icon={Plus} 
           onClick={() => handlePlus($index)}
         ></ElButton>
         <ElButton size="small" icon={Minus} 
           onClick={() => handleMinus($index)}
         ></ElButton>
-      </>,
+      </Fragment>,
     }) as __VkTableColumns.Source) 
 
 
@@ -130,9 +129,10 @@ export default defineComponent({
 })
 </script>
 <template>
-  <VkfTemplateInstancesProvider>
-    <VkfTemplatesDefault></VkfTemplatesDefault>
-
+  <VkfTemplateInstancesProvider :inherit-templates="inheritTemplates">
+    <VkfTemplatesDefault
+      v-if="!inheritTemplates"
+    ></VkfTemplatesDefault>
 
     <VkfRendererData
       :data="formData"

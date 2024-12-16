@@ -13,3 +13,11 @@ lang: zh-CN
 :::demo 
 template-instances-provider/basic
 :::
+
+
+
+## TemplateInstancesProvider Props
+
+| prop | type | default | description |
+|------|------|---------|-------------|
+| inheritTemplates | Boolean | false | 是否继承父级模板 |
