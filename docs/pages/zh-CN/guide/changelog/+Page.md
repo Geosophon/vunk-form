@@ -1,5 +1,10 @@
 # Changelog 更新日志
 
+## 2.0.0
+
++ [TemplatesMapbox] 移除组件
++ [Geoinput] 移除组件
+
 ## 1.4.12
 
 + [Form] fix: 修复多表单嵌套时，表单项渲染异常

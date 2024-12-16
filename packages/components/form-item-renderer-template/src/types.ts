@@ -2,6 +2,7 @@
 import { __VkfFormItemRenderer } from '@vunk-form/components/form-item-renderer'
 import { NormalObject } from '@vunk/shared'
 import type { VkfFormItemRenderer } from '@vunk-form/components/form-item-renderer'
+import { MaybeArray } from '@vunk/core'
 
 type RendererTreeData = __VkfFormItemRenderer.RendererTreeData
 
@@ -39,6 +40,12 @@ export interface DefaultSlotArguments {
    * 对应的表单数据（如果formItem提供prop)
    */
   modelValue?: never
+
+
+  /**
+   * 从表单数据中获取对应的值
+   */
+  getDataValue: (key: MaybeArray<number | string>) => any
 
 }
 

@@ -102,11 +102,10 @@ const VkfFormItemRenderer = defineComponent({
               emitSetData,
 
               modelValue: c.prop && getDataValue?.(c.prop),
+              getDataValue,
 
             })
             
-          console.log(getDataValue?.(c.prop))
-
           nodes && a.push(nodes)
 
         } else {
