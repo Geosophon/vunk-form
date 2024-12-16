@@ -8,7 +8,7 @@ const headers = shallowRef<MenuItem[]>([])
 
 
 onContentUpdated(() => {
-  headers.value = getHeaders(2)
+  headers.value = getHeaders([2,3])
 }, {
   hooks: ['mounted', 'updated'],
 })

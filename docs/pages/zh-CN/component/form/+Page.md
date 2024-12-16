@@ -61,17 +61,29 @@ form/nest/index
 ::: -->
 
 
+## 全局模板
+
+:::demo
+form/inherit-templates/index
+>>>subs
+[form/inherit-templates/layout, form/inherit-templates/types]
+>>>
+:::
+
+
+:::tip
+开启 `inheritTemplates`, 多个`Form` 组件会公用父级模板。`Form`自身`rendererTemplate` 将失效，以避免模板冲突问题。
+:::
+
 ## Form Props
 
-|prop|type|default|description|
-|-|-|-|-|
+:::props
+>>>leading
 |[ElForm](https://element-plus.org/zh-CN/component/form.html#form-%E5%B1%9E%E6%80%A7) | - | - |见 ElForm 可用 props|
-|data| Object | {} | 表单填写数据 |
-|formItems| Array | [] | 渲染表单项数据|
-|elRef| Func\<InstanceType\<typeof ElForm>> | - | 获取 ElFormRef |
-| layout | boolean | false | 若为true, 开启布局, `formItem` 中的`span`将生效 |
-| rowSource | RowProps | - | layout 为 true 时,  el-row 添加额外属性 |
-| colSource | ColProps | - | layout 为 true 时,  el-col 添加额外属性 |
+>>>
+form/src/ctx.ts
+:::
+
 
 
 ## Form Emits
