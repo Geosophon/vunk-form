@@ -1,6 +1,6 @@
 <script lang="tsx">
 import { props, emits } from './ctx'
-import { computed, defineComponent } from 'vue'
+import { computed, defineComponent, Fragment } from 'vue'
 import { __VkTableColumns, VkTableColumns } from '@vunk/plus/components/table-columns'
 import { _VkfFormItemCtx, VkfFormItem } from '@vunk-form/components/form-item'
 import { ElButton, ElTable } from 'element-plus'
@@ -12,6 +12,7 @@ import { ensetData, getValue, SetDataEvent } from '@vunk/core'
 import { cloneDeep } from 'lodash-es'
 import { Plus, Minus } from '@element-plus/icons-vue'
 import { NormalObject } from '@vunk/shared'
+import { VkfRendererData } from '@vunk-form/components/renderer-data'
 
 export default defineComponent({
   name: 'VkfInputCollection',
@@ -22,11 +23,11 @@ export default defineComponent({
     VkfFormItem,
     VkfTemplateInstancesProvider,
     VkfTemplatesDefault: VkfTemplatesDefault as never,
+    VkfRendererData,
   },
   props,
   emits,
   setup (props, { emit }) {
-    
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
     const readonly = useComputedReadonly(props)
 
@@ -78,14 +79,14 @@ export default defineComponent({
       align: 'center',
       width: '120px',
       hidden: readonly.value || !props.splicable,
-      slots: ({ $index }) => <>
+      slots: ({ $index }) => <Fragment>
         <ElButton size="small" icon={Plus} 
           onClick={() => handlePlus($index)}
         ></ElButton>
         <ElButton size="small" icon={Minus} 
           onClick={() => handleMinus($index)}
         ></ElButton>
-      </>,
+      </Fragment>,
     }) as __VkTableColumns.Source) 
 
 
@@ -128,37 +129,41 @@ export default defineComponent({
 })
 </script>
 <template>
-  <VkfTemplateInstancesProvider>
+  <VkfTemplateInstancesProvider :inherit-templates="inheritTemplates">
     <VkfTemplatesDefault
-      :data="formData"
-      @set-data="handleFormSetData"
+      v-if="!inheritTemplates"
     ></VkfTemplatesDefault>
 
-    <VkfFormItem
-      v-bind="formItemBindProps"
+    <VkfRendererData
+      :data="formData"
+      @set-data="handleFormSetData"
     >
-      <div
-        v-if="!readonly && splicable"
-        class="vkf-input-collection-options"
+      <VkfFormItem
+        v-bind="formItemBindProps"
       >
-        <ElButton type="primary" @click="addToFirst">
-          添加
-        </ElButton>
-      </div>
-
-      <ElTable 
-        :data="modelValue" 
-        class="vkf-input-collection-table"
-      >
-        <VkTableColumns
-          :source="[
-            ...fullColumns,
-            buttonsColumn,
-          ]"
+        <div
+          v-if="!readonly && splicable"
+          class="vkf-input-collection-options"
         >
-        </VkTableColumns>
-      </ElTable>
-    </VkfFormItem>
+          <ElButton type="primary" @click="addToFirst">
+            添加
+          </ElButton>
+        </div>
+
+        <ElTable 
+          :data="modelValue" 
+          class="vkf-input-collection-table"
+        >
+          <VkTableColumns
+            :source="[
+              ...fullColumns,
+              buttonsColumn,
+            ]"
+          >
+          </VkTableColumns>
+        </ElTable>
+      </VkfFormItem>
+    </VkfRendererData>
   </VkfTemplateInstancesProvider>
 </template>
 <style>

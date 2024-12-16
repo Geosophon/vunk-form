@@ -1,6 +1,14 @@
 <script lang="tsx" setup>
 import { VkfForm, __VkfForm } from '@vunk-form/components/form'
+import TableSelect from './table-select.vue'
+import { ref } from 'vue'
+import { setData } from '@vunk/core'
 
+const data = ref({
+  name: '11',
+  modelId: '1',
+  
+})
 const formItems: __VkfForm.FormItem[] = [
   {
     templateType: 'VkfInput',
@@ -8,7 +16,12 @@ const formItems: __VkfForm.FormItem[] = [
   },
   {
     templateType: 'Component',
-    is: () => <div>custom test</div>,
+    is: () => <TableSelect
+      modelValue={data.value.modelId}
+      onUpdate:modelValue={(value: string) => {
+        data.value.modelId = value
+      }}
+    ></TableSelect>,
   },
 ]
 
@@ -16,5 +29,7 @@ const formItems: __VkfForm.FormItem[] = [
 <template>
   <VkfForm
     :form-items="formItems"
+    :data="data"
+    @set-data="setData(data, $event)"
   ></VkfForm>
 </template>

@@ -29,14 +29,11 @@ const formItems = computed<AllTemplatesSource[]>(() => [
 <template>
   <VkfForm 
     :data="data" 
-    @setData="setData(data, $event)"
-    :formItems="formItems"
+    :form-items="formItems"
+    @set-data="setData(data, $event)"
   >
     <template #rendererTemplate>
-      <VkfTemplatesEsri
-        :data="data"
-        @setData="setData(data, $event)"
-      ></VkfTemplatesEsri>
+      <VkfTemplatesEsri></VkfTemplatesEsri>
     </template>
   </VkfForm>
 </template>

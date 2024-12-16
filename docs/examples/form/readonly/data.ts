@@ -74,12 +74,6 @@ export const formItems: FormItemRendererSource[] = [
     templateType: 'VkfUpload',
     listType: 'picture-card',
   },
-  {
-    templateType: 'VkfInputLink',
-    prop: 'InputLink',
-    label: 'input-link',
-    
-  },
 
   {
     templateType: 'VkfCascader',

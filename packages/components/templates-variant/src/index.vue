@@ -22,20 +22,19 @@ export default defineComponent({
 </script>
 <template>
   <VkfFormItemRendererTemplate type="VkfDatePickerRange">
-    <template #default="{ data: props, templateIf }">
+    <template #default="{ props, getDataValue, emitSetData }">
       <VkfDatePickerRange
-        v-if="templateIf(data)"
         v-bind="props"
 
-        :start-value="getValue(data, props.startProp)"
-        :end-value="getValue(data, props.endProp)"
+        :start-value="getDataValue(props.startProp)"
+        :end-value="getDataValue(props.endProp)"
 
-        @update:start-value="$emit('setData', {
+        @update:start-value="emitSetData({
           k: props.startProp,
           v: $event,
         })"
 
-        @update:end-value="$emit('setData', {
+        @update:end-value="emitSetData({
           k: props.endProp,
           v: $event,
         })"

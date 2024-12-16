@@ -1,4 +1,3 @@
-export {}
 
 export const createDefaultSlots = <T>(o: T | T[]) => {
   return {

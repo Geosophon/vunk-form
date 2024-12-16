@@ -1,14 +1,17 @@
 <script lang="ts" setup>
 import { ref } from 'vue'
 import { VkfForm, __VkfForm } from '@vunk-form/components/form'
-import { setData } from '@vunk/core/shared/helper'
-
+import { setData } from '@vunk/core'
+import { useDeferred } from '@vunk/core/composables'
+import { ElForm, ElMessage } from 'element-plus'
 interface FormData {
   username: string
   password: string
 }
 
 const formData = ref({} as FormData)
+
+const elFormDef = useDeferred<InstanceType<typeof ElForm>>()
 const formItems = ref<__VkfForm.FormItem<keyof FormData>[]>([
   {
     prop: 'username',
@@ -23,40 +26,31 @@ const formItems = ref<__VkfForm.FormItem<keyof FormData>[]>([
     templateType: 'VkfInput',
     label: '密码',
   },
-  {
-    templateType: 'VkfFlex',
-    templateSlots: [
-      {
-        templateType: 'VkfButton',
-        buttonLabel: '提交',
-        inline: true,
-        onClick: () => {
-          window.alert('提交')
-        },
-      },
-      {
-        templateType: 'VkfButton',
-        buttonLabel: '取消',
-        inline: true,
-        validate: false,
-        class: {
-          'ml-xs': true,
-        },
-        onClick: () => {
-          window.alert('取消')
-        },
-      },
-    ],
-  },
 
 ])
+
+function submit () {
+  elFormDef.value?.validate().then(() => {
+    ElMessage.success('提交成功data:' + JSON.stringify(formData.value))
+  }).catch(() => {
+    ElMessage.error('请检查表单')
+  })
+}
 
 </script>
 <template>
   <VkfForm 
+    :el-ref="elFormDef.resolve"
     :data="formData" 
-    :formItems="formItems" 
-    @setData="setData(formData, $event)"
+    :form-items="formItems" 
+    @set-data="setData(formData, $event)"
   >
   </VkfForm>
+  <p>
+    <el-button
+      @click="submit"
+    >
+      提交
+    </el-button>
+  </p>
 </template>
