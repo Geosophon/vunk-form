@@ -51,8 +51,8 @@ importers:
         specifier: 0.2.0
         version: 0.2.0
       '@vunk/shared':
-        specifier: ^0.5.37
-        version: 0.5.37
+        specifier: ^0.5.43
+        version: 0.5.43
       '@vunk/skzz':
         specifier: 0.0.0-alpha.111
         version: 0.0.0-alpha.111
@@ -2041,8 +2041,8 @@ packages:
   '@vunk/plus@0.2.0':
     resolution: {integrity: sha512-0xhteHuzJDNg0gAP5Cscqeoo1rygq9qJSQ9tUZWYxQz1+hLa0sLRtUzFUR++CMsvbykv6ZVIjmm6oQgQhNVyFQ==}
 
-  '@vunk/shared@0.5.37':
-    resolution: {integrity: sha512-EDrrJzoFS9n8vM4b8DuSoXDGIP4T/N0Ct8ht82E5erXJvOjxVHJwx9+VP20roYGMRF64gmKJ/Xn/uEJ9B6+KZA==}
+  '@vunk/shared@0.5.43':
+    resolution: {integrity: sha512-Au0aa5F/XhFs88iSqXA5FVK4oXsmxbqsOBD0/wOSklWc6TaqQt4iFwH1tL3srHEIGFiUlQA+I6hOT+t8pxjafA==}
 
   '@vunk/skzz@0.0.0-alpha.111':
     resolution: {integrity: sha512-Vk/47vffp+RsFXIN0qjdZ943YibHqMuv9SHzsSXGQImXY8p3EO4nJgdXvEyig4FaKZZhIGxNXsYAO9VC8wl3YA==}
@@ -6937,7 +6937,7 @@ snapshots:
 
   '@vunk/plus@0.2.0': {}
 
-  '@vunk/shared@0.5.37': {}
+  '@vunk/shared@0.5.43': {}
 
   '@vunk/skzz@0.0.0-alpha.111': {}
 

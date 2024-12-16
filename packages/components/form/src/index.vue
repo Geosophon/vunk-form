@@ -112,10 +112,15 @@ export default defineComponent({
     v-on="formEmits"
     @submit="handleSubmit"
   >
-    <VkfTemplateInstancesProvider>
-      <VkfTemplatesDefault></VkfTemplatesDefault>
-      <VkfTemplatesLayout></VkfTemplatesLayout>
-      <slot name="rendererTemplate"></slot>
+    <VkfTemplateInstancesProvider 
+      :inherit-templates="inheritTemplates"
+    >
+      <template v-if="!inheritTemplates">
+        <VkfTemplatesDefault />
+        <VkfTemplatesLayout />
+        <slot name="rendererTemplate"></slot>
+      </template>
+
 
       <VkfRendererData
         :data="data"
