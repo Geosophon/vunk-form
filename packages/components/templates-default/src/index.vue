@@ -198,20 +198,6 @@ export default defineComponent({
     </template>
   </VkfFormItemRendererTemplate>
 
-  <VkfFormItemRendererTemplate type="VkfInputLink">
-    <template #default="{ props, modelValue, emitSetData }">
-      <VkfInputLink
-        
-        :model-value="modelValue"
-        v-bind="props"
-        @update:model-value="emitSetData({
-          k: props.prop,
-          v: $event,
-        })"
-      >
-      </VkfInputLink>
-    </template>
-  </VkfFormItemRendererTemplate>
 
   <VkfFormItemRendererTemplate type="VkfSlider">
     <template #default="{ props, modelValue, emitSetData }">

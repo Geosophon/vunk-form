@@ -4,6 +4,12 @@
 
 + [TemplatesMapbox] 移除组件
 + [Geoinput] 移除组件
++ [Form] 更新验证表单用例 [查看示例](../../component/form/+Page.md#验证表单)
+
++ [Select] fix: readonly 样式与 disable 样式区分  [查看示例](../../component/form/+Page.md#只读)
+
++ [TemplatesDefalut] `VkfInputLink` 从模板中移除
+
 
 ## 1.4.12
 
