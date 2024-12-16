@@ -14,21 +14,27 @@ const formData = reactive({
 
 const source: __VkfTemplatesDefault.CoreSource[] = [
   {
+    templateType: 'VkfSwitch',
+    prop: 'show',
+    label: 'show',
+  },
+  {
     templateType: 'VkfInput',
     prop: 'name',
     label: '姓名',
+    templateIf: 'return data.show',
   },
 ]
 
 const formData2 = reactive({
-  name: 'vunk',
+  name: 'test2',
 })
 
 const source2: __VkfTemplatesDefault.CoreSource[] = [
   {
     templateType: 'VkfInput',
     prop: 'name',
-    label: 'hhhh',
+    label: 'test2',
   },
 ]
 </script>
