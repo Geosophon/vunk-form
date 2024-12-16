@@ -12,6 +12,7 @@ import { ensetData, getValue, SetDataEvent } from '@vunk/core'
 import { cloneDeep } from 'lodash-es'
 import { Plus, Minus } from '@element-plus/icons-vue'
 import { NormalObject } from '@vunk/shared'
+import { VkfRendererData } from '@vunk-form/components/renderer-data'
 
 export default defineComponent({
   name: 'VkfInputCollection',
@@ -22,6 +23,7 @@ export default defineComponent({
     VkfFormItem,
     VkfTemplateInstancesProvider,
     VkfTemplatesDefault: VkfTemplatesDefault as never,
+    VkfRendererData,
   },
   props,
   emits,
@@ -129,36 +131,39 @@ export default defineComponent({
 </script>
 <template>
   <VkfTemplateInstancesProvider>
-    <VkfTemplatesDefault
+    <VkfTemplatesDefault></VkfTemplatesDefault>
+
+
+    <VkfRendererData
       :data="formData"
       @set-data="handleFormSetData"
-    ></VkfTemplatesDefault>
-
-    <VkfFormItem
-      v-bind="formItemBindProps"
     >
-      <div
-        v-if="!readonly && splicable"
-        class="vkf-input-collection-options"
+      <VkfFormItem
+        v-bind="formItemBindProps"
       >
-        <ElButton type="primary" @click="addToFirst">
-          添加
-        </ElButton>
-      </div>
-
-      <ElTable 
-        :data="modelValue" 
-        class="vkf-input-collection-table"
-      >
-        <VkTableColumns
-          :source="[
-            ...fullColumns,
-            buttonsColumn,
-          ]"
+        <div
+          v-if="!readonly && splicable"
+          class="vkf-input-collection-options"
         >
-        </VkTableColumns>
-      </ElTable>
-    </VkfFormItem>
+          <ElButton type="primary" @click="addToFirst">
+            添加
+          </ElButton>
+        </div>
+
+        <ElTable 
+          :data="modelValue" 
+          class="vkf-input-collection-table"
+        >
+          <VkTableColumns
+            :source="[
+              ...fullColumns,
+              buttonsColumn,
+            ]"
+          >
+          </VkTableColumns>
+        </ElTable>
+      </VkfFormItem>
+    </VkfRendererData>
   </VkfTemplateInstancesProvider>
 </template>
 <style>
