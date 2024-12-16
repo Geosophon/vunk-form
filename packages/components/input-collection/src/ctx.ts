@@ -27,6 +27,14 @@ export const props = {
     default: true,
   },
 
+  /**
+   * @description Table中的模板是否继承父级表单的模板
+   */
+  inheritTemplates: {
+    type: Boolean,
+    default: false,
+  },
+
 }
 
 export const emits = {

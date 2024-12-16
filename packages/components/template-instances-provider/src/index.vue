@@ -1,14 +1,28 @@
 <script lang="ts">
 import { defineComponent } from 'vue'
-import { initTemplateInstances } from '@vunk-form/composables'
+import { initTemplateInstances, useTemplateInstances } from '@vunk-form/composables'
 export default defineComponent({
   name: 'VkfTemplateInstancesProvider',
-  setup (_, { slots }) {
+  props: {
+    inheritTemplates: {
+      type: Boolean,
+      default: false,
+    },
+  },
+  setup (props, { slots }) {
+
+    if (props.inheritTemplates) {
+      const inheritTemplates = useTemplateInstances()
+      return () => slots.default?.({ 
+        templateInstances: inheritTemplates, 
+      })
+    } 
+
+
+
+
     const templateInstances = initTemplateInstances()
-    
-    return () => slots.default?.({
-      templateInstances,
-    })
+    return () => slots.default?.({ templateInstances })
   },
 })
 </script>
