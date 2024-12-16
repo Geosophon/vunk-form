@@ -68,9 +68,6 @@ const source = computed(() => {
 </script>
 <template>
   <VkfFormItemRenderer :source="source">
-    <VkfTemplatesDefault 
-      :data="data"
-      @setData="$emit('setData', $event)"
-    />
+    <VkfTemplatesDefault />
   </VkfFormItemRenderer>
 </template>

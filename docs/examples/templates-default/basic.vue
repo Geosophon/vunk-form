@@ -115,14 +115,10 @@ function cTestForm () {
 
 </script>
 <template>
-<ElForm :model="formData">
-  formData: {{ formData }}
-  <VkfFormItemRenderer :source="source">
-    <VkfTemplatesDefault 
-      :data="formData"
-      @setData="ensetData(formData, $event)"
-    />
-  </VkfFormItemRenderer>
-
-</ElForm>
+  <ElForm :model="formData">
+    formData: {{ formData }}
+    <VkfFormItemRenderer :source="source">
+      <VkfTemplatesDefault />
+    </VkfFormItemRenderer>
+  </ElForm>
 </template>

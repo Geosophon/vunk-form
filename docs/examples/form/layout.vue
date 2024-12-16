@@ -1,5 +1,5 @@
 <script lang="tsx">
-import { defineComponent, reactive, ref, h, onMounted } from 'vue'
+import { defineComponent, reactive, ref, onMounted } from 'vue'
 import { VkfForm, __VkfForm } from '@vunk-form/components/form'
 import { setData, getValue } from '@vunk/core/shared/helper'
 import { ElForm } from 'element-plus'
@@ -30,13 +30,13 @@ export default defineComponent({
         },
         span: 12,
       },
+
       {
         prop: 'password',
         templateType: 'VkfInput',
         label: '密码',
         span: 12,
       },
-
 
       {
         templateType: 'VkfFlex',
@@ -77,6 +77,7 @@ export default defineComponent({
       },
 
     ])
+    
     onMounted(() => {
       console.log(elFormNode.value)
     })
@@ -95,16 +96,16 @@ export default defineComponent({
 <template>
   <VkfForm 
     :data="formData" 
-    :formItems="formItems"  
-    @setData="setData(formData, $event)"
-    :elRef="(elForm) => elFormNode = elForm"
+    :form-items="formItems"  
+    :el-ref="(elForm) => elFormNode = elForm"
     :layout="true"
-    :rowSource="{
+    :row-source="{
       gutter: 20,
     }"
-    :colSource="{
+    :col-source="{
       span: 12,
     }"
+    @set-data="setData(formData, $event)"
   >
   </VkfForm>
 </template>

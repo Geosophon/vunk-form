@@ -44,9 +44,9 @@ formRef.value.setItemValue('name', 'vunk')
 
 **然而 @vunk/form 并没有实现 v-model**
 
-因为表单数据通常是复杂的，通过 `@update:modelValue` 转递修改后的数据副本的代价是昂贵的。
+因为表单数据通常是复杂的，通过 `@update:modelValue` 转递修改后的数据副本的代价是昂贵的。正如 [Vue 更改对象 / 数组类型的 props](https://cn.vuejs.org/guide/components/props#mutating-object-array-props) 所言, 子组件仍应该抛出一个事件来通知父组件做出改变。
 
-正如 [Vue 更改对象 / 数组类型的 props](https://cn.vuejs.org/guide/components/props#mutating-object-array-props) 所言, 子组件仍应该抛出一个事件来通知父组件做出改变。这个事件便是 `setData`
+对于 `@vunk/form`来说，这个事件便是 `setData`.
 
 ```vue
 <!-- import { setData } from '@vunk/core' -->
@@ -88,9 +88,9 @@ export type SetDataEvent<K = any> = {
 
 ```vue
 <VkfInput 
-  v-bind="sourceData" 
-  :model-value="getValue(data, sourceData.prop)" 
-  @update:model-value="$emit('setData', {
+  :model-value="modelValue" 
+  v-bind="props" 
+  @update:model-value="emitSetData({
     k: sourceData.prop,
     v: $event,
   })"
@@ -110,10 +110,10 @@ form-data/basic
 
 ## 下一步
 
-现在你可以使用 `@vunk/form`  默认表单项 [Form 表单组件](http://localhost:9995/vunk-form/zh-CN/component/input) 构建表单, 运用在你的项目中了。
+现在你可以使用 `@vunk/form`  默认表单项 [Form 表单组件](../../component/input/+Page.md) 构建表单, 运用在你的项目中了。
 
 
 如果你希望扩展表单项，查看
 
-[RendererTemplate 扩展表单项](http://localhost:9995/vunk-form/zh-CN/guide/renderer-template)
+[RendererTemplate 扩展表单项](../renderer-template/+Page.md)
 

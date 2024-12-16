@@ -40,20 +40,9 @@ renderer-template/basic/index
 
 :::details 完整的插槽参数
 ```ts
-type DefaultArguments =  {
-  /**
-   * 当前表单项的数据
-   */
-  raw: RendererTreeData,
+export interface DefaultSlotArguments {
 
-  /**
-   * 当前表单项的数据，排除渲染占用字段
-   */
-  data: Omit<RendererTreeData, 'templateType' | 'templateIf'>
-  /**
-   * 当前表单项，在整个 formItems 中的位置
-   */
-  k: (string|number)[]
+  raw: RendererTreeData
 
   /**
    * 根据 templateIf 生成的控制显隐事件
@@ -61,9 +50,43 @@ type DefaultArguments =  {
   templateIf: (e?: NormalObject) => boolean 
 
   /**
-   * FormItemRenderer 实例
+   * 当前表单项的数据，排除渲染占用字段
    */
-  Renderer: FormItemRenderer
+  props: Omit<RendererTreeData, 'templateType' | 'templateIf'>
+
+  /**
+   * 当前表单项，在整个 formItems 中的位置
+   */
+   k: (string|number)[]
+
+
+  /**
+   * FormItemRenderer 便于子组件使用
+   */
+  Renderer: typeof VkfFormItemRenderer
+
+  
+  /**
+   * 对应的表单数据（如果formItem提供prop)
+   */
+  value?: never
+
+
+  /**
+   * 更新表单数据（如果formItem提供prop)
+   */
+  input?: (v: any) => void
+
+  /**
+   * 从表单数据中获取对应的值
+   */
+  getDataValue: (key: MaybeArray<number | string>) => any
+
+  /**
+   * 更新表单数据
+   */
+  emitSetData: (e: SetDataEvent) => void
+
 }
 ```
 :::
@@ -120,19 +143,7 @@ Form 组件是基于 ElementPlus Form 组件的封装的。
   }
 
   ```
-+ 在 `VkfFormItemRendererTemplate` 插槽中使用 `v-if="templateIf(data)"` , 以便控制表单项的显隐。
-  ```vue
-  <VkfFormItemRendererTemplate type="YOUR_TEMPLATE_TYPE">
-    <template #default="{ data: props,  templateIf }">
-      <VkfInput
-        v-if="templateIf(data)"
-        v-bind="props"
-      >
-        <!-- ... -->
-      </VkfInput>
-    </template>
-  </VkfFormItemRendererTemplate>
-  ```
+
 
 + 使用 readonly 字段，使得 Form 控制所有表单项的只读状态。
   ```ts
@@ -153,7 +164,7 @@ Form 组件是基于 ElementPlus Form 组件的封装的。
  
   ```
 
-:::details 完整的 Input 表单项组件
+:::details 完整的 Input 表单项组件, 用于参考
 
 ```vue
 <script lang="ts">
@@ -276,15 +287,11 @@ extends VueComponentPropsType<typeof VkfInput>, BasicSource {
 ```vue 
 <!-- 扩展 -->
 <VkfFormItemRendererTemplate type="VkfInput">
-  <template #default="{ data: props, templateIf, raw }">
+  <template #default="{ props, value, input }">
     <VkfInput 
-      v-if="templateIf(data)"
-      :model-value="getValue(raw, props.prop)" 
+      :model-value="value" 
       v-bind="props" 
-      @update:model-value="$emit('setData', {
-        k: props.prop,
-        v: $event,
-      })"
+      @update:model-value="input"
     ></VkfInput>
   </template>
 </VkfFormItemRendererTemplate>

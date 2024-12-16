@@ -22,9 +22,9 @@ export default defineComponent({
 </script>
 <template>
   <VkfFormItemRendererTemplate :type="'ElLink'">
-    <template #default="{ data: props, templateIf }">
+    <template #default="{ props }">
       <ElLink
-        v-if="templateIf(data)" v-bind="pickObject(props, {
+        v-bind="pickObject(props, {
           excludes: ['label']
         })"
       >
@@ -34,9 +34,9 @@ export default defineComponent({
   </VkfFormItemRendererTemplate>
   
   <VkfFormItemRendererTemplate :type="'ElDivider'">
-    <template #default="{ data: props, templateIf }">
+    <template #default="{ props }">
       <ElDivider
-        v-if="templateIf(data)" v-bind="pickObject(props, {
+        v-bind="pickObject(props, {
           excludes: ['label']
         })"
       >

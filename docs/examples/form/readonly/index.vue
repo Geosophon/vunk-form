@@ -30,7 +30,6 @@ export default defineComponent({
 })
 </script>
 <template>
-  <!-- {{ data }} -->
   <p>
     <ElButton @click="readonly = !readonly">
       !readonly
@@ -40,7 +39,6 @@ export default defineComponent({
 
   <VkfForm
     :data="data"
-    :label-width="'auto'"
     :readonly="readonly"
     :form-items="formItems"
     @set-data="setData(data, $event)"
