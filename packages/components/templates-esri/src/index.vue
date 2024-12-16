@@ -22,12 +22,11 @@ export default defineComponent({
 </script>
 <template>
   <VkfFormItemRendererTemplate type="VkfEsriInputGeojson">
-    <template #default="{data: props, templateIf }">
+    <template #default="{ props, modelValue, emitSetData }">
       <VkfEsriInputGeojson
-        v-if="templateIf(data)"
         v-bind="props"
-        :model-value="getValue(data, props.prop)"
-        @update:model-value="$emit('setData', {
+        :model-value="modelValue"
+        @update:model-value="emitSetData({
           k: props.prop,
           v: $event,
         })"

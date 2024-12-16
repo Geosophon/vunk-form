@@ -74,5 +74,17 @@ export interface DefaultSlotArguments {
    */
   Renderer: typeof VkfFormItemRenderer
 
+  
+  /**
+   * 对应的表单数据（如果formItem提供prop)
+   */
+  modelValue?: never
+
+
+  /**
+   * 从表单数据中获取对应的值
+   */
+  getDataValue: (key: MaybeArray<number | string>) => any
+
 }
 ```
