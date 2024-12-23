@@ -71,6 +71,10 @@
       {
         "link": "/input-link",
         "text": "InputLink 链接输入框"
+      },
+      {
+        "link": "/tables-select",
+        "text": "TablesSelect"
       }
     ]
   },
