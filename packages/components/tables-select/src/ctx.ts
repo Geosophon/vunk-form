@@ -1,4 +1,4 @@
-import { PropType } from 'vue'
+import { PropType, readonly } from 'vue'
 // import { _VkfSelectCtx } from '@vunk-form/components/select'
 import { NormalObject } from '@vunk/shared'
 import { _VkTablesV1CheckboxCtx } from '@vunk/plus/components/tables-v1-checkbox'
@@ -17,7 +17,7 @@ export const props = {
    * @description v-model 绑定值
    */
   modelValue: {
-    type: Array as PropType<NormalObject[]>,
+    type: [Array, String] as PropType<NormalObject[] | string>,
     default: () => [],
   },
 
@@ -46,6 +46,32 @@ export const props = {
     >,
     default: () => ([]),
   },
+
+  /**
+   * @description 是否在补全 Rows 后更新 modelValue
+   */
+  updateWhenCompleted: {
+    type: Boolean,
+    default: false,
+  },
+
+
+  /**
+   *  @description 是否将选中的数据 join 为字符串
+   */
+  stringify: {
+    type: Boolean,
+    default: false,
+  },
+
+  /**
+   * @description 是否只读
+   */
+  readonly: {
+    type: Boolean,
+    default: undefined,
+  },
+
 
 
 }
