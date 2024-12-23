@@ -19,6 +19,10 @@ const columns: __VkTablesV1.Column[] = [
     prop: 'name',
     label: '姓名',
   },
+  {
+    prop: 'label',
+    label: '标签',
+  },
 ]
 /* end of tales */
 
@@ -44,24 +48,59 @@ async function getRows (ids: string[]) {
 }
 
 
+const value2 = ref('name-1,name-18')
+
+
+
 </script>
 <template>
+  {{ value }}
+  
   <VkfTablesSelect
     v-model="value"
-    
+
     v-model:current-page="currentPage"
     v-model:page-size="pageSize"
+
+    :label="'formLabel'"
+
     :data="theData"
     :columns="columns"
     :total="100"
-
     oid-field="name"
     label-field="label"
-    
     
 
     check-trigger="rowClick"
     :clearable="true"
     :get-rows="getRows"
   ></VkfTablesSelect>
+
+  {{ value2 }}
+  <VkfTablesSelect
+    v-model="value2"
+    v-model:current-page="currentPage"
+
+    v-model:page-size="pageSize"
+    :stringify="true"
+
+    :label="'stringify'"
+
+    :data="theData"
+    :columns="columns"
+    :total="100"
+    oid-field="name"
+    label-field="label"
+
+
+    check-trigger="rowClick"
+    :clearable="true"
+    :get-rows="getRows"
+  ></VkfTablesSelect>
 </template>
+
+<style>
+.vkf-tables-select__dialog{
+  width: 80% ;
+}
+</style>

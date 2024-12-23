@@ -19,6 +19,10 @@ const columns: __VkTablesV1.Column[] = [
     prop: 'name',
     label: '姓名',
   },
+  {
+    prop: 'label',
+    label: '标签',
+  },
 ]
 /* end of tales */
 
@@ -33,6 +37,7 @@ const value = ref([
   },
 ])
 
+
 </script>
 <template>
   {{ value }}
@@ -44,11 +49,16 @@ const value = ref([
 
     oid-field="name"
     label-field="label"
-    
-    
+
     :columns="columns"
     :total="100"
     check-trigger="rowClick"
     :clearable="true"
   ></VkfTablesSelect>
 </template>
+
+<style>
+.vkf-tables-select__dialog{
+  width: 80% ;
+}
+</style>
