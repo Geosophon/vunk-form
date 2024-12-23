@@ -23,11 +23,15 @@ const options = [
     multiple is {{ multiple }}
   </ElButton>
   <p> value: {{ typeof value }} | {{ value }}</p> 
-  <VkfSelect 
-    v-model="value"
-    :options="options"
-    :multiple="multiple"
-    :stringify="true"
-  >
-  </VkfSelect>
+
+  <div w-500px>
+    <VkfSelect 
+      v-model="value"
+      :options="options"
+      :multiple="multiple"
+      :stringify="true"
+      :collapse-tags="true"
+    >
+    </VkfSelect>
+  </div>
 </template>

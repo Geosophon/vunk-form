@@ -133,7 +133,9 @@ export default defineComponent({
 })
 </script>
 <template>
-  <VkfFormItem v-bind="formItemBindProps">
+  <VkfFormItem
+    v-bind="formItemBindProps"
+  >
     <ElSelect 
       v-if="reshow" 
       v-bind="selectBindProps" 
