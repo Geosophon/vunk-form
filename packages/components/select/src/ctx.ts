@@ -4,6 +4,7 @@ import { selectProps, selectEmits } from '@vunk-form/shared/element-plus'
 import { PropType } from 'vue'
 import { SelectSlots } from './types'
 import type { VueComponentPropsType } from '@vunk/core'
+import { bindPropsFactory, onEmitsFactory } from '@vunk/core/shared/utils-vue'
 
 
 export const props = {
@@ -37,7 +38,11 @@ export const props = {
   
 }
 
+export const createBindProps = bindPropsFactory(props)
+
 
 export const emits = {
   ...selectEmits,
 }
+
+export const createOnEmits = onEmitsFactory(emits)

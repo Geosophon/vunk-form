@@ -1,5 +1,11 @@
 # Changelog 更新日志
 
+## 2.1.0
+
++ [TablesSelect] 新增 component `TablesSelect`: `Select` With [TablesV1Checkbox](https://eralchen.github.io/vunk-plus/zh-CN/component/tables-v1-checkbox) 
+
+
+
 ## 2.0.2
 
 + [FormItemRenderer] feat: 渲染引擎更新 [v2 迁移指南](../v2-migration/+Page.md)
