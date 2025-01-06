@@ -5,6 +5,6 @@ import { BasicSource } from '@vunk-form/shared'
 export interface Source<P extends string = string> 
 extends VueComponentPropsType<typeof Core>, BasicSource { 
   prop?: P | P[],
-  templateType: 'VkfInputCollection',
+  templateType: 'VkfCardInputCollection',
 }
 
