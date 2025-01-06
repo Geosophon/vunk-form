@@ -14,4 +14,8 @@ CardInputCollection
 card-input-collection/basic
 :::
 
-## CardInputCollection 其他
+## CardInputCollection Props
+
+:::props
+card-input-collection/src/ctx
+:::

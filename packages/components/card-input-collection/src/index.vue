@@ -139,6 +139,7 @@ export default defineComponent({
           v-for="(item, index) in modelValue"
           :key="index" 
           class="vkf-card-input-collection-card"
+          :shadow="'hover'"
         >
           <VkfFormItemRenderer
             :source="createTheFormItems(index)"
