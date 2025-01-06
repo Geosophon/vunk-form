@@ -1,6 +1,6 @@
 # Changelog 更新日志
 
-## 2.2.0
+## 2.2.1
 
 + [CardInputCollection] 新增 component `CardInputCollection`: 卡片式输入集合 [查看示例](../../component/card-input-collection/+Page.md)
 
