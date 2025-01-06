@@ -20,3 +20,8 @@ input-collection/basic
 input-collection/prop
 :::
 
+## InputCollection Props
+
+:::props
+input-collection/src/ctx
+:::

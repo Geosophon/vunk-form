@@ -129,7 +129,9 @@ export default defineComponent({
 })
 </script>
 <template>
-  <VkfTemplateInstancesProvider :inherit-templates="inheritTemplates">
+  <VkfTemplateInstancesProvider   
+    :inherit-templates="inheritTemplates"
+  >
     <VkfTemplatesDefault
       v-if="!inheritTemplates"
     ></VkfTemplatesDefault>
