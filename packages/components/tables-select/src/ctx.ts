@@ -73,6 +73,12 @@ export const props = {
   },
 
 
+  placeholder: {
+    type: String,
+    default: '',
+  },
+
+
   /**
    * @description dialog 样式
    */
