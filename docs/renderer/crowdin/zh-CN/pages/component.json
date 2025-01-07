@@ -69,6 +69,10 @@
         "text": "InputCollection"
       },
       {
+        "link": "/card-input-collection",
+        "text": "CardInputCollection"
+      },
+      {
         "link": "/input-link",
         "text": "InputLink 链接输入框"
       },
@@ -76,6 +80,7 @@
         "link": "/tables-select",
         "text": "TablesSelect"
       }
+
     ]
   },
   "skzz": {

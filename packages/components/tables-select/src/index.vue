@@ -166,17 +166,20 @@ export default defineComponent({
     :popper-class="'vkf-tables-select__popper'"
     :value-key="oidField"
     :readonly="readonly"
+    :placeholder="placeholder"
     @update:model-value="theModelValue = $event"
     @visible-change="!readonly && (dialogVisible = true)"
   ></VkfSelect>
 
   <ElDialog
     v-model="dialogVisible"
-    :title="label ?? '请选择'"
+    :title="placeholder || label || '请选择'"
     append-to-body
     :model-class="'vkf-tables-select__model'"
     class="vkf-tables-select__dialog"
+    :class="dialogClass"
   >
+    <slot name="dialog"></slot>
     <VkTablesV1Checkbox
       v-bind="tablesProps"
       v-model="theModelValue"
