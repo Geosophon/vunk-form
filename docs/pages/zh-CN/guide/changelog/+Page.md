@@ -1,5 +1,19 @@
 # Changelog 更新日志
 
+
+## 2.2.2
+
++ [Form] fix: 修复 `Form` 下 `TemplateInstancesProvider` 无法继承模板的问题
++ [CardInputCollection] fix: 修复类型
+
++ [TablesSelect] feat: 添加 `slot` `dialog` [查看示例](../../component/tables-select/+Page.md#dialog)
+
+## 2.2.1
+
++ [CardInputCollection] 新增 component `CardInputCollection`: 卡片式输入集合 [查看示例](../../component/card-input-collection/+Page.md)
+
+
+
 ## 2.1.0
 
 + [TablesSelect] 新增 component `TablesSelect`: `Select` With [TablesV1Checkbox](https://eralchen.github.io/vunk-plus/zh-CN/component/tables-v1-checkbox) 

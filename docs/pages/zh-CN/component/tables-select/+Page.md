@@ -14,6 +14,12 @@ lang: zh-CN
 tables-select/basic
 :::
 
+## Dialog
+
+:::demo
+tables-select/dialog
+:::
+
 
 ## GetRows
 
@@ -46,3 +52,11 @@ tables-select/multiple
 >>>
 tables-select/src/ctx
 :::
+
+
+## TablesSelect Slots
+
+| name | argumets | description |
+|------|----------|-------------|
+| dialog | - |  弹窗中的内容 于表格上 |
+
