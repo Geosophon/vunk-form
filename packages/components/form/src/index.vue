@@ -129,10 +129,9 @@ export default defineComponent({
         <VkfFormItemRenderer :source="rendererSource">
         </VkfFormItemRenderer>
       </VkfRendererData>
-    </VkfTemplateInstancesProvider> 
 
 
-
-    <slot></slot>
+      <slot></slot>
+    </VkfTemplateInstancesProvider>
   </ElForm>
 </template>
