@@ -1,4 +1,4 @@
-import { PropType, readonly } from 'vue'
+import { PropType } from 'vue'
 // import { _VkfSelectCtx } from '@vunk-form/components/select'
 import { NormalObject } from '@vunk/shared'
 import { _VkTablesV1CheckboxCtx } from '@vunk/plus/components/tables-v1-checkbox'
@@ -71,6 +71,12 @@ export const props = {
     type: Boolean,
     default: undefined,
   },
+
+
+  /**
+   * @description dialog 样式
+   */
+  dialogClass: null,
 
 
 

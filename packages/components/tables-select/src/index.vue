@@ -176,7 +176,9 @@ export default defineComponent({
     append-to-body
     :model-class="'vkf-tables-select__model'"
     class="vkf-tables-select__dialog"
+    :class="dialogClass"
   >
+    <slot name="dialog"></slot>
     <VkTablesV1Checkbox
       v-bind="tablesProps"
       v-model="theModelValue"
