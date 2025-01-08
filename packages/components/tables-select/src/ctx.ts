@@ -12,6 +12,9 @@ export const props = {
 
   ..._VkTablesV1CheckboxCtx.props,
 
+  prop: null,
+
+
   /**
    * @description v-model 绑定值
    */
