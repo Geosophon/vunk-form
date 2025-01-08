@@ -5,7 +5,7 @@
 ```ts
 export interface BasicSource {
   templateType: string,
-  templateIf?: string | boolean | (data?: NormalObject) => boolean,
+  templateIf?: string | boolean | (data: NormalObject) => boolean,
 }
 ```
 
