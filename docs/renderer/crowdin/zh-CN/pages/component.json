@@ -79,8 +79,11 @@
       {
         "link": "/tables-select",
         "text": "TablesSelect"
+      },
+      {
+        "link": "/api-tables-select",
+        "text": "ApiTablesSelect"
       }
-
     ]
   },
   "skzz": {

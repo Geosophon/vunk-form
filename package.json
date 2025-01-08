@@ -42,7 +42,7 @@
 		"@vunk/core": "1.2.0",
 		"@vunk/form": "workspace:*",
 		"@vunk/plus": "1.1.3",
-		"@vunk/shared": "^0.5.48",
+		"@vunk/shared": "^0.5.49",
 		"@vunk/skzz": "0.0.0-alpha.111",
 		"compare-versions": "^6.1.0",
 		"element-plus": "2.9.0",

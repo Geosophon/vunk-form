@@ -1,6 +1,10 @@
 # Changelog 更新日志
 
 
+## 2.3.0
+
++ [ApiTablesSelect]  新增 component [ApiTablesSelect](../../component/api-tables-select/+Page.md): 传入 readApi 接口来快速构建 TablesSelect 
+
 ## 2.2.2
 
 + [Form] fix: 修复 `Form` 下 `TemplateInstancesProvider` 无法继承模板的问题
@@ -16,7 +20,7 @@
 
 ## 2.1.0
 
-+ [TablesSelect] 新增 component `TablesSelect`: `Select` With [TablesV1Checkbox](https://eralchen.github.io/vunk-plus/zh-CN/component/tables-v1-checkbox) 
++ [TablesSelect] 新增 component [TablesSelect](../../component/tables-select/+Page.md): `Select` With [TablesV1Checkbox](https://eralchen.github.io/vunk-plus/zh-CN/component/tables-v1-checkbox) 
 
 
 
