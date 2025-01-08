@@ -1,5 +1,8 @@
 # Changelog 更新日志
 
+## 2.3.2
+
++ [Form] fix: 修复 `Form` 下 `TemplateInstancesProvider` 无法继承模板的问题
 
 ## 2.3.1
 
@@ -7,7 +10,7 @@
 
 ## 2.2.2
 
-+ [Form] fix: 修复 `Form` 下 `TemplateInstancesProvider` 无法继承模板的问题
+
 + [CardInputCollection] fix: 修复类型
 
 + [TablesSelect] feat: 添加 `slot` `dialog` [查看示例](../../component/tables-select/+Page.md#dialog)

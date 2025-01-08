@@ -6,7 +6,7 @@ import { NormalObject } from '@vunk/core'
 import { __VkfTemplatesVariant } from '@vunk-form/components/templates-variant'
 
 export interface BasicSource {
-  templateIf?: ((data?: NormalObject) => boolean) | string | boolean,
+  templateIf?: ((data: NormalObject) => boolean) | string | boolean,
   templateType?: string,
   class?: any
   prop?: any
