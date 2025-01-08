@@ -1,7 +1,7 @@
 # Changelog 更新日志
 
 
-## 2.3.0
+## 2.3.1
 
 + [ApiTablesSelect]  新增 component [ApiTablesSelect](../../component/api-tables-select/+Page.md): 传入 readApi 接口来快速构建 TablesSelect 
 
