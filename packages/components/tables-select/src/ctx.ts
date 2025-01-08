@@ -1,10 +1,9 @@
 import { PropType } from 'vue'
-// import { _VkfSelectCtx } from '@vunk-form/components/select'
 import { NormalObject } from '@vunk/shared'
 import { _VkTablesV1CheckboxCtx } from '@vunk/plus/components/tables-v1-checkbox'
 import { _VkfFormItemCtx } from '@vunk-form/components/form-item'
+import { bindPropsFactory, onEmitsFactory } from '@vunk/core/shared/utils-vue'
 
-// _VkfSelectCtx.props.clearable
 
 
 export const props = {
@@ -84,10 +83,21 @@ export const props = {
    */
   dialogClass: null,
 
-
+  /**
+   * @description check 触发方式
+   */
+  checkTrigger: {
+    type: String as PropType<'check' | 'rowClick'>,
+    default: 'rowClick',
+  },
 
 }
+
+export const createBindProps = bindPropsFactory(props)
 
 export const emits = {
   ..._VkTablesV1CheckboxCtx.emits,
+  'update:modelValue': null,
 }
+
+export const createOnEmits = onEmitsFactory(emits)
