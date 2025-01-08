@@ -48,7 +48,7 @@ async function getRows (ids: string[]) {
 }
 
 
-const value2 = ref('name-1,name-18')
+const value2 = ref('')
 
 
 
@@ -95,6 +95,7 @@ const value2 = ref('name-1,name-18')
 
     check-trigger="rowClick"
     :clearable="true"
+    :multiple="false"
     :get-rows="getRows"
   ></VkfTablesSelect>
 </template>

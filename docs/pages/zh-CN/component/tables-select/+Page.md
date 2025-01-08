@@ -35,6 +35,10 @@ tables-select/dialog
 tables-select/get-rows
 :::
 
+:::warning
+如果使用 `stringify`, 需要确保  `oidField`**对应值** 类型为 `string`
+:::
+
 
 ## Multiple
 
