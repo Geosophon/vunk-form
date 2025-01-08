@@ -1,8 +1,14 @@
 # Changelog 更新日志
 
+
+## 2.3.3
+
++ [TablesSelect] fix: 现在属性可以继承到 `FormItem` 元素上
+
 ## 2.3.2
 
 + [Form] fix: 修复 `Form` 下 `TemplateInstancesProvider` 无法继承模板的问题
+
 
 ## 2.3.1
 
