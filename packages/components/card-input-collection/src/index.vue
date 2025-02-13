@@ -102,12 +102,10 @@ export default defineComponent({
 })
 </script>
 <template>
-  <VkfTemplateInstancesProvider   
-    :inherit-templates="inheritTemplates"
-  >
-    <VkfTemplatesDefault
-      v-if="!inheritTemplates"
-    ></VkfTemplatesDefault>
+  <VkfTemplateInstancesProvider>
+    <template #placeholder>
+      <VkfTemplatesDefault></VkfTemplatesDefault>
+    </template>
 
     <VkfRendererData
       :data="formData"

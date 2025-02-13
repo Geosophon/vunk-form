@@ -28,12 +28,15 @@ export const props = {
   },
 
   /**
-   * @description Table中的模板是否继承父级表单的模板
+   * @description 简述一行的内容, 用于 Infomation
    */
-  inheritTemplates: {
-    type: Boolean,
-    default: false,
+  summaryLabel: {
+    type: Function as PropType<(data: NormalObject) => string>,
+    default: (data) => {
+      return Object.values(data).join(' ')
+    },
   },
+
 
 }
 

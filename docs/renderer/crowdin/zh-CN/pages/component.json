@@ -9,6 +9,10 @@
       {
         "link": "/form-item",
         "text": "FormItem 表单项"
+      },
+      {
+        "link": "/information",
+        "text": "Information"
       }
     ]
   },
@@ -58,6 +62,15 @@
       {
         "link": "/slider",
         "text": "Slider"
+      }
+    ]
+  },
+  "data": {
+    "text": "Data 数据展示",
+    "children": [
+      {
+        "link": "/tag-information",
+        "text": "TagInformation"
       }
     ]
   },
@@ -140,6 +153,15 @@
       {
         "link": "/var-datetime-picker",
         "text": "VarDatetimePicker"
+      }
+    ]
+  },
+  "information": {
+    "text": "Information 详情模板",
+    "children": [
+      {
+        "link": "/information-templates-default",
+        "text": "InformationTemplatesDefault"
       }
     ]
   },

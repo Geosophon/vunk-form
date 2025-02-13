@@ -29,13 +29,6 @@ export const props = {
   },
 
 
-  /**
-   * @description card中的模板是否继承父级表单的模板
-   */
-  inheritTemplates: {
-    type: Boolean,
-    default: false,
-  },
 }
 
 export const emits = {

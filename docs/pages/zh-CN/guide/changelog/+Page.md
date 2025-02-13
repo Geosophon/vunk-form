@@ -1,5 +1,9 @@
 # Changelog 更新日志
 
+## 2.4.0
+
++ [Form]: 删除 `inheritTemplates` 属性, 现在渲染时会逐级向上查找模板
+
 
 ## 2.3.3
 

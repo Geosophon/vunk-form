@@ -23,4 +23,6 @@ export * from '@vunk-form/components/date-picker'
 export * from '@vunk-form/components/button'
 export * from '@vunk-form/components/cascader'
 export * from '@vunk-form/components/input-link'
+
+export * from '@vunk-form/components/information'
 /* [PLACEHOLDER] components export */
