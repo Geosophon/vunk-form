@@ -27,6 +27,6 @@ export type Column<R extends NormalObject = NormalObject> = Omit<__VkTableColumn
       $index: number,
     }
   ) => Partial<__VkfTemplatesDefault.CoreSource<Keyof<R>>> 
-} 
 
+} 
 

@@ -1,0 +1,29 @@
+import { PropType } from 'vue'
+import { Placement } from '@sxzz/popperjs-es'
+import { NormalObject } from '@vunk/shared'
+export const props = {
+  data: {
+    type: Object,
+    default: () => ({}),
+  },
+  labelRender: {
+    type: Function as PropType<(data: NormalObject) => string>,
+    default: (data) => data.label,
+  },
+  title: {
+    type: [String, Function] as PropType<string | ((data: any) => string)>,
+    default: '',
+  },
+  placement: {
+    type: String as PropType<Placement>,
+    default: 'top',
+  },
+
+  formItems: {
+    type: Array as PropType<any[]>,
+    default: () => [],
+  },
+}
+
+export const emits = {
+}

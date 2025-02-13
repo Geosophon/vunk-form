@@ -52,14 +52,6 @@ export const props = {
     type: Object as PropType<Partial<ColItem>>,
     default: () => ({} as ColItem),
   },
-
-  /**
-   * 是否继承父级模板
-   */
-  inheritTemplates: {
-    type: Boolean,
-    default: false,
-  },
 }
 
 export const createBindProps = bindPropsFactory(props)

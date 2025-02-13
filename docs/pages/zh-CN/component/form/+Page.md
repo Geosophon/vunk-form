@@ -71,9 +71,6 @@ form/inherit-templates/index
 :::
 
 
-:::tip
-开启 `inheritTemplates`, 多个`Form` 组件会公用父级模板。`Form`自身`rendererTemplate` 将失效，以避免模板冲突问题。
-:::
 
 ## Form Props
 

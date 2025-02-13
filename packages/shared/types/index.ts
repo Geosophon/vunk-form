@@ -7,7 +7,10 @@ export * from './source'
 export * from './source-manager'
 
 
-export type TemplateInstances = Record<string, ComponentInternalInstance>
+export type TemplateInstances = {
+  [key: string]: ComponentInternalInstance
+  [key: symbol]: any
+}
 
 
 export interface RendererData {

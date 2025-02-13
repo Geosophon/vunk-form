@@ -122,6 +122,7 @@ export default defineComponent({
       'is-readonly': readonly,
       'vkf-form-item--inline': inline,
       'is-empty-label': !label,
+      'is-information': information,
     }"
     :size="formItemSize"
     :rules="rules"
@@ -164,6 +165,11 @@ export default defineComponent({
   </ElFormItem>
 </template>
 <style>
+
+.vkf-form-item.is-information{
+  margin-bottom: 0;
+}
+
 .vkf-form-item--inline{
   display: inline-flex;
 }

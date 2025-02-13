@@ -17,7 +17,6 @@ export type FormItem<P extends string = string> =
           #default="{ props, input, value }"
         >
           <VkfInputCollection
-            :inherit-templates="true"
             v-bind="props"
             :model-value="value"
             @update:model-value="input"
