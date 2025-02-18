@@ -48,7 +48,6 @@ const columns: __VkfInputCollection.Column<Row>[] = [
       v-model="currentData"
       :label="'Input Collection'"
       :columns="columns"
-      :splicable="false"
     ></VkfInputCollection>
   </ElForm>
 </template>

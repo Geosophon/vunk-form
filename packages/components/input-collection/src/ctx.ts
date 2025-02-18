@@ -37,6 +37,14 @@ export const props = {
     },
   },
 
+  /**
+   * @description 开启 form-item 的 label 上的操作区域, 在labelPosition为top时生效
+   */
+  labelActions: {
+    type: Boolean,
+    default: false,
+  },
+
 
 }
 
