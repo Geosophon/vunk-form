@@ -77,13 +77,16 @@ export default defineComponent({
     const buttonsColumn = computed(() => ({
       label: '操作',
       align: 'center',
-      width: '120px',
+      width: '85',
       hidden: readonly.value || !props.splicable,
+      className: 'vk-input-collection__buttons',
       slots: ({ $index }) => <Fragment>
         <ElButton size="small" icon={Plus} 
+          circle 
           onClick={() => handlePlus($index)}
         ></ElButton>
         <ElButton size="small" icon={Minus} 
+          circle 
           onClick={() => handleMinus($index)}
         ></ElButton>
       </Fragment>,
@@ -123,6 +126,7 @@ export default defineComponent({
       buttonsColumn,
       handleFormSetData,
       formData,
+      Plus,
     }
 
   },
@@ -141,8 +145,20 @@ export default defineComponent({
       <VkfFormItem
         v-bind="formItemBindProps"
       >
+        <template 
+          v-if="!readonly && splicable && labelActions" 
+          #labelActions
+        >
+          <ElButton
+            size="small" :icon="Plus"
+            @click="addToFirst"
+          >
+            添加
+          </ElButton>
+        </template>
+
         <div
-          v-if="!readonly && splicable"
+          v-if="!readonly && splicable && !labelActions"
           class="vkf-input-collection-options"
         >
           <ElButton type="primary" @click="addToFirst">
@@ -178,5 +194,9 @@ export default defineComponent({
 
 .vkf-input-collection-table .vkf-form-item {
   margin-bottom: 0;
+}
+
+.vk-input-collection__buttons .cell{
+  padding: 0;
 }
 </style>
