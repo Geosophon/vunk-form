@@ -127,8 +127,9 @@ export default defineComponent({
 
       const keys = ['labelActions']
       const formItemSlots = props.formItemSlots
+
       formItemSlots && Object.keys(formItemSlots)
-        .filter(keys.includes)
+        .filter((key) => keys.includes(key))
         .forEach((key) => {
           const slot = formItemSlots?.[key]
           if (slot) {

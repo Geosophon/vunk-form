@@ -56,3 +56,11 @@ form-item/message
 |:formItemTip| string | - | 在表单下方的提示信息 |
 |:formItemTipClass| - | - | formItemTip 的 class |
 |:labelTip| string | - | 在 label 后面的提示信息 |
+
+
+## FormItem Slots
+
+|name| arguments | description|
+|-|-|-|
+|label| - | label 插槽 |
+|labelActions| - | label 后面的操作按钮, 仅在 labelPostion = 'top' 时显展示 |
