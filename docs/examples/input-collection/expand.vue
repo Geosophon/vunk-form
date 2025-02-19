@@ -70,7 +70,10 @@ const testValidate = () => {
     {{ currentData }}
   </p>
 
-  <ElForm ref="formRef" :model="currentData" :label-width="'auto'">
+  <ElForm
+    ref="formRef" :model="currentData" :label-width="'auto'"
+    :label-position="'top'"
+  >
     <VkfInputCollection
       v-model="currentData"
       :label="'Input Collection'"
