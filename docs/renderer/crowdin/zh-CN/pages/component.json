@@ -13,6 +13,10 @@
       {
         "link": "/information",
         "text": "Information"
+      },
+      {
+        "link": "/fieldset",
+        "text": "Fieldset"
       }
     ]
   },
