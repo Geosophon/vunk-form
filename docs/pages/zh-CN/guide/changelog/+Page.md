@@ -1,5 +1,13 @@
 # Changelog 更新日志
 
+## 2.5.1
+
++ [Fieldset] feat: 添加 prop `labelPosition` 用于控制 Fieldset 下的表单项的 labelPosition
+
++ [InputCollection] feat: 展开区表单项 label-position 默认为 `right`, 不随 ElForm 的 label-position 
+
++ [FormItem] feat: 添加 slot `labelActions` 用于在 label 后添加操作按钮
+
 
 ## 2.5.0
 
