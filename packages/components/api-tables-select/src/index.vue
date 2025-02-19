@@ -79,7 +79,6 @@ export default defineComponent({
         :form-items="queryItems"
         :inline="true"
         :data="queryData"
-        :inherit-templates="inheritTemplates"
         @set-data="setData(queryData, $event)"
       ></VkfForm>
       <slot name="dialog"></slot>

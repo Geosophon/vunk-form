@@ -15,9 +15,9 @@ template-instances-provider/basic
 :::
 
 
+## TemplateInstancesProvider Slots
 
-## TemplateInstancesProvider Props
-
-| prop | type | default | description |
-|------|------|---------|-------------|
-| inheritTemplates | Boolean | false | 是否继承父级模板 |
+|name|arguments|description|
+|---|---|---|
+|default| - | - |
+|placeholder| - | 若没有可用(父级)模板，则渲染改插槽 |

@@ -64,7 +64,6 @@ const data2 = ref({} as NormalObject)
   <Layout>
     {{ data1 }}
     <VkfForm
-      :inherit-templates="true"
       :form-items="formItems1"
       :data="data1"
       @set-data="setData(data1, $event)"
@@ -72,18 +71,9 @@ const data2 = ref({} as NormalObject)
 
     {{ data2 }}
     <VkfForm
-      :inherit-templates="true"
       :form-items="formItems2"
       :data="data2"
       @set-data="setData(data2, $event)"
-    ></VkfForm>
-
-
-    <!-- 没有继承父级, 不能渲染 VkfInputCollection -->
-    <VkfForm
-      :form-items="formItems1"
-      :data="data1"
-      @set-data="setData(data1, $event)"
     ></VkfForm>
   </Layout>
 </template>

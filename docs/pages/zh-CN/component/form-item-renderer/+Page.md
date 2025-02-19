@@ -56,7 +56,7 @@ export interface DefaultSlotArguments {
   /**
    * 根据 templateIf 生成的控制显隐事件
    */
-  templateIf: (e?: NormalObject) => boolean 
+  templateIf: (e: NormalObject) => boolean 
 
   /**
    * 当前表单项的数据，排除渲染占用字段

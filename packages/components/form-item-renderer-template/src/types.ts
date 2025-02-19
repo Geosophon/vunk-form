@@ -13,7 +13,7 @@ export interface DefaultSlotArguments {
   /**
    * 根据 templateIf 生成的控制显隐事件
    */
-  templateIf: (e?: NormalObject) => boolean 
+  templateIf: (e: NormalObject) => boolean 
 
   /**
    * @deprecated  use props

@@ -64,9 +64,11 @@ const handleSubmit = () => {
   <ElForm ref="elFormRef" :model="data">
     <VkfInputCollection
       v-model="data.users"
+      :label-position="'top'"
       :label="'Input Collection'"
       :columns="columns"
       :prop="'users'"
+      :label-actions="true"
     ></VkfInputCollection>
   </ElForm>
 </template>
