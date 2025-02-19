@@ -19,7 +19,7 @@ export type Column<R extends NormalObject = NormalObject> = Omit<__VkTableColumn
 & {
   templateType: __VkfTemplatesDefault.CoreSource['templateType']
   templateProps?: Partial<__VkfTemplatesDefault.CoreSource<Keyof<R>>> 
-  
+  expandVisible?: boolean
   createTemplateProps?: (
     e: {
       row: R,

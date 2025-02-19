@@ -237,7 +237,7 @@ export default defineComponent({
   display: none;
 }
 
-.vkf-form-item.has-label-actions .el-form-item__label {
+.vkf-form-item.has-label-actions > .el-form-item__label {
   width: 100%;
   padding-right: 0;
 }
