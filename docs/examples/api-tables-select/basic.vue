@@ -57,5 +57,6 @@ const value = ref([])
     :read-api="readApi"
     :columns="columns"
     :query-items="queryItems"
+    class="select-w-full"
   ></VkfApiTablesSelect>
 </template>

@@ -1,6 +1,6 @@
 <script lang="tsx">
 import { props, emits } from './ctx'
-import { computed, defineComponent, Fragment } from 'vue'
+import { computed, defineComponent, Fragment, ref } from 'vue'
 import { __VkTableColumns, VkTableColumns } from '@vunk/plus/components/table-columns'
 import { _VkfFormItemCtx, VkfFormItem } from '@vunk-form/components/form-item'
 import { ElButton, ElTable } from 'element-plus'
@@ -13,7 +13,7 @@ import { cloneDeep } from 'lodash-es'
 import { Plus, Minus } from '@element-plus/icons-vue'
 import { NormalObject } from '@vunk/shared'
 import { VkfRendererData } from '@vunk-form/components/renderer-data'
-
+import { VkfFieldset  } from '@vunk-form/components/fieldset'
 export default defineComponent({
   name: 'VkfInputCollection',
   components: {
@@ -30,7 +30,6 @@ export default defineComponent({
   setup (props, { emit }) {
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
     const readonly = useComputedReadonly(props)
-
     const formData = computed(() => {
       if (!props.prop || props.prop.length === 0) {
         return props.modelValue
@@ -46,13 +45,8 @@ export default defineComponent({
 
     })
 
-
-
-
     const fullColumns = computed(() => {
-      
       return props.columns.map((column) => {
-
         return {
           ...column,
           slots: (e) => <VkfFormItemRenderer
@@ -74,32 +68,79 @@ export default defineComponent({
         } as __VkTableColumns.Source
       }) 
     })
+    const expandFormItemRaws = computed(() => props.columns.filter((e) => e.expandVisible))
+
+    const expandColumn = {
+      type: 'expand',
+      slots: (e) => {
+        const source = expandFormItemRaws.value.map((column) => {
+          return {
+            prop: [ 
+              props.prop ?? [], 
+              e.$index,
+              column.prop, 
+            ].flat(),
+            label: column.label,
+            templateType: column.templateType,
+            readonly: readonly.value,
+            ...column.templateProps,
+            ...column.createTemplateProps?.(e),
+            class: 'vk-input-collection__expand-form-item',
+          }
+        })
+        return <VkfFieldset   
+          class="vk-input-collection__expand-fieldset"
+          label-width="auto"
+        >
+          <VkfFormItemRenderer
+            source={source}
+          >
+          </VkfFormItemRenderer>
+        </VkfFieldset>
+      },
+    } as __VkTableColumns.Source
     const buttonsColumn = computed(() => ({
       label: '操作',
       align: 'center',
-      width: '120px',
+      width: '85',
       hidden: readonly.value || !props.splicable,
+      className: 'vk-input-collection__buttons',
       slots: ({ $index }) => <Fragment>
         <ElButton size="small" icon={Plus} 
+          circle 
           onClick={() => handlePlus($index)}
         ></ElButton>
         <ElButton size="small" icon={Minus} 
+          circle 
           onClick={() => handleMinus($index)}
         ></ElButton>
       </Fragment>,
     }) as __VkTableColumns.Source) 
+    const allColumns = computed(() => {
+      const data = [
+        ...fullColumns.value,
+        buttonsColumn.value,
+      ]
+      if (expandFormItemRaws.value.length) {
+        data.unshift(expandColumn)
+      }
+      return data
+    })
 
 
     function handlePlus (index: number) {
       const data = cloneDeep(props.modelValue)
       data.splice(index + 1, 0, {})
       emit('update:modelValue', data)
-     
+
+      setExpandRowKeys([])
     }
     function handleMinus (index: number) {
       const data = cloneDeep(props.modelValue)
       data.splice(index, 1)
       emit('update:modelValue', data)
+
+      setExpandRowKeys([])
     }
     
     const addToFirst = () => {
@@ -107,6 +148,7 @@ export default defineComponent({
         {},
         ...props.modelValue,
       ])
+      setExpandRowKeys([])
     }
 
     const handleFormSetData = (e: SetDataEvent) => {
@@ -115,26 +157,47 @@ export default defineComponent({
       emit('update:modelValue', getValue(data, props.prop))
     }
 
+    /* expandRowKeys 保留 */
+    const ROW_KEY = '_row_key'
+    const tableData = computed(() => {
+      return props.modelValue.map((e, index) => {
+        return {
+          ...e,
+          [ROW_KEY]: index + '',
+        }
+      })
+    })
+    const expandRowKeys = ref<string[]>([])
+    const handleExpandChange = (row, expandedRows: NormalObject[]) => {
+      expandRowKeys.value = expandedRows.map((e) => e[ROW_KEY])
+    }
+    function setExpandRowKeys (v: string[]) {
+      expandRowKeys.value = v
+    }
+    /* endof expandRowKeys 保留 */
+
     return {
       addToFirst,
       formItemBindProps,
       readonly,
-      fullColumns,
-      buttonsColumn,
       handleFormSetData,
       formData,
+      Plus,
+      expandRowKeys,
+      handleExpandChange,
+      tableData,
+      ROW_KEY,
+      allColumns,
     }
 
   },
 })
 </script>
 <template>
-  <VkfTemplateInstancesProvider   
-    :inherit-templates="inheritTemplates"
-  >
-    <VkfTemplatesDefault
-      v-if="!inheritTemplates"
-    ></VkfTemplatesDefault>
+  <VkfTemplateInstancesProvider>
+    <template #placeholder>
+      <VkfTemplatesDefault></VkfTemplatesDefault>
+    </template>
 
     <VkfRendererData
       :data="formData"
@@ -143,8 +206,20 @@ export default defineComponent({
       <VkfFormItem
         v-bind="formItemBindProps"
       >
+        <template 
+          v-if="!readonly && splicable && labelActions" 
+          #labelActions
+        >
+          <ElButton
+            size="small" :icon="Plus"
+            @click="addToFirst"
+          >
+            添加
+          </ElButton>
+        </template>
+
         <div
-          v-if="!readonly && splicable"
+          v-if="!readonly && splicable && !labelActions"
           class="vkf-input-collection-options"
         >
           <ElButton type="primary" @click="addToFirst">
@@ -153,14 +228,15 @@ export default defineComponent({
         </div>
 
         <ElTable 
-          :data="modelValue" 
+          :data="tableData" 
           class="vkf-input-collection-table"
+          :row-key="ROW_KEY"
+          :expand-row-keys="expandRowKeys"
+          default-expand-all
+          @expand-change="handleExpandChange"
         >
           <VkTableColumns
-            :source="[
-              ...fullColumns,
-              buttonsColumn,
-            ]"
+            :source="allColumns"
           >
           </VkTableColumns>
         </ElTable>
@@ -180,5 +256,15 @@ export default defineComponent({
 
 .vkf-input-collection-table .vkf-form-item {
   margin-bottom: 0;
+}
+.vkf-input-collection-table .vk-input-collection__expand-form-item {
+  margin-bottom: 18px;
+}
+.vk-input-collection__expand-fieldset{
+  padding: 8px;
+}
+
+.vk-input-collection__buttons .cell{
+  padding: 0;
 }
 </style>

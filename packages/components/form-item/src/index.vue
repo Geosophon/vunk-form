@@ -11,6 +11,7 @@ import { Warning } from '@element-plus/icons-vue'
 import type {} from 'element-plus/es/utils'
 import type {} from 'async-validator'
 import type {} from '@vue/shared'
+import { NormalObject } from '@vunk/shared'
 
 export default defineComponent({
   name: 'VkfFormItem',
@@ -22,7 +23,7 @@ export default defineComponent({
     ElButton,
   },
   props,
-  setup (props) {
+  setup (props, { slots }) {
 
     const formItemBindProps = createFormItemBindProps(props, ['rules'])
     const readonly = useComputedReadonly(props)
@@ -103,12 +104,48 @@ export default defineComponent({
     })
     /* set Message end*/
 
+    // ref: https://element-plus.org/zh-CN/component/form.html#formitem-slots
+    const elFormItemSlots = computed(() => {
+      const slots = {} as NormalObject
+      const keys = ['label', 'default', 'error']
+      const formItemSlots = props.formItemSlots
+      if (formItemSlots) {
+        Object.keys(formItemSlots).forEach((key) => {
+          if (keys.includes(key)) {
+            slots[key] = formItemSlots?.[key]
+          }
+        })
+      }
+      return slots
+    }) 
+    const customSlots = computed(() => {
+      const theSlots = {
+        labelActions: slots?.labelActions 
+          ? () => slots.labelActions?.() 
+          : undefined,
+      } as NormalObject
+
+      const keys = ['labelActions']
+      const formItemSlots = props.formItemSlots
+      formItemSlots && Object.keys(formItemSlots)
+        .filter(keys.includes)
+        .forEach((key) => {
+          const slot = formItemSlots?.[key]
+          if (slot) {
+            theSlots[key] = slot
+          }
+        })
+      return theSlots
+    })
+
 
     return {
       formItemBindProps,
       readonly,
       rules,
       localeName,
+      elFormItemSlots,
+      customSlots,
     }
   },
 })
@@ -122,6 +159,8 @@ export default defineComponent({
       'is-readonly': readonly,
       'vkf-form-item--inline': inline,
       'is-empty-label': !label,
+      'is-information': information,
+      'has-label-actions': customSlots.labelActions,
     }"
     :size="formItemSize"
     :rules="rules"
@@ -141,10 +180,17 @@ export default defineComponent({
           <ElIcon><Warning /></ElIcon>
         </ElButton>
       </ElTooltip>
+
+      <div
+        v-if="customSlots.labelActions"
+        class="vk-form-item-label__actions"
+      >
+        <component :is="customSlots.labelActions"></component>
+      </div>
     </template>
 
     <template 
-      v-for="(item, key) of formItemSlots" 
+      v-for="(item, key) of elFormItemSlots" 
       #[key]="e" 
       :key="key"
     >
@@ -164,6 +210,11 @@ export default defineComponent({
   </ElFormItem>
 </template>
 <style>
+
+.vkf-form-item.is-information{
+  margin-bottom: 0;
+}
+
 .vkf-form-item--inline{
   display: inline-flex;
 }
@@ -185,4 +236,21 @@ export default defineComponent({
 .vkf-form-item.is-empty-label .el-form-item__label:before{
   display: none;
 }
+
+.vkf-form-item.has-label-actions > .el-form-item__label {
+  width: 100%;
+  padding-right: 0;
+}
+
+.vk-form-item-label__actions {
+  float: right;
+  align-items: center;
+  display: none;
+  height: 1.8em;
+}
+
+.el-form-item--label-top .vk-form-item-label__actions {
+  display: inline-flex;
+}
+
 </style>

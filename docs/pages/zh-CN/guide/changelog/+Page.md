@@ -1,13 +1,37 @@
 # Changelog 更新日志
 
 
-## 2.3.0
+## 2.5.0
+
++ [Fieldset] 新增 component [Fieldset](../../component/fieldset/+Page.md): 分组表单项
+
++ [Information] 新增 component [Information](../../component/information/+Page.md): 信息展示组件
+
++ [TagInformation] 新增 component [TagInformation](../../component/tag-information/+Page.md): 展示 `NormalObject[]` 的一种方式
+
++ [InputCollection] feat: `__VkfInputCollection.Column` 的 `expandVisible`属性, 可让表单项展示在展开行中
+
+## 2.4.0
+
++ [Form]: 删除 `inheritTemplates` 属性, 现在渲染时会逐级向上查找模板
+
+
+## 2.3.3
+
++ [TablesSelect] fix: 现在属性可以继承到 `FormItem` 元素上
+
+## 2.3.2
+
++ [Form] fix: 修复 `Form` 下 `TemplateInstancesProvider` 无法继承模板的问题
+
+
+## 2.3.1
 
 + [ApiTablesSelect]  新增 component [ApiTablesSelect](../../component/api-tables-select/+Page.md): 传入 readApi 接口来快速构建 TablesSelect 
 
 ## 2.2.2
 
-+ [Form] fix: 修复 `Form` 下 `TemplateInstancesProvider` 无法继承模板的问题
+
 + [CardInputCollection] fix: 修复类型
 
 + [TablesSelect] feat: 添加 `slot` `dialog` [查看示例](../../component/tables-select/+Page.md#dialog)

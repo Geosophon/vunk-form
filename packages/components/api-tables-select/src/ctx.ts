@@ -44,14 +44,6 @@ export const props = {
     default: () => ([]),
   },
 
-  /**
-   * query表单是否继承父级模板
-   */
-  inheritTemplates: {
-    type: Boolean,
-    default: false,
-  },
-  
 
 }
 

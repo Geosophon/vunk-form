@@ -12,6 +12,7 @@ import { useComputedReadonly } from '@vunk-form/composables'
 
 export default defineComponent({
   name: 'VkfTablesSelect',
+  inheritAttrs: false,
   components: {
     VkfSelect, 
     VkTablesV1Checkbox,
@@ -158,7 +159,10 @@ export default defineComponent({
 </script>
 <template>
   <VkfSelect
-    v-bind="formItemProps"
+    v-bind="{
+      ...formItemProps,
+      ...$attrs,
+    }"
     :multiple="multiple"
     :options="selectOptions"
     :model-value="selectValue"

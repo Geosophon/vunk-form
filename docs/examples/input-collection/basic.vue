@@ -5,6 +5,7 @@ import { ref } from 'vue'
 type Row = {
   name: string
   age: number
+  test?: string
 }
 
 const currentData = ref([
@@ -28,12 +29,17 @@ const columns: __VkfInputCollection.Column<Row>[] = [
         disabled: row.name === 'John',
       }
     },
-
   },
   {
     prop: 'age',
     label: 'Age',
     templateType: 'VkfInputNumber',
+  },
+  {
+    prop: 'test',
+    label: 'Test',
+    templateType: 'VkfInput',
+  
   },
 ]
 
@@ -48,7 +54,6 @@ const columns: __VkfInputCollection.Column<Row>[] = [
       v-model="currentData"
       :label="'Input Collection'"
       :columns="columns"
-      :splicable="false"
     ></VkfInputCollection>
   </ElForm>
 </template>

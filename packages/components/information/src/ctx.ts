@@ -1,0 +1,16 @@
+import { NormalObject } from '@vunk/shared'
+import { PropType } from 'vue'
+
+export const props = {
+  data: {
+    type: Object as PropType<NormalObject>,
+    default: () => ({}),
+  },
+  formItems: {
+    type: Array as PropType<any[]>,
+    default: () => ([]),
+  },
+}
+
+export const emits = {
+}

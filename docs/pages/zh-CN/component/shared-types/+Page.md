@@ -18,7 +18,7 @@ import { __VkfTemplatesElementPlus } from '@vunk-form/components/templates-eleme
 import { NormalObject } from '@vunk/core'
 
 export interface BasicSource {
-  templateIf?: ((data?: NormalObject) => boolean) | string | boolean,
+  templateIf?: ((data: NormalObject) => boolean) | string | boolean,
   templateType?: string,
   class?: any
 }
