@@ -43,8 +43,8 @@ export default defineComponent({
 })
 </script>
 <template>
-  <VkfFormItemRendererTemplate 
-    v-for="t of simpleStringTemplates" 
+  <VkfFormItemRendererTemplate
+    v-for="t of simpleStringTemplates"
     :key="t"
     :type="t"
   >
@@ -74,10 +74,11 @@ export default defineComponent({
         :class="`${prefixCls}-main`"
         :readonly="true"
         :model-value="value"
+        :options="props.options"
       ></VkfSelect>
     </template>
   </VkfFormItemRendererTemplate>
-  
+
   <VkfFormItemRendererTemplate
     v-for="t of simpleCollectionTemplates"
     :key="t"
@@ -96,7 +97,15 @@ export default defineComponent({
             :key="index"
             :label-render="props.summaryLabel"
             :data="item"
-            :form-items="props.columns"
+            :form-items="props.columns.map(v => {
+              return {
+                ...v,
+                ...v.templateProps,
+                ...v.templateProps?.createTemplateProps?.({
+                  row: item,
+                }),
+              }
+            })"
           ></VkfTagInformation>
         </div>
       </VkfFormItem>
