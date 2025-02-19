@@ -14,4 +14,9 @@ TagInformation
 tag-information/basic
 :::
 
-## TagInformation 其他
+## TagInformation props
+
+:::props
+tag-information/src/ctx
+:::
+
