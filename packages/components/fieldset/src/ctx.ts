@@ -5,6 +5,10 @@ export const props = {
     type: [String, Number],
     default: undefined,
   },
+  labelPosition: {
+    type: String as PropType<'left' | 'right' | 'top'>,
+    default: undefined,
+  },
 }
 
 export const emits = {
