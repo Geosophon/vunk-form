@@ -38,6 +38,7 @@ export default defineComponent({
  
 
   <VkfForm
+    :label-width="'auto'"
     :data="data"
     :readonly="readonly"
     :form-items="formItems"

@@ -20,6 +20,13 @@ input-collection/basic
 input-collection/prop
 :::
 
+## Expand
+
+:::demo 
+input-collection/expand
+:::
+
+
 ## InputCollection Props
 
 :::props
