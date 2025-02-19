@@ -23,6 +23,17 @@ export const props = {
     type: Array as PropType<any[]>,
     default: () => [],
   },
+
+  trigger: {
+    type: String as PropType<'click' | 'focus' | 'hover' | 'contextmenu'>,
+    default: 'hover',
+  },
+
+  showAfter: {
+    type: Number,
+    default: 500,
+  },
+
 }
 
 export const emits = {

@@ -31,7 +31,8 @@ export default defineComponent({
     :placement="placement"
     :title="theTitle"
     :width="250"
-    :trigger="'click'"
+    :trigger="trigger"
+    :show-after="showAfter"
   >
     <template #reference>
       <ElTag class="vkf-tag-information__tag">
