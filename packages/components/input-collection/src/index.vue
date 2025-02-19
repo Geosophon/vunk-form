@@ -91,6 +91,7 @@ export default defineComponent({
         return <VkfFieldset   
           class="vk-input-collection__expand-fieldset"
           label-width="auto"
+          label-position="right"
         >
           <VkfFormItemRenderer
             source={source}
