@@ -13,6 +13,7 @@ import { cloneDeep } from 'lodash-es'
 import { Plus, Minus } from '@element-plus/icons-vue'
 import { NormalObject } from '@vunk/shared'
 import { VkfRendererData } from '@vunk-form/components/renderer-data'
+import { VkfFieldset  } from '@vunk-form/components/fieldset'
 export default defineComponent({
   name: 'VkfInputCollection',
   components: {
@@ -87,12 +88,15 @@ export default defineComponent({
             class: 'vk-input-collection__expand-form-item',
           }
         })
-        return <div class="vk-input-collection__expand-fieldset">
+        return <VkfFieldset   
+          class="vk-input-collection__expand-fieldset"
+          label-width="auto"
+        >
           <VkfFormItemRenderer
             source={source}
           >
           </VkfFormItemRenderer>
-        </div>
+        </VkfFieldset>
       },
     } as __VkTableColumns.Source
     const buttonsColumn = computed(() => ({
