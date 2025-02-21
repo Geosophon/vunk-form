@@ -45,6 +45,13 @@ export const props = {
     default: false,
   },
 
+  /**
+   * @description 是否展开所有
+   */
+  defaultExpandAll: {
+    type: Boolean,
+    default: false,
+  },
 
 }
 
