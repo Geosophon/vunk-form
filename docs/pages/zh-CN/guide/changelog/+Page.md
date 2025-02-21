@@ -1,5 +1,13 @@
 # Changelog 更新日志
 
+
+## 2.5.2
+
++ [Cascader] feat: 添加 prop `cascaderSlots` 用于自定义 Cascader 的 slot
+
++ [InputCollection] feat: 添加 prop `defaultExpandAll` 用于控制 InputCollection 的展开行是否默认展开
+
+
 ## 2.5.1
 
 + [Fieldset] feat: 添加 prop `labelPosition` 用于控制 Fieldset 下的表单项的 labelPosition

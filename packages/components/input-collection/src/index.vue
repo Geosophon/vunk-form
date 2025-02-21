@@ -170,6 +170,10 @@ export default defineComponent({
       })
     })
     const expandRowKeys = ref<string[]>([])
+
+    if (props.defaultExpandAll) {
+      expandRowKeys.value = tableData.value.map((e) => e[ROW_KEY])
+    }
     const handleExpandChange = (row, expandedRows: NormalObject[]) => {
       expandRowKeys.value = expandedRows.map((e) => e[ROW_KEY])
     }
@@ -234,7 +238,6 @@ export default defineComponent({
           class="vkf-input-collection-table"
           :row-key="ROW_KEY"
           :expand-row-keys="expandRowKeys"
-          default-expand-all
           @expand-change="handleExpandChange"
         >
           <VkTableColumns
