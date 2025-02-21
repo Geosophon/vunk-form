@@ -13,7 +13,8 @@ import { cloneDeep } from 'lodash-es'
 import { Plus, Minus } from '@element-plus/icons-vue'
 import { NormalObject } from '@vunk/shared'
 import { VkfRendererData } from '@vunk-form/components/renderer-data'
-import { VkfFieldset  } from '@vunk-form/components/fieldset'
+import { VkfFieldset } from '@vunk-form/components/fieldset'
+
 export default defineComponent({
   name: 'VkfInputCollection',
   components: {
