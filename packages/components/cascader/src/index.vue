@@ -50,6 +50,13 @@ export default defineComponent({
       }"
       v-on="coreOnEmits"
     >
+      <template 
+        v-for="(item, key) of cascaderSlots" 
+        :key="key"
+        #[key]="e"
+      >
+        <component :is="item?.(e)"></component>
+      </template>
     </ElCascader>
   </VkfFormItem>
 </template>

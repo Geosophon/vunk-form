@@ -1,6 +1,7 @@
 import { VkfCascader } from '@vunk-form/components/cascader'
-import { VueComponentPropsType } from '@vunk/core'
+import { Func, VueComponentPropsType } from '@vunk/core'
 import { BasicSource } from '@vunk-form/shared'
+import { CascaderNode } from 'element-plus'
 
 export interface Source<P extends string = string> 
 extends VueComponentPropsType<typeof VkfCascader>, BasicSource { 
@@ -8,4 +9,17 @@ extends VueComponentPropsType<typeof VkfCascader>, BasicSource {
   templateType: 'VkfCascader',
 }
 
+
+export interface CascaderSlots {
+  default: Func<{
+    node: any,
+    data: any
+  }>
+  empty: Func,
+  prefix: Func,
+  suggestionItem: Func<{
+    item: CascaderNode
+  }>
+
+}
 

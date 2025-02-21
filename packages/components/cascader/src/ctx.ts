@@ -2,6 +2,8 @@ import { _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import type {} from 'element-plus/es/utils'
 import { bindPropsFactory, onEmitsFactory } from '@vunk/core/shared/utils-vue'
 import { cascaderEmits, cascaderProps } from 'element-plus'
+import { PropType } from 'vue'
+import { NormalObject } from '@vunk/shared'
 
 export const props = {
   ...cascaderProps,
@@ -13,6 +15,10 @@ export const props = {
   readonly: {
     type: Boolean,
     default: undefined,
+  },
+  cascaderSlots: {
+    type: Object as PropType<NormalObject>,
+    default: () => ({}),
   },
 }
 export const createBindProps = bindPropsFactory(props)
