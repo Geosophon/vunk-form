@@ -20,6 +20,12 @@ export const props = {
     type: Object as PropType<NormalObject>,
     default: () => ({}),
   },
+
+  cascaderRef: {
+    type: Function as PropType<any>,
+    required: false,
+  },
+  
 }
 export const createBindProps = bindPropsFactory(props)
 

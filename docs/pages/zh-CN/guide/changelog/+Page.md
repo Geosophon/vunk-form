@@ -1,6 +1,10 @@
 # Changelog 更新日志
 
 
+## 2.5.3
+
++ [Cascader] feat: 添加 prop `cascaderRef` 用于获取 Cascader 实例
+
 ## 2.5.2
 
 + [Cascader] feat: 添加 prop `cascaderSlots` 用于自定义 Cascader 的 slot
