@@ -41,6 +41,7 @@ export default defineComponent({
     v-bind="formItemBindProps"
   >   
     <ElCascader
+      :ref="cascaderRef"
       v-bind="coreBindProps"
       :readonly="readonly"
       :disabled="readonly || disabled"
