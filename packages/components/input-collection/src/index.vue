@@ -13,7 +13,8 @@ import { cloneDeep } from 'lodash-es'
 import { Plus, Minus } from '@element-plus/icons-vue'
 import { NormalObject } from '@vunk/shared'
 import { VkfRendererData } from '@vunk-form/components/renderer-data'
-import { VkfFieldset  } from '@vunk-form/components/fieldset'
+import { VkfFieldset } from '@vunk-form/components/fieldset'
+
 export default defineComponent({
   name: 'VkfInputCollection',
   components: {
@@ -91,6 +92,7 @@ export default defineComponent({
         return <VkfFieldset   
           class="vk-input-collection__expand-fieldset"
           label-width="auto"
+          label-position="right"
         >
           <VkfFormItemRenderer
             source={source}
@@ -168,6 +170,10 @@ export default defineComponent({
       })
     })
     const expandRowKeys = ref<string[]>([])
+
+    if (props.defaultExpandAll) {
+      expandRowKeys.value = tableData.value.map((e) => e[ROW_KEY])
+    }
     const handleExpandChange = (row, expandedRows: NormalObject[]) => {
       expandRowKeys.value = expandedRows.map((e) => e[ROW_KEY])
     }
@@ -232,7 +238,6 @@ export default defineComponent({
           class="vkf-input-collection-table"
           :row-key="ROW_KEY"
           :expand-row-keys="expandRowKeys"
-          default-expand-all
           @expand-change="handleExpandChange"
         >
           <VkTableColumns
