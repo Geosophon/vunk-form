@@ -14,12 +14,16 @@ export default defineComponent({
     const labelWidth = computed(() => {
       return props.labelWidth ?? formContext.labelWidth
     })
+    const labelPosition = computed(() => {
+      return props.labelPosition ?? formContext.labelPosition
+    })
 
     provide(
       formContextKey,
       reactive({
         ...toRefs(formContext),
         labelWidth,
+        labelPosition,
         ...useFormLabelWidth(),
       }) as any,
     )

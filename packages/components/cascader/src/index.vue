@@ -41,6 +41,7 @@ export default defineComponent({
     v-bind="formItemBindProps"
   >   
     <ElCascader
+      :ref="cascaderRef"
       v-bind="coreBindProps"
       :readonly="readonly"
       :disabled="readonly || disabled"
@@ -50,6 +51,13 @@ export default defineComponent({
       }"
       v-on="coreOnEmits"
     >
+      <template 
+        v-for="(item, key) of cascaderSlots" 
+        :key="key"
+        #[key]="e"
+      >
+        <component :is="item?.(e)"></component>
+      </template>
     </ElCascader>
   </VkfFormItem>
 </template>

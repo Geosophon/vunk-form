@@ -6,6 +6,7 @@ import { genTemplateIfFunc } from '@vunk-form/shared/form'
 import { NormalObject } from '@vunk/shared'
 import { useRendererData, useTemplateInstancesContext } from '@vunk-form/composables'
 import { TemplateInstances } from '@vunk-form/shared'
+import { isCallable } from '@vunk/shared/function'
 
  
 
@@ -71,8 +72,20 @@ const VkfFormItemRenderer = defineComponent({
 
 
           const slotData = { ...c }
+
+          Object.assign(
+            slotData, 
+            isCallable(c.templateProps) 
+              ? c.templateProps(rendererData?.value) 
+              : c.templateProps,
+          )
+
           Reflect.deleteProperty(slotData, 'templateType')
           Reflect.deleteProperty(slotData, 'templateIf')
+          Reflect.deleteProperty(slotData, 'templateProps')
+      
+
+
 
           const nodeKey = currentK.join(',') 
             + '-' + c.templateType 

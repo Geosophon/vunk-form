@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { computed, ref } from 'vue'
+import { computed, h, ref } from 'vue'
 import { __VkfForm, VkfForm } from '@vunk/form'
 import { setData } from '@vunk/core'
 
@@ -23,6 +23,9 @@ const formItems = computed(() => [
     labelTip: '我们绝对不会泄密',
     required: true,
     labelPosition: 'top',
+    formItemSlots: {
+      labelActions: () => h('el-button', '忘记密码'),
+    },
   },
     
 ] as FormItem[])
@@ -35,5 +38,6 @@ const formItems = computed(() => [
     :data="data"
     :form-items="formItems"
     @set-data="setData(data, $event)"
-  ></VkfForm>
+  >
+  </VkfForm>
 </template>

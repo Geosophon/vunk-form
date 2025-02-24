@@ -1,5 +1,28 @@
 # Changelog 更新日志
 
+## 2.5.4
+
++ [FormItemRenderer] feat: 在渲染时提供属性 [templateProps](../form-items/+Page.md#templateprops) 用于增强表单项。
+
+## 2.5.3
+
++ [Cascader] feat: 添加 prop `cascaderRef` 用于获取 Cascader 实例
+
+## 2.5.2
+
++ [Cascader] feat: 添加 prop `cascaderSlots` 用于自定义 Cascader 的 slot
+
++ [InputCollection] feat: 添加 prop `defaultExpandAll` 用于控制 InputCollection 的展开行是否默认展开
+
+
+## 2.5.1
+
++ [Fieldset] feat: 添加 prop `labelPosition` 用于控制 Fieldset 下的表单项的 labelPosition
+
++ [InputCollection] feat: 展开区表单项 label-position 默认为 `right`, 不随 ElForm 的 label-position 
+
++ [FormItem] feat: 添加 slot `labelActions` 用于在 label 后添加操作按钮
+
 
 ## 2.5.0
 
