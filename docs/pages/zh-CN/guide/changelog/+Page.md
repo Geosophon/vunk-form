@@ -1,5 +1,8 @@
 # Changelog 更新日志
 
+## 2.5.4
+
++ [FormItemRenderer] feat: 在渲染时提供属性 [templateProps](../form-items/+Page.md#templateprops) 用于增强表单项。
 
 ## 2.5.3
 

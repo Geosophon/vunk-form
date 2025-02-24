@@ -6,6 +6,7 @@
 export interface BasicSource {
   templateType: string,
   templateIf?: string | boolean | (data: NormalObject) => boolean,
+  templateProps?: NormalObject | (data: NormalObject) => any
 }
 ```
 
@@ -46,6 +47,16 @@ form-items/template-if
 :::warning
 请谨慎开放 `templateIf` 字段字符串输入，不可信的用户输入可能会导致 `XSS` 攻击
 :::
+
+## TemplateProps 
+
+用于在渲染时增强当前的表单项, 这在 **使用动态数据** 或 **根据数据渲染表单项** 时格外有用
+
+
+:::demo
+form-items/template-props
+:::
+
 
 
 
