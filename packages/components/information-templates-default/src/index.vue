@@ -123,7 +123,11 @@ export default defineComponent({
   padding: 0;
   border: none;
   box-shadow: none;
- 
+  pointer-events: auto;
+}
+
+.vkf-information-templates-default-main .el-select__suffix {
+  display: none;
 }
 
 .vkf-information-templates-default-main .el-select__selected-item {

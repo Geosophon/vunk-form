@@ -2,12 +2,13 @@ import { __VkfTemplatesDefault } from '@vunk-form/components/templates-default'
 import { __VkfTemplatesLayout } from '@vunk-form/components/templates-layout'
 import { __VkfTemplatesElementPlus } from '@vunk-form/components/templates-element-plus'
 import { __VkfTemplatesEsri } from '@vunk-form/components/templates-esri'
-import { NormalObject } from '@vunk/core'
+import { AnyFunc, NormalObject } from '@vunk/core'
 import { __VkfTemplatesVariant } from '@vunk-form/components/templates-variant'
 
 export interface BasicSource {
   templateIf?: ((data: NormalObject) => boolean) | string | boolean,
   templateType?: string,
+  templateProps?: NormalObject | AnyFunc
   class?: any
   prop?: any
 
