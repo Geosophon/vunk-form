@@ -48,9 +48,6 @@ export default defineComponent({
 
     })
 
-  
-
-
     function handlePlus (index: number) {
       const data = cloneDeep(props.modelValue)
       data.splice(index + 1, 0, {})
@@ -116,10 +113,16 @@ export default defineComponent({
         class="vkf-card-input-collection"
       >
         <div
-          v-if="!readonly && splicable"
           class="vkf-card-input-collection-options"
         >
-          <ElButton type="primary" @click="addToFirst">
+          <slot name="options">
+            <component 
+              :is="slots.options" 
+              v-if="slots.options"
+            ></component>
+          </slot>
+
+          <ElButton v-if="!readonly && splicable" type="primary" @click="addToFirst">
             添加
           </ElButton>
         </div>

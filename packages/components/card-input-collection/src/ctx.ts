@@ -1,6 +1,7 @@
 import { PropType } from 'vue'
 import { _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { NormalObject } from '@vunk/shared'
+import { Slots } from './types'
 
 export const props = {
   ..._VkfFormItemCtx.props,
@@ -26,6 +27,11 @@ export const props = {
   splicable: {
     type: Boolean,
     default: true,
+  },
+
+  slots: {
+    type: Object as PropType<Slots>,
+    default: () => ({}),
   },
 
 

@@ -1,4 +1,4 @@
-import { VueComponentPropsType } from '@vunk/shared'
+import { AnyFunc, VueComponentPropsType } from '@vunk/shared'
 import Core from './index.vue'
 import { BasicSource } from '@vunk-form/shared'
 
@@ -7,4 +7,9 @@ extends VueComponentPropsType<typeof Core>, BasicSource {
   prop?: P | P[],
   templateType: 'VkfCardInputCollection',
 }
+
+export interface Slots {
+  options: AnyFunc
+}
+
 
