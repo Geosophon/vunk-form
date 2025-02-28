@@ -148,7 +148,7 @@ export default defineComponent({
     const addToFirst = () => {
       emit('update:modelValue', [
         {},
-        ...props.modelValue,
+        ...(props.modelValue ?? []),
       ])
       setExpandRowKeys([])
     }
@@ -162,7 +162,7 @@ export default defineComponent({
     /* expandRowKeys 保留 */
     const ROW_KEY = '_row_key'
     const tableData = computed(() => {
-      return props.modelValue.map((e, index) => {
+      return props.modelValue?.map((e, index) => {
         return {
           ...e,
           [ROW_KEY]: index + '',
