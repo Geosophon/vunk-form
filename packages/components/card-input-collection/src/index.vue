@@ -62,7 +62,7 @@ export default defineComponent({
     const addToFirst = () => {
       emit('update:modelValue', [
         {},
-        ...props.modelValue,
+        ...(props.modelValue ?? []),
       ])
     }
     const handleFormSetData = (e: SetDataEvent) => {
