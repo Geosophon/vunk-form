@@ -247,6 +247,8 @@ export default defineComponent({
         </ElTable>
       </VkfFormItem>
     </VkfRendererData>
+
+    <slot></slot>
   </VkfTemplateInstancesProvider>
 </template>
 <style>
