@@ -61,7 +61,7 @@ export default defineComponent({
                 
                 templateType: column.templateType,
                 readonly: readonly.value,
-                ...column.templateProps,
+                templateProps: column.templateProps,
                 ...column.createTemplateProps?.(e),
               },
             ]}

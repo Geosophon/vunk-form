@@ -15,10 +15,13 @@ extends VueComponentPropsType<typeof Core>, BasicSource {
 }
 
 
-export type Column<R extends NormalObject = NormalObject> = Omit<__VkTableColumns.Source<R>, 'slots'> 
+export type Column<
+  R extends NormalObject = NormalObject,
+  SourceType extends NormalObject = __VkfTemplatesDefault.CoreSource<Keyof<R>>,
+> = Omit<__VkTableColumns.Source<R>, 'slots'> 
 & {
-  templateType: __VkfTemplatesDefault.CoreSource['templateType']
-  templateProps?: Partial<__VkfTemplatesDefault.CoreSource<Keyof<R>>> 
+  templateType: SourceType['templateType']
+  templateProps?: Partial<SourceType> 
   expandVisible?: boolean
   createTemplateProps?: (
     e: {
@@ -26,7 +29,6 @@ export type Column<R extends NormalObject = NormalObject> = Omit<__VkTableColumn
       column: TableColumnCtx<R>,
       $index: number,
     }
-  ) => Partial<__VkfTemplatesDefault.CoreSource<Keyof<R>>> 
-
+  ) => Partial<SourceType> 
 } 
 
