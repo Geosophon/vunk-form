@@ -1,6 +1,10 @@
 # Changelog 更新日志
 
-## 2.5.4
+## 2.5.8
+
++ [InputCollection] feat: 添加 prop `defaultItemValue` 用于设置新增 Row 的默认值
+
+## 2.5.5
 
 + [CardInputCollection] 添加 slot `options` 用于自定义操作按钮
 

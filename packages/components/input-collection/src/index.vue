@@ -132,7 +132,11 @@ export default defineComponent({
 
     function handlePlus (index: number) {
       const data = cloneDeep(props.modelValue)
-      data.splice(index + 1, 0, {})
+      data.splice(
+        index + 1, 
+        0, 
+        cloneDeep(props.defaultItemValue),
+      )
       emit('update:modelValue', data)
 
       setExpandRowKeys([])
@@ -147,7 +151,7 @@ export default defineComponent({
     
     const addToFirst = () => {
       emit('update:modelValue', [
-        {},
+        cloneDeep(props.defaultItemValue),
         ...(props.modelValue ?? []),
       ])
       setExpandRowKeys([])

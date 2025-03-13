@@ -52,6 +52,14 @@ export const props = {
     default: false,
   },
 
+  /**
+   * @description 添加记录时的默认值
+   */
+  defaultItemValue: {
+    type: Object as PropType<NormalObject>,
+    default: () => ({}),
+  },
+
 }
 
 export const emits = {
