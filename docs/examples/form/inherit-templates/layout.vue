@@ -1,7 +1,9 @@
 <script lang="ts" setup>
-import { VkfTemplatesDefault, VkfTemplatesLayout, VkfFormItemRendererTemplate } from '@vunk/form'
+import { VkfTemplatesLayout, VkfFormItemRendererTemplate } from '@vunk/form'
 import { VkfTemplateInstancesProvider } from '@vunk-form/components/template-instances-provider'
 import { VkfInputCollection } from '@vunk-form/components/input-collection'
+import { defineAsyncComponent } from 'vue'
+const VkfTemplatesDefault = defineAsyncComponent(() => import('@vunk-form/components/templates-default'))
 
 </script>
 <template>

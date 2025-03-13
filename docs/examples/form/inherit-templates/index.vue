@@ -4,6 +4,8 @@ import Layout from './layout.vue'
 import { VkfForm } from '@vunk/form'
 import { NormalObject, setData } from '@vunk/core'
 import { FormItem } from './types'
+import { VkfTemplateInstancesProvider } from '@vunk-form/components/template-instances-provider'
+import { VkfFormItemRendererTemplate } from '@vunk-form/components/form-item-renderer-template'
 
 const formItems1: FormItem[] = [
   {
@@ -36,9 +38,19 @@ const data1 = ref({} as NormalObject)
 
 const formItems2: FormItem[] = [
   {
+    templateType: 'VkfInput',
+    prop: 'name',
+    label: '名称22222222',
+  },
+  {
+    templateType: 'Test' as never,
+    prop: 'test',
+    label: '测试',
+  },
+  {
     templateType: 'VkfInputCollection',
-    prop: 'cards2',
-    label: '卡片2',
+    prop: 'cards',
+    label: '卡片',
     columns: [
       {
         templateType: 'VkfInput',
@@ -70,10 +82,17 @@ const data2 = ref({} as NormalObject)
     ></VkfForm>
 
     {{ data2 }}
-    <VkfForm
-      :form-items="formItems2"
-      :data="data2"
-      @set-data="setData(data2, $event)"
-    ></VkfForm>
+    <VkfTemplateInstancesProvider>
+      <VkfFormItemRendererTemplate
+        type="Test"
+      >
+        <div>test</div>
+      </VkfFormItemRendererTemplate>
+      <VkfForm
+        :form-items="formItems2"
+        :data="data2"
+        @set-data="setData(data2, $event)"
+      ></VkfForm>
+    </VkfTemplateInstancesProvider>
   </Layout>
 </template>

@@ -1,12 +1,11 @@
 import { PropType } from 'vue'
-import { Column } from './types'
 import { _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { NormalObject } from '@vunk/shared'
 
 export const props = {
   ..._VkfFormItemCtx.props,
   columns: {
-    type: Array as PropType<Column<any>[]>,
+    type: Array as PropType<any[]>,
     default: () => [],
   },
   modelValue: {
