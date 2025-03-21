@@ -96,6 +96,7 @@ export default defineComponent({
 
           const formItemProps = {
             prop,
+            label: column.label,
             readonly: readonly.value,
             templateType: column.templateType,
             templateProps: column.templateProps,
