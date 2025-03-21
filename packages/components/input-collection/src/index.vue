@@ -72,6 +72,9 @@ export default defineComponent({
                     ...column.createTemplateProps?.(
                       e,
                       formItemProps,
+                      {
+                        setExpandRowKeys,
+                      },
                     ),
                   },
                 ]}
@@ -104,7 +107,11 @@ export default defineComponent({
 
           return {
             ...formItemProps,
-            ...column.createTemplateProps?.(e, formItemProps),
+            ...column.createTemplateProps?.(e, formItemProps, 
+              {
+                setExpandRowKeys,
+              },
+            ),
           }
         })
         return (

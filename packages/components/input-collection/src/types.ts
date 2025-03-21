@@ -29,6 +29,9 @@ export type Column<
     formItemProps: {
       prop: Array<string | number>
       readonly: boolean
+    },
+    innerContext: {
+      setExpandRowKeys: (rowKeys: string[]) => void
     }
   ) => Partial<SourceType>
 }
