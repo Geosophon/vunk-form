@@ -37,7 +37,6 @@ export default defineComponent({
       if (!props.prop || props.prop.length === 0) {
         return props.modelValue
       }
-
       const data = {} as NormalObject
       ensetData(data, {
         k: props.prop,
@@ -45,6 +44,12 @@ export default defineComponent({
       })
       return data
     })
+    const innerCtx = {
+      addExpandRowKey,
+      removeExpandRowKey,
+      getExpandRowKeys,
+    }
+
 
     const fullColumns = computed(() => {
       return props.columns.map((column) => {
@@ -72,9 +77,7 @@ export default defineComponent({
                     ...column.createTemplateProps?.(
                       e,
                       formItemProps,
-                      {
-                        setExpandRowKeys,
-                      },
+                      innerCtx,
                     ),
                   },
                 ]}
@@ -108,9 +111,7 @@ export default defineComponent({
           return {
             ...formItemProps,
             ...column.createTemplateProps?.(e, formItemProps, 
-              {
-                setExpandRowKeys,
-              },
+              innerCtx,
             ),
           }
         })
@@ -219,6 +220,22 @@ export default defineComponent({
     }
     function setExpandRowKeys (v: string[]) {
       expandRowKeys.value = v
+    }
+    function addExpandRowKey (v: string) {
+      if (expandRowKeys.value.indexOf(v) === -1) {
+        expandRowKeys.value.push(v)
+      }
+    }
+    function removeExpandRowKey (v: string) {
+      for (let i = 0; i < expandRowKeys.value.length; i++) {
+        if (expandRowKeys.value[i] === v) {
+          expandRowKeys.value.splice(i, 1)
+          break
+        }
+      }
+    }
+    function getExpandRowKeys () {
+      return expandRowKeys.value
     }
     /* endof expandRowKeys 保留 */
 
