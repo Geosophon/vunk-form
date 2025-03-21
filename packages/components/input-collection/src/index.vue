@@ -302,7 +302,7 @@ export default defineComponent({
 .vk-input-collection__expand-fieldset{
   padding: 8px;
 }
-.vk-input-collection__expand-fieldset .vkf-form-item{
+.vk-input-collection__expand-fieldset > .vkf-form-item{
   margin-bottom: 18px;
 }
 
