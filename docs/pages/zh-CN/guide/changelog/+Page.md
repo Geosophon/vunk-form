@@ -1,5 +1,12 @@
 # Changelog 更新日志
 
+
+## 2.6.0
+
++ [InputTag] 新增 component [InputTag](../../component/input-tag/+Page.md): 标签输入框
+
++ [TemplatesDefault] feat: `InputTag` 组件添加到默认模板中
+
 ## 2.5.8
 
 + [InputCollection] feat: 添加 prop `defaultItemValue` 用于设置新增 Row 的默认值
