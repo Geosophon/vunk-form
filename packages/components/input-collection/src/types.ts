@@ -31,7 +31,9 @@ export type Column<
       readonly: boolean
     },
     innerContext: {
-      setExpandRowKeys: (rowKeys: string[]) => void
+      addExpandRowKey: (rowKey: string) => void
+      removeExpandRowKey: (rowKey: string) => void
+      getExpandRowKeys: () => string[]
     }
   ) => Partial<SourceType>
 }
