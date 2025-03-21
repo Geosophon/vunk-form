@@ -91,6 +91,12 @@ export const formItems: FormItemRendererSource[] = [
   },
 
   {
+    templateType: 'VkfInputTag',
+    prop: 'inputTag',
+    label: 'input-tag',
+  },
+
+  {
     templateType: 'VkfButton',
     buttonLabel: '提交',
   },
