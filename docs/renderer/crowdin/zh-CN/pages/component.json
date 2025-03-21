@@ -66,6 +66,10 @@
       {
         "link": "/slider",
         "text": "Slider"
+      },
+      {
+        "link": "/input-tag",
+        "text": "InputTag"
       }
     ]
   },
