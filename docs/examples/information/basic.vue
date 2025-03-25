@@ -1,6 +1,5 @@
 <script lang="ts" setup>
 import { VkfInformation, __VkfInformation } from '@vunk-form/components/information'
-import { VkfInformationTemplatesDefault } from '@vunk-form/components/information-templates-default'
 import { reactive } from 'vue'
 import { __VkfInputCollection } from '@vunk-form/components/input-collection'
 
@@ -127,7 +126,12 @@ const formItems: FormItem[] = [
     prop: 'inputCollection',
     label: 'inputCollection',
     templateType: 'VkfInputCollection',
-    summaryLabel: (data) => data.name, 
+    informationProps: {
+      labelRender (row) {
+        return row.name
+      },
+    },
+  
     columns: [
       {
         prop: 'name',
@@ -150,6 +154,5 @@ const formItems: FormItem[] = [
     :data="data"
     :form-items="formItems"
   >
-    <VkfInformationTemplatesDefault />
   </VkfInformation>
 </template>

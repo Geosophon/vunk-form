@@ -1,0 +1,25 @@
+
+import { _VkfFormItemCtx } from '@vunk-form/components/form-item'
+import { Func } from '@vunk/core'
+import { NormalObject } from '@vunk/shared'
+import { PropType } from 'vue'
+export const props = {
+  ..._VkfFormItemCtx.props,
+  modelValue: {
+    type: Array<NormalObject>,
+    default: () => [],
+  },
+
+  columns: {
+    type: Array<any>,
+    default: () => [],
+  },
+
+  labelRender: {
+    type: Function as PropType<Func<any, string>>,
+    default: undefined,
+  },
+}
+
+export const emits = {
+}

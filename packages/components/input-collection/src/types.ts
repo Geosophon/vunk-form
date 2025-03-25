@@ -10,6 +10,9 @@ export interface Source<P extends string = string>
   extends VueComponentPropsType<typeof Core>, BasicSource {
   prop?: P | P[]
   templateType: 'VkfInputCollection'
+  informationProps?: {
+    labelRender?: (row: any) => string
+  }
 }
 
 export type Column<

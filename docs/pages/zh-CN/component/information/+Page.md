@@ -13,4 +13,11 @@ lang: zh-CN
 information/basic
 :::
 
-## Information 其他
+
+## Templates
+
+:::demo 
+information/templates
+:::
+
+

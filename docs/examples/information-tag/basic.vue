@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { VkfTagInformation } from '@vunk-form/components/tag-information'
+import { VkfInformationTag } from '@vunk-form/components/information-tag'
 import { VkfInformationTemplatesDefault } from '@vunk-form/components/information-templates-default'
 import { __VkfForm } from '@vunk/form'
 
@@ -27,10 +27,10 @@ const formItems: __VkfForm.FormItem[] = [
 ]
 </script>
 <template>
-  <VkfTagInformation
+  <VkfInformationTag
     :data="data"
     :form-items="formItems"
   >
     <VkfInformationTemplatesDefault />
-  </VkfTagInformation>
+  </VkfInformationTag>
 </template>

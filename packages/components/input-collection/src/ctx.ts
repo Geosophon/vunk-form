@@ -27,16 +27,6 @@ export const props = {
   },
 
   /**
-   * @description 简述一行的内容, 用于 Infomation
-   */
-  summaryLabel: {
-    type: Function as PropType<(data: NormalObject) => string>,
-    default: (data) => {
-      return Object.values(data).join(' ')
-    },
-  },
-
-  /**
    * @description 开启 form-item 的 label 上的操作区域, 在labelPosition为top时生效
    */
   labelActions: {

@@ -52,7 +52,12 @@ export interface DefaultSlotArguments {
   /**
    * 当前表单项的数据，排除渲染占用字段
    */
-  props: Omit<RendererTreeData, 'templateType' | 'templateIf'>
+  props: Omit<RendererTreeData,   'templateType' | 'templateIf' | 'informationProps' | 'templateProps'>
+
+  /**
+   * 提供给 Information 组件的 props
+   */
+  informationProps: NormalObject
 
   /**
    * 当前表单项，在整个 formItems 中的位置
