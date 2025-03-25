@@ -7,6 +7,8 @@ import { NormalObject } from '@vunk/shared'
 import { useRendererData, useTemplateInstancesContext } from '@vunk-form/composables'
 import { TemplateInstances } from '@vunk-form/shared'
 import { isCallable } from '@vunk/shared/function'
+import { genInputEffectFunc } from './utils'
+import { __VkfFormItemRendererTemplate } from '@vunk/form'
 
  
 
@@ -80,17 +82,18 @@ const VkfFormItemRenderer = defineComponent({
               : c.templateProps,
           )
 
-          const informationProps =  isCallable(slotData.informationProps) 
+          const informationProps = isCallable(slotData.informationProps) 
             ? slotData.informationProps(rendererData?.value) 
             : slotData.informationProps 
 
+          const inputEffect = genInputEffectFunc(slotData.inputEffect)
+        
           Reflect.deleteProperty(slotData, 'templateType')
           Reflect.deleteProperty(slotData, 'templateIf')
           Reflect.deleteProperty(slotData, 'templateProps')
           Reflect.deleteProperty(slotData, 'informationProps')
+          Reflect.deleteProperty(slotData, 'inputEffect')
       
-
-
 
           const nodeKey = currentK.join(',') 
             + '-' + c.templateType 
@@ -105,29 +108,30 @@ const VkfFormItemRenderer = defineComponent({
             }),
           })
 
+          const defaultSlotArguments = {
+            // for legacy
+            data: slotData,
+            raw: c,
+            props: slotData,
+            k: currentK,
+            key: nodeKey,
+            value: modelValue.value,
+            input: (v) => {
+              modelValue.value = v
+              inputEffect?.(v, {
+                ...defaultSlotArguments,
+                parentProp: [c.prop].flat(Infinity).slice(0, -1),
+              })
+            },
+            informationProps: informationProps as NormalObject,
+            templateIf,
+            Renderer,
+            getDataValue,
+            emitSetData,
+          } as unknown as __VkfFormItemRendererTemplate.DefaultSlotArguments
+
           const nodes = getTemplateInstance(c.templateType)
-            ?.slots.default?.({
-              // for legacy
-              data: slotData,
-
-              raw: c,
-              props: slotData,
-              k: currentK,
-              key: nodeKey,
-
-              value: modelValue.value,
-              input: (v) => modelValue.value = v,
-
-              informationProps,
-
-              templateIf,
-
-              Renderer,
-    
-              getDataValue,
-              emitSetData,
-
-            })
+            ?.slots.default?.(defaultSlotArguments)
             
           nodes && a.push(nodes)
 
