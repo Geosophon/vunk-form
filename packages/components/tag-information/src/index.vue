@@ -4,6 +4,7 @@ import { computed, defineComponent } from 'vue'
 import { ElTag, ElPopover } from 'element-plus'
 import { VkfInformation } from '@vunk/form'
 import { isCallable } from '@vunk/shared/function'
+import { createTagBindProps, createTagOnEmits } from '@vunk-form/shared/element-plus'
 
 export default defineComponent({
   name: 'VkfTagInformation',
@@ -14,14 +15,19 @@ export default defineComponent({
   },
   props,
   emits,
-  setup (props) {
+  setup (props, { emit }) {
     const theTitle = computed(() => {
       return isCallable(props.title) 
         ? props.title(props.data) 
         : props.title
     })
+
+    const tagProps = createTagBindProps(props)
+    const tagEmits = createTagOnEmits(emit)
     return {
       theTitle,
+      tagProps,
+      tagEmits,
     }
   },
 })
@@ -35,7 +41,11 @@ export default defineComponent({
     :show-after="showAfter"
   >
     <template #reference>
-      <ElTag class="vkf-tag-information__tag">
+      <ElTag
+        class="vkf-tag-information__tag"
+        v-bind="tagProps"
+        v-on="tagEmits"
+      >
         {{ labelRender(data) }}
       </ElTag>
     </template>

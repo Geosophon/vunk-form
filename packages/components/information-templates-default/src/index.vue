@@ -100,7 +100,6 @@ export default defineComponent({
             :form-items="props.columns.map(v => {
               return {
                 ...v,
-                ...v.templateProps,
                 ...v.templateProps?.createTemplateProps?.({
                   row: item,
                 }),
