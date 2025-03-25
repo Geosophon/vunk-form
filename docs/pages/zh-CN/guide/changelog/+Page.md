@@ -1,6 +1,17 @@
 # Changelog 更新日志
 
 
+## 2.7.0
+
++ [FormItemRenderer] feat: 添加字段 `informationProps` 一个给 `Information` 组件预留的字段。 [DefaultSlotArguments](../../component/form-item-renderer/+Page.md#formitemrenderertemplate-slots) 
+
++ [Information] feat: 以 [InformationTemplatesDefault](../../component/information/+Page.md#default) 作为默认模板
+
++ [InformationConllection] 新增 component [InformationCollection](../../component/information-collection/+Page.md): 展示 `NormalObject[]` 的一种方式
+
++ [InformationTag] pref: `TagInformation` 组件重命名为 [InformationTag](../../component/information-tag/+Page.md)
+
+
 ## 2.6.0
 
 + [InputTag] 新增 component [InputTag](../../component/input-tag/+Page.md): 标签输入框
@@ -45,7 +56,7 @@
 
 + [Information] 新增 component [Information](../../component/information/+Page.md): 信息展示组件
 
-+ [TagInformation] 新增 component [TagInformation](../../component/tag-information/+Page.md): 展示 `NormalObject[]` 的一种方式
++ [TagInformation] 新增 component [TagInformation](../../component/information-tag/+Page.md): 展示 `NormalObject` 的一种方式
 
 + [InputCollection] feat: `__VkfInputCollection.Column` 的 `expandVisible`属性, 可让表单项展示在展开行中
 

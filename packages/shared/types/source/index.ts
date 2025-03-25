@@ -6,10 +6,36 @@ import { AnyFunc, NormalObject } from '@vunk/core'
 import { __VkfTemplatesVariant } from '@vunk-form/components/templates-variant'
 
 export interface BasicSource {
-  templateIf?: ((data: NormalObject) => boolean) | string | boolean,
+  /**
+   * @description 渲染的组件
+   */
   templateType?: string,
+
+  /**
+   * @description 渲染时提供给组件的 props
+   */
   templateProps?: NormalObject | AnyFunc
+
+  /**
+   *  @description 条件渲染
+   */
+  templateIf?: ((data: NormalObject) => boolean) | string | boolean,
+
+  /**
+   * @description 当被 Information 渲染时, 提供的 props
+   * 
+   */
+  informationProps?: NormalObject | AnyFunc
+
+
+  /**
+   * @description dom class
+   */
   class?: any
+
+  /**
+   * @description 表单项的 prop
+   */
   prop?: any
 
 }

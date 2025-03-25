@@ -80,9 +80,14 @@ const VkfFormItemRenderer = defineComponent({
               : c.templateProps,
           )
 
+          const informationProps =  isCallable(slotData.informationProps) 
+            ? slotData.informationProps(rendererData?.value) 
+            : slotData.informationProps 
+
           Reflect.deleteProperty(slotData, 'templateType')
           Reflect.deleteProperty(slotData, 'templateIf')
           Reflect.deleteProperty(slotData, 'templateProps')
+          Reflect.deleteProperty(slotData, 'informationProps')
       
 
 
@@ -113,6 +118,7 @@ const VkfFormItemRenderer = defineComponent({
               value: modelValue.value,
               input: (v) => modelValue.value = v,
 
+              informationProps,
 
               templateIf,
 

@@ -77,8 +77,12 @@
     "text": "Data 数据展示",
     "children": [
       {
-        "link": "/tag-information",
-        "text": "TagInformation"
+        "link": "/information-tag",
+        "text": "InformationTag"
+      },
+      {
+        "link": "/information-collection",
+        "text": "InformationCollection"
       }
     ]
   },
