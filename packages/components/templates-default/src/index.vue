@@ -16,6 +16,7 @@ import { VkfButton } from '@vunk-form/components/button'
 import { VkfCascader } from '@vunk-form/components/cascader'
 import { VkfInputLink } from '@vunk-form/components/input-link'
 import { VkfSlider } from '@vunk-form/components/slider'
+import { VkfInputTag } from '@vunk-form/components/input-tag'
 
 export default defineComponent({
   name: 'VkfTemplatesDefault',
@@ -34,6 +35,7 @@ export default defineComponent({
     VkfCascader: VkfCascader as never,
     VkfInputLink: VkfInputLink as never,
     VkfSlider,
+    VkfInputTag,
   },
   props,
   emits,
@@ -181,6 +183,20 @@ export default defineComponent({
       </VkfSlider>
     </template>
   </VkfFormItemRendererTemplate>
+
+
+  <VkfFormItemRendererTemplate type="VkfInputTag">
+    <template #default="{ props, value, input }">
+      <VkfInputTag
+        :model-value="value"
+        v-bind="props"
+        @update:model-value="input"
+      >
+      </VkfInputTag>
+    </template>
+  </VkfFormItemRendererTemplate>
+   
+  
 
   <VkfFormItemRendererTemplate type="Component">
     <template #default="{ data: props, raw }">

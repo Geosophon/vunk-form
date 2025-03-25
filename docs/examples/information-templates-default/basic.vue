@@ -125,7 +125,11 @@ const formItems: FormItem[] = [
     prop: 'inputCollection',
     label: 'inputCollection',
     templateType: 'VkfInputCollection',
-    summaryLabel: (data) => data.name, 
+    informationProps: {
+      labelRender (row) {
+        return row.name
+      },
+    },
     columns: [
       {
         prop: 'name',

@@ -1,22 +1,15 @@
-<script lang="ts">
-import { props, emits } from './ctx'
+<script lang="tsx">
 import { defineComponent } from 'vue'
 import { VkfFormItemRendererTemplate } from '@vunk-form/components/form-item-renderer-template'
-import { VkfFormItem } from '@vunk-form/components/form-item'
+import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import type {} from '@sxzz/popperjs-es'
 import { VkfSelect } from '@vunk-form/components/select'
-import { VkfTagInformation } from '@vunk-form/components/tag-information'
+import { VkfInformationCollection } from '@vunk-form/components/information-collection'
+
+
 export default defineComponent({
   name: 'VkfInformationTemplatesDefault',
-  components: {
-    VkfFormItem,
-    VkfFormItemRendererTemplate,
-    VkfTagInformation,
-    VkfSelect,
-  },
-  props,
-  emits,
-  setup (props, { emit }) {
+  setup () {
     const prefixCls = 'vkf-information-templates-default'
 
     const simpleStringTemplates = [
@@ -33,85 +26,61 @@ export default defineComponent({
     const simpleCollectionTemplates = [
       'VkfInputCollection',
     ]
-    return {
-      prefixCls,
-      simpleStringTemplates,
-      simpleSelectTemplates,
-      simpleCollectionTemplates,
-    }
+    return () => <>
+      {simpleStringTemplates.map((t) => (
+        <VkfFormItemRendererTemplate key={t} type={t}>
+          {{
+            default: ({ props, value }) => (
+              <VkfFormItem
+                class={`${prefixCls}-main`}
+                label={props.label}
+                prop={props.prop}
+                information={true}
+              >
+                <div class={`${prefixCls}-value`}>{value}</div>
+              </VkfFormItem>
+            ),
+          }}
+        </VkfFormItemRendererTemplate>
+      ))}
+
+      {simpleSelectTemplates.map((t) => (
+        <VkfFormItemRendererTemplate key={t} type={t}>
+          {{
+            default: ({ props, value }) => (
+              <VkfSelect
+                label={props.label}
+                information={true}
+                class={`${prefixCls}-main`}
+                readonly={true}
+                modelValue={value}
+                options={props.options}
+              />
+            ),
+          }}
+        </VkfFormItemRendererTemplate>
+      ))}
+
+      {simpleCollectionTemplates.map((t) => (
+        <VkfFormItemRendererTemplate key={t} type={t}>
+          {{
+            default: ({ props, value, informationProps }) => {
+              const formItemProps = _VkfFormItemCtx.createBindProps(props)
+              return <VkfInformationCollection
+                class={`${prefixCls}-main`}
+                modelValue={value}
+                columns={props.columns}
+                {...formItemProps.value}
+                {...informationProps}
+              />
+            } ,
+          }}
+        </VkfFormItemRendererTemplate>
+      ))}
+    </>
   },
 })
 </script>
-<template>
-  <VkfFormItemRendererTemplate
-    v-for="t of simpleStringTemplates"
-    :key="t"
-    :type="t"
-  >
-    <template #default="{ props, value }">
-      <VkfFormItem
-        :class="`${prefixCls}-main`"
-        :label="props.label"
-        :prop="props.prop"
-        :information="true"
-      >
-        <div :class="`${prefixCls}-value`">
-          {{ value }}
-        </div>
-      </VkfFormItem>
-    </template>
-  </VkfFormItemRendererTemplate>
-
-  <VkfFormItemRendererTemplate
-    v-for="t of simpleSelectTemplates"
-    :key="t"
-    :type="t"
-  >
-    <template #default="{ props, value }">
-      <VkfSelect
-        :label="props.label"
-        :information="true"
-        :class="`${prefixCls}-main`"
-        :readonly="true"
-        :model-value="value"
-        :options="props.options"
-      ></VkfSelect>
-    </template>
-  </VkfFormItemRendererTemplate>
-
-  <VkfFormItemRendererTemplate
-    v-for="t of simpleCollectionTemplates"
-    :key="t"
-    :type="t"
-  >
-    <template #default="{ props, value }">
-      <VkfFormItem
-        :class="`${prefixCls}-main`"
-        :label="props.label"
-        :prop="props.prop"
-        :information="true"
-      >
-        <div :class="`${prefixCls}-value`">
-          <VkfTagInformation
-            v-for="(item, index) of value"
-            :key="index"
-            :label-render="props.summaryLabel"
-            :data="item"
-            :form-items="props.columns.map(v => {
-              return {
-                ...v,
-                ...v.templateProps,
-                ...v.templateProps?.createTemplateProps?.({
-                  row: item,
-                }),
-              }
-            })"
-          ></VkfTagInformation>
-        </div>
-      </VkfFormItem>
-    </template>
-  </VkfFormItemRendererTemplate>
-</template>
 <style>
 .vkf-information-templates-default-main .el-form-item__label {
   color: var(--el-text-color-secondary);

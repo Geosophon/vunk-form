@@ -1,10 +1,7 @@
-import { Func, NormalObject } from '@vunk/core'
+import { BasicSource } from '@vunk-form/shared'
 
-export interface RendererTreeData {
+export interface RendererTreeData extends BasicSource {
   key?: string,
-  templateType?: string,
-  templateIf?: string | ((e: NormalObject) => boolean) | boolean
-  templateProps?: NormalObject | Func
   [k: string]: any
 }
 
