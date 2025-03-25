@@ -20,7 +20,8 @@ const formItems = ref<FormItem[]>([
       { label: '数字', value: 'number' },
     ],
     defaultModelValue: 'text',
-    inputEffect (_, { parentProp, emitSetData }) {
+    inputEffect (value, context) {
+      const { emitSetData, parentProp } = context
       const valueProp = [
         ...parentProp,
         'value',
@@ -30,6 +31,8 @@ const formItems = ref<FormItem[]>([
         k: valueProp,
         v: undefined,
       })
+      
+      console.log('inputEffect', value, context)
 
     },
   },

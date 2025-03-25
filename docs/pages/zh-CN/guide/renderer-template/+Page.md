@@ -40,6 +40,11 @@ renderer-template/basic/index
 
 :::details 完整的插槽参数
 ```ts
+type RendererTreeData = __VkfFormItemRenderer.RendererTreeData
+
+// 内置字段
+type InternalField = 'templateType' | 'templateIf' | 'informationProps' | 'templateProps' | 'inputEffect'
+
 export interface DefaultSlotArguments {
 
   raw: RendererTreeData
@@ -49,10 +54,12 @@ export interface DefaultSlotArguments {
    */
   templateIf: (e: NormalObject) => boolean 
 
+
   /**
    * 当前表单项的数据，排除渲染占用字段
    */
-  props: Omit<RendererTreeData,   'templateType' | 'templateIf' | 'informationProps' | 'templateProps'>
+  props: Omit<RendererTreeData, InternalField>
+
 
   /**
    * 提供给 Information 组件的 props
@@ -70,17 +77,23 @@ export interface DefaultSlotArguments {
    */
   Renderer: typeof VkfFormItemRenderer
 
-  
   /**
    * 对应的表单数据（如果formItem提供prop)
    */
   value?: never
 
-
   /**
    * 更新表单数据（如果formItem提供prop)
    */
   input?: (v: any) => void
+
+
+  /**
+   * input 执行后的副操作
+   */
+  inputEffect?: (v: any, e: InputEffectContext) => void
+
+
 
   /**
    * 从表单数据中获取对应的值
@@ -93,6 +106,7 @@ export interface DefaultSlotArguments {
   emitSetData: (e: SetDataEvent) => void
 
 }
+
 ```
 :::
 
@@ -170,6 +184,20 @@ Form 组件是基于 ElementPlus Form 组件的封装的。
   ```
 
 :::details 完整的 Input 表单项组件, 用于参考
+
+```vue 
+<!-- 扩展 -->
+<VkfFormItemRendererTemplate type="VkfInput">
+  <template #default="{ props, value, input }">
+    <VkfInput 
+      :model-value="value" 
+      v-bind="props" 
+      @update:model-value="input"
+    ></VkfInput>
+  </template>
+</VkfFormItemRendererTemplate>
+```
+
 
 ```vue
 <script lang="ts">
@@ -289,18 +317,6 @@ extends VueComponentPropsType<typeof VkfInput>, BasicSource {
 ```
 
 
-```vue 
-<!-- 扩展 -->
-<VkfFormItemRendererTemplate type="VkfInput">
-  <template #default="{ props, value, input }">
-    <VkfInput 
-      :model-value="value" 
-      v-bind="props" 
-      @update:model-value="input"
-    ></VkfInput>
-  </template>
-</VkfFormItemRendererTemplate>
-```
 
 :::
 

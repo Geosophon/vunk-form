@@ -128,6 +128,7 @@ const VkfFormItemRenderer = defineComponent({
             Renderer,
             getDataValue,
             emitSetData,
+            inputEffect,
           } as unknown as __VkfFormItemRendererTemplate.DefaultSlotArguments
 
           const nodes = getTemplateInstance(c.templateType)
