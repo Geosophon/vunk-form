@@ -32,3 +32,10 @@ input-collection/expand
 :::props
 input-collection/src/ctx
 :::
+
+
+## InputCollection Slots
+
+| Name | Arguments | Description |
+| ---- | --------- | ----------- |
+| default | - | - |

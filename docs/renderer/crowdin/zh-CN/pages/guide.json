@@ -26,6 +26,11 @@
       {
         "link": "/renderer-template",
         "text": "RendererTemplate 扩展表单项"
+      },
+
+      {
+        "link": "/input-effect",
+        "text": "InputEffect 副作用"
       }
 
     ]

@@ -1,12 +1,11 @@
 import { PropType } from 'vue'
-import { Column } from './types'
 import { _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { NormalObject } from '@vunk/shared'
 
 export const props = {
   ..._VkfFormItemCtx.props,
   columns: {
-    type: Array as PropType<Column<any>[]>,
+    type: Array as PropType<any[]>,
     default: () => [],
   },
   modelValue: {
@@ -28,16 +27,6 @@ export const props = {
   },
 
   /**
-   * @description 简述一行的内容, 用于 Infomation
-   */
-  summaryLabel: {
-    type: Function as PropType<(data: NormalObject) => string>,
-    default: (data) => {
-      return Object.values(data).join(' ')
-    },
-  },
-
-  /**
    * @description 开启 form-item 的 label 上的操作区域, 在labelPosition为top时生效
    */
   labelActions: {
@@ -51,6 +40,14 @@ export const props = {
   defaultExpandAll: {
     type: Boolean,
     default: false,
+  },
+
+  /**
+   * @description 添加记录时的默认值
+   */
+  defaultItemValue: {
+    type: Object as PropType<NormalObject>,
+    default: () => ({}),
   },
 
 }

@@ -1,32 +1,41 @@
+import type { __VkfTemplatesDefault } from '@vunk-form/components/templates-default'
+import type { BasicSource } from '@vunk-form/shared'
+import type { __VkTableColumns } from '@vunk/plus/components/table-columns'
 
-import { __VkTableColumns } from '@vunk/plus/components/table-columns'
-import { __VkfTemplatesDefault } from '@vunk-form/components/templates-default'
-import { Keyof, NormalObject, VueComponentPropsType } from '@vunk/shared'
-import { BasicSource } from '@vunk-form/shared'
+import type { Keyof, NormalObject, VueComponentPropsType } from '@vunk/shared'
+import type { TableColumnCtx } from 'element-plus'
+import type Core from './index.vue'
+import type { __VkfInformationCollection } from '@vunk-form/components/information-collection'
 
-import Core from './index.vue'
-import { TableColumnCtx } from 'element-plus'
-
-
-export interface Source<P extends string = string> 
-extends VueComponentPropsType<typeof Core>, BasicSource { 
-  prop?: P | P[],
-  templateType: 'VkfInputCollection',
+export interface Source<P extends string = string>
+  extends VueComponentPropsType<typeof Core>, BasicSource {
+  prop?: P | P[]
+  templateType: 'VkfInputCollection'
+  informationProps?: Partial<__VkfInformationCollection.ComponentProps>
 }
 
-
-export type Column<R extends NormalObject = NormalObject> = Omit<__VkTableColumns.Source<R>, 'slots'> 
+export type Column<
+  R extends NormalObject = NormalObject,
+  SourceType extends NormalObject = __VkfTemplatesDefault.CoreSource<Keyof<R>>,
+> = Omit<__VkTableColumns.Source<R>, 'slots'>
 & {
-  templateType: __VkfTemplatesDefault.CoreSource['templateType']
-  templateProps?: Partial<__VkfTemplatesDefault.CoreSource<Keyof<R>>> 
+  templateType: SourceType['templateType']
+  templateProps?: Partial<SourceType>
   expandVisible?: boolean
   createTemplateProps?: (
-    e: {
-      row: R,
-      column: TableColumnCtx<R>,
-      $index: number,
+    columnSlotEvent: {
+      row: R
+      column: TableColumnCtx<R>
+      $index: number
+    },
+    formItemProps: {
+      prop: Array<string | number>
+      readonly: boolean
+    },
+    innerContext: {
+      addExpandRowKey: (rowKey: string) => void
+      removeExpandRowKey: (rowKey: string) => void
+      getExpandRowKeys: () => string[]
     }
-  ) => Partial<__VkfTemplatesDefault.CoreSource<Keyof<R>>> 
-
-} 
-
+  ) => Partial<SourceType>
+}
