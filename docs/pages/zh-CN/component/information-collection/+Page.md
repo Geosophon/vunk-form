@@ -14,4 +14,8 @@ InformationCollection
 information-collection/basic
 :::
 
-## InformationCollection 其他
+## InformationCollection Props
+
+:::props
+information-collection/src/ctx.ts
+:::

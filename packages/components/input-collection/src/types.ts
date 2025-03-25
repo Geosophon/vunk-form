@@ -5,14 +5,13 @@ import type { __VkTableColumns } from '@vunk/plus/components/table-columns'
 import type { Keyof, NormalObject, VueComponentPropsType } from '@vunk/shared'
 import type { TableColumnCtx } from 'element-plus'
 import type Core from './index.vue'
+import type { __VkfInformationCollection } from '@vunk-form/components/information-collection'
 
 export interface Source<P extends string = string>
   extends VueComponentPropsType<typeof Core>, BasicSource {
   prop?: P | P[]
   templateType: 'VkfInputCollection'
-  informationProps?: {
-    labelRender?: (row: any) => string
-  }
+  informationProps?: Partial<__VkfInformationCollection.ComponentProps>
 }
 
 export type Column<

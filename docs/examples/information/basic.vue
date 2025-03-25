@@ -2,6 +2,7 @@
 import { VkfInformation, __VkfInformation } from '@vunk-form/components/information'
 import { reactive } from 'vue'
 import { __VkfInputCollection } from '@vunk-form/components/input-collection'
+import { NormalObject } from '@vunk/core'
 
 
 type FormItem = __VkfInformation.FormItem | __VkfInputCollection.Source
@@ -127,9 +128,11 @@ const formItems: FormItem[] = [
     label: 'inputCollection',
     templateType: 'VkfInputCollection',
     informationProps: {
-      labelRender (row) {
-        return row.name
+      labelRender: (item: NormalObject) => item.name,
+      typeRender: (item: NormalObject) => {
+        return item.age > 18 ? 'success' : 'warning'
       },
+
     },
   
     columns: [

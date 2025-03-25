@@ -1,6 +1,12 @@
 # Changelog 更新日志
 
 
+## 2.7.1
+
++ [InformationCollection] feat: 添加 prop `typeRender` 
+  用于渲染单个 `tag` 样式
+
+
 ## 2.7.0
 
 + [FormItemRenderer] feat: 添加字段 `informationProps` 一个给 `Information` 组件预留的字段。 [DefaultSlotArguments](../../component/form-item-renderer/+Page.md#formitemrenderertemplate-slots) 
