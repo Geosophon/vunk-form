@@ -1,6 +1,12 @@
 # Changelog 更新日志
 
 
+## 2.8.0
+
++ [FormItemRenderer]: [InputEffect](../input-effect/+Page.md) 允许您在表单项的值发生改变时，执行一些副操作
+
+
+
 ## 2.7.1
 
 + [InformationCollection] feat: 添加 prop `typeRender` 
