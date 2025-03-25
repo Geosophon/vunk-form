@@ -6,6 +6,12 @@ import { PropType } from 'vue'
 import { TagProps } from 'element-plus'
 export const props = {
   ..._VkfFormItemCtx.props,
+
+  information: {
+    type: Boolean,
+    default: true,
+  },
+
   modelValue: {
     type: Array<NormalObject>,
     default: () => [],

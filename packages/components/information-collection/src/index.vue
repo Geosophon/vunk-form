@@ -15,7 +15,6 @@ export default defineComponent({
 
     return () => <VkfFormItem
       class="vk-information-collection"
-      information={true}
       { ...formItemProps.value }
     >
       <div class="vk-information-collection-value">
