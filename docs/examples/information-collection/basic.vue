@@ -33,6 +33,10 @@ const labelRender = (item: Row) => {
   return item.name
 }
 
+const typeRender = (item: Row) => {
+  return item.age > 20 ? 'success' : 'warning'
+}
+
 
 </script>
 <template>
@@ -41,5 +45,6 @@ const labelRender = (item: Row) => {
     :model-value="modelValue"
     :columns="columns"
     :label-render="labelRender"
+    :type-render="typeRender"
   ></VkfInformationCollection>
 </template>

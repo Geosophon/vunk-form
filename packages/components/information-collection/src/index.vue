@@ -26,6 +26,7 @@ export default defineComponent({
               <VkfInformationTag
                 key={index}
                 data={item}
+                type={props.typeRender?.(item)}
                 labelRender={props.labelRender}
                 formItems={props.columns.map((v) => ({
                   ...v,
