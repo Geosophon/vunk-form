@@ -108,9 +108,7 @@ function submit() {
     :form-items="formItems" 
     @set-data="setData(formData, $event)"
   />
-  <p>
-    <el-button @click="submit">提交</el-button>
-  </p>
+  <el-button @click="submit">提交</el-button>
 </template>
 ```
 
