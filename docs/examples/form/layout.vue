@@ -2,7 +2,7 @@
 import { defineComponent, reactive, ref, onMounted } from 'vue'
 import { VkfForm, __VkfForm } from '@vunk-form/components/form'
 import { setData, getValue } from '@vunk/core/shared/helper'
-import { ElForm } from 'element-plus'
+import { ElCol, ElForm } from 'element-plus'
 
 
 interface FormData {
@@ -35,45 +35,14 @@ export default defineComponent({
         prop: 'password',
         templateType: 'VkfInput',
         label: '密码',
-        span: 12,
-      },
-
-      {
-        templateType: 'VkfFlex',
-        // justify: 'space-between',
-        class: 'custom-flex-box',
-        templateSlots: [
-          {
-            templateType: 'VkfFlex',
-            templateSlots: [
-              {
-                templateType: 'VkfSelect',
-                prop: 'size',
-                options: [
-                  {
-                    value: 1,
-                  },
-                  {
-                    value: 2,
-                  },
-                ],
-                selectSlots: {
-                  prefix: () => <div>213</div>,
-                },
-              },
-            ],
-          },
-
-          {
-            templateType: 'VkfFlex',
-            templateSlots: [
-              {
-                templateType: 'VkfDatePicker',
-                prop: 'time',
-              },
-            ],
-          },
-        ],
+        templateIf (data) {
+          return data.username
+        },
+        span: 10,
+        templateLayout: {
+          allowEmpty: true,
+          push: 2,
+        },
       },
 
     ])
@@ -99,18 +68,7 @@ export default defineComponent({
     :form-items="formItems"  
     :el-ref="(elForm) => elFormNode = elForm"
     :layout="true"
-    :row-source="{
-      gutter: 20,
-    }"
-    :col-source="{
-      span: 12,
-    }"
     @set-data="setData(formData, $event)"
   >
   </VkfForm>
 </template>
-<style>
-.custom-flex-box > * + *{
-    margin-left: 2em;
-}
-</style>
