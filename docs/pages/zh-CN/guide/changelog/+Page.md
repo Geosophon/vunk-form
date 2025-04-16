@@ -1,6 +1,11 @@
 # Changelog 更新日志
 
 
+## 2.9.0
+
++ [Form]: feat: FormItem 中添加字段 `templateLayout`, 用于控制表单项的布局细节
+
+
 ## 2.8.0
 
 + [FormItemRenderer]: [InputEffect](../input-effect/+Page.md) 允许您在表单项的值发生改变时，执行一些副操作
