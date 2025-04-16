@@ -45,6 +45,16 @@ export default defineComponent({
         },
       },
 
+      {
+        prop: 'username',
+        templateType: 'VkfInput',
+        label: '名称2',
+        rules: {
+          required: true,
+        },
+        span: 24,
+      },
+
     ])
     
     onMounted(() => {
