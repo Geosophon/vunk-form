@@ -71,7 +71,7 @@ export default defineComponent({
             ...props.colSource,
             ...c.templateLayout,
           }, {
-            excludes: ['allowEmpty', 'span'],
+            excludes: ['allowEmpty'],
           }))
 
 
