@@ -31,6 +31,7 @@ export default defineComponent({
       abort: AnyFunc,
       clearFiles: AnyFunc
       handleStart: Func<File>
+      submit: AnyFunc
     }>()
     const handleRemove = (file: UploadFile) => {
       uploadRef.value?.handleRemove(file)
@@ -52,6 +53,7 @@ export default defineComponent({
             ;(file as unknown as UploadFile).uid = genFileId()
             uploadRef.value?.handleStart(file)
           })
+          uploadRef.value?.submit()
         }
 
         if (props.confirmExceed) {
