@@ -48,8 +48,8 @@ importers:
         specifier: workspace:*
         version: link:packages/entry
       '@vunk/plus':
-        specifier: 1.1.3
-        version: 1.1.3
+        specifier: 1.4.7
+        version: 1.4.7
       '@vunk/shared':
         specifier: ^0.5.49
         version: 0.5.49
@@ -2042,8 +2042,8 @@ packages:
   '@vunk/gsap@0.0.0-alpha.3':
     resolution: {integrity: sha512-UTyP4VmeAoMY+eab/OhFyyXrd21W4zgQuV2px4r/5x8iox187yf3AH42zuI//ub+loVTgE74iu9MQasTJ8NdMw==}
 
-  '@vunk/plus@1.1.3':
-    resolution: {integrity: sha512-wD5f1Lg5j5B3RDNaAZqDfmb9QNAXPYksLDgaemBQcbG4kRgWbxyZio98cP7ex84G0pR1abuhKAk/+9KrfDDfiw==}
+  '@vunk/plus@1.4.7':
+    resolution: {integrity: sha512-U4L5lNu7bWZapFTw0CZjXpdOz+hvmNxP86ioVA98kwexfzZ/Bl+q+bVOhQhV89fZhYB5dz5J6gQy1Z7ysCsVRA==}
 
   '@vunk/shared@0.5.49':
     resolution: {integrity: sha512-E/sj3PXVFh0Z0jrgKgexZNYnGuzf1bv0WooxS+INhUz1m93uxBos/IyNWpgs8zxnQ29D7dL6qLaQlvt6A2K/bw==}
@@ -6993,7 +6993,7 @@ snapshots:
 
   '@vunk/gsap@0.0.0-alpha.3': {}
 
-  '@vunk/plus@1.1.3': {}
+  '@vunk/plus@1.4.7': {}
 
   '@vunk/shared@0.5.49': {}
 

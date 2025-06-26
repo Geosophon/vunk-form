@@ -108,6 +108,10 @@
       {
         "link": "/api-tables-select",
         "text": "ApiTablesSelect"
+      },
+      {
+        "link": "/editable-text",
+        "text": "EditableText"
       }
     ]
   },
