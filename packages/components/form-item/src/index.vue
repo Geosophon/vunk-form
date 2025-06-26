@@ -125,7 +125,7 @@ export default defineComponent({
           : undefined,
       } as NormalObject
 
-      const keys = ['labelActions']
+      const keys = ['labelActions', 'after']
       const formItemSlots = props.formItemSlots
 
       formItemSlots && Object.keys(formItemSlots)
@@ -200,6 +200,13 @@ export default defineComponent({
 
 
     <slot></slot>
+
+    <component 
+      :is="customSlots.after"
+      v-if="customSlots.after"
+    ></component>
+
+
 
     <div 
       v-if="formItemTip"
