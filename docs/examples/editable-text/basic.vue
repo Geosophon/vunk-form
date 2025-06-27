@@ -1,11 +1,19 @@
 <script lang="ts" setup>
 import { VkfEditableText } from '@vunk-form/components/editable-text'
-import { ref } from 'vue'
-const value = ref('Editable Text Example')
+import { reactive } from 'vue'
+import { ElForm } from 'element-plus'
+import { VkfInput } from '@vunk/form'
+const data = reactive({
+  abc: 'Editable Text Example',
+})
 </script>
 <template>
-  <VkfEditableText
-    v-model="value"
-    :prop="'abc'"
-  ></VkfEditableText>
+  <ElForm :model="data">
+    <VkfInput></VkfInput>
+    <VkfEditableText
+      v-model="data.abc"
+      prop="abc"
+      :required="true"
+    ></VkfEditableText>
+  </ElForm>
 </template>

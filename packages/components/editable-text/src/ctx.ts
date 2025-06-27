@@ -5,6 +5,12 @@ export const props = {
    * @description model;
    */
   modelValue: null,
+
+  iconSize: {
+    type: Number,
+    default: 22,
+  },
+
   readonly: {
     type: Boolean,
     default: undefined,
