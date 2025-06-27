@@ -1,8 +1,8 @@
 <script lang="tsx" setup>
 import { props as dProps, emits } from './ctx'
-import { computed, useId } from 'vue'
+import { computed, ref, useId, nextTick } from 'vue'
 import { _VkfFormItemCtx, VkfFormItem } from '@vunk-form/components/form-item'
-import { ElText } from 'element-plus'
+import { ElFormItem, ElText } from 'element-plus'
 import { __VkfForm, useComputedReadonly } from '@vunk/form'
 import { useModelComputed } from '@vunk/core/composables'
 import { VkfFormItemRenderer } from '@vunk-form/components/form-item-renderer'
@@ -10,7 +10,7 @@ import { VkfTemplatesDefault } from '@vunk-form/components/templates-default'
 import { VkfRendererData } from '@vunk-form/components/renderer-data'
 import { setData } from '@vunk/core'
 import { VkAvatar } from '@vunk/plus/components/avatar'
-import { CloseBold, Checked } from '@element-plus/icons-vue'
+import { CloseBold, Select } from '@element-plus/icons-vue'
 
 
 defineOptions({
@@ -30,6 +30,8 @@ const prop = computed(() => {
 
 const formItemBindProps = _VkfFormItemCtx.createBindProps(props, [])
 const readonly = useComputedReadonly(props)
+const formItemContainerRef = ref<{ $el: HTMLDivElement }>()
+const formItemRef = ref<typeof ElFormItem>()
 
 
 const editSource = computed(() => {
@@ -37,8 +39,13 @@ const editSource = computed(() => {
     templateType: 'VkfInput',
     ...formItemBindProps.value,
     inline: true,
+    onBlur: handleCheck,
     ...props.edit, 
     prop: prop.value,
+    elRef: (e) => {
+      props.edit?.elRef?.(e)
+      formItemRef.value = e
+    },
 
   } as __VkfForm.FormItem
 
@@ -54,12 +61,41 @@ const rendererData = computed(() => {
   return data
 })
 
+
+
 const handleSetData = ({ v }) => {
   emit('update:modelValue', v)
 }
 
-function toggle () {
-  editable.value = !editable.value
+const originValue = ref(props.modelValue)
+
+
+function handleEdit () {
+  originValue.value = props.modelValue
+  editable.value = true
+  nextTick(() => {
+    const input = formItemContainerRef.value?.$el.querySelector('input, textarea') as HTMLInputElement | HTMLTextAreaElement
+    if (input) {
+      input.focus()
+    }
+  })
+}
+
+function handleCheck () {
+  if (formItemRef.value?.validate) {
+    formItemRef.value.validate().then(() => {
+      editable.value = false
+    }).catch(() => {
+      // eslint-disable-next-line no-console
+      console.warn('Validation failed, editable text remains open.')
+    })
+  } else {
+    editable.value = false
+  }
+}
+function handleCancel () {
+  emit('update:modelValue', originValue.value)
+  editable.value = false
 }
 
 </script>
@@ -68,8 +104,8 @@ function toggle () {
     v-if="readonly || !editable"
     v-bind="formItemBindProps"
   >
-    <slot name="text">
-      <ElText @dblclick="toggle">
+    <slot name="text" :handle-edit="handleEdit">
+      <ElText @dblclick="handleEdit">
         {{ modelValue }}
       </ElText>
     </slot>
@@ -80,16 +116,33 @@ function toggle () {
     :data="rendererData"
     @set-data="handleSetData"
   >
-    <VkfFormItem>
+    <VkfFormItem ref="formItemContainerRef">
       <VkfFormItemRenderer :source="editSource">
         <template #placeholder>
           <VkfTemplatesDefault></VkfTemplatesDefault>
         </template>
       </VkfFormItemRenderer>
-      <div>
-        <VkAvatar :icon="Checked"></VkAvatar>
-        <VkAvatar :icon="CloseBold"></VkAvatar>
+      <div class="vkf-editable-text-actions">
+        <VkAvatar
+          :icon="Select"
+          :size="iconSize"
+          :color="'var(--el-color-primary)'"
+          @click="handleCheck"
+        ></VkAvatar>
+        <VkAvatar
+          :icon="CloseBold" :size="iconSize"
+          :color="'var(--el-color-danger)'"
+          @click="handleCancel"
+        ></VkAvatar>
       </div>
     </VkfFormItem>
   </VkfRendererData>
 </template>
+<style>
+.vkf-editable-text-actions{
+  display: flex;
+}
+.vkf-editable-text-actions .el-avatar {
+  cursor: pointer;
+}
+</style>
