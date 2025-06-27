@@ -1,5 +1,9 @@
 # Changelog 更新日志
 
+## 2.10.0
+
++ [EditableText] 新增 component [EditableText](../../component/editable-text/+Page.md): 可编辑文本组件
+
 
 ## 2.9.0
 
