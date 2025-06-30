@@ -2,7 +2,7 @@
 import { props as dProps, emits } from './ctx'
 import { computed, ref, useId, nextTick } from 'vue'
 import { _VkfFormItemCtx, VkfFormItem } from '@vunk-form/components/form-item'
-import { ElFormItem, ElText } from 'element-plus'
+import { ElFormItem } from 'element-plus'
 import { __VkfForm, useComputedReadonly } from '@vunk/form'
 import { useModelComputed } from '@vunk/core/composables'
 import { VkfFormItemRenderer } from '@vunk-form/components/form-item-renderer'
@@ -11,6 +11,7 @@ import { VkfRendererData } from '@vunk-form/components/renderer-data'
 import { setData } from '@vunk/core'
 import { VkAvatar } from '@vunk/plus/components/avatar'
 import { CloseBold, Select } from '@element-plus/icons-vue'
+import { VkText } from '@vunk/plus/components/text'
 
 
 defineOptions({
@@ -105,9 +106,9 @@ function handleCancel () {
     v-bind="formItemBindProps"
   >
     <slot name="text" :handle-edit="handleEdit">
-      <ElText @dblclick="handleEdit">
+      <VkText v-bind="textProps" @dblclick="handleEdit">
         {{ modelValue }}
-      </ElText>
+      </VkText>
     </slot>
   </VkfFormItem>
 

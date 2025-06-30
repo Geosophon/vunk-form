@@ -25,7 +25,7 @@ importers:
         version: 2.22.8(vue@3.5.12(typescript@5.4.5))
       '@vuesri/core':
         specifier: ^1.0.8
-        version: 1.0.21(@arcgis/core@4.29.10)(@vunk/core@1.2.0)(vue@3.5.12(typescript@5.4.5))
+        version: 1.0.21(@arcgis/core@4.29.10)(@vunk/core@1.6.5)(vue@3.5.12(typescript@5.4.5))
       '@vueuse/core':
         specifier: ^12.1.0
         version: 12.1.0(typescript@5.4.5)
@@ -42,14 +42,14 @@ importers:
         specifier: workspace:*
         version: link:packages/shared
       '@vunk/core':
-        specifier: 1.2.0
-        version: 1.2.0
+        specifier: 1.6.5
+        version: 1.6.5
       '@vunk/form':
         specifier: workspace:*
         version: link:packages/entry
       '@vunk/plus':
-        specifier: 1.4.7
-        version: 1.4.7
+        specifier: 1.5.1
+        version: 1.5.1
       '@vunk/shared':
         specifier: ^0.5.49
         version: 0.5.49
@@ -60,8 +60,8 @@ importers:
         specifier: ^6.1.0
         version: 6.1.0
       element-plus:
-        specifier: 2.9.4
-        version: 2.9.4(vue@3.5.12(typescript@5.4.5))
+        specifier: 2.10.2
+        version: 2.10.2(vue@3.5.12(typescript@5.4.5))
       mapbox-gl:
         specifier: ^2.15.0
         version: 2.15.0
@@ -2036,14 +2036,14 @@ packages:
   '@vumap/core@0.0.0-alpha.23':
     resolution: {integrity: sha512-CjP6s9nrCEbJOMTKpynF+PF5TMycxsLrsf/P5ivVfJUW8zl9I5hOqSuO7Y0gCK1g3lb5nhry2ppgApmaLMXu0w==}
 
-  '@vunk/core@1.2.0':
-    resolution: {integrity: sha512-5h2H5uUodppeob1tzyDmVUp3zq3mG29zpVg3khoeBd+g/ObZKz83BSMFC80fcGt9pdYUazYoywsoSGgY5ygJ+Q==}
+  '@vunk/core@1.6.5':
+    resolution: {integrity: sha512-plDN+pMJ2WOgKIhlHGVZqQeHa4QugKSX2wlZNsHPFPF6/7HKY5ug7VfgbGDeZCm2X9fSX/gqNjkUHUQOtZ9zpw==}
 
   '@vunk/gsap@0.0.0-alpha.3':
     resolution: {integrity: sha512-UTyP4VmeAoMY+eab/OhFyyXrd21W4zgQuV2px4r/5x8iox187yf3AH42zuI//ub+loVTgE74iu9MQasTJ8NdMw==}
 
-  '@vunk/plus@1.4.7':
-    resolution: {integrity: sha512-U4L5lNu7bWZapFTw0CZjXpdOz+hvmNxP86ioVA98kwexfzZ/Bl+q+bVOhQhV89fZhYB5dz5J6gQy1Z7ysCsVRA==}
+  '@vunk/plus@1.5.1':
+    resolution: {integrity: sha512-vRcG/At1B2aefKtIq2t7F/Q5mRyQLI+1utSi3OBi2q6aT5X/SjeFkGaaHQfVpEy1Gzuf9Q0mxi/cvIe24dgQwg==}
 
   '@vunk/shared@0.5.49':
     resolution: {integrity: sha512-E/sj3PXVFh0Z0jrgKgexZNYnGuzf1bv0WooxS+INhUz1m93uxBos/IyNWpgs8zxnQ29D7dL6qLaQlvt6A2K/bw==}
@@ -2595,8 +2595,8 @@ packages:
   electron-to-chromium@1.4.819:
     resolution: {integrity: sha512-8RwI6gKUokbHWcN3iRij/qpvf/wCbIVY5slODi85werwqUQwpFXM+dvUBND93Qh7SB0pW3Hlq3/wZsqQ3M9Jaw==}
 
-  element-plus@2.9.4:
-    resolution: {integrity: sha512-sGnW0wd9zf6lEGixXV2gfwx3X6VTMkP52qTkX7zbURJ2oariyslrKTBh2txt1sdn1pUvj2l0KY3OfSXoZGmDOw==}
+  element-plus@2.10.2:
+    resolution: {integrity: sha512-p2KiAa0jEGXrzdlTAfpiS7HQFAhla4gvx6H7RuDf+OO0uC3DGpolxvdHjFR8gt7+vaWyxQNcHa1sAdBkmjqlgA==}
     peerDependencies:
       vue: ^3.2.0
 
@@ -6892,11 +6892,11 @@ snapshots:
 
   '@vue/shared@3.5.13': {}
 
-  '@vuesri/core@1.0.21(@arcgis/core@4.29.10)(@vunk/core@1.2.0)(vue@3.5.12(typescript@5.4.5))':
+  '@vuesri/core@1.0.21(@arcgis/core@4.29.10)(@vunk/core@1.6.5)(vue@3.5.12(typescript@5.4.5))':
     dependencies:
       '@arcgis/core': 4.29.10
       '@vueuse/core': 10.11.0(vue@3.5.12(typescript@5.4.5))
-      '@vunk/core': 1.2.0
+      '@vunk/core': 1.6.5
       lodash-es: 4.17.21
       vue: 3.5.12(typescript@5.4.5)
     transitivePeerDependencies:
@@ -6989,11 +6989,11 @@ snapshots:
 
   '@vumap/core@0.0.0-alpha.23': {}
 
-  '@vunk/core@1.2.0': {}
+  '@vunk/core@1.6.5': {}
 
   '@vunk/gsap@0.0.0-alpha.3': {}
 
-  '@vunk/plus@1.4.7': {}
+  '@vunk/plus@1.5.1': {}
 
   '@vunk/shared@0.5.49': {}
 
@@ -7586,7 +7586,7 @@ snapshots:
 
   electron-to-chromium@1.4.819: {}
 
-  element-plus@2.9.4(vue@3.5.12(typescript@5.4.5)):
+  element-plus@2.10.2(vue@3.5.12(typescript@5.4.5)):
     dependencies:
       '@ctrl/tinycolor': 3.6.1
       '@element-plus/icons-vue': 2.3.1(vue@3.5.12(typescript@5.4.5))
