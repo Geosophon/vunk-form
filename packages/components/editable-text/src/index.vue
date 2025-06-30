@@ -41,12 +41,21 @@ const editSource = computed(() => {
     ...formItemBindProps.value,
     inline: true,
     onBlur: handleCheck,
+    onKeydown: (e: any) => {
+      if (e.key === 'Enter') {
+        handleCheck()
+      } else if (e.key === 'Escape') {
+        handleCancel()
+      }
+      e.stopPropagation()
+    },
     ...props.edit, 
     prop: prop.value,
     elRef: (e) => {
       props.edit?.elRef?.(e)
       formItemRef.value = e
     },
+ 
 
   } as __VkfForm.FormItem
 
@@ -89,6 +98,7 @@ function handleCheck () {
     }).catch(() => {
       // eslint-disable-next-line no-console
       console.warn('Validation failed, editable text remains open.')
+      handleCancel()
     })
   } else {
     editable.value = false
