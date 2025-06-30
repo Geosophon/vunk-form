@@ -12,7 +12,7 @@ const data = reactive({
     <VkfInput></VkfInput>
     <VkfEditableText
       v-model="data.abc"
-      w-100px
+      w-200px
       prop="abc"
       :required="true"
       :text-props="{
