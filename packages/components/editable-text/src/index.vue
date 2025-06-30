@@ -16,6 +16,7 @@ import { VkText } from '@vunk/plus/components/text'
 
 defineOptions({
   name: 'VkfEditableText',
+  inheritAttrs: false,
 })
 const props = defineProps(dProps)
 const emit = defineEmits(emits)
@@ -98,7 +99,7 @@ function handleCheck () {
     }).catch(() => {
       // eslint-disable-next-line no-console
       console.warn('Validation failed, editable text remains open.')
-      handleCancel()
+      // handleCancel()
     })
   } else {
     editable.value = false
@@ -113,7 +114,10 @@ function handleCancel () {
 <template>
   <VkfFormItem 
     v-if="readonly || !editable"
-    v-bind="formItemBindProps"
+    v-bind="{
+      ...formItemBindProps,
+      ...$attrs,
+    }"
   >
     <slot name="text" :handle-edit="handleEdit">
       <VkText v-bind="textProps" @dblclick="handleEdit">
@@ -127,7 +131,7 @@ function handleCancel () {
     :data="rendererData"
     @set-data="handleSetData"
   >
-    <VkfFormItem ref="formItemContainerRef">
+    <VkfFormItem ref="formItemContainerRef" class="vk-editable-text-edit-x" v-bind="$attrs">
       <VkfFormItemRenderer :source="editSource">
         <template #placeholder>
           <VkfTemplatesDefault></VkfTemplatesDefault>
@@ -155,5 +159,8 @@ function handleCancel () {
 }
 .vkf-editable-text-actions .el-avatar {
   cursor: pointer;
+}
+.vk-editable-text-edit-x .el-form-item__content {
+  flex-wrap: nowrap;
 }
 </style>
