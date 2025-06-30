@@ -1,6 +1,6 @@
 # Changelog 更新日志
 
-## 2.10.1
+## 2.10.3
 
 + [EditableText] feat : 添加 prop `textProps` 用于设置文本属性
 
