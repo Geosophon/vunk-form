@@ -3,7 +3,7 @@ import { props as dProps, emits } from './ctx'
 import { computed, ref, watchEffect , onBeforeUnmount, watch } from 'vue'
 import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { Chunk, FileInfo } from './types'
-import { ElInput, ElButtonGroup, ElButton, ElMessage, ElIcon, vLoading } from 'element-plus'
+import { ElInput, ElButtonGroup, ElButton, ElMessage, ElIcon, vLoading as _vLoading } from 'element-plus'
 import { Status } from './const'
 import { createFileChunk, calculateFileHashSample } from '@vunk-form/shared/upload'
 import { upload, merge, verify, restFetch } from './api'
@@ -11,9 +11,12 @@ import { SuccessFilled, CircleCloseFilled, UploadFilled } from '@element-plus/ic
 import type {} from 'element-plus/es/utils'
 import { useModelComputed } from '@vunk/core/composables'
 import { restFetch as platformRestFetch } from '@skzz/platform/shared/fetch/platform'
-import { ToggleHandler } from '@vunk/core/shared/utils-class'
+import { ToggleHandler as _ToggleHandler } from '@vunk/shared/class'
 import { AnyFunc } from '@vunk/core'
+import type { } from '@vunk/shared/class'
 
+const vLoading = _vLoading as never
+const ToggleHandler = _ToggleHandler as any
 
 defineOptions({
   name: 'VkfUploadPlus',
@@ -301,7 +304,8 @@ onBeforeUnmount(() => {
 
 /* 断网重连逻辑 */
 class OnlineToggle extends ToggleHandler {
-  private listener: AnyFunc
+  // private
+  listener: AnyFunc
   constructor (listener: AnyFunc) {
     super()
     this.listener = listener
