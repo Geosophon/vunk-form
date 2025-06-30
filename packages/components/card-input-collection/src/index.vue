@@ -1,6 +1,6 @@
-<script lang="ts">
-import { props, emits } from './ctx'
-import { computed, defineComponent } from 'vue'
+<script lang="ts" setup>
+import { props as dProps, emits } from './ctx'
+import { computed } from 'vue'
 import { _VkfFormItemCtx, VkfFormItem } from '@vunk-form/components/form-item'
 import { useComputedReadonly } from '@vunk-form/composables'
 import { ElButton, ElCard, ElEmpty } from 'element-plus'
@@ -12,91 +12,62 @@ import { VkfTemplateInstancesProvider } from '@vunk-form/components/template-ins
 import { VkfFormItemRenderer } from '@vunk-form/components/form-item-renderer'
 import { VkfRendererData } from '@vunk-form/components/renderer-data'
 
-
-export default defineComponent({
+defineOptions({
   name: 'VkfCardInputCollection',
-  components: {
-    VkfFormItem,
-    ElCard,
-    ElButton,
-    ElEmpty,
-
-    VkfTemplateInstancesProvider,
-    VkfTemplatesDefault: VkfTemplatesDefault as never,
-    VkfRendererData,
-    VkfFormItemRenderer,
-
-  },
-  props,
-  emits,
-  setup (props, { emit }) {
-    const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
-    const readonly = useComputedReadonly(props)
-
-    const formData = computed(() => {
-      if (!props.prop || props.prop.length === 0) {
-        return props.modelValue
-      }
-
-      const data = {} as NormalObject
-
-      ensetData(data, {
-        k: props.prop,
-        v: props.modelValue,
-      })
-      return data
-
-    })
-
-    function handlePlus (index: number) {
-      const data = cloneDeep(props.modelValue)
-      data.splice(index + 1, 0, {})
-      emit('update:modelValue', data)
-     
-    }
-    function handleMinus (index: number) {
-      const data = cloneDeep(props.modelValue)
-      data.splice(index, 1)
-      emit('update:modelValue', data)
-    }
-    const addToFirst = () => {
-      emit('update:modelValue', [
-        {},
-        ...(props.modelValue ?? []),
-      ])
-    }
-    const handleFormSetData = (e: SetDataEvent) => {
-      const data = cloneDeep(formData.value)
-      ensetData(data, e)
-      emit('update:modelValue', getValue(data, props.prop))
-    }
-
-    function createTheFormItems (index: number) {
-      return props.formItems.map((formItem) => {
-        return {
-          readonly: readonly.value,
-          ...formItem,
-          prop: [
-            props.prop ?? [],
-            index,
-            formItem.prop,
-          ].flat(),
-        }
-      })
-    }
-
-    return {
-      formItemBindProps,
-      addToFirst,
-      readonly,
-      handleMinus,
-      handlePlus,
-      formData,
-      handleFormSetData,
-      createTheFormItems,
-    }
-  },
 })
+const props = defineProps(dProps)
+const emit = defineEmits(emits)
+const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
+const readonly = useComputedReadonly(props)
+const formData = computed(() => {
+  if (!props.prop || props.prop.length === 0) {
+    return props.modelValue
+  }
+
+  const data = {} as NormalObject
+
+  ensetData(data, {
+    k: props.prop,
+    v: props.modelValue,
+  })
+  return data
+
+})
+function handlePlus (index: number) {
+  const data = cloneDeep(props.modelValue)
+  data.splice(index + 1, 0, {})
+  emit('update:modelValue', data)
+     
+}
+function handleMinus (index: number) {
+  const data = cloneDeep(props.modelValue)
+  data.splice(index, 1)
+  emit('update:modelValue', data)
+}
+const addToFirst = () => {
+  emit('update:modelValue', [
+    {},
+    ...(props.modelValue ?? []),
+  ])
+}
+const handleFormSetData = (e: SetDataEvent) => {
+  const data = cloneDeep(formData.value)
+  ensetData(data, e)
+  emit('update:modelValue', getValue(data, props.prop))
+}
+function createTheFormItems (index: number) {
+  return props.formItems.map((formItem) => {
+    return {
+      readonly: readonly.value,
+      ...formItem,
+      prop: [
+        props.prop ?? [],
+        index,
+        formItem.prop,
+      ].flat(),
+    }
+  })
+}
 </script>
 <template>
   <VkfTemplateInstancesProvider>
