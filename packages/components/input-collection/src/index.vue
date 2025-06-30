@@ -12,11 +12,11 @@ import { VkfTemplateInstancesProvider } from '@vunk-form/components/template-ins
 import { VkfTemplatesDefault } from '@vunk-form/components/templates-default'
 import { useComputedReadonly } from '@vunk-form/composables'
 import { VkTableColumns } from '@vunk/plus/components/table-columns'
-import { ElButton, ElTable } from 'element-plus'
+import { ElButton, ElTable as _ElTable } from 'element-plus'
 import { cloneDeep } from 'lodash-es'
 import { computed, Fragment, ref } from 'vue'
 import { emits, props as dProps } from './ctx'
-
+const ElTable = _ElTable as never
 
 defineOptions({
   name: 'VkfInputCollection',
@@ -230,6 +230,7 @@ function getExpandRowKeys () {
   return expandRowKeys.value
 }
 /* endof expandRowKeys 保留 */
+
 
 </script>
 
