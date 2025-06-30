@@ -12,8 +12,12 @@ const data = reactive({
     <VkfInput></VkfInput>
     <VkfEditableText
       v-model="data.abc"
+      w-100px
       prop="abc"
       :required="true"
+      :text-props="{
+        truncated: true,
+      }"
     ></VkfEditableText>
   </ElForm>
 </template>

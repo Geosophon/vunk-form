@@ -34,6 +34,16 @@ export const props = {
     type: Object,
     default: undefined,
   },
+
+
+  /**
+   * @description 文本属性
+   * @link https://element-plus.org/zh-CN/component/text.html
+   */
+  textProps: {
+    type: Object,
+    default: () => ({}),
+  },
 }
 
 export const emits = {
