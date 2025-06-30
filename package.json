@@ -23,7 +23,7 @@
 		"sass": "^1.70.0",
 		"sucrase": "^3.35.0",
 		"unbuild": "^2.0.0",
-		"unocss": "^0.58.5",
+		"unocss": "^66.3.2",
 		"unocss-preset-vunk": "^1.0.4",
 		"vite": "^5.0.11",
 		"vitest": "^1.1.3"
