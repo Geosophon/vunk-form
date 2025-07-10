@@ -1,5 +1,8 @@
 # Changelog 更新日志
 
+## 2.11.0
++ [FormsProvider] 新增 component [FormsProvider](../../component/forms-provider/+Page.md): 用于管理多个表单的状态和验证
+
 ## 2.10.3
 
 + [EditableText] feat : 添加 prop `textProps` 用于设置文本属性
