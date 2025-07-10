@@ -1,9 +1,9 @@
-<script lang="ts">
-import { props, emits } from './ctx'
-import { computed, defineComponent, ref, watchEffect , onBeforeUnmount, watch } from 'vue'
+<script lang="ts" setup>
+import { props as dProps, emits } from './ctx'
+import { computed, ref, watchEffect , onBeforeUnmount, watch } from 'vue'
 import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { Chunk, FileInfo } from './types'
-import { ElInput, ElButtonGroup, ElButton, ElMessage, ElIcon , vLoading as loading } from 'element-plus'
+import { ElInput, ElButtonGroup, ElButton, ElMessage, ElIcon, vLoading as _vLoading } from 'element-plus'
 import { Status } from './const'
 import { createFileChunk, calculateFileHashSample } from '@vunk-form/shared/upload'
 import { upload, merge, verify, restFetch } from './api'
@@ -11,342 +11,324 @@ import { SuccessFilled, CircleCloseFilled, UploadFilled } from '@element-plus/ic
 import type {} from 'element-plus/es/utils'
 import { useModelComputed } from '@vunk/core/composables'
 import { restFetch as platformRestFetch } from '@skzz/platform/shared/fetch/platform'
-import { ToggleHandler } from '@vunk/core/shared/utils-class'
+import { ToggleHandler as _ToggleHandler } from '@vunk/shared/class'
 import { AnyFunc } from '@vunk/core'
+import type { } from '@vunk/shared/class'
 
-export default defineComponent({
+const vLoading = _vLoading as never
+const ToggleHandler = _ToggleHandler as any
+
+defineOptions({
   name: 'VkfUploadPlus',
-  components: {
-    VkfFormItem,
-    ElInput, ElButtonGroup, ElButton, ElIcon, SuccessFilled,
-  },
-  directives: {
-    loading,
-  },
-  props,
-  emits,
-  setup (props, { emit }) {
-    const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
-    const uuid = Math.random().toString(36).slice(-8)
-    const containerFile = useModelComputed({
-      default: null as unknown as File,
-      key: 'file',
-    },  props, emit)
-    const fileStatus = useModelComputed({
-      default: Status.wait,
-      key: 'fileStatus',
-    },  props, emit)
+})
 
-    watchEffect(() => {
-      restFetch.baseURL = props.url || platformRestFetch.baseURL
-    })
+const props = defineProps(dProps)
+const emit = defineEmits(emits)
+const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
+const uuid = Math.random().toString(36).slice(-8)
+const containerFile = useModelComputed({
+  default: null as unknown as File,
+  key: 'file',
+},  props, emit)
+const fileStatus = useModelComputed({
+  default: Status.wait,
+  key: 'fileStatus',
+},  props, emit)
 
-    watch(() => fileStatus.value, (v, ov) => {
+watchEffect(() => {
+  restFetch.baseURL = props.url || platformRestFetch.baseURL
+})
+
+watch(() => fileStatus.value, (v, ov) => {
  
-      if (v === Status.doUpload) {
-        handleUpload()
-      }
+  if (v === Status.doUpload) {
+    handleUpload()
+  }
 
-      if (v === Status.doPause) {
-        if (ov === Status.uploading) {
-          handlePause()
-        } else {
-          fileStatus.value = ov
-        }
+  if (v === Status.doPause) {
+    if (ov === Status.uploading) {
+      handlePause()
+    } else {
+      fileStatus.value = ov
+    }
        
-      }
+  }
 
-    })
+})
 
-    const containerHash = ref('')
-    const chunks = ref<Chunk[]>([])
-    const uploadingXhrs = ref<XMLHttpRequest[]>([])
-    const filePrefixIcon =  computed(() => {
-      if (fileStatus.value === Status.done) {
-        return SuccessFilled
-      }
-      if (fileStatus.value === Status.error) {
-        return CircleCloseFilled
-      }
-      return UploadFilled
-    })
+const containerHash = ref('')
+const chunks = ref<Chunk[]>([])
+const uploadingXhrs = ref<XMLHttpRequest[]>([])
+const filePrefixIcon =  computed(() => {
+  if (fileStatus.value === Status.done) {
+    return SuccessFilled
+  }
+  if (fileStatus.value === Status.error) {
+    return CircleCloseFilled
+  }
+  return UploadFilled
+})
 
 
   
-    const handleFileChange = (e: Event) => {
-      handlePause()
-      const target = e.target as HTMLInputElement
-      const file = target.files?.[0]
-      if (file) {
-        containerFile.value = file
-        // emit('update:file', file)
-        fileStatus.value = Status.wait
-      }
-    }
+const handleFileChange = (e: Event) => {
+  handlePause()
+  const target = e.target as HTMLInputElement
+  const file = target.files?.[0]
+  if (file) {
+    containerFile.value = file
+    // emit('update:file', file)
+    fileStatus.value = Status.wait
+  }
+}
    
 
-    const handleUpload = async () => {
-      if (!containerFile.value) return
-      fileStatus.value = Status.uploading
-      const chunkFiles = createFileChunk(containerFile.value, props.chunkSize)
+const handleUpload = async () => {
+  if (!containerFile.value) return
+  fileStatus.value = Status.uploading
+  const chunkFiles = createFileChunk(containerFile.value, props.chunkSize)
 
-      const hash = await calculateFileHashSample(containerFile.value)
+  const hash = await calculateFileHashSample(containerFile.value)
 
-      // const isSameFile = container.hash === hash
-      // let uploadedList: string[] = []
+  // const isSameFile = container.hash === hash
+  // let uploadedList: string[] = []
     
-      containerHash.value = hash
+  containerHash.value = hash
 
 
       
-      // if (isSameFile) {
-      //   uploadedList = chunks.value.filter(v => v.status === Status.done).map(v => v.hash)
-      // } else {
+  // if (isSameFile) {
+  //   uploadedList = chunks.value.filter(v => v.status === Status.done).map(v => v.hash)
+  // } else {
 
-      // 判断文件是否在服务器上存在, 
-      let uploadedList: string[] = []
-      let uploaded = false
-      let mergedFile
+  // 判断文件是否在服务器上存在, 
+  let uploadedList: string[] = []
+  let uploaded = false
+  let mergedFile
 
-      try {
-        const res = await verify({
-          identifier: hash,
-        })
-        uploadedList = res.uploadedList
-        uploaded = res.uploaded
-        mergedFile = res.mergedFile
-      } catch (err) {
-        fileStatus.value = Status.error
-        ElMessage({
-          type: 'error',
-          message: '上传失败',
-        })
-        return
-      }
+  try {
+    const res = await verify({
+      identifier: hash,
+    })
+    uploadedList = res.uploadedList
+    uploaded = res.uploaded
+    mergedFile = res.mergedFile
+  } catch (err) {
+    fileStatus.value = Status.error
+    ElMessage({
+      type: 'error',
+      message: '上传失败',
+    })
+    return
+  }
 
 
-      // }
+  // }
 
    
-      // [TODO] 秒传功能
-      // const uploaded = false
+  // [TODO] 秒传功能
+  // const uploaded = false
 
 
-      if (uploaded) {
+  if (uploaded) {
         
-        ElMessage({
-          type: 'success',
-          message: '上传成功',
-        })
-        emit('success', mergedFile as FileInfo)
-        fileStatus.value = Status.done
-        return 
-      }
+    ElMessage({
+      type: 'success',
+      message: '上传成功',
+    })
+    emit('success', mergedFile as FileInfo)
+    fileStatus.value = Status.done
+    return 
+  }
 
 
-      const sliceSize = chunkFiles[0].size
+  const sliceSize = chunkFiles[0].size
       
-      chunks.value = chunkFiles.map((chunk, index) => {
-        // const _container = container as Required<FileContainer>
-        const chunkHash = containerHash.value + '-' + index
-        return {
-          fileName: containerFile.value.name,
-          fileHash: containerHash.value,
-          fileSize: containerFile.value.size,
-
-          chunk: chunk,
-          hash: chunkHash,
-          index,
-          progress: uploadedList.indexOf(chunkHash) > -1 ? 100 : 0,
-          
-          // 其他
-          chunksLength: chunkFiles.length,
-          sliceSize: sliceSize,
-          status: Status.wait,
-        }
-      })
-
-
-      const needUpload = chunks.value
-        .filter(v => uploadedList.indexOf(v.hash) === -1)
-
-        
-      cUploadedChunks(
-        needUpload,
-      ).then(() => {
-        return cFile()
-      }).then(() => {
-        fileStatus.value = Status.done
-      }).catch(() => {
-        fileStatus.value = Status.error
-        ElMessage({
-          type: 'error',
-          message: '上传失败',
-        })  
-      })
-
-
-    }
-
-
-    const handlePause = () => {
-    
-      uploadingXhrs.value.forEach(xhr => {
-        xhr.abort()
-      })
-      uploadingXhrs.value = []
-      fileStatus.value = Status.pause
-    }
-
-
-
-    async function cUploadedChunks (
-      urls: Chunk[], 
-      max = 4,
-      retrys = 10,
-    ) {
-
-      return new Promise((resolve, reject) => {
-        const len = urls.length
-        let counter = 0
-        const retryArr:number[] = []
-        const start = async () => {
-          while (counter < len && max > 0) {
-            max--
-            const i = urls.findIndex(v => v.status === Status.wait || v.status === Status.error)
-            const currentChunk = urls[i]
-            if (currentChunk) {
-              currentChunk.status = Status.uploading
-              upload(currentChunk, props.fileServiceType,{
-                onprogress (ev) {
-                  chunks.value[currentChunk.index].progress =  parseInt((ev.loaded / ev.total * 100) + '')
-                },
-                xhrs: uploadingXhrs.value,
-              }).then(() => {
-                urls[i].status = Status.done
-                max++
-                counter++
-              }).then(() => {
-                if (counter === len) {
-                  resolve(undefined)
-                } else {
-                  start()
-                }
-              }).catch(() => {
-                const index = urls[i].index
-                
-                urls[i].status = Status.error
-                if (typeof retryArr[index] !== 'number'){
-                  retryArr[index] = 0
-                }
-                retryArr[index]++
-
-                // eslint-disable-next-line no-console
-                console.warn(
-                  index, 
-                  urls[i],
-                  retryArr[index], 
-                  '次报错',
-                )
-                chunks.value[index].progress = -1
-
-                if (retryArr[index] >= retrys){
-                  return reject() 
-                }
-
-                max++
-                start()
-              })
-            }
-          }
-        }
-
-        start()
-
-      })
-      
-    }
-   
-
-
-    const merging = ref(false)
-    function cFile () {
-      if (!containerFile.value) return
-      if (!containerHash.value) return
-
-      merging.value = true
-      return merge({
-        filename: containerFile.value.name,
-        identifier: containerHash.value,
-        fileServiceType: props.fileServiceType,
-        dictId: props.dictId,
-        totalChunk: chunks.value.length,
-      }).then((res) => {
-        emit('success', res)
-      }).catch((err) => {
-        // eslint-disable-next-line no-console
-        console.error('合并失败', err)
-        
-        ElMessage({
-          type: 'error',
-          message: '合并失败',
-        })
-
-        throw err
-      }).finally(() => {
-        merging.value = false
-      })
-    }
-
-
-    onBeforeUnmount(() => {
-      handlePause()
-    })
-
-
-    /* 断网重连逻辑 */
-    class OnlineToggle extends ToggleHandler {
-      private listener: AnyFunc
-      constructor (listener: AnyFunc) {
-        super()
-        this.listener = listener
-      }
-      add () {
-        window.addEventListener('online',this.listener)
-        this.removeHandler = () => {
-          window.removeEventListener('online', this.listener)
-        }
-      }
-    }
-    const offlineToggle = new OnlineToggle(() => {
-      if (fileStatus.value === Status.error) {
-        fileStatus.value = Status.doUpload
-      }
-    })
-    offlineToggle.add()
-    onBeforeUnmount(() => {
-      offlineToggle.remove()
-    })
-    /* end of 断网重连逻辑 */
-
-    
-
+  chunks.value = chunkFiles.map((chunk, index) => {
+    // const _container = container as Required<FileContainer>
+    const chunkHash = containerHash.value + '-' + index
     return {
-      formItemBindProps,
-      handleFileChange,
-      uuid,
-      containerFile,
+      fileName: containerFile.value.name,
+      fileHash: containerHash.value,
+      fileSize: containerFile.value.size,
 
-      handleUpload,
-      fileStatus,
-      chunks,
-      Status,
-      filePrefixIcon,
-      handlePause,
-      merging,
+      chunk: chunk,
+      hash: chunkHash,
+      index,
+      progress: uploadedList.indexOf(chunkHash) > -1 ? 100 : 0,
+          
+      // 其他
+      chunksLength: chunkFiles.length,
+      sliceSize: sliceSize,
+      status: Status.wait,
     }
-  },
+  })
+
+
+  const needUpload = chunks.value
+    .filter(v => uploadedList.indexOf(v.hash) === -1)
+
+        
+  cUploadedChunks(
+    needUpload,
+  ).then(() => {
+    return cFile()
+  }).then(() => {
+    fileStatus.value = Status.done
+  }).catch(() => {
+    fileStatus.value = Status.error
+    ElMessage({
+      type: 'error',
+      message: '上传失败',
+    })  
+  })
+
+
+}
+
+
+const handlePause = () => {
+    
+  uploadingXhrs.value.forEach(xhr => {
+    xhr.abort()
+  })
+  uploadingXhrs.value = []
+  fileStatus.value = Status.pause
+}
+
+
+
+async function cUploadedChunks (
+  urls: Chunk[], 
+  max = 4,
+  retrys = 10,
+) {
+
+  return new Promise((resolve, reject) => {
+    const len = urls.length
+    let counter = 0
+    const retryArr:number[] = []
+    const start = async () => {
+      while (counter < len && max > 0) {
+        max--
+        const i = urls.findIndex(v => v.status === Status.wait || v.status === Status.error)
+        const currentChunk = urls[i]
+        if (currentChunk) {
+          currentChunk.status = Status.uploading
+          upload(currentChunk, props.fileServiceType,{
+            onprogress (ev) {
+              chunks.value[currentChunk.index].progress =  parseInt((ev.loaded / ev.total * 100) + '')
+            },
+            xhrs: uploadingXhrs.value,
+          }).then(() => {
+            urls[i].status = Status.done
+            max++
+            counter++
+          }).then(() => {
+            if (counter === len) {
+              resolve(undefined)
+            } else {
+              start()
+            }
+          }).catch(() => {
+            const index = urls[i].index
+                
+            urls[i].status = Status.error
+            if (typeof retryArr[index] !== 'number'){
+              retryArr[index] = 0
+            }
+            retryArr[index]++
+
+            // eslint-disable-next-line no-console
+            console.warn(
+              index, 
+              urls[i],
+              retryArr[index], 
+              '次报错',
+            )
+            chunks.value[index].progress = -1
+
+            if (retryArr[index] >= retrys){
+              return reject() 
+            }
+
+            max++
+            start()
+          })
+        }
+      }
+    }
+
+    start()
+
+  })
+      
+}
+   
+
+
+const merging = ref(false)
+function cFile () {
+  if (!containerFile.value) return
+  if (!containerHash.value) return
+
+  merging.value = true
+  return merge({
+    filename: containerFile.value.name,
+    identifier: containerHash.value,
+    fileServiceType: props.fileServiceType,
+    dictId: props.dictId,
+    totalChunk: chunks.value.length,
+  }).then((res) => {
+    emit('success', res)
+  }).catch((err) => {
+    // eslint-disable-next-line no-console
+    console.error('合并失败', err)
+        
+    ElMessage({
+      type: 'error',
+      message: '合并失败',
+    })
+
+    throw err
+  }).finally(() => {
+    merging.value = false
+  })
+}
+
+
+onBeforeUnmount(() => {
+  handlePause()
 })
+
+
+/* 断网重连逻辑 */
+class OnlineToggle extends ToggleHandler {
+  // private
+  listener: AnyFunc
+  constructor (listener: AnyFunc) {
+    super()
+    this.listener = listener
+  }
+  add () {
+    window.addEventListener('online',this.listener)
+    this.removeHandler = () => {
+      window.removeEventListener('online', this.listener)
+    }
+  }
+}
+const offlineToggle = new OnlineToggle(() => {
+  if (fileStatus.value === Status.error) {
+    fileStatus.value = Status.doUpload
+  }
+})
+offlineToggle.add()
+onBeforeUnmount(() => {
+  offlineToggle.remove()
+})
+/* end of 断网重连逻辑 */
+
+  
 </script>
 <template>
   <VkfFormItem

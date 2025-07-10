@@ -2,6 +2,7 @@ import lintConfigArr from '@lib-env/eslint-config'
 
 export default [
   ...lintConfigArr,
+
   {
     ignores: [
       'node_modules',

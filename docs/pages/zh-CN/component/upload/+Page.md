@@ -32,6 +32,24 @@ upload/progress/index
 :::
 
 
+## HttpRequest
+
+:::demo 
+upload/http-request/index
+>>>subs
+[upload/http-request/upload/src/index, upload/http-request/upload/src/ctx, upload/http-request/upload/src/types]
+>>>
+:::
 
 
-## Upload 上传 其他
+
+
+## Upload Props
+
+:::props
+>>>leading
+|[FormItem](./form-item.md#formitem-props) | - | - |见 FormItem 可用 props|
+|[Upload](https://element-plus.org/zh-CN/component/upload.html) | - | - | 见 Upload 可用 props |
+>>>
+upload/src/ctx
+:::

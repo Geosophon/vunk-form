@@ -1,5 +1,5 @@
-<script lang="ts">
-import { props } from './ctx'
+<script lang="ts" setup>
+import { props as dProps, emits } from './ctx'
 import { defineComponent, reactive, ref, watch } from 'vue'
 import { VkfTablesSelect, _VkfTablesSelectCtx } from '@vunk-form/components/tables-select'
 import { NormalObject } from '@vunk/shared'
@@ -8,60 +8,50 @@ import { setData } from '@vunk/core'
 import { debounce } from 'lodash-es'
 
 
-export default defineComponent({
+defineOptions({
   name: 'VkfApiTablesSelect',
-  components: {
-    VkfTablesSelect,
-    VkfForm,
-  },
-  props,
-  setup (props, { emit }) {
-    const debounceRead = debounce(read, 300)
-    const coreProps = _VkfTablesSelectCtx.createBindProps(props, ['getRows'])
-    const coreEmits = _VkfTablesSelectCtx.createOnEmits(emit)
-
-    const queryData = ref({} as NormalObject)
-
-    const tableState = reactive({
-      data: [] as NormalObject[],
-      total: 0,
-    })
-
-    const pagination = ref({
-      pageSize: 10,
-      start: 0,
-    })
-
-    watch(pagination, debounceRead, { deep: true , immediate: true })
-    watch(queryData, debounceRead, { deep: true  })
-
-    async function read () {
-      const res = await props.readApi(queryData.value, {
-        ...pagination.value,
-        currentPage: (pagination.value.start / pagination.value.pageSize) + 1,
-      })
-      tableState.data = res.rows
-      tableState.total = res.total
-    }
-
-    const defaultGetRows = async (ids: string[]) => {
-      const { rows } = await props.readApi({
-        ids: ids.join(','),
-      })
-      return rows
-    }
-
-    return {
-      pagination,
-      tableState,
-      setData,
-      queryData,
-      coreProps,
-      coreEmits,
-      defaultGetRows,
-    }
-  },
 })
+
+const props = defineProps(dProps)
+const emit = defineEmits(emits)
+
+const debounceRead = debounce(read, 300)
+const coreProps = _VkfTablesSelectCtx.createBindProps(props, ['getRows'])
+const coreEmits = _VkfTablesSelectCtx.createOnEmits(emit)
+
+const queryData = ref({} as NormalObject)
+
+const tableState = reactive({
+  data: [] as NormalObject[],
+  total: 0,
+})
+
+const pagination = ref({
+  pageSize: 10,
+  start: 0,
+})
+
+watch(pagination, debounceRead, { deep: true , immediate: true })
+watch(queryData, debounceRead, { deep: true  })
+
+async function read () {
+  const res = await props.readApi(queryData.value, {
+    ...pagination.value,
+    currentPage: (pagination.value.start / pagination.value.pageSize) + 1,
+  })
+  tableState.data = res.rows
+  tableState.total = res.total
+}
+
+const defaultGetRows = async (ids: string[]) => {
+  const { rows } = await props.readApi({
+    ids: ids.join(','),
+  })
+  return rows
+}
+
+   
+
 </script>
 <template>
   <VkfTablesSelect

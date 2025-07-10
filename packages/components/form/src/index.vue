@@ -12,6 +12,8 @@ import { FormItem, RowItem } from './types'
 import { genColItem, genRowItem, getRowEmptySpan } from './utils'
 import { genTemplateIfFunc } from '@vunk-form/shared/form'
 import { VkfRendererData } from '@vunk-form/components/renderer-data'
+import { pickObject } from '@vunk/shared/object'
+import { VkfFormsSegment } from '@vunk-form/components/forms-provider'
 
 
 export default defineComponent({
@@ -21,6 +23,7 @@ export default defineComponent({
     ElForm, VkfFormItemRenderer, 
     VkfTemplatesDefault: VkfTemplatesDefault as never, 
     VkfTemplatesLayout,
+    VkfFormsSegment,
   },
   props,
   emits,
@@ -41,6 +44,8 @@ export default defineComponent({
     const rendererSource = computed(() => {
       if (props.layout) {
         return props.formItems.reduce((a:FormItem[], c: FormItem) => {
+
+
           // 1.先看最后一行是否有空位
           const lastRow = a.findLast(item => item.templateType === 'ElRow')  as RowItem
 
@@ -52,7 +57,10 @@ export default defineComponent({
           }
 
           // 3. 判断 templateIf 
-          if (Reflect.has(c, 'templateIf')) {
+          if (
+            !c.templateLayout?.allowEmpty 
+            && Reflect.has(c, 'templateIf')
+          ) {
             const templateIfFunc = genTemplateIfFunc(c.templateIf)
             const flag = templateIfFunc(props.data)
             if (!flag) {
@@ -61,7 +69,12 @@ export default defineComponent({
           }
    
 
-          const colItem = genColItem(c, props.colSource)
+          const colItem = genColItem(c, pickObject({
+            ...props.colSource,
+            ...c.templateLayout,
+          }, {
+            excludes: ['allowEmpty'],
+          }))
 
 
           if (
@@ -114,6 +127,11 @@ export default defineComponent({
       :data="data"
       @set-data="$emit('setData', $event)"
     >
+      <VkfFormsSegment
+        :data="data"
+        v-bind="segmentAttrs"
+      ></VkfFormsSegment>
+
       <VkfFormItemRenderer :source="rendererSource">
         <template #placeholder>
           <VkfTemplatesDefault />
@@ -122,6 +140,9 @@ export default defineComponent({
 
         <slot name="rendererTemplate"></slot>
       </VkfFormItemRenderer>
+
+
+
       <slot></slot>
     </VkfRendererData>
   </ElForm>
