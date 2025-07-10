@@ -12,6 +12,7 @@ import { useModelComputed } from '@vunk/core/composables'
 import { Download, CircleCloseFilled } from '@element-plus/icons-vue'
 import { ToggleHandler } from '@vunk/core/shared/utils-class'
 import { AnyFunc } from '@vunk/core'
+import type {} from '@vunk/shared'
 export default defineComponent({
   name: 'VkfDownloadPlus',
   components: {

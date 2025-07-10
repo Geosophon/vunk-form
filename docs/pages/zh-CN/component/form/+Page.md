@@ -28,6 +28,31 @@ form/validate
 form/layout
 :::
 
+```ts
+export type LayoutProps = {
+  /**
+   * 如果开启 props.layout，那么
+   * span 将生效
+   * 1-24 之间的数字
+   */
+  span?: number,
+
+  /**
+   * layout 配置
+   */
+  templateLayout?: TemplateLayout
+}
+
+export interface TemplateLayout extends VueComponentPropsType<typeof ElCol> {
+  /**
+    * 默认情况下仅在 templateIf 为 true 才给予空间
+    * 开启 allowEmpty, 不管 fromItem 渲染与否都给予空间
+    */
+  allowEmpty?: boolean
+}
+
+```
+
 
 ## 自定义布局
 

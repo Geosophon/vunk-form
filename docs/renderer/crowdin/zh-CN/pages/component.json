@@ -108,6 +108,10 @@
       {
         "link": "/api-tables-select",
         "text": "ApiTablesSelect"
+      },
+      {
+        "link": "/editable-text",
+        "text": "EditableText"
       }
     ]
   },
@@ -204,6 +208,10 @@
       {
         "link": "/renderer-data",
         "text": "RendererData"
+      },
+      {
+        "link": "/forms-provider",
+        "text": "FormsProvider"
       }
     ]
   },

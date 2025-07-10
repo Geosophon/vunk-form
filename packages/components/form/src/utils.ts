@@ -34,6 +34,7 @@ export const genColItem = (
     
     templateType: 'ElCol',
     span,
+    
     templateSlots: [
       pickObject(formItem, {
         excludes: ['span'],

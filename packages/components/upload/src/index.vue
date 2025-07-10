@@ -3,15 +3,15 @@ import { props, emits } from './ctx'
 import { defineComponent, shallowRef } from 'vue'
 import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { pickObject } from '@vunk/core/shared/utils-object'
-import { ElUpload, UploadFile, ElLink, UploadFiles } from 'element-plus'
+import { ElUpload, UploadFile, ElLink, UploadFiles, genFileId, ElMessageBox } from 'element-plus'
 import { createUploadBindProps } from '@vunk-form/shared/element-plus'
 import FileVue from './file.vue'
-import type { AnyFunc } from '@vunk/core'
+import type { AnyFunc, Func } from '@vunk/core'
 import { useComputedReadonly } from '@vunk-form/composables'
 import progress, { Effect } from '@vunk-form/shared/progress-it'
 
 import type {} from 'element-plus/es/utils'
-import type { UploadRawFile } from './types'
+import type { UploadRawFile, OnExceed } from './types'
 
 export default defineComponent({
   name: 'VkfUpload',
@@ -26,12 +26,56 @@ export default defineComponent({
   setup (props, { emit }) {
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
     const coreBindProps = createUploadBindProps(props, ['disabled', 'fileList', 'beforeUpload', 'onSuccess'])
-    const uploadRef = shallowRef<{ handleRemove: AnyFunc, abort: AnyFunc }>()
+    const uploadRef = shallowRef<{ 
+      handleRemove: AnyFunc,
+      abort: AnyFunc,
+      clearFiles: AnyFunc
+      handleStart: Func<File>
+      submit: AnyFunc
+    }>()
     const handleRemove = (file: UploadFile) => {
       uploadRef.value?.handleRemove(file)
       uploadRef.value?.abort(file)
-
       emit('update:fileList', props.fileList)
+    }
+
+    const handleExceed: OnExceed = (files, uploadFiles) => {
+      if (props.onExceed) {
+        props.onExceed(files, uploadFiles)
+        return 
+      } 
+
+      if (props.exceedable) {
+
+        const doUpload = () => {
+          uploadRef.value?.clearFiles()
+          files.forEach((file) => {
+            ;(file as unknown as UploadFile).uid = genFileId()
+            uploadRef.value?.handleStart(file)
+          })
+          uploadRef.value?.submit()
+        }
+
+        if (props.confirmExceed) {
+          ElMessageBox.confirm(
+            `已超过最大上传数量限制，是否使用新文件重新上传？`,
+            '提示',
+            {
+              confirmButtonText: '继续',
+              cancelButtonText: '取消',
+              type: 'warning',
+            },
+          ).then(doUpload)
+        } else {
+          doUpload()
+        }
+        
+   
+      }
+
+
+
+
     }
 
     const readonly = useComputedReadonly(props)
@@ -84,6 +128,7 @@ export default defineComponent({
       onSuccess,
       // onProgress,
       beforeUpload,
+      handleExceed,
     }
   },
 })
@@ -100,11 +145,13 @@ export default defineComponent({
         'is-readonly': readonly,
         'is-empty': fileList?.length === 0,
         'is-limit': limit && fileList?.length >= limit,
+        'is-exceedable': exceedable
       }"
       :file-list="fileList ?? []"
       :on-success="onSuccess"
       :before-upload="beforeUpload"
       :disabled="readonly || disabled"
+      :on-exceed="handleExceed"
       @update:file-list="$emit('update:fileList', $event)"
     >
       <slot>
@@ -167,7 +214,7 @@ export default defineComponent({
   min-width: 100px;
 }
 
-.vkf-upload.is-limit .el-upload{
+.vkf-upload.is-limit:not(.is-exceedable) .el-upload{
   display: none;
 }
 

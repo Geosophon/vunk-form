@@ -4,6 +4,7 @@ import { Func } from '@vunk/core'
 import { bindPropsFactory, onEmitsFactory } from '@vunk/core/shared/utils-vue'
 import { uploadProps, UploadFile } from 'element-plus'
 import { PropType } from 'vue'
+import { OnExceed } from './types'
 
 export const props = {
   ..._VkfFormItemCtx.props,
@@ -24,6 +25,31 @@ export const props = {
     type: Function as PropType<Func<UploadFile>>,
     default: undefined,
   },
+
+ 
+
+  onExceed: {
+    type: Function as PropType<OnExceed>,
+    default: undefined,
+  },
+
+  /**
+   * @description 达到limit后是否允许继续添加文件， 默认采用清空+添加的方式重新添加文件，你可以通过 onExceed 自定义行为
+   */
+  exceedable: {
+    type: Boolean,
+    default: false,
+  },
+
+  /**
+   * @description 是否开启超出覆盖文件的确认框
+   */
+  confirmExceed: {
+    type: Boolean,
+    default: false,
+  },
+
+  
 }
 
 export const createBindProps = bindPropsFactory(props)
