@@ -208,6 +208,10 @@
       {
         "link": "/renderer-data",
         "text": "RendererData"
+      },
+      {
+        "link": "/forms-provider",
+        "text": "FormsProvider"
       }
     ]
   },
