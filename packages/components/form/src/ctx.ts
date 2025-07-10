@@ -52,6 +52,15 @@ export const props = {
     type: Object as PropType<Partial<ColItem>>,
     default: () => ({} as ColItem),
   },
+
+
+  /**
+   * 需要传递给 FormsProvider 的属性
+   */
+  segmentAttrs: {
+    type: Object,
+    default: () => ({}),
+  },
 }
 
 export const createBindProps = bindPropsFactory(props)

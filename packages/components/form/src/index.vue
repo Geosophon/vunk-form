@@ -13,6 +13,7 @@ import { genColItem, genRowItem, getRowEmptySpan } from './utils'
 import { genTemplateIfFunc } from '@vunk-form/shared/form'
 import { VkfRendererData } from '@vunk-form/components/renderer-data'
 import { pickObject } from '@vunk/shared/object'
+import { VkfFormsSegment } from '@vunk-form/components/forms-provider'
 
 
 export default defineComponent({
@@ -22,6 +23,7 @@ export default defineComponent({
     ElForm, VkfFormItemRenderer, 
     VkfTemplatesDefault: VkfTemplatesDefault as never, 
     VkfTemplatesLayout,
+    VkfFormsSegment,
   },
   props,
   emits,
@@ -125,6 +127,11 @@ export default defineComponent({
       :data="data"
       @set-data="$emit('setData', $event)"
     >
+      <VkfFormsSegment
+        :data="data"
+        v-bind="segmentAttrs"
+      ></VkfFormsSegment>
+
       <VkfFormItemRenderer :source="rendererSource">
         <template #placeholder>
           <VkfTemplatesDefault />
@@ -133,6 +140,9 @@ export default defineComponent({
 
         <slot name="rendererTemplate"></slot>
       </VkfFormItemRenderer>
+
+
+
       <slot></slot>
     </VkfRendererData>
   </ElForm>
