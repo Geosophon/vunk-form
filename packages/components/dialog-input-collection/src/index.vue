@@ -1,13 +1,270 @@
-<script lang="ts" setup>
-import { props as dProps, emits } from './ctx'
-
-defineProps(dProps)
-defineEmits(emits)
+<script lang="tsx" setup>
+import type { SetDataEvent } from '@vunk/core'
+import type { __VkTableColumns } from '@vunk/plus/components/table-columns'
+import type { NormalObject } from '@vunk/shared'
+import { Plus, Delete, Edit } from '@element-plus/icons-vue'
+import { ensetData, getValue } from '@vunk/core'
+import { _VkfFormItemCtx, VkfFormItem } from '@vunk-form/components/form-item'
+import { VkfInformationRenderer } from '@vunk-form/components/information-renderer'
+import { useComputedReadonly } from '@vunk-form/composables'
+import { VkTableColumns } from '@vunk/plus/components/table-columns'
+import { 
+  ElButton, 
+  ElTable,
+  //  as _ElTable 
+  ElPopconfirm } from 'element-plus'
+import { cloneDeep } from 'lodash-es'
+import { computed, Fragment, reactive } from 'vue'
+import { emits, props as dProps } from './ctx'
+import TemplatesLayout from './layout.vue'
+import { CRUD } from '@vunk/shared/enum'
+import { VkAvatar } from '@vunk/plus/components/avatar'
+// const ElTable = _ElTable as never
+import DialogForm from './dialog-form.vue'
 
 defineOptions({
   name: 'VkfDialogInputCollection',
 })
+
+const props = defineProps(dProps)
+const emit = defineEmits(emits)
+const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
+const readonly = useComputedReadonly(props)
+const formData = computed(() => {
+  if (!props.prop || props.prop.length === 0) {
+    return props.modelValue
+  }
+  const data = {} as NormalObject
+  ensetData(data, {
+    k: props.prop,
+    v: props.modelValue,
+  })
+  return data
+})
+const fullColumns = computed(() => {
+  return props.columns.map((column) => {
+    const tableColProp = Array.isArray(column.prop)
+      ? column.prop.join('.')
+      : column.prop
+    return {
+      ...column,
+      prop: tableColProp,
+      slots: (e) => {
+        const prop = [
+          props.prop ?? [],
+          e.$index,
+          column.prop,
+        ].flat()
+
+        const formItemProps = {
+          prop,
+          readonly: readonly.value,
+          templateType: column.templateType,
+          templateProps: column.templateProps,
+        }
+
+        return (
+          <VkfInformationRenderer
+            source={[
+              {
+                ...formItemProps,
+                ...column.createTemplateProps?.(
+                  e,
+                  formItemProps,
+                ),
+              },
+            ]}
+          >
+          </VkfInformationRenderer>
+        )
+      },
+    } as __VkTableColumns.Source
+  })
+})
+
+const buttonsColumn = computed(() => ({
+  label: '操作',
+  align: 'center',
+  width: '85',
+  hidden: readonly.value || !props.splicable,
+  className: 'vk-input-collection__buttons',
+  slots: ({ $index }) => (
+    <Fragment>
+      <ElButton
+        size="small"
+        icon={Plus}
+        type={'primary'}
+        link
+        onClick={() => handlePlus($index)}
+      >
+      </ElButton>
+
+      <ElButton
+        size="small"
+        icon={Edit}
+        type={'primary'}
+        link
+        onClick={() => handleEdit($index)}
+      ></ElButton>
+
+      <ElPopconfirm 
+        title="确定删除吗？"
+        onConfirm={() => handleMinus($index)}
+        confirmButtonText="删除"
+        cancelButtonText="取消"
+      >
+        {{
+          reference: () => (
+            <ElButton
+              size="small"
+              icon={Delete}
+              type={'danger'}
+              link
+            >
+            </ElButton>
+          ),
+        }}
+      </ElPopconfirm>
+     
+    </Fragment>
+  ),
+}) as __VkTableColumns.Source)
+
+const allColumns = computed(() => {
+  const data = [
+    ...fullColumns.value,
+    buttonsColumn.value,
+  ]
+  return data
+})
+
+const cuState = reactive({
+  type: CRUD.create,
+  index: 0, // 新增时，表示在哪条点击的 +
+  data: {},
+  dialogVisible: false,
+})
+
+function handleMinus (index: number) {
+  const data = cloneDeep(props.modelValue)
+  data.splice(index, 1)
+  emit('update:modelValue', data)
+}
+function handlePlus (index: number) {
+  cuState.index = index
+  cuState.data = cloneDeep(props.defaultItemValue)
+  cuState.type = CRUD.create
+  cuState.dialogVisible = true
+}
+function handleEdit (index: number) {
+  const data = props.modelValue[index]
+  cuState.index = index
+  cuState.data = cloneDeep(data)
+  cuState.type = CRUD.update
+  cuState.dialogVisible = true
+}
+
+
+const handleFormSetData = (e: SetDataEvent) => {
+
+  // eslint-disable-next-line no-console
+  console.warn('表单项正在直接修改 Data, 这在 dialog-input-collection 可能是一个意外操作', e)
+
+
+  const data = cloneDeep(formData.value)
+  ensetData(data, e)
+  emit('update:modelValue', getValue(data, props.prop))
+}
+
+
 </script>
+
 <template>
-  <div>DialogInputCollection</div>
+  <TemplatesLayout
+    :data="formData"
+    @set-data="handleFormSetData"
+  >
+    <VkfFormItem
+      v-bind="formItemBindProps"
+    >
+      <template
+        v-if="!readonly && splicable && labelActions"
+        #labelActions
+      >
+        <ElButton
+          size="small" :icon="Plus"
+          @click="handlePlus(-1)"
+        >
+          添加
+        </ElButton>
+      </template>
+
+      <div
+        v-if="!readonly && splicable && !labelActions"
+        class="vkf-dialog-input-collection-options"
+      >
+        <ElButton type="primary" @click="handlePlus(-1)">
+          添加
+        </ElButton>
+      </div>
+
+      <ElTable
+        :data="modelValue"
+        class="vkf-dialog-input-collection-table"
+      >
+        <VkTableColumns
+          :source="allColumns"
+        >
+        </VkTableColumns>
+      </ElTable>
+    </VkfFormItem>
+
+    <DialogForm
+      v-model:visible="cuState.dialogVisible"
+      v-model="cuState.data"
+      :form-items="props.columns"
+    >
+      <template #header>
+        <div class="vkf-dialog-input-collection__dialog-header">
+          <VkAvatar
+            :icon="
+              cuState.type === CRUD.create ? Plus : Edit
+            "
+          ></VkAvatar>
+          <span class="vkf-dialog-input-collection__dialog-title">
+            {{ props.label }} 
+          </span>
+        </div>
+      </template>
+    </DialogForm>
+  </TemplatesLayout>
+
+  <slot></slot>
 </template>
+
+<style>
+.vkf-dialog-input-collection__dialog-header{
+  display: flex;
+  align-items: center;
+}
+.vkf-dialog-input-collection__dialog-title{
+  line-height: 40px;
+}
+
+.vkf-dialog-input-collection-options{
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+}
+.vkf-dialog-input-collection-table{
+  margin-top: var(--gap-m, 8px);
+}
+
+.vkf-dialog-input-collection-table .vkf-form-item {
+  margin-bottom: 0;
+}
+
+.vk-input-collection__buttons .cell{
+  padding: 0;
+}
+</style>
