@@ -1,10 +1,11 @@
 <script lang="tsx">
 import { defineComponent } from 'vue'
-import { VkfFormItemRendererTemplate } from '@vunk-form/components/form-item-renderer-template'
 import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import type {} from '@sxzz/popperjs-es'
 import { VkfSelect } from '@vunk-form/components/select'
 import { VkfInformationCollection } from '@vunk-form/components/information-collection'
+import { VkfInformationTemplate } from '@vunk-form/components/information-renderer'
+import { VkfSwitch } from '@vunk/form'
 
 
 export default defineComponent({
@@ -28,7 +29,7 @@ export default defineComponent({
     ]
     return () => <>
       {simpleStringTemplates.map((t) => (
-        <VkfFormItemRendererTemplate key={t} type={t}>
+        <VkfInformationTemplate key={t} type={t}>
           {{
             default: ({ props, value }) => (
               <VkfFormItem
@@ -41,11 +42,11 @@ export default defineComponent({
               </VkfFormItem>
             ),
           }}
-        </VkfFormItemRendererTemplate>
+        </VkfInformationTemplate>
       ))}
 
       {simpleSelectTemplates.map((t) => (
-        <VkfFormItemRendererTemplate key={t} type={t}>
+        <VkfInformationTemplate key={t} type={t}>
           {{
             default: ({ props, value }) => (
               <VkfSelect
@@ -58,25 +59,42 @@ export default defineComponent({
               />
             ),
           }}
-        </VkfFormItemRendererTemplate>
+        </VkfInformationTemplate>
       ))}
 
       {simpleCollectionTemplates.map((t) => (
-        <VkfFormItemRendererTemplate key={t} type={t}>
+        <VkfInformationTemplate key={t} type={t}>
           {{
-            default: ({ props, value, informationProps }) => {
+            default: ({ props, value, raw }) => {
               const formItemProps = _VkfFormItemCtx.createBindProps(props)
               return <VkfInformationCollection
                 class={`${prefixCls}-main`}
                 modelValue={value}
                 columns={props.columns}
                 {...formItemProps.value}
-                {...informationProps}
+                {...raw.informationProps}
               />
             } ,
           }}
-        </VkfFormItemRendererTemplate>
+        </VkfInformationTemplate>
       ))}
+
+      <VkfInformationTemplate type="VkfSwitch">
+        {{
+          default: ({ props, value }) => {
+            const formItemProps = _VkfFormItemCtx.createBindProps(props)
+            return  <VkfSwitch
+              class={`${prefixCls}-main`}
+              size='small'
+              information={true}
+              {...formItemProps.value}
+              modelValue={value}
+              disabled={true}
+            ></VkfSwitch>
+          },
+        
+        }}
+      </VkfInformationTemplate>
     </>
   },
 })

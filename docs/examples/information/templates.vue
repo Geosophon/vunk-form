@@ -2,10 +2,10 @@
 import { reactive } from 'vue'
 import { VkfInformationTemplatesDefault } from '@vunk-form/components/information-templates-default'
 import { VkfInformation } from '@vunk-form/components/information'
-import { VkfTemplateInstancesProvider } from '@vunk-form/components/template-instances-provider'
-import { VkfFormItemRendererTemplate } from '@vunk-form/components/form-item-renderer-template'
+
 import { __VkfTemplatesDefault, BasicSource } from '@vunk/form'
 import { __VkfInputCollection } from '@vunk-form/components/input-collection'
+import { VkfInformationTemplates, VkfInformationTemplate } from '@vunk-form/components/information-renderer'
 
 interface CustomSource extends BasicSource {
   templateType: 'Custom'
@@ -74,6 +74,11 @@ const formItems: FormItem[] = [
         align: 'center',
       },
       {
+        templateType: 'Custom',
+        prop: 'custom',
+      },
+
+      {
         prop: 'age',
         label: 'Age',
         templateType: 'VkfInputNumber',
@@ -85,10 +90,10 @@ const formItems: FormItem[] = [
 
 </script>
 <template>
-  <VkfTemplateInstancesProvider>
+  <VkfInformationTemplates>
     <VkfInformationTemplatesDefault />
 
-    <VkfFormItemRendererTemplate
+    <VkfInformationTemplate
       type="VkfSwitch"
     >
       <template #default="{ value }">
@@ -97,16 +102,16 @@ const formItems: FormItem[] = [
           <span>{{ value }}</span>
         </div>
       </template>
-    </VkfFormItemRendererTemplate>
+    </VkfInformationTemplate>
   
 
-    <VkfFormItemRendererTemplate
+    <VkfInformationTemplate
       type="Custom"
     >
       <template #default="{ raw }">
         <span>{{ raw }}</span>
       </template>
-    </VkfFormItemRendererTemplate>
+    </VkfInformationTemplate>
 
 
     <VkfInformation
@@ -114,5 +119,5 @@ const formItems: FormItem[] = [
       :data="data"
     >
     </VkfInformation>
-  </VkfTemplateInstancesProvider>
+  </VkfInformationTemplates>
 </template>

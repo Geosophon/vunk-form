@@ -3,7 +3,7 @@ import { props, emits } from './ctx'
 import { defineComponent } from 'vue'
 import { _VkfFormItemCtx , VkfFormItem } from '@vunk-form/components/form-item'
 import { VkfInformationTag } from '@vunk-form/components/information-tag'
-import { VkfTemplateInstancesProvider } from '@vunk-form/components/template-instances-provider'
+import { VkfInformationTemplates } from '@vunk-form/components/information-renderer'
 import { VkfInformationTemplatesDefault } from '@vunk-form/components/information-templates-default'
 
 export default defineComponent({
@@ -18,7 +18,7 @@ export default defineComponent({
       { ...formItemProps.value }
     >
       <div class="vk-information-collection-value">
-        <VkfTemplateInstancesProvider>
+        <VkfInformationTemplates>
           {{
             placeholder: () => <VkfInformationTemplatesDefault />,
             default: () => props.modelValue.map((item, index) => (
@@ -37,7 +37,7 @@ export default defineComponent({
             )),
           }}
 
-        </VkfTemplateInstancesProvider>
+        </VkfInformationTemplates>
       </div>
     </VkfFormItem>
   },
