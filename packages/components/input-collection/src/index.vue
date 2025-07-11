@@ -133,6 +133,8 @@ const buttonsColumn = computed(() => ({
       <ElButton
         size="small"
         icon={Plus}
+        type={'primary'}
+        link
         circle
         onClick={() => handlePlus($index)}
       >
@@ -140,6 +142,8 @@ const buttonsColumn = computed(() => ({
       <ElButton
         size="small"
         icon={Minus}
+        type={'primary'}
+        link
         circle
         onClick={() => handleMinus($index)}
       >
@@ -273,6 +277,7 @@ function getExpandRowKeys () {
           class="vkf-input-collection-table"
           :row-key="ROW_KEY"
           :expand-row-keys="expandRowKeys"
+          :preserve-expanded-content="true"
           @expand-change="handleExpandChange"
         >
           <VkTableColumns
