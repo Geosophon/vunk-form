@@ -14,4 +14,8 @@ DialogInputCollection
 dialog-input-collection/basic
 :::
 
-## DialogInputCollection 其他
+## DialogInputCollection Props
+
+:::props
+dialog-input-collection/src/ctx
+:::
