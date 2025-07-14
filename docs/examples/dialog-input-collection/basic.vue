@@ -99,5 +99,14 @@ const columns: __VkfDialogInputCollection.Column[] = [
       labelWidth: 'auto',
     }"
     :modules="[]"
-  ></VkfDialogInputCollection>
+  >
+    <template #labelActions>
+      <ElButton
+        size="small"
+        link
+      >
+        test
+      </ElButton>
+    </template>
+  </VkfDialogInputCollection>
 </template>
