@@ -2,34 +2,37 @@
 import type { SetDataEvent } from '@vunk/core'
 import type { __VkTableColumns } from '@vunk/plus/components/table-columns'
 import type { NormalObject } from '@vunk/shared'
-import { Plus, Delete, Edit } from '@element-plus/icons-vue'
+import { Delete, Edit, Plus } from '@element-plus/icons-vue'
 import { ensetData, getValue } from '@vunk/core'
 import { _VkfFormItemCtx, VkfFormItem } from '@vunk-form/components/form-item'
 import { VkfInformationRenderer } from '@vunk-form/components/information-renderer'
 import { useComputedReadonly } from '@vunk-form/composables'
+import { VkAvatar } from '@vunk/plus/components/avatar'
 import { VkTableColumns } from '@vunk/plus/components/table-columns'
-import { 
-  ElButton, 
+import { CRUD } from '@vunk/shared/enum'
+import { isCallable } from '@vunk/shared/function'
+import {
   ElTable as _ElTable,
+  ElButton,
 
-  ElPopconfirm } from 'element-plus'
+  ElPopconfirm,
+} from 'element-plus'
 import { cloneDeep } from 'lodash-es'
 import { computed, Fragment, reactive } from 'vue'
-import { emits, props as dProps } from './ctx'
-import TemplatesLayout from './layout.vue'
-import { CRUD } from '@vunk/shared/enum'
-import { VkAvatar } from '@vunk/plus/components/avatar'
+import { props as dProps, emits } from './ctx'
 import DialogForm from './dialog-form.vue'
-import { isCallable } from '@vunk/shared/function'
-
-const ElTable = _ElTable as never
+import TemplatesLayout from './layout.vue'
 
 defineOptions({
   name: 'VkfDialogInputCollection',
 })
 
 const props = defineProps(dProps)
+
 const emit = defineEmits(emits)
+
+const ElTable = _ElTable as never
+
 const hasColAdd = computed(() => {
   return props.modules.includes('operations:add')
 })
@@ -71,7 +74,7 @@ const fullColumns = computed(() => {
         if (isCallable(column.templateProps)) {
           formItemProps.templateProps = () => {
             return column.templateProps(e.row)
-          } 
+          }
         }
 
         return (
@@ -101,24 +104,27 @@ const buttonsColumn = computed(() => ({
   className: 'vk-input-collection__buttons',
   slots: ({ $index }) => (
     <Fragment>
-      {hasColAdd.value && <ElButton
-        size="small"
-        icon={Plus}
-        type={'primary'}
-        link
-        onClick={() => handlePlus($index)}
-      >
-      </ElButton>}
+      {hasColAdd.value && (
+        <ElButton
+          size="small"
+          icon={Plus}
+          type="primary"
+          link
+          onClick={() => handlePlus($index)}
+        >
+        </ElButton>
+      )}
 
       <ElButton
         size="small"
         icon={Edit}
-        type={'primary'}
+        type="primary"
         link
         onClick={() => handleEdit($index)}
-      ></ElButton>
+      >
+      </ElButton>
 
-      <ElPopconfirm 
+      <ElPopconfirm
         title="确定删除吗？"
         onConfirm={() => handleMinus($index)}
         confirmButtonText="删除"
@@ -129,14 +135,14 @@ const buttonsColumn = computed(() => ({
             <ElButton
               size="small"
               icon={Delete}
-              type={'danger'}
+              type="danger"
               link
             >
             </ElButton>
           ),
         }}
       </ElPopconfirm>
-     
+
     </Fragment>
   ),
 }) as __VkTableColumns.Source)
@@ -190,26 +196,20 @@ function handleDialogFormChange (data: NormalObject) {
   const newData = cloneDeep(props.modelValue)
   if (cuState.type === CRUD.create) {
     newData.splice(cuState.index + 1, 0, data)
-  } else if (cuState.type === CRUD.update) {
+  }
+  else if (cuState.type === CRUD.update) {
     newData[cuState.index] = data
   }
   emit('update:modelValue', newData)
 }
 
-
 const handleFormSetData = (e: SetDataEvent) => {
-
-  // eslint-disable-next-line no-console
   console.warn('表单项正在直接修改 Data, 这在 dialog-input-collection 可能是一个意外操作', e)
-
 
   const data = cloneDeep(formData.value)
   ensetData(data, e)
   emit('update:modelValue', getValue(data, props.prop))
 }
-
-
-
 </script>
 
 <template>
@@ -260,6 +260,7 @@ const handleFormSetData = (e: SetDataEvent) => {
       v-model="cuState.data"
       :form-items="cuFormItems"
       :dialog-form-props="dialogFormProps"
+      :validate-catch="validateCatch"
       @change="handleDialogFormChange"
     >
       <template #header>
@@ -270,7 +271,7 @@ const handleFormSetData = (e: SetDataEvent) => {
             "
           ></VkAvatar>
           <span class="vkf-dialog-input-collection__dialog-title">
-            {{ props.label }} 
+            {{ props.label }}
           </span>
         </div>
       </template>

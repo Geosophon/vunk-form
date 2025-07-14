@@ -1,10 +1,12 @@
 <script lang="ts" setup>
-import { ref, watch } from 'vue'
-import { VkfForm } from '@vunk-form/components/form'
-import { ElDialog } from 'element-plus'
+import type { AnyFunc } from '@vunk/shared'
+import type { ElForm } from 'element-plus'
 import { setData } from '@vunk/core'
-
-
+import { useDeferred } from '@vunk/core/composables'
+import { VkfForm } from '@vunk-form/components/form'
+import { validateCatch as defaultValidateCatch } from '@vunk-form/shared/form'
+import { ElDialog } from 'element-plus'
+import { type PropType, ref, watch } from 'vue'
 
 const props = defineProps({
   title: {
@@ -31,27 +33,43 @@ const props = defineProps({
     type: Object,
     default: () => ({}),
   },
+
+  validateCatch: {
+    type: Function as PropType<AnyFunc>,
+    default: defaultValidateCatch,
+  },
 })
 const emit = defineEmits(['update:modelValue', 'update:visible', 'change'])
 
 const formData = ref(props.modelValue)
+const formDef = useDeferred<InstanceType<typeof ElForm>>()
+formDef.promise.then((form) => {
+  props.dialogFormProps.elRef?.(form)
+})
 
 watch(() => props.visible, (v) => {
   if (props.openReset && v) {
     formData.value = { ...props.modelValue }
+
+    setTimeout(() => {
+      formDef.value?.clearValidate()
+    })
   }
 })
 
 function handleSubmit () {
-  emit('update:modelValue', formData.value)
-  emit('change', formData.value)
-  emit('update:visible', false)
+  formDef.value?.validate().then(() => {
+    emit('update:modelValue', formData.value)
+    emit('change', formData.value)
+    emit('update:visible', false)
+  }).catch(props.validateCatch)
 }
-
 </script>
+
 <template>
-  <ElDialog 
+  <ElDialog
     :model-value="visible"
+    append-to-body
     @update:model-value="$emit('update:visible', $event)"
   >
     <template #header>
@@ -60,6 +78,7 @@ function handleSubmit () {
 
     <VkfForm
       v-bind="dialogFormProps"
+      :el-ref="formDef.resolve"
       :form-items="formItems"
       :data="formData"
       @set-data="setData(formData, $event)"

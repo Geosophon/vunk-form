@@ -1,7 +1,7 @@
-import { PropType } from 'vue'
+import type { AnyFunc, NormalObject } from '@vunk/shared'
+import type { PropType } from 'vue'
+import type { Modules } from './types'
 import { _VkfFormItemCtx } from '@vunk-form/components/form-item'
-import { NormalObject } from '@vunk/shared'
-import { Modules } from './types'
 
 export const props = {
   ..._VkfFormItemCtx.props,
@@ -47,10 +47,13 @@ export const props = {
     default: () => ({}),
   },
 
-
   dialogFormProps: {
     type: Object,
     default: () => ({}),
+  },
+
+  validateCatch: {
+    type: Function as PropType<AnyFunc>,
   },
 
   modules: {
