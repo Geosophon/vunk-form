@@ -2,7 +2,7 @@ import type { __VkfTemplatesDefault } from '@vunk-form/components/templates-defa
 import type { BasicSource } from '@vunk-form/shared'
 import type { __VkTableColumns } from '@vunk/plus/components/table-columns'
 
-import type { Keyof, NormalObject, VueComponentPropsType } from '@vunk/shared'
+import type { AnyFunc, Keyof, NormalObject, VueComponentPropsType } from '@vunk/shared'
 import type { TableColumnCtx } from 'element-plus'
 import type Core from './index.vue'
 import type { __VkfInformationCollection } from '@vunk-form/components/information-collection'
@@ -20,7 +20,7 @@ export type Column<
 > = Omit<__VkTableColumns.Source<R>, 'slots'>
 & {
   templateType: SourceType['templateType']
-  templateProps?: Partial<SourceType>
+  templateProps?: Partial<SourceType> | AnyFunc
   expandVisible?: boolean
   createTemplateProps?: (
     columnSlotEvent: {

@@ -10,8 +10,8 @@ import { useComputedReadonly } from '@vunk-form/composables'
 import { VkTableColumns } from '@vunk/plus/components/table-columns'
 import { 
   ElButton, 
-  ElTable,
-  //  as _ElTable 
+  ElTable as _ElTable,
+
   ElPopconfirm } from 'element-plus'
 import { cloneDeep } from 'lodash-es'
 import { computed, Fragment, reactive } from 'vue'
@@ -19,8 +19,10 @@ import { emits, props as dProps } from './ctx'
 import TemplatesLayout from './layout.vue'
 import { CRUD } from '@vunk/shared/enum'
 import { VkAvatar } from '@vunk/plus/components/avatar'
-// const ElTable = _ElTable as never
 import DialogForm from './dialog-form.vue'
+import { isCallable } from '@vunk/shared/function'
+
+const ElTable = _ElTable as never
 
 defineOptions({
   name: 'VkfDialogInputCollection',
@@ -28,6 +30,9 @@ defineOptions({
 
 const props = defineProps(dProps)
 const emit = defineEmits(emits)
+const hasColAdd = computed(() => {
+  return props.modules.includes('operations:add')
+})
 const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
 const readonly = useComputedReadonly(props)
 const formData = computed(() => {
@@ -63,6 +68,12 @@ const fullColumns = computed(() => {
           templateProps: column.templateProps,
         }
 
+        if (isCallable(column.templateProps)) {
+          formItemProps.templateProps = () => {
+            return column.templateProps(e.row)
+          } 
+        }
+
         return (
           <VkfInformationRenderer
             source={[
@@ -90,14 +101,14 @@ const buttonsColumn = computed(() => ({
   className: 'vk-input-collection__buttons',
   slots: ({ $index }) => (
     <Fragment>
-      <ElButton
+      {hasColAdd.value && <ElButton
         size="small"
         icon={Plus}
         type={'primary'}
         link
         onClick={() => handlePlus($index)}
       >
-      </ElButton>
+      </ElButton>}
 
       <ElButton
         size="small"
@@ -144,6 +155,17 @@ const cuState = reactive({
   data: {},
   dialogVisible: false,
 })
+const cuFormItems = computed(() => {
+  return props.columns.map((c) => {
+    return {
+      label: c.label,
+      readonly: readonly.value,
+      prop: c.prop,
+      templateType: c.templateType,
+      templateProps: c.templateProps,
+    }
+  })
+})
 
 function handleMinus (index: number) {
   const data = cloneDeep(props.modelValue)
@@ -164,6 +186,16 @@ function handleEdit (index: number) {
   cuState.dialogVisible = true
 }
 
+function handleDialogFormChange (data: NormalObject) {
+  const newData = cloneDeep(props.modelValue)
+  if (cuState.type === CRUD.create) {
+    newData.splice(cuState.index + 1, 0, data)
+  } else if (cuState.type === CRUD.update) {
+    newData[cuState.index] = data
+  }
+  emit('update:modelValue', newData)
+}
+
 
 const handleFormSetData = (e: SetDataEvent) => {
 
@@ -175,6 +207,7 @@ const handleFormSetData = (e: SetDataEvent) => {
   ensetData(data, e)
   emit('update:modelValue', getValue(data, props.prop))
 }
+
 
 
 </script>
@@ -222,7 +255,9 @@ const handleFormSetData = (e: SetDataEvent) => {
     <DialogForm
       v-model:visible="cuState.dialogVisible"
       v-model="cuState.data"
-      :form-items="props.columns"
+      :form-items="cuFormItems"
+      :dialog-form-props="dialogFormProps"
+      @change="handleDialogFormChange"
     >
       <template #header>
         <div class="vkf-dialog-input-collection__dialog-header">

@@ -1,5 +1,10 @@
 # Changelog 更新日志
 
+
+## 2.12.0
+
++ [DialogInputCollection] 新增 component [DialogInputCollection](../../component/dialog-input-collection/+Page.md): 弹窗式输入集合
+
 ## 2.11.0
 + [FormsProvider] 新增 component [FormsProvider](../../component/forms-provider/+Page.md): 用于管理多个表单的状态和验证
 
