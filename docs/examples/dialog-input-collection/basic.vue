@@ -95,5 +95,9 @@ const columns: __VkfDialogInputCollection.Column[] = [
     :label="'Dialog Input Collection Example'"
     :label-actions="true"
     :label-position="'top'"
+    :dialog-form-props="{
+      labelWidth: 'auto',
+    }"
+    :modules="[]"
   ></VkfDialogInputCollection>
 </template>

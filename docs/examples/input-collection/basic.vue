@@ -34,6 +34,11 @@ const columns: __VkfInputCollection.Column<Row>[] = [
     prop: 'age',
     label: 'Age',
     templateType: 'VkfInputNumber',
+    templateProps (row) {
+      return {
+        disabled: row.name === 'John',
+      }
+    },
   },
   {
     prop: 'test',

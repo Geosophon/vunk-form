@@ -16,6 +16,7 @@ import { ElButton, ElTable as _ElTable } from 'element-plus'
 import { cloneDeep } from 'lodash-es'
 import { computed, Fragment, ref } from 'vue'
 import { emits, props as dProps } from './ctx'
+import { isCallable } from '@vunk/shared/function'
 const ElTable = _ElTable as never
 
 defineOptions({
@@ -60,6 +61,13 @@ const fullColumns = computed(() => {
           templateType: column.templateType,
           templateProps: column.templateProps,
         }
+
+        if (isCallable(column.templateProps)) {
+          formItemProps.templateProps = () => {
+            return column.templateProps(e.row)
+          } 
+        }
+
 
         return (
           <VkfFormItemRenderer

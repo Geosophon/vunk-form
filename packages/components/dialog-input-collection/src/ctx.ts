@@ -1,6 +1,7 @@
 import { PropType } from 'vue'
 import { _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { NormalObject } from '@vunk/shared'
+import { Modules } from './types'
 
 export const props = {
   ..._VkfFormItemCtx.props,
@@ -46,6 +47,16 @@ export const props = {
     default: () => ({}),
   },
 
+
+  dialogFormProps: {
+    type: Object,
+    default: () => ({}),
+  },
+
+  modules: {
+    type: Array as PropType<Modules[]>,
+    default: () => ['operations:add'],
+  },
 }
 
 export const emits = {
