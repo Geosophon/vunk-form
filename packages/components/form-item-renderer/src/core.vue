@@ -65,14 +65,6 @@ const VkfFormItemRenderer = defineComponent({
           c.templateType 
           && getTemplateInstance(c.templateType)
         ) {
-          const templateIf = genTemplateIfFunc(c.templateIf)
-          const preTemplateVisible = rendererData 
-            ? templateIf(rendererData.value) 
-            : true
-        
-          if (!preTemplateVisible) return a
-
-
           const slotData = { ...c }
 
           Object.assign(
@@ -81,6 +73,17 @@ const VkfFormItemRenderer = defineComponent({
               ? c.templateProps(rendererData?.value) 
               : c.templateProps,
           )
+
+          const templateIf = genTemplateIfFunc(
+            slotData.templateIf,
+          )
+          const preTemplateVisible = rendererData 
+            ? templateIf(rendererData.value) 
+            : true
+        
+          if (!preTemplateVisible) return a
+
+
 
           const informationProps = isCallable(slotData.informationProps) 
             ? slotData.informationProps(rendererData?.value) 
