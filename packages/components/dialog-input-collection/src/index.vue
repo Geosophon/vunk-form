@@ -221,10 +221,13 @@ const handleFormSetData = (e: SetDataEvent) => {
       v-bind="formItemBindProps"
     >
       <template
-        v-if="!readonly && splicable && labelActions"
+        v-if="labelActions"
         #labelActions
       >
+        <slot name="labelActions"></slot>
+
         <ElButton
+          v-if="!readonly && splicable"
           size="small" :icon="Plus"
           @click="handlePlus(-1)"
         >
