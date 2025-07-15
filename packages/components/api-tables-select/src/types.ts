@@ -6,9 +6,11 @@ import Core from './index.vue'
 import { BasicSource } from '@vunk-form/shared'
 
 
-export interface Source<P extends string = string> 
+
+
+export interface Source<P = string> 
 extends  BasicSource, VueComponentPropsType<typeof Core> { 
-  prop?: P | P[],
+  prop?: P,
   templateType: 'VkfApiTablesSelect',
 }
 

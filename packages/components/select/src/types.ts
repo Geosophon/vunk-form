@@ -7,7 +7,7 @@ export type SelectSlots = {
   empty?: Func
 }
 
-export interface Source<P extends string = string> extends VueComponentPropsType<typeof VkfSelect>, BasicSource{ 
+export interface Source<P = string> extends VueComponentPropsType<typeof VkfSelect>, BasicSource{ 
   prop: P,
   templateType: 'VkfSelect',
 }

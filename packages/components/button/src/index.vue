@@ -12,8 +12,8 @@ export default defineComponent({
     VkfFormItem,
     ElButton,
   },
-  emits,
   props,
+  emits,
   setup (props, { emit }) {
     const coreBindProps = createButtonBindProps(props)
     const coreOnEmits = createButtonOnEmits(emit, ['click'])

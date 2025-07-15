@@ -11,7 +11,7 @@ interface CustomSource extends BasicSource {
   templateType: 'Custom'
 }
 
-type FormItem<P extends string = string> = 
+type FormItem<P = string> = 
   __VkfTemplatesDefault.CoreSource<P> 
   | __VkfInputCollection.Source<P>
   | CustomSource

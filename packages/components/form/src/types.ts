@@ -21,7 +21,7 @@ export type LayoutProps = {
 }
 
 
-export type FormItem<P extends string = string> = (
+export type FormItem<P = string> = (
     __VkfTemplatesDefault.Source<P> 
   | __VkfTemplatesLayout.ElRowSource<FormItem<P>> 
   | __VkfTemplatesLayout.ElColSource<FormItem<P>> 

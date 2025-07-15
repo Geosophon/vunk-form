@@ -11,7 +11,7 @@ export interface UploadRawFile extends _UploadRawFile {
   progress: Setter
 }
 
-export interface Source<P extends string = string> 
+export interface Source<P = string> 
 extends VueComponentPropsType<typeof VkfUpload>, BasicSource { 
   prop: P,
   templateType: 'VkfUpload',

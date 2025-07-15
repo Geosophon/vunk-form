@@ -8,9 +8,9 @@ export interface ButtonSlots  {
   default: Func
 }
 
-export interface Source<P extends string = string> 
+export interface Source<P = string> 
 extends VueComponentPropsType<typeof VkfButton>, BasicSource { 
-  prop?: P | P[],
+  prop?: P,
   templateType: 'VkfButton',
 }
 

@@ -9,9 +9,9 @@ import type Core from './index.vue'
 
 export type Modules = 'operations:add'
 
-export interface Source<P extends string = string>
+export interface Source<P = string>
   extends VueComponentPropsType<typeof Core>, BasicSource {
-  prop?: P | P[]
+  prop?: P
   templateType: 'VkfDialogInputCollection'
   informationProps?: Partial<__VkfInformationCollection.ComponentProps>
 }

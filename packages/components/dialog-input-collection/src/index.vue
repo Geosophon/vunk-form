@@ -25,6 +25,7 @@ import TemplatesLayout from './layout.vue'
 
 defineOptions({
   name: 'VkfDialogInputCollection',
+  inheritAttrs: false,
 })
 
 const props = defineProps(dProps)
@@ -218,7 +219,10 @@ const handleFormSetData = (e: SetDataEvent) => {
     @set-data="handleFormSetData"
   >
     <VkfFormItem
-      v-bind="formItemBindProps"
+      v-bind="{
+        ...formItemBindProps,
+        ...$attrs,
+      }"
     >
       <template
         v-if="labelActions"
