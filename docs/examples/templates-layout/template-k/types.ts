@@ -5,7 +5,7 @@ export interface TestTemplateKSource extends BasicSource {
   value: string
 }
 
-export type Source<P extends string = string> =  
+export type Source<P = string> =  
   __VkfTemplatesDefault.Source<P>
 | __VkfTemplatesLayout.ElRowSource<Source<P>> 
 | __VkfTemplatesLayout.ElColSource<Source<P>> 

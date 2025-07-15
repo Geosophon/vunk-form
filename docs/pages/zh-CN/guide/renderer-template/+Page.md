@@ -118,9 +118,9 @@ renderer-template/slots/index
 import { BasicSource } from '@vunk/form'
 import type { VueComponentPropsType } from '@vunk/core'
 
-export interface Source<P extends string = string> 
+export interface Source<P = string> 
 extends VueComponentPropsType<typeof VkfInput>, BasicSource { 
-  prop?: P | P[],
+  prop?: P,
   templateType: 'VkfInput',
 }
 ```
@@ -183,14 +183,14 @@ renderer-template/component
 import { BasicSource } from '@vunk/form'
 import type { VueComponentPropsType } from '@vunk/core'
 
-export interface InputSource<P extends string = string> 
+export interface InputSource<P = string> 
 extends VueComponentPropsType<typeof VkfInput>, BasicSource { 
-  prop?: P | P[],
+  prop?: P,
   templateType: 'VkfInput',
 }
 
 // 扩展 FormItem 类型
-export type FormItem<P extends string = string> = 
+export type FormItem<P = string> = 
   __VkfForm.FormItem<P> 
   | InputSource<P> // 这里假设 VkfInput 是一个扩展表单项
 ```

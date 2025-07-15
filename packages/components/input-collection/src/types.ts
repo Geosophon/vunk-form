@@ -7,9 +7,9 @@ import type { TableColumnCtx } from 'element-plus'
 import type Core from './index.vue'
 import type { __VkfInformationCollection } from '@vunk-form/components/information-collection'
 
-export interface Source<P extends string = string>
+export interface Source<P = string>
   extends VueComponentPropsType<typeof Core>, BasicSource {
-  prop?: P | P[]
+  prop?: P
   templateType: 'VkfInputCollection'
   informationProps?: Partial<__VkfInformationCollection.ComponentProps>
 }

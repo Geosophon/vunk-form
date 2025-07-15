@@ -4,9 +4,9 @@ import { BasicSource } from '@vunk-form/shared'
 import { Func } from '@vunk/core'
 
 
-export interface Source<P extends string = string> 
+export interface Source<P = string> 
 extends VueComponentPropsType<typeof Core>, BasicSource { 
-  prop?: P | P[],
+  prop?: P,
   templateType: 'VkfInputTag',
 }
 

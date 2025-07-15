@@ -16,20 +16,20 @@ import { __VkfInputTag } from '@vunk-form/components/input-tag'
 import { IntoUndefined, Func } from '@vunk/core'
 
 
-export type VkfButtonSource<P extends string = string>  = __VkfButton.Source<P>
-export type VkfInputSource<P extends string = string>  = __VkfInput.Source<P>
-export type VkfDatePickerSource<P extends string = string>  = __VkfDatePicker.Source<P>
-export type VkfSelectSource<P extends string = string>  = __VkfSelect.Source<P>
-export type VkfSwitchSource<P extends string = string>  = __VkfSwitch.Source<P>
-export type VkfInputNumberSource<P extends string = string>  = __VkfInputNumber.Source<P>
-export type VkfRadioSource<P extends string = string>  = __VkfRadio.Source<P>
-export type VkfCheckboxSource<P extends string = string>  = __VkfCheckbox.Source<P>
-export type VkfUploadSource<P extends string = string>  = __VkfUpload.Source<P>
-export type VkfColorPickerSource<P extends string = string>  = __VkfColorPicker.Source<P>
-export type VkfCascaderSource<P extends string = string>  = __VkfCascader.Source<P>
-export type VkfInputLinkSource<P extends string = string>  = __VkfInputLink.Source<P>
-export type VkfSliderSource<P extends string = string>  = __VkfSlider.Source<P>
-export type VkfInputTagSource<P extends string = string>  = __VkfInputTag.Source<P>
+export type VkfButtonSource<P = string>  = __VkfButton.Source<P>
+export type VkfInputSource<P = string>  = __VkfInput.Source<P>
+export type VkfDatePickerSource<P = string>  = __VkfDatePicker.Source<P>
+export type VkfSelectSource<P = string>  = __VkfSelect.Source<P>
+export type VkfSwitchSource<P = string>  = __VkfSwitch.Source<P>
+export type VkfInputNumberSource<P = string>  = __VkfInputNumber.Source<P>
+export type VkfRadioSource<P = string>  = __VkfRadio.Source<P>
+export type VkfCheckboxSource<P = string>  = __VkfCheckbox.Source<P>
+export type VkfUploadSource<P = string>  = __VkfUpload.Source<P>
+export type VkfColorPickerSource<P = string>  = __VkfColorPicker.Source<P>
+export type VkfCascaderSource<P = string>  = __VkfCascader.Source<P>
+export type VkfInputLinkSource<P = string>  = __VkfInputLink.Source<P>
+export type VkfSliderSource<P = string>  = __VkfSlider.Source<P>
+export type VkfInputTagSource<P = string>  = __VkfInputTag.Source<P>
 
 
 export interface ComponentSource extends BasicSource {
@@ -38,7 +38,7 @@ export interface ComponentSource extends BasicSource {
 }
 
 
-export type CoreSource<P extends string = string> = VkfInputSource<P> 
+export type CoreSource<P = string> = VkfInputSource<P> 
 | VkfSwitchSource<P> 
 | VkfSelectSource<P>
 | VkfDatePickerSource<P>
@@ -53,7 +53,7 @@ export type CoreSource<P extends string = string> = VkfInputSource<P>
 | VkfSliderSource<P>
 | VkfInputTagSource<P>
 
-export type Source<P extends string = string> = CoreSource<P> | ComponentSource
+export type Source<P = string> = CoreSource<P> | ComponentSource
 
 /**
  * @example 

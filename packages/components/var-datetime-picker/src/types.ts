@@ -21,9 +21,9 @@ export interface ElDatePickerTypeMedia {
 
 
 
-export interface Source<P extends string = string> 
+export interface Source<P = string> 
 extends VueComponentPropsType<typeof CoreVue>, BasicSource { 
-  prop?: P | P[],
+  prop?: P,
   templateType: 'VkfVarDatetimePicker',
 }
 

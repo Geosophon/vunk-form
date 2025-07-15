@@ -3,7 +3,7 @@ import type { VueComponentPropsType } from '@vunk/core'
 import { BasicSource } from '@vunk-form/shared'
 
 
-export interface Source<P extends string = string> extends VueComponentPropsType<typeof VkfInputLink>, BasicSource { 
+export interface Source<P = string> extends VueComponentPropsType<typeof VkfInputLink>, BasicSource { 
   prop: P,
   templateType: 'VkfInputLink',
 }
