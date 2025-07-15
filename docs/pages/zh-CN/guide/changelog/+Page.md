@@ -1,7 +1,11 @@
 # Changelog 更新日志
 
 
-## 2.12.0
+## 2.13.0
+
++ types: 取消 `FormItem<P>` prop 的 `string` 类型限制
+
+## 2.12.2
 
 + [DialogInputCollection] 新增 component [DialogInputCollection](../../component/dialog-input-collection/+Page.md): 弹窗式输入集合
 
