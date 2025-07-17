@@ -8,13 +8,16 @@ const data = reactive({
 })
 </script>
 <template>
-  <ElForm :model="data">
+  <ElForm :model="data" :require-asterisk-position="'right'">
     <VkfInput></VkfInput>
+    
     <VkfEditableText
       v-model="data.abc"
       w-200px
       prop="abc"
       :required="true"
+      :label-position="'left'"
+      :label="' '"
       :text-props="{
         truncated: true,
       }"

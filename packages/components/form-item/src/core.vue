@@ -43,7 +43,10 @@ defineOptions({
 
     <template #label="e">
       <slot name="label" v-bind="e">
-        <span>{{ e.label }}</span>
+        <span
+          v-if="e.label"
+        >{{ e.label }}</span>
+
         <ElTooltip
           v-if="labelTip" 
           :content="labelTip"
