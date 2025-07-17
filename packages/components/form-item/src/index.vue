@@ -1,27 +1,20 @@
-<script lang="ts">
+<script lang="tsx">
 import { props } from './ctx'
-import { computed, defineComponent } from 'vue'
+import { computed, defineComponent , h } from 'vue'
 import { createFormItemBindProps } from '@vunk-form/shared/element-plus'
-import { ElFormItem, FormItemRule, useGlobalConfig, ElIcon, ElTooltip, ElButton } from 'element-plus'
+import { FormItemRule, useGlobalConfig } from 'element-plus'
 import { useComputedReadonly } from '@vunk-form/composables'
 import { isPlainObject } from '@vunk/core/shared/utils-object'
 import { PATTERN_OPTIONS } from '@vunk-form/shared/rules'
-import { Warning } from '@element-plus/icons-vue'
+import FormItemCore from './core.vue'
 
 import type {} from 'element-plus/es/utils'
 import type {} from 'async-validator'
 import type {} from '@vue/shared'
-import { NormalObject } from '@vunk/shared'
+
 
 export default defineComponent({
   name: 'VkfFormItem',
-  components: {
-    ElFormItem,
-    ElIcon,
-    ElTooltip: ElTooltip as never,
-    Warning,
-    ElButton,
-  },
   props,
   setup (props, { slots }) {
 
@@ -104,161 +97,39 @@ export default defineComponent({
     })
     /* set Message end*/
 
-    // ref: https://element-plus.org/zh-CN/component/form.html#formitem-slots
-    const elFormItemSlots = computed(() => {
-      const slots = {} as NormalObject
-      const keys = ['label', 'default', 'error']
-      const formItemSlots = props.formItemSlots
-      if (formItemSlots) {
-        Object.keys(formItemSlots).forEach((key) => {
-          if (keys.includes(key)) {
-            slots[key] = formItemSlots?.[key]
-          }
-        })
-      }
-      return slots
-    }) 
-    const customSlots = computed(() => {
-      const theSlots = {
-        labelActions: slots?.labelActions 
-          ? () => slots.labelActions?.() 
-          : undefined,
-      } as NormalObject
 
-      const keys = ['labelActions', 'after']
-      const formItemSlots = props.formItemSlots
 
-      formItemSlots && Object.keys(formItemSlots)
-        .filter((key) => keys.includes(key))
-        .forEach((key) => {
-          const slot = formItemSlots?.[key]
-          if (slot) {
-            theSlots[key] = slot
-          }
-        })
-      return theSlots
+ 
+    return () =>  h(FormItemCore, {
+      ...formItemBindProps.value,
+      ref: props.elRef,
+      class: {
+        'is-readonly': readonly.value,
+        'vkf-form-item--inline': props.inline,
+        'is-empty-label': !props.label,
+        'is-information': props.information,
+      },
+      size: props.formItemSize,
+      rules: rules.value,
+      formItemTip: props.formItemTip,
+      formItemTipClass: props.formItemTipClass,
+      labelTip: props.labelTip,
+    }, {
+      ...slots,
+      ...props.formItemSlots,
     })
-
-
-    return {
-      formItemBindProps,
-      readonly,
-      rules,
-      localeName,
-      elFormItemSlots,
-      customSlots,
-    }
   },
 })
 </script>
-<template>
-  <ElFormItem 
-    v-bind="formItemBindProps"
-    :ref="elRef"
-    class="vkf-form-item"
-    :class="{
-      'is-readonly': readonly,
-      'vkf-form-item--inline': inline,
-      'is-empty-label': !label,
-      'is-information': information,
-      'has-label-actions': customSlots.labelActions,
-    }"
-    :size="formItemSize"
-    :rules="rules"
-  >
-    <template
-      v-if="!formItemSlots?.label
-        && (label || labelTip)
-      " 
-      #label
-    >
-      <span>{{ label }}</span>
-      <ElTooltip
-        v-if="labelTip" 
-        :content="labelTip"
-      >
-        <ElButton text class="vkf-form-item-label-tip-button">
-          <ElIcon><Warning /></ElIcon>
-        </ElButton>
-      </ElTooltip>
 
-      <div
-        v-if="customSlots.labelActions"
-        class="vk-form-item-label__actions"
-      >
-        <component :is="customSlots.labelActions"></component>
-      </div>
-    </template>
-
-    <template 
-      v-for="(item, key) of elFormItemSlots" 
-      #[key]="e" 
-      :key="key"
-    >
-      <component :is="item?.(e)"></component>
-    </template>
-
-
-    <slot></slot>
-
-    <component 
-      :is="customSlots.after"
-      v-if="customSlots.after"
-    ></component>
-
-
-
-    <div 
-      v-if="formItemTip"
-      class="vkf-form-item__tip"
-      :class="formItemTipClass"
-    >
-      <span>{{ formItemTip }}</span> 
-    </div>
-  </ElFormItem>
-</template>
 <style>
-
 .vkf-form-item.is-information{
   margin-bottom: 0;
 }
-
 .vkf-form-item--inline{
   display: inline-flex;
 }
-.vkf-form-item__tip {
-  color: var(--el-text-color-secondary);
-}
-
-.vkf-form-item-label-tip-button:hover .el-icon {
-  color: var(--el-color-primary);
-}
-.vkf-form-item-label-tip-button .el-icon {
-  margin-top: -0.18em;
-}
-.vkf-form-item-label-tip-button.el-button{
-  margin-left: 4px;
-  padding: 4px;
-}
-
 .vkf-form-item.is-empty-label .el-form-item__label:before{
   display: none;
 }
-
-.vkf-form-item.has-label-actions > .el-form-item__label {
-  width: 100%;
-  padding-right: 0;
-}
-
-.vk-form-item-label__actions {
-  float: right;
-  align-items: center;
-  display: none;
-  height: 1.8em;
-}
-
-.el-form-item--label-top .vk-form-item-label__actions {
-  display: inline-flex;
-}
-
 </style>

@@ -84,7 +84,7 @@ export default [
       // for import
       'import/no-duplicates': 'error', // 禁止重复 import 同一模块
       '@typescript-eslint/ban-ts-comment': 'off', 
-
+      'vue/require-default-prop': 'off',
     },
   },
 ]
