@@ -132,4 +132,11 @@ export default defineComponent({
 .vkf-form-item.is-empty-label .el-form-item__label:before{
   display: none;
 }
+.vkf-form-item.is-empty-label .el-form-item__label::after{
+  display: none;
+}
+
+.vkf-form-item .el-form-item__label:empty{
+  display: none;
+}
 </style>
