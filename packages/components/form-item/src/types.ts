@@ -5,4 +5,5 @@ export type FormItemSlots = {
   labelActions?: Func
   default?: Func
   after?: Func
+  before?: Func
 }

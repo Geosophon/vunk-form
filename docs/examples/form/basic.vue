@@ -24,7 +24,6 @@ const formItems = ref<FormItem[]>([
   },
 ])
 const handleSetData = (data: SetDataEvent) => {
-  console.log(data) // { k: xxx, v: xxx }
   setData(formData.value, data)
 }
 </script>
