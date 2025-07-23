@@ -14,6 +14,11 @@ InputArray
 input-array/basic
 :::
 
+## Form Template
+:::demo
+input-array/form-template
+:::
+
 ## InputArray Props
 
 :::props

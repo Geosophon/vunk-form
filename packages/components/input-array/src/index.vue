@@ -10,7 +10,7 @@ import { VkfTemplateInstancesProvider } from '@vunk-form/components/template-ins
 import { VkfTemplatesDefault } from '@vunk-form/components/templates-default'
 import { VkfFieldset } from '@vunk-form/components/fieldset'
 import { computed } from 'vue'
-import { setData, SetDataEvent } from '@vunk/core'
+import { ensetData, getValue, NormalObject, SetDataEvent } from '@vunk/core'
 import { VkfRendererData } from '@vunk-form/components/renderer-data'
 import { __VkfForm } from '@vunk/form'
 import { VkAvatar } from '@vunk/plus/components/avatar'
@@ -50,12 +50,29 @@ const hasMinus = computed(() => {
 })
 
 
+const formData = computed(() => {
+  if (!props.prop || props.prop.length === 0) {
+    return props.modelValue
+  }
+  const data = {} as NormalObject
+  ensetData(data, {
+    k: props.prop,
+    v: props.modelValue,
+  })
+  return data
+})
 
 const formItems = computed(() => {
   return props.modelValue?.map((v, index) => {
+    const prop = [
+      props.prop ?? [], 
+      index, 
+      props.source.prop ?? [],
+    ].flat()
+
     return {
       ...props.source,
-      prop: index + '',
+      prop: prop,
       formItemSlots: {
         ...props.source.formItemSlots,
         after: () =>  hasMinus.value && <VkAvatar
@@ -67,7 +84,7 @@ const formItems = computed(() => {
           }}
         ></VkAvatar>,
       },
-    } as __VkfForm.FormItem
+    } as __VkfForm.FormItem<any>
   })
 })
 
@@ -77,10 +94,10 @@ function handleMinus (index: number) {
   emit('update:modelValue', data)
 }
 
-function handleFormSetData (e: SetDataEvent) {
-  const modelValue = cloneDeep(props.modelValue)
-  setData(modelValue, e)
-  emit('update:modelValue', modelValue)
+const handleFormSetData = (e: SetDataEvent) => {
+  const data = cloneDeep(formData.value)
+  ensetData(data, e)
+  emit('update:modelValue', getValue(data, props.prop))
 }
 </script>
 
@@ -110,7 +127,7 @@ function handleFormSetData (e: SetDataEvent) {
     </div>
 
     <VkfRendererData
-      :data="modelValue"
+      :data="formData"
       @set-data="handleFormSetData"
     >
       <VkfTemplateInstancesProvider>
