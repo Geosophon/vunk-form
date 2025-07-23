@@ -1,7 +1,7 @@
 # Changelog 更新日志
 
 
-## 2.14.0
+## 2.14.1
 
 + [InputArray] 新增 component [InputArray](../../component/input-array/+Page.md): 数组输入组件
 

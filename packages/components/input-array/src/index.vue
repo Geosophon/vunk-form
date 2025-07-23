@@ -12,7 +12,6 @@ import { VkfFieldset } from '@vunk-form/components/fieldset'
 import { computed } from 'vue'
 import { ensetData, getValue, NormalObject, SetDataEvent } from '@vunk/core'
 import { VkfRendererData } from '@vunk-form/components/renderer-data'
-import { __VkfForm } from '@vunk/form'
 import { VkAvatar } from '@vunk/plus/components/avatar'
 
 
@@ -84,7 +83,7 @@ const formItems = computed(() => {
           }}
         ></VkAvatar>,
       },
-    } as __VkfForm.FormItem<any>
+    } 
   })
 })
 
