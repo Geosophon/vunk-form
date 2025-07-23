@@ -3,10 +3,10 @@ import { VkfInputArray } from '@vunk-form/components/input-array'
 import { __VkfForm } from '@vunk/form'
 import { ref } from 'vue'
 
-const source: __VkfForm.FormItem = {
+const source: __VkfForm.FormItem<any> = {
   templateType: 'VkfCascader',
   placeholder: '请输入',
-  prop: 'cascader',
+  prop: undefined,
   options: [
     {
       value: 'option1',
