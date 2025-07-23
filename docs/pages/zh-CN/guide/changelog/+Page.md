@@ -1,6 +1,10 @@
 # Changelog 更新日志
 
 
+## 2.14.0
+
++ [InputArray] 新增 component [InputArray](../../component/input-array/+Page.md): 数组输入组件
+
 ## 2.13.0
 
 + types: 取消 `FormItem<P>` prop 的 `string` 类型限制
