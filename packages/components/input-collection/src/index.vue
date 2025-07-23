@@ -263,6 +263,7 @@ function getExpandRowKeys () {
           v-if="!readonly && splicable && labelActions"
           #labelActions
         >
+          <slot name="labelActions"></slot>
           <ElButton
             size="small" :icon="Plus"
             @click="addToFirst"
