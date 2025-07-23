@@ -3,13 +3,18 @@ import { props, emits } from './ctx'
 import { computed, defineComponent, inject, provide, reactive, toRefs } from 'vue'
 import { FormContext, formContextKey } from 'element-plus'
 import { useFormLabelWidth } from 'element-plus/es/components/form/src/utils'
+import { NormalObject } from '@vunk/shared'
+import { noop } from '@vunk/shared/function'
 
 export default defineComponent({
   name: 'VkfFieldset',
   props,
   emits,
   setup (props) {
-    const formContext = inject(formContextKey) as FormContext 
+    const backupFormContext: NormalObject = {
+      addField: noop,
+    } 
+    const formContext = inject(formContextKey, backupFormContext) as FormContext 
 
     const labelWidth = computed(() => {
       return props.labelWidth ?? formContext.labelWidth
@@ -21,7 +26,11 @@ export default defineComponent({
     provide(
       formContextKey,
       reactive({
-        ...toRefs(formContext),
+        ...(
+          formContext === backupFormContext 
+            ? backupFormContext 
+            : toRefs(formContext)
+        ),
         labelWidth,
         labelPosition,
         ...useFormLabelWidth(),

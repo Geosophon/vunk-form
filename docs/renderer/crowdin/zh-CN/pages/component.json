@@ -116,8 +116,11 @@
       {
         "link": "/editable-text",
         "text": "EditableText"
+      },
+      {
+        "link": "/input-array",
+        "text": "InputArray"
       }
-
     ]
   },
   "skzz": {
