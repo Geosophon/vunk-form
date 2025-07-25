@@ -1,9 +1,10 @@
 # Changelog 更新日志
 
 
-## 2.14.3
+## 2.14.4
 
 + [CardInputCollection] feat: prop `formItems` 转为 `columns` prop, 和 [InputCollection](../../component/input-collection/+Page.md) 保持一致
++ [CardInputCollection] fix:  `update:modelValue` 注册
 
 ## 2.14.1
 
