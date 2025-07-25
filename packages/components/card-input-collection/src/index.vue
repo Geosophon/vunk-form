@@ -11,6 +11,8 @@ import { VkfTemplatesDefault } from '@vunk-form/components/templates-default'
 import { VkfTemplateInstancesProvider } from '@vunk-form/components/template-instances-provider'
 import { VkfFormItemRenderer } from '@vunk-form/components/form-item-renderer'
 import { VkfRendererData } from '@vunk-form/components/renderer-data'
+import { isCallable } from '@vunk/shared/function'
+import { Plus } from '@element-plus/icons-vue'
 
 defineOptions({
   name: 'VkfCardInputCollection',
@@ -35,37 +37,55 @@ const formData = computed(() => {
 })
 function handlePlus (index: number) {
   const data = cloneDeep(props.modelValue)
-  data.splice(index + 1, 0, {})
+  data.splice(index + 1, 0, 
+    cloneDeep(props.defaultItemValue),
+  )
   emit('update:modelValue', data)
-     
 }
 function handleMinus (index: number) {
   const data = cloneDeep(props.modelValue)
   data.splice(index, 1)
   emit('update:modelValue', data)
 }
-const addToFirst = () => {
-  emit('update:modelValue', [
-    {},
-    ...(props.modelValue ?? []),
-  ])
-}
+
 const handleFormSetData = (e: SetDataEvent) => {
   const data = cloneDeep(formData.value)
   ensetData(data, e)
   emit('update:modelValue', getValue(data, props.prop))
 }
 function createTheFormItems (index: number) {
-  return props.formItems.map((formItem) => {
-    return {
+  return props.columns.map((formItem) => {
+    const parentProp =  [
+      props.prop ?? [],
+      index,
+    ].flat()
+    const prop = [parentProp,formItem.prop].flat()
+    const formItemProps = {
       readonly: readonly.value,
       ...formItem,
-      prop: [
-        props.prop ?? [],
-        index,
-        formItem.prop,
-      ].flat(),
+      prop,
     }
+    Reflect.deleteProperty(formItemProps, 'createTemplateProps')
+
+    if (isCallable(formItem.templateProps)) {
+      formItemProps.templateProps = () => {
+        return formItem.templateProps(
+          getValue(formData.value, parentProp),
+        )
+      } 
+    }
+
+    const extraProps = formItem.createTemplateProps?.(
+      {
+        $index: index,
+        row: getValue(formData.value, parentProp),
+      },
+      formItemProps,
+    ) ?? {}
+
+    Object.assign(formItemProps, extraProps)
+
+    return formItemProps
   })
 }
 </script>
@@ -83,20 +103,31 @@ function createTheFormItems (index: number) {
         v-bind="formItemBindProps"
         class="vkf-card-input-collection"
       >
+        <template
+          v-if="labelActions"
+          #labelActions
+        >
+          <slot name="labelActions"></slot>
+
+          <ElButton
+            v-if="!readonly && splicable && topSplicable"
+            size="small" :icon="Plus"
+            @click="handlePlus(-1)"
+          >
+            添加
+          </ElButton>
+        </template>
+
         <div
+          v-if="!readonly && splicable && !labelActions && topSplicable"
           class="vkf-card-input-collection-options"
         >
-          <slot name="options">
-            <component 
-              :is="slots.options" 
-              v-if="slots.options"
-            ></component>
-          </slot>
-
-          <ElButton v-if="!readonly && splicable" type="primary" @click="addToFirst">
+          <ElButton type="primary" @click="handlePlus(-1)">
             添加
           </ElButton>
         </div>
+
+
 
         <ElEmpty
           v-if="!modelValue?.length"
@@ -108,7 +139,7 @@ function createTheFormItems (index: number) {
         </ElEmpty>
 
         <ElCard 
-          v-for="(item, index) in modelValue"
+          v-for="(_, index) in modelValue"
           :key="index" 
           class="vkf-card-input-collection-card"
           :shadow="'hover'"
@@ -128,6 +159,7 @@ function createTheFormItems (index: number) {
 
               <ElButton
                 type="danger"
+                :disabled="modelValue.length <= 1 && props.keepLast"
                 @click="() => handleMinus(index)"
               >
                 删除
