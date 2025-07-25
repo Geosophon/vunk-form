@@ -1,6 +1,10 @@
 # Changelog 更新日志
 
 
+## 2.14.3
+
++ [CardInputCollection] feat: prop `formItems` 转为 `columns` prop, 和 [InputCollection](../../component/input-collection/+Page.md) 保持一致
+
 ## 2.14.1
 
 + [InputArray] 新增 component [InputArray](../../component/input-array/+Page.md): 数组输入组件
