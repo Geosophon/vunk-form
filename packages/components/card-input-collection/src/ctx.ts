@@ -72,5 +72,5 @@ export const props = {
 }
 
 export const emits = {
-
+  'update:modelValue': null,
 }
