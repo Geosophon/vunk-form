@@ -6,7 +6,7 @@ import { Slots } from './types'
 export const props = {
   ..._VkfFormItemCtx.props,
 
-  formItems: {
+  columns: {
     type: Array as PropType<any[]>,
     default: () => [],
   },
@@ -22,7 +22,7 @@ export const props = {
   },
 
   /**
-   * @description 是否可以splice
+   * @description 是否可以添加或删除
    */
   splicable: {
     type: Boolean,
@@ -32,6 +32,40 @@ export const props = {
   slots: {
     type: Object as PropType<Slots>,
     default: () => ({}),
+  },
+
+  /**
+   * @description 保留最后一个不被删除
+   */
+  keepLast: {
+    type: Boolean,
+    default: false,
+  },
+
+
+  /**
+   * @description 开启 form-item 的 label 上的操作区域, 在labelPosition为top时生效
+   */
+  labelActions: {
+    type: Boolean,
+    default: false,
+  },
+
+  /**
+   * @description 添加记录时的默认值
+   */
+  defaultItemValue: {
+    type: Object as PropType<NormalObject>,
+    default: () => ({}),
+  },
+
+
+  /**
+   * @description 是否开启顶部的添加按钮
+   */
+  topSplicable: {
+    type: Boolean,
+    default: true,
   },
 
 

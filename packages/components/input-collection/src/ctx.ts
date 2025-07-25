@@ -49,6 +49,7 @@ export const props = {
     type: Object as PropType<NormalObject>,
     default: () => ({}),
   },
+  
 
 }
 
