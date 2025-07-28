@@ -12,6 +12,7 @@ defineProps({
     default: '',
   },
   formItemTipClass: null,
+  elRef: null,
 })
 
 defineOptions({
@@ -22,6 +23,7 @@ defineOptions({
 <template>
   <ElFormItem
     v-bind="$attrs"
+    :ref="elRef"
     class="vkf-form-item"
     :class="{
       'has-label-actions': $slots.labelActions,
