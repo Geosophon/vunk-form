@@ -102,7 +102,7 @@ export default defineComponent({
  
     return () =>  h(FormItemCore, {
       ...formItemBindProps.value,
-      ref: props.elRef,
+      elRef: props.elRef,
       class: {
         'is-readonly': readonly.value,
         'vkf-form-item--inline': props.inline,
