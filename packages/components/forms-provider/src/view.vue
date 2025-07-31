@@ -20,7 +20,7 @@ async function validate () {
 
 
 defineExpose({
-  forms: forms.value,
+  forms,
   validate,
 })
 
