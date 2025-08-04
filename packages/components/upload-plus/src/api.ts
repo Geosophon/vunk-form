@@ -1,8 +1,9 @@
 import { RestFetch } from '@vunk/core/shared/utils-fetch'
 import { Chunk, FileInfo } from './types'
 import { setDefaultHeader } from '@vunk/skzz/shared/utils-fetch'
-import { getToken } from '@vunk/skzz/shared/utils-auth'
+import { getToken, getTenant } from '@vunk/skzz/shared/utils-auth'
 import { restFetch as platformRestFetch } from '@skzz/platform/shared/fetch/platform'
+
 export const restFetch = new RestFetch({
   baseURL: platformRestFetch.baseURL,
   presetRequestInit: (config) => {
@@ -30,6 +31,10 @@ export const verify = async (data: {
     data,
     setRequestInit (config) {
       setDefaultHeader(config)
+      if (getTenant()) {
+        const headers = config.headers as Headers
+        headers.set('Tenant', getTenant())
+      }
       return config
     },
   }).then((res) => {
@@ -77,7 +82,7 @@ export const upload = async (
     xhr.open('post', restFetch.baseURL + '/file/chunk/upload')
 
     // 添加header
-    xhr.setRequestHeader('Tenant', 'default')
+    xhr.setRequestHeader('Tenant', getTenant() || 'default')
     xhr.setRequestHeader('Application', 'platform')
     xhr.setRequestHeader('Token', getToken())
 
@@ -151,7 +156,14 @@ export const merge = async (data: {
     url: '/file/chunk/merge',
 
     data,
-    setRequestInit: setDefaultHeader,
+    setRequestInit: (config) => {
+      setDefaultHeader(config)
+      if (getTenant()) {
+        const headers = config.headers as Headers
+        headers.set('Tenant', getTenant())
+      }
+      return config
+    },
   }).then(res => {
     if (res.code !== 200) {
       throw new Error(res.message)
