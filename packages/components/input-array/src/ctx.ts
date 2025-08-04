@@ -45,6 +45,14 @@ export const props = {
     type: Boolean,
     default: true,
   },
+
+  /**
+   * @description 顶部按钮添加元素的方式是 push 还是 unshift
+   */
+  buttonAdd: {
+    type: String as PropType<'push' | 'unshift'>,
+    default: 'unshift',
+  },
 }
 
 export const emits = {

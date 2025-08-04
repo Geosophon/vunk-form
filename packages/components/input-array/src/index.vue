@@ -27,10 +27,14 @@ const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
 const readonly = useComputedReadonly(props)
 
 const addToFirst = () => {
-  emit('update:modelValue', [
-    cloneDeep(props.defaultItemValue),
-    ...(props.modelValue ?? []),
-  ])
+  const data = props.modelValue ? [...props.modelValue] : []
+
+  if (props.buttonAdd === 'push') {
+    data.push(cloneDeep(props.defaultItemValue))
+  } else {
+    data.unshift(cloneDeep(props.defaultItemValue))
+  }
+  emit('update:modelValue', data)
 }
 
 if (
