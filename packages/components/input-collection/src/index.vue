@@ -21,6 +21,7 @@ const ElTable = _ElTable as never
 
 defineOptions({
   name: 'VkfInputCollection',
+  inheritAttrs: false,
 })
 
 const props = defineProps(dProps)
@@ -257,7 +258,10 @@ function getExpandRowKeys () {
       @set-data="handleFormSetData"
     >
       <VkfFormItem
-        v-bind="formItemBindProps"
+        v-bind="{
+          ...formItemBindProps,
+          ...$attrs,
+        }"
       >
         <template
           v-if="!readonly && splicable && labelActions"
