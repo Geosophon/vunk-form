@@ -22,6 +22,9 @@ export default defineComponent({
     const labelPosition = computed(() => {
       return props.labelPosition ?? formContext.labelPosition
     })
+    const labelSuffix = computed(() => {
+      return props.labelSuffix ?? formContext.labelSuffix
+    })
 
     provide(
       formContextKey,
@@ -33,6 +36,7 @@ export default defineComponent({
         ),
         labelWidth,
         labelPosition,
+        labelSuffix,
         ...useFormLabelWidth(),
       }) as any,
     )

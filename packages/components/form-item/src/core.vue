@@ -13,6 +13,7 @@ defineProps({
   },
   formItemTipClass: null,
   elRef: null,
+  label: null,
 })
 
 defineOptions({
@@ -28,6 +29,7 @@ defineOptions({
     :class="{
       'has-label-actions': $slots.labelActions,
     }"
+    :label="label"
   >
     <template #default>
       <slot name="before"></slot>
@@ -46,8 +48,9 @@ defineOptions({
     <template #label="e">
       <slot name="label" v-bind="e">
         <span
-          v-if="e.label"
+          v-show="label"
         >{{ e.label }}</span>
+
 
         <ElTooltip
           v-if="labelTip" 

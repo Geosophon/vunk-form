@@ -99,6 +99,7 @@ export default defineComponent({
 
 
 
+    console.log('props.label', props.label)
  
     return () =>  h(FormItemCore, {
       ...formItemBindProps.value,
@@ -114,6 +115,7 @@ export default defineComponent({
       formItemTip: props.formItemTip,
       formItemTipClass: props.formItemTipClass,
       labelTip: props.labelTip,
+      label: props.label,
     }, {
       ...slots,
       ...props.formItemSlots,

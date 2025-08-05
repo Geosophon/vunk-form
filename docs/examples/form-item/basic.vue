@@ -1,14 +1,15 @@
 <script lang="ts" setup>
 import { ref } from 'vue'
 import { VkfFormItem } from '@vunk-form/components/form-item'
-import { ElForm } from 'element-plus'
+import { VkfForm } from '@vunk-form/components/form'
 import { NormalObject } from '@vunk/core'
 import { VkfSwitch } from '@vunk/form'
 const data = ref({} as NormalObject)
 </script>
 <template>
-  <ElForm
+  <VkfForm
     :model="data"
+    :label-suffix="':'"
   >
     <VkfFormItem
       :prop="'username'"
@@ -47,7 +48,7 @@ const data = ref({} as NormalObject)
         </span>
       </template>
     </VkfFormItem>
-  </ElForm>
+  </VkfForm>
 </template>
 <style>
 .sk-flex-row-between.vkf-form-item > .el-form-item__content{
