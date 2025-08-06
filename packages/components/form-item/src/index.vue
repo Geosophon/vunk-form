@@ -98,9 +98,6 @@ export default defineComponent({
     /* set Message end*/
 
 
-
-    console.log('props.label', props.label)
- 
     return () =>  h(FormItemCore, {
       ...formItemBindProps.value,
       elRef: props.elRef,
@@ -131,14 +128,8 @@ export default defineComponent({
 .vkf-form-item--inline{
   display: inline-flex;
 }
-.vkf-form-item.is-empty-label .el-form-item__label:before{
-  display: none;
-}
-.vkf-form-item.is-empty-label .el-form-item__label::after{
-  display: none;
-}
 
-.vkf-form-item .el-form-item__label:empty{
+.vkf-form-item.is-empty-label .el-form-item__label{
   display: none;
 }
 </style>
