@@ -48,7 +48,7 @@ defineOptions({
     <template #label="e">
       <slot name="label" v-bind="e">
         <span
-          v-show="label"
+          v-if="label"
         >{{ e.label }}</span>
 
 
