@@ -139,6 +139,7 @@ export default defineComponent({
     <ElSelect 
       v-if="reshow" 
       v-bind="selectBindProps" 
+      :ref="selectRef"
       v-model="theModelValue"
       :disabled="readonly || disabled"
       :class="{
