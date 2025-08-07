@@ -20,6 +20,8 @@ export const props = {
     default: undefined,
   },
 
+  selectRef: null,
+
   optionsUrl: {
     type: String,
     default: '',
