@@ -129,7 +129,7 @@ export default defineComponent({
   display: inline-flex;
 }
 
-.vkf-form-item.is-empty-label .el-form-item__label{
+.vkf-form-item.is-empty-label > .el-form-item__label{
   display: none;
 }
 </style>
