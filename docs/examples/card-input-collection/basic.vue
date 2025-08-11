@@ -29,10 +29,15 @@ const columns: InputCol[] = [
   <VkfForm>
     <VkfCardInputCollection
       v-model="value"
-      :label="''"
+      :label="'111'"
       :columns="columns"
-      :top-splicable="false"
       :keep-last="true"
-    ></VkfCardInputCollection>
+      :label-actions="true"
+      :label-position="'top'"
+      :slots="{
+        labelActions: () => 1231,
+      }"
+    >
+    </VkfCardInputCollection>
   </VkfForm>
 </template>
