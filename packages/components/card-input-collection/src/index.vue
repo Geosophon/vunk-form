@@ -16,6 +16,7 @@ import { Plus } from '@element-plus/icons-vue'
 
 defineOptions({
   name: 'VkfCardInputCollection',
+  inheritAttrs: false,
 })
 const props = defineProps(dProps)
 const emit = defineEmits(emits)
@@ -100,8 +101,11 @@ function createTheFormItems (index: number) {
       @set-data="handleFormSetData"
     >
       <VkfFormItem
-        v-bind="formItemBindProps"
         class="vkf-card-input-collection"
+        v-bind="{
+          ...formItemBindProps,
+          ...$attrs,
+        }"
       >
         <template
           v-if="labelActions"
@@ -142,7 +146,7 @@ function createTheFormItems (index: number) {
           v-for="(_, index) in modelValue"
           :key="index" 
           class="vkf-card-input-collection-card"
-          :shadow="'hover'"
+          v-bind="cardProps"
         >
           <VkfFormItemRenderer
             :source="createTheFormItems(index)"
