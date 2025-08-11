@@ -51,6 +51,23 @@ export const props = {
   },
   
 
+  /**
+   * @description 保留最后一个不被删除
+   */
+  keepLast: {
+    type: Boolean,
+    default: false,
+  },
+
+
+  /**
+   * @description 是否开启顶部的添加按钮
+   */
+  topSplicable: {
+    type: Boolean,
+    default: true,
+  },
+
 }
 
 export const emits = {

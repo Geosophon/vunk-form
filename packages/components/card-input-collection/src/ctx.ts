@@ -35,13 +35,6 @@ export const props = {
     default: () => ({}),
   },
 
-  /**
-   * @description 保留最后一个不被删除
-   */
-  keepLast: {
-    type: Boolean,
-    default: false,
-  },
 
 
   /**
@@ -58,6 +51,15 @@ export const props = {
   defaultItemValue: {
     type: Object as PropType<NormalObject>,
     default: () => ({}),
+  },
+
+
+  /**
+   * @description 保留最后一个不被删除
+   */
+  keepLast: {
+    type: Boolean,
+    default: false,
   },
 
 

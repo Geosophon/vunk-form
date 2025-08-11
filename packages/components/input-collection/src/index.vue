@@ -154,6 +154,7 @@ const buttonsColumn = computed(() => ({
         type={'primary'}
         link
         circle
+        disabled={props.modelValue.length <= 1 && props.keepLast}
         onClick={() => handleMinus($index)}
       >
       </ElButton>
@@ -184,6 +185,11 @@ function handlePlus (index: number) {
   setExpandRowKeys([])
 }
 function handleMinus (index: number) {
+  // 当 keepLast 为 true 且只剩一个项目时，不允许删除
+  if (props.keepLast && props.modelValue.length <= 1) {
+    return
+  }
+  
   const data = cloneDeep(props.modelValue)
   data.splice(index, 1)
   emit('update:modelValue', data)
@@ -264,11 +270,12 @@ function getExpandRowKeys () {
         }"
       >
         <template
-          v-if="!readonly && splicable && labelActions"
+          v-if="labelActions"
           #labelActions
         >
           <slot name="labelActions"></slot>
           <ElButton
+            v-if="!readonly && splicable && topSplicable"
             size="small" :icon="Plus"
             @click="addToFirst"
           >
@@ -277,7 +284,7 @@ function getExpandRowKeys () {
         </template>
 
         <div
-          v-if="!readonly && splicable && !labelActions"
+          v-if="!readonly && splicable && !labelActions && topSplicable"
           class="vkf-input-collection-options"
         >
           <ElButton type="primary" @click="addToFirst">
