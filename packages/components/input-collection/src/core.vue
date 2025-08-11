@@ -259,39 +259,40 @@ function getExpandRowKeys () {
       <VkfTemplatesDefault></VkfTemplatesDefault>
     </template>
 
-    <VkfRendererData
-      :data="formData"
-      @set-data="handleFormSetData"
+
+    <VkfFormItem
+      v-bind="{
+        ...formItemBindProps,
+        ...$attrs,
+      }"
     >
-      <VkfFormItem
-        v-bind="{
-          ...formItemBindProps,
-          ...$attrs,
-        }"
+      <template
+        v-if="labelActions"
+        #labelActions
       >
-        <template
-          v-if="labelActions"
-          #labelActions
+        <slot name="labelActions"></slot>
+        <ElButton
+          v-if="!readonly && splicable && topSplicable"
+          size="small" :icon="Plus"
+          @click="addToFirst"
         >
-          <slot name="labelActions"></slot>
-          <ElButton
-            v-if="!readonly && splicable && topSplicable"
-            size="small" :icon="Plus"
-            @click="addToFirst"
-          >
-            添加
-          </ElButton>
-        </template>
+          添加
+        </ElButton>
+      </template>
 
-        <div
-          v-if="!readonly && splicable && !labelActions && topSplicable"
-          class="vkf-input-collection-options"
-        >
-          <ElButton type="primary" @click="addToFirst">
-            添加
-          </ElButton>
-        </div>
+      <div
+        v-if="!readonly && splicable && !labelActions && topSplicable"
+        class="vkf-input-collection-options"
+      >
+        <ElButton type="primary" @click="addToFirst">
+          添加
+        </ElButton>
+      </div>
 
+      <VkfRendererData
+        :data="formData"
+        @set-data="handleFormSetData"
+      >
         <ElTable
           :data="tableData"
           class="vkf-input-collection-table"
@@ -305,8 +306,9 @@ function getExpandRowKeys () {
           >
           </VkTableColumns>
         </ElTable>
-      </VkfFormItem>
-    </VkfRendererData>
+      </VkfRendererData>
+    </VkfFormItem>
+
 
     <slot></slot>
   </VkfTemplateInstancesProvider>

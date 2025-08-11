@@ -96,53 +96,55 @@ function createTheFormItems (index: number) {
       <VkfTemplatesDefault></VkfTemplatesDefault>
     </template>
 
-    <VkfRendererData
-      :data="formData"
-      @set-data="handleFormSetData"
+
+    <VkfFormItem
+      class="vkf-card-input-collection"
+      v-bind="{
+        ...formItemBindProps,
+        ...$attrs,
+      }"
     >
-      <VkfFormItem
-        class="vkf-card-input-collection"
-        v-bind="{
-          ...formItemBindProps,
-          ...$attrs,
-        }"
+      <template
+        v-if="labelActions"
+        #labelActions
       >
-        <template
-          v-if="labelActions"
-          #labelActions
-        >
-          <slot name="labelActions"></slot>
+        <slot name="labelActions"></slot>
     
 
-          <ElButton
-            v-if="!readonly && splicable && topSplicable"
-            size="small" :icon="Plus"
-            @click="handlePlus(-1)"
-          >
-            添加
-          </ElButton>
-        </template>
-
-        <div
-          v-if="!readonly && splicable && !labelActions && topSplicable"
-          class="vkf-card-input-collection-options"
+        <ElButton
+          v-if="!readonly && splicable && topSplicable"
+          size="small" :icon="Plus"
+          @click="handlePlus(-1)"
         >
-          <ElButton type="primary" @click="handlePlus(-1)">
-            添加
-          </ElButton>
-        </div>
+          添加
+        </ElButton>
+      </template>
+
+      <div
+        v-if="!readonly && splicable && !labelActions && topSplicable"
+        class="vkf-card-input-collection-options"
+      >
+        <ElButton type="primary" @click="handlePlus(-1)">
+          添加
+        </ElButton>
+      </div>
 
 
 
-        <ElEmpty
-          v-if="!modelValue?.length"
-          class="vkf-card-input-collection-empty"
-        > 
-          <template #image>
-            {{ '' }}
-          </template>
-        </ElEmpty>
+      <ElEmpty
+        v-if="!modelValue?.length"
+        class="vkf-card-input-collection-empty"
+      > 
+        <template #image>
+          {{ '' }}
+        </template>
+      </ElEmpty>
 
+
+      <VkfRendererData
+        :data="formData"
+        @set-data="handleFormSetData"
+      >
         <ElCard 
           v-for="(_, index) in modelValue"
           :key="index" 
@@ -172,8 +174,8 @@ function createTheFormItems (index: number) {
             </div>
           </template>
         </ElCard>
-      </VkfFormItem>
-    </VkfRendererData>
+      </VkfRendererData>
+    </VkfFormItem>
   </VkfTemplateInstancesProvider>
 </template>
 <style>
