@@ -2,6 +2,7 @@ import { PropType } from 'vue'
 import { _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { NormalObject } from '@vunk/shared'
 import { Slots } from './types'
+import { CardProps } from 'element-plus'
 
 export const props = {
   ..._VkfFormItemCtx.props,
@@ -68,8 +69,19 @@ export const props = {
     default: true,
   },
 
+  /**
+   * @description 卡片的属性
+   * @link https://element-plus.org/en-US/component/card.html#card-attributes
+   */
+  cardProps: {
+    type: Object as PropType<Partial<CardProps>>,
+    default: () => ({}),
+  },
+
 
 }
+
+
 
 export const emits = {
   'update:modelValue': null,
