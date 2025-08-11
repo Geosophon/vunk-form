@@ -15,7 +15,7 @@ import { isCallable } from '@vunk/shared/function'
 import { Plus } from '@element-plus/icons-vue'
 
 defineOptions({
-  name: 'VkfCardInputCollection',
+
   inheritAttrs: false,
 })
 const props = defineProps(dProps)

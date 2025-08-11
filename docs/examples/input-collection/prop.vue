@@ -69,6 +69,9 @@ const handleSubmit = () => {
       :columns="columns"
       :prop="'users'"
       :label-actions="true"
+      :slots="{
+        labelActions: () => 131
+      }"
     ></VkfInputCollection>
   </ElForm>
 </template>
