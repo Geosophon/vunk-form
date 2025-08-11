@@ -1,6 +1,6 @@
 import { PropType } from 'vue'
 import { _VkfFormItemCtx } from '@vunk-form/components/form-item'
-import { NormalObject } from '@vunk/shared'
+import { AnyFunc, NormalObject } from '@vunk/shared'
 
 export const props = {
   ..._VkfFormItemCtx.props,
@@ -66,6 +66,14 @@ export const props = {
   topSplicable: {
     type: Boolean,
     default: true,
+  },
+
+  slots: {
+    type: Object as PropType<{
+      labelActions?: AnyFunc,
+      default?: AnyFunc,
+    }>,
+    default: () => ({}),
   },
 
 }
