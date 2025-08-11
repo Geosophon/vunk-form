@@ -49,6 +49,7 @@ defineOptions({
       <slot name="label" v-bind="e">
         <span
           v-if="label"
+          class="vkf-form-item-label__span"
         >{{ e.label }}</span>
 
 
@@ -76,6 +77,10 @@ defineOptions({
   </ElFormItem>
 </template>
 <style>
+.vkf-form-item-label__span{
+  vertical-align: middle;
+}
+
 .vkf-form-item-label-tip-button:hover .el-icon {
   color: var(--el-color-primary);
 }
@@ -102,5 +107,7 @@ defineOptions({
   display: inline-flex;
   height: 1.8em;
 }
+
+
 
 </style>

@@ -25,7 +25,7 @@ export type Column<
 
 
 export interface Slots {
-  options: AnyFunc
+  labelActions?: AnyFunc
 }
 
 
