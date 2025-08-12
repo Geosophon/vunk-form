@@ -37,6 +37,8 @@ export const props = {
     type: Boolean,
     default: false,
   },
+
+  slots: null,
   
 }
 
