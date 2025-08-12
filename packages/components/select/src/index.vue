@@ -1,185 +1,20 @@
 <script lang="ts">
-import { props, emits } from './ctx'
-import { computed, defineComponent, ref, watch, nextTick } from 'vue'
-import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
-import { createSelectBindProps, createSelectOnEmits } from '@vunk-form/shared/element-plus'
-import { ElSelect, ElOption } from 'element-plus'
-import { isNotEmptyObject, isPlainObject } from '@vunk/core/shared/utils-object'
-import { useComputedReadonly } from '@vunk-form/composables'
-
+import { defineComponent, h } from 'vue'
+import Core from './core.vue'
+import { props, emits, createOnEmits } from './ctx'
+import { vOn } from '@vunk/core/shared/utils-vue'
 export default defineComponent({
-  name: 'VkfSelect',
-  components: {
-    VkfFormItem, 
-    ElSelect: ElSelect as never, 
-    ElOption,
-  },
   props,
   emits,
-  setup (props, { emit }) {
-    const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
-    const selectBindProps = createSelectBindProps(props, ['disabled', 'modelValue'])
-    const selectOnEmits = createSelectOnEmits(emit, ['update:modelValue'])
-    const readonly = useComputedReadonly(props)
-
-
-    /* modelValue */
-
-    const theModelValue = computed({
-      get: () => {
-        if (
-          props.multiple
-          && props.stringify
-          && typeof props.modelValue === 'string'
-        ) {
-          return props.modelValue ? props.modelValue.split(',') : []
-        } 
-
-        return props.modelValue ?? props.defaultModelValue
-      },
-      set: (modelValue) => {
- 
-        if (
-          props.multiple
-          && props.stringify
-          && Array.isArray(modelValue)
-        ) {
-          const value = modelValue.reduce((a, v) => {
-            if (typeof v === 'string') {
-              a.push(v)
-            } else if (
-              isNotEmptyObject(v) && v[props.valueKey] !== undefined
-            ) {
-              a.push(v[props.valueKey])
-            }
-            return a
-          }, [] as string[]).join(',')
-
-          emit('update:modelValue', value)
-          return
-        } 
-
-        emit('update:modelValue', modelValue)
-      },
+  setup (props, { emit, slots }) {
+    const coreEmits = createOnEmits(emit)
+    return () => h(Core, {
+      ...props,
+      ...vOn(coreEmits),
+    }, {
+      ...props.slots,
+      ...slots,
     })
-
-    props.modelValue === undefined && props.defaultModelValue 
-      && theModelValue.value === props.defaultModelValue
-
-    
-    /* endof modelValue */
-
-
-    /* set Options */
-    type OptionType = (typeof props.options)[number]
-    const optionsFromUrl = ref<OptionType[]>([])
-    const rUrlOptions = (url: string) => {
-      if (url) {
-        fetch(url)
-          .then(res => res.json())
-          .then(data => {
-            optionsFromUrl.value = data
-          })
-      } else {
-        optionsFromUrl.value = []
-      }
-    }
-    if (props.optionsUrl) {
-      rUrlOptions(props.optionsUrl)
-    }
-    watch(() => props.optionsUrl, (url) => {
-      emit('update:modelValue', undefined)
-      rUrlOptions(url)
-    })
-
-    const getKey = (item: OptionType) => isPlainObject(item.value) ? item.value[
-      selectBindProps.value.valueKey
-    ] : item.value
-    const selectOptions = computed(() => {
-      const options = optionsFromUrl.value.length ? optionsFromUrl.value : props.options
-      return options.reduce((a, c) => {
-        // set c[selectBindProps.value.valueKey] as key
-        const k = getKey(c)
-        if (!k && k !== 0 && k !== false) return a
-        a.push({
-          ...c,
-          key: k,
-        })
-        return a
-      }, [] as (OptionType & { key: any })[])
-    })
-    /* set Options /> */
-
-    const reshow = ref(true)
-    watch(() => selectBindProps.value.multiple, () => {
-      emit('update:modelValue', undefined)
-      reshow.value = false
-      nextTick(() => {
-        reshow.value = true
-      })
-    })
- 
-
-    return {
-      formItemBindProps,
-      selectBindProps,
-      selectOnEmits,
-      selectOptions,
-      reshow,
-      readonly,
-      theModelValue,
-    }
   },
 })
 </script>
-<template>
-  <VkfFormItem
-    v-bind="formItemBindProps"
-  >
-    <ElSelect 
-      v-if="reshow" 
-      v-bind="selectBindProps" 
-      :ref="selectRef"
-      v-model="theModelValue"
-      :disabled="readonly || disabled"
-      :class="{
-        'is-readonly': readonly
-      }"
-      v-on="selectOnEmits"
-    >
-      <ElOption 
-        v-for="item of selectOptions" 
-        v-bind="item"
-        :key="item.key"
-      ></ElOption>
-
-      <template
-        v-for="(item, key) of selectSlots"
-        #[key]="e"
-        :key="key"
-      >
-        <component :is="item?.(e)"></component>
-      </template>
-    </ElSelect>
-    <slot></slot>
-  </VkfFormItem>
-</template>
-
-<style>
-.el-select.is-readonly{
-  --el-readonly-cursor: text;
-  --el-disabled-bg-color: initial;
-  --el-disabled-text-color: var(--el-input-text-color);
-}
-
-.el-select.is-readonly .el-select__wrapper.is-disabled {
-  background-color: initial;
-  color: var(--el-input-text-color);
-  cursor: var(--el-readonly-cursor);
-}
-.el-select.is-readonly .el-input.is-disabled .el-input__inner,
-.el-select.is-readonly .el-input.is-disabled .el-select__caret,
-.el-select.is-readonly .el-input.is-disabled .el-input__wrapper{
-  cursor: var(--el-readonly-cursor);
-}
-</style>
