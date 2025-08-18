@@ -180,8 +180,12 @@ function handleMinus (index: number) {
   emit('update:modelValue', data)
 }
 function handlePlus (index: number) {
+  const defaultItemValue = isCallable<() => NormalObject>(props.defaultItemValue)
+    ? props.defaultItemValue()
+    : props.defaultItemValue
+    
   cuState.index = index
-  cuState.data = cloneDeep(props.defaultItemValue)
+  cuState.data = cloneDeep(defaultItemValue)
   cuState.type = CRUD.create
   cuState.dialogVisible = true
 }

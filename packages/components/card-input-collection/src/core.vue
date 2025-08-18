@@ -38,8 +38,12 @@ const formData = computed(() => {
 })
 function handlePlus (index: number) {
   const data = cloneDeep(props.modelValue)
+  const defaultItemValue = isCallable<() => NormalObject>(props.defaultItemValue)
+    ? props.defaultItemValue()
+    : props.defaultItemValue
+
   data.splice(index + 1, 0, 
-    cloneDeep(props.defaultItemValue),
+    cloneDeep(defaultItemValue),
   )
   emit('update:modelValue', data)
 }

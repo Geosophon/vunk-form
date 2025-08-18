@@ -175,10 +175,14 @@ const allColumns = computed(() => {
 
 function handlePlus (index: number) {
   const data = cloneDeep(props.modelValue)
+  const defaultItemValue = isCallable<() => NormalObject>(props.defaultItemValue)
+    ? props.defaultItemValue()
+    : props.defaultItemValue
+    
   data.splice(
     index + 1,
     0,
-    cloneDeep(props.defaultItemValue),
+    cloneDeep(defaultItemValue),
   )
   emit('update:modelValue', data)
 
@@ -198,8 +202,12 @@ function handleMinus (index: number) {
 }
 
 const addToFirst = () => {
+  const defaultItemValue = isCallable<() => NormalObject>(props.defaultItemValue)
+    ? props.defaultItemValue()
+    : props.defaultItemValue
+    
   emit('update:modelValue', [
-    cloneDeep(props.defaultItemValue),
+    cloneDeep(defaultItemValue),
     ...(props.modelValue ?? []),
   ])
   setExpandRowKeys([])
