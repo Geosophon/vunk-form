@@ -46,7 +46,7 @@ export const props = {
    * @description 添加记录时的默认值
    */
   defaultItemValue: {
-    type: Object as PropType<NormalObject>,
+    type: [Object, Function] as PropType<NormalObject | (() => NormalObject)>,
     default: () => ({}),
   },
   
