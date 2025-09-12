@@ -1,10 +1,13 @@
 <script lang="ts">
-import { UploadFile, useLocale, useNamespace , ElIcon, ElProgress } from 'element-plus'
-import { defineComponent, PropType } from 'vue'
-import { Check, ZoomIn, Delete, Close, CircleCheck, Document, Download } from '@element-plus/icons-vue'
-import { Func } from '@vunk/core'
-import { NOOP } from '@vunk/core/shared/utils-function'
+import type { Func } from '@vunk/core'
+import type { UploadFile } from 'element-plus'
+import type { PropType } from 'vue'
+import { Check, CircleCheck, Close, Delete, Document, Download, ZoomIn } from '@element-plus/icons-vue'
 import { RestFetch } from '@vunk/core/shared/utils-fetch'
+import { NOOP } from '@vunk/core/shared/utils-function'
+import { isCallable } from '@vunk/shared/function'
+import { ElButton, ElIcon, ElProgress, useLocale, useNamespace } from 'element-plus'
+import { computed, defineComponent } from 'vue'
 
 const restFetch = new RestFetch({
   baseURL: '',
@@ -12,14 +15,20 @@ const restFetch = new RestFetch({
 
 export default defineComponent({
   components: {
-    ElProgress, ElIcon,
-    Check, 
+    ElProgress,
+    ElIcon,
+    Check,
     ZoomIn,
-    Delete, Close, CircleCheck, Document, Download,
+    Delete,
+    Close,
+    CircleCheck,
+    Document,
+    Download,
+    ElButton,
   },
   props: {
     listType: {
-      type: String as PropType<'picture'| 'picture-card'|'text'>,
+      type: String as PropType<'picture' | 'picture-card' | 'text'>,
       default: 'text',
     },
     file: {
@@ -39,15 +48,14 @@ export default defineComponent({
       default: undefined,
     },
     preview: {
-      type: Boolean,
+      type: [Boolean, Function],
       default: false,
     },
   },
   emits: {
-    'remove': (e: UploadFile) => e,
+    remove: (e: UploadFile) => e,
   },
   setup (props, { emit }) {
-
     const nsUpload = useNamespace('upload')
     const nsIcon = useNamespace('icon')
     const { t } = useLocale()
@@ -55,7 +63,6 @@ export default defineComponent({
       emit('remove', file)
     }
     const handleDownload = (file = props.file) => {
-
       if (props.onDownload) {
         props.onDownload(file)
         return
@@ -63,17 +70,28 @@ export default defineComponent({
       let url = ''
       if (file.url) {
         url = file.url
-      } else if (file.raw) {  
+      }
+      else if (file.raw) {
         url = window.URL.createObjectURL(file.raw)
       }
-       
+
       url && restFetch.download({
-        url: url,
+        url,
         fileName: file.name,
       }, {
         method: 'GET',
       })
+    }
 
+    const previewable = computed(() => {
+      if (isCallable(props.preview)) {
+        return props.preview(props.file)
+      }
+      return props.preview
+    })
+
+    const handlePreview = (file = props.file) => {
+      previewable.value && props.onPreview(file)
     }
 
     return {
@@ -82,95 +100,132 @@ export default defineComponent({
       nsIcon,
       nsUpload,
       handleDownload,
+      handlePreview,
+      previewable,
     }
   },
 })
 </script>
+
 <template>
   <!-- picture -->
   <template
     v-if="
-      listType === 'picture' ||
-        (file.status !== 'uploading'
+      listType === 'picture'
+        || (file.status !== 'uploading'
           && listType === 'picture-card')
     "
   >
-    <img 
-      v-if="/\.(svg|png|jpg|jpeg)$/.test(file.name)"  
-      :class="nsUpload.be('list', 'item-thumbnail')" 
-      :src="file.url" 
+    <img
+      v-if="/\.(svg|png|jpg|jpeg)$/.test(file.name)"
+      :class="nsUpload.be('list', 'item-thumbnail')"
+      :src="file.url"
       alt=""
     />
-    <Document v-else />
+
+    <Document
+      v-else
+      :class="[
+        nsUpload.be('list', 'item-thumbnail'),
+        nsIcon.m('document'),
+      ]"
+    />
   </template>
 
   <!-- text -->
   <div
-    v-if="
-      listType !== 'picture' &&
-        (file.status === 'uploading' || listType !== 'picture-card')
-    " 
+    v-if="listType !== 'picture-card' || file.status === 'uploading'"
     :class="nsUpload.be('list', 'item-info')"
   >
     <a
       :class="nsUpload.be('list', 'item-name')"
-      @click.prevent="onPreview(file)"
+      @click.prevent="handlePreview(file)"
     >
 
-      <el-icon :class="nsIcon.m('document')">
+      <ElIcon :class="nsIcon.m('document')">
         <Document />
-      </el-icon>
+      </ElIcon>
 
-      <el-icon
+      <ElIcon
         :class="[
           nsIcon.m('download'),
-          nsIcon.m('download-primary')
+          nsIcon.m('download-primary'),
         ]"
-        @click="handleDownload(file)"
+        @click.stop="handleDownload(file)"
       >
         <Download />
-      </el-icon>
+      </ElIcon>
 
-      <span :class="nsUpload.be('list', 'item-file-name')">
+      <span
+        :class="nsUpload.be('list', 'item-file-name')"
+      >
         {{ file.name }}
       </span>
     </a>
-    <el-progress 
-      v-if="file.status === 'uploading'" 
+
+    <div
+      v-if="listType === 'picture'"
+      :class="nsUpload.be('list', 'item-file-actions')"
+    >
+      <!-- 预览 -->
+      <ElButton
+        v-if="previewable"
+        plain
+        size="small"
+        round
+        @click="handlePreview(file)"
+      >
+        预览
+      </ElButton>
+
+      <!-- 下载 -->
+      <ElButton
+        plain
+        size="small"
+        round
+        type="primary"
+        @click="handleDownload(file)"
+      >
+        下载
+      </ElButton>
+    </div>
+
+    <ElProgress
+      v-if="file.status === 'uploading'"
       :type="listType === 'picture-card' ? 'circle' : 'line'"
-      :stroke-width="listType === 'picture-card' ? 6 : 2" 
+      :stroke-width="listType === 'picture-card' ? 6 : 2"
       :percentage="Number(file.percentage)"
       :style="listType === 'picture-card' ? '' : 'margin-top: 0.5rem'"
     />
   </div>
 
+  <!-- label -->
   <label :class="nsUpload.be('list', 'item-status-label')">
-    <el-icon
+    <ElIcon
       v-if="listType === 'text'"
       :class="[
         nsIcon.m('upload-success'),
-        nsIcon.m('circle-check')
+        nsIcon.m('circle-check'),
       ]"
     >
-      <circle-check />
-    </el-icon>
-    <el-icon
+      <CircleCheck />
+    </ElIcon>
+    <ElIcon
       v-else-if="['picture-card', 'picture'].includes(listType)"
       :class="[nsIcon.m('upload-success'), nsIcon.m('check')]"
     >
       <Check />
-    </el-icon>
+    </ElIcon>
   </label>
-
-  <el-icon 
-    v-if="!disabled" 
+  <ElIcon
+    v-if="!disabled"
     :class="nsIcon.m('close')"
     @click="handleRemove(file)"
   >
     <Close />
-  </el-icon>
+  </ElIcon>
 
-  <!-- Due to close btn only appears when li gets focused disappears after li gets blurred, thus keyboard navigation can never reach close btn-->
+  <!-- Due to close btn only appears when li gets focused disappears after li gets blurred, thus keyboard navigation can never reach close btn -->
   <!-- This is a bug which needs to be fixed -->
   <!-- TODO: Fix the incorrect navigation interaction -->
   <!-- <i v-if="!disabled" :class="nsIcon.m('close-tip')">{{
@@ -178,42 +233,43 @@ export default defineComponent({
   }}</i> -->
 
   <!-- picture-card -->
-  <span 
-    v-if="listType === 'picture-card'" 
+  <span
+    v-if="listType === 'picture-card'"
     :class="nsUpload.be('list', 'item-actions')"
   >
+    <!-- 预览 -->
     <span
-      v-if="preview"
+      v-if="previewable"
       :class="nsUpload.be('list', 'item-preview')"
-      @click="onPreview(file)"
+      @click="handlePreview(file)"
     >
-      <el-icon :class="nsIcon.m('zoom-in')">
-        <zoom-in />
-      </el-icon>
+      <ElIcon :class="nsIcon.m('zoom-in')">
+        <ZoomIn />
+      </ElIcon>
     </span>
 
     <!-- 下载 -->
-    <span 
-      :class="nsUpload.be('list', 'item-download')" 
+    <span
+      :class="nsUpload.be('list', 'item-download')"
       @click="handleDownload(file)"
     >
-      <el-icon :class="nsIcon.m('download')">
+      <ElIcon :class="nsIcon.m('download')">
         <Download />
-      </el-icon>
+      </ElIcon>
     </span>
-
 
     <span
       v-if="!disabled"
       :class="nsUpload.be('list', 'item-delete')"
       @click="handleRemove(file)"
     >
-      <el-icon :class="nsIcon.m('delete')">
+      <ElIcon :class="nsIcon.m('delete')">
         <Delete />
-      </el-icon>
+      </ElIcon>
     </span>
   </span>
 </template>
+
 <style>
 .el-upload-list__item-status-label{
   z-index: 1;
@@ -223,5 +279,8 @@ export default defineComponent({
 }
 .el-upload-list__item-name .el-icon.el-icon--download-primary{
   color: var(--el-color-primary);
+}
+.el-upload-list__item-file-actions{
+  margin-top: 4px;
 }
 </style>
