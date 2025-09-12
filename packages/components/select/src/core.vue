@@ -62,11 +62,6 @@ export default defineComponent({
         emit('update:modelValue', modelValue)
       },
     })
-
-    props.modelValue === undefined && props.defaultModelValue 
-      && theModelValue.value === props.defaultModelValue
-
-    
     /* endof modelValue */
 
 

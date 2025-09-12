@@ -37,12 +37,6 @@ const addToFirst = () => {
   emit('update:modelValue', data)
 }
 
-if (
-  props.modelValue === undefined &&
-  props.defaultModelValue
-) {
-  emit('update:modelValue', props.defaultModelValue)
-}
 
 const hasMinus = computed(() => {
   if (!props.keepLastRow) { // 如果不保留最后一行, 随时都可以删除

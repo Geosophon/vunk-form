@@ -45,6 +45,13 @@ form-item/message
 :::
 
 
+## defaultModelValue
+
+:::demo
+form-item/default-model-value
+:::
+
+
 ## FormItem Props
 
 |prop|type|default|description|

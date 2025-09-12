@@ -9,4 +9,3 @@ export interface Source<P = string> extends VueComponentPropsType<typeof VkfSwit
 }
 
 
-export {}

@@ -4,7 +4,6 @@ export const props = {
   ..._VkfFormItemCtx.props,
   ...sliderProps,
   modelValue: null,
-  defaultModelValue: null,
 }
 
 export const emits = {

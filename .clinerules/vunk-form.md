@@ -56,6 +56,135 @@ import { setData } from '@vunk/core'
 </template>
 ```
 
+## 关联表单项显隐
+
+你可以通过 templateIf 来便捷地控制表单项的显隐。
+
++ boolean: 直接控制显隐
++ Function: 传入 data 参数(被约定是表单数据), 返回 boolean 控制显隐
++ string: 函数体，可使用入参 data。将通过 new Function() 转换为函数，执行返回 boolean 控制显隐。这在使用 JSON 配置表单时非常有用
+
+```vue
+<script lang="ts" setup>
+import { setData } from '@vunk/core'
+import { __VkfForm, VkfForm } from '@vunk/form'
+import { ref } from 'vue'
+
+interface Row {
+  like: boolean
+  reason: string
+  degree: number
+}
+type FormItem = __VkfForm.FormItem<keyof Row>
+
+const formdata = ref({} as Row)
+const formItems: FormItem[] = [
+  {
+    templateType: 'VkfSwitch',
+    label: '是否喜欢',
+    prop: 'like',
+  },
+  {
+    templateType: 'VkfInput',
+    prop: 'reason',
+    label: '原因',
+    templateIf: (data) => data?.like,
+  },
+  {
+    label: '程度',
+    prop: 'degree',
+    templateType: 'VkfSlider',
+    min: 0,
+    max: 100,
+    templateIf: 'return data?.like',
+  },
+]
+
+
+</script>
+<template>
+  <VkfForm
+    :data="formdata"
+    :form-items="formItems"
+    @set-data="setData(formdata, $event)"
+  ></VkfForm>
+</template>
+```
+
+ 
+## 填写表单的副作用
+
+InputEffect 允许您在表单项的值发生改变时，执行一些副操作，比如重置其他字段的值、更新校验规则或触发数据联动等
+
+```vue
+<script lang="tsx" setup>
+import { ref } from 'vue'
+import { VkfForm, __VkfForm } from '@vunk/form/components/form'
+import { setData } from '@vunk/core'
+
+interface Row {
+  type: string
+  value: string | number
+}
+type FormItem = __VkfForm.FormItem<keyof Row>
+
+const formData = ref({} as FormData)
+const formItems = ref<FormItem[]>([
+  {
+    prop: 'type',
+    label: '类型',
+    templateType: 'VkfRadio',
+    options: [
+      { label: '文本', value: 'text' },
+      { label: '数字', value: 'number' },
+    ],
+    defaultModelValue: 'text',
+    inputEffect (value, context) {
+      const { emitSetData, parentProp } = context
+      const valueProp = [
+        ...parentProp,
+        'value',
+      ]
+      // 重置 value 值
+      emitSetData({
+        k: valueProp,
+        v: undefined,
+      })
+      
+      console.log('inputEffect', value, context)
+
+    },
+  },
+
+  {
+    prop: 'value',
+    label: '值',
+    templateType: 'VkfInput',
+    templateIf: (data) => data.type === 'text',
+  },
+
+  {
+    prop: 'value',
+    label: '值',
+    templateType: 'VkfInputNumber',
+    templateIf: (data) => data.type === 'number',
+  },
+
+])
+
+</script>
+<template>
+  <VkfForm 
+    :data="formData" 
+    :form-items="formItems" 
+    @set-data="setData(formData, $event)"
+  >
+  </VkfForm>
+</template>
+```
+
+在上面的示例中，当用户切换 type 字段的值时，会触发 inputEffect 函数，该函数使用 emitSetData 重置了 value 字段的值。这样可以确保在切换输入类型时，之前的无效值不会保留。
+
 ## 表单验证示例
 
 可以通过 el-ref 获取到 ElForm 实例来进行表单验证：
@@ -112,6 +241,9 @@ function submit() {
 </template>
 ```
 
+
+
+
 ## 默认支持的表单组件
 
 @vunk/form 的内置组件都是基于 ElementPlus 组件库的封装，例如：
@@ -135,7 +267,6 @@ function submit() {
 - `VkfInputLink`: 链接输入框
 - `VkfSlider`: 滑块
 - `VkfInputTag`: 标签输入框
-- `Component`: 自定义组件
 
 ## 注意事项
 
