@@ -1,5 +1,8 @@
 # Changelog 更新日志
 
+## 2.14.21
+
++ [FormItem] feat: 添加 prop `defaultModelValue`: 若 modelValue 为 undefined, 执行 'update:modelValue' 赋予默认值 [查看示例](../../component/form-item/+Page.md#defaultmodelvalue)
 
 ## 2.14.4
 
