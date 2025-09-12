@@ -13,10 +13,7 @@ export const props = {
     type: String,
     default: '',
   },
-  preview: {
-    type: Boolean,
-    default: false,
-  },
+  preview: null,
   beforeUpload: {
     type: Function,
     default: undefined,
