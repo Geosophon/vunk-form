@@ -169,7 +169,7 @@ export default defineComponent({
     >
       <!-- 预览 -->
       <ElButton
-        v-if="previewable"
+        :disabled="!previewable"
         plain
         size="small"
         round
