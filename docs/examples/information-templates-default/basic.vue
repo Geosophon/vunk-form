@@ -2,12 +2,12 @@
 import { VkfInformation, __VkfInformation } from '@vunk-form/components/information'
 import { reactive } from 'vue'
 import { __VkfInputCollection } from '@vunk-form/components/input-collection'
+import { setData } from '@vunk/core'
 
 type FormItem = __VkfInformation.FormItem | __VkfInputCollection.Source
 
 
 const data = reactive({ 
-  'checkbox': [1],
   'input': '111',
   'select': 1, 
   'datePick': '2022-09-19T16:00:00.000Z', 
@@ -25,6 +25,7 @@ const data = reactive({
       age: 20,
     },
   ],
+
 })
 
 
@@ -95,7 +96,7 @@ const formItems: FormItem[] = [
         label: '女',
       },
     ],
-    defaultModelValue: [1],
+    defaultModelValue: [0],
   },
   {
     prop: 'upload',
@@ -151,6 +152,7 @@ const formItems: FormItem[] = [
   <VkfInformation
     :data="data"
     :form-items="formItems"
+    @set-data="setData(data, $event)"
   >
   </VkfInformation>
 </template>

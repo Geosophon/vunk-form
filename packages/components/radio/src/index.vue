@@ -29,10 +29,6 @@ export default defineComponent({
 
     const readonly = useComputedReadonly(props)
 
-    !props.modelValue
-      && props.defaultModelValue 
-      && emit('update:modelValue', props.defaultModelValue)
-
     /* 
       新 API value 在2.6.0 中已经可用，您可以使用 value API 来设置复选框的值。
     */

@@ -3,7 +3,7 @@ import { props } from './ctx'
 import { computed, defineComponent , h } from 'vue'
 import { createFormItemBindProps } from '@vunk-form/shared/element-plus'
 import { FormItemRule, useGlobalConfig } from 'element-plus'
-import { useComputedReadonly } from '@vunk-form/composables'
+import { useComputedReadonly, useRendererData } from '@vunk-form/composables'
 import { isPlainObject } from '@vunk/core/shared/utils-object'
 import { PATTERN_OPTIONS } from '@vunk-form/shared/rules'
 import FormItemCore from './core.vue'
@@ -97,6 +97,22 @@ export default defineComponent({
     })
     /* set Message end*/
 
+    /* Set Default Model Value */
+    const { getDataValue, emitSetData } = useRendererData()
+    setTimeout(() => { // 宏任务，确保 ui 优先渲染
+      if (
+        props.defaultModelValue !== undefined && props.prop
+      ) {
+        const value = getDataValue?.(props.prop)
+        if (value === undefined) {
+          emitSetData?.({
+            k: props.prop,
+            v: props.defaultModelValue,
+          })
+        }
+      }
+    })
+    /* Set Default Model Value END */
 
     return () =>  h(FormItemCore, {
       ...formItemBindProps.value,

@@ -8,9 +8,12 @@ export default defineComponent({
   name: 'VkfInformation',
   props,
   emits,
-  setup (props, {  slots }) {
+  setup (props, { slots, emit }) {
     return () => <ElForm model={props.data} label-width="auto">
-      <VkfInformationData data={props.data}>
+      <VkfInformationData 
+        data={props.data}
+        onSetData={(e) => emit('setData', e)}
+      >
         <VkfInformationRenderer source={props.formItems}>
           {{
             placeholder: () => <VkfInformationTemplatesDefault />,

@@ -27,9 +27,6 @@ export const props = {
     default: '',
   },
 
-  defaultModelValue: null,
-
-
   /**
    * multiple模式下，是否将选中的值转为字符串 
    */

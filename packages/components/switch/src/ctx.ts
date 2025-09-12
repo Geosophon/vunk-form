@@ -5,9 +5,6 @@ export const props = {
   ..._VkfFormItemCtx.props,
   ...switchProps,
   modelValue: null,
-  defaultModelValue: {
-    default: false,
-  },
 }
 
 export const emits = {
