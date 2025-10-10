@@ -241,6 +241,133 @@ function submit() {
 </template>
 ```
 
+## Dialog 中的表单
+
+VkfDialog 是一个专为表单场景优化的对话框组件，内置了 FormsProvider，可以直接在 Dialog 中使用表单。
+
+### 基本用法
+
+**推荐做法：将表单单独封装为组件**
+
+```vue
+<!-- UserForm.vue -->
+<script setup lang="ts">
+import { VkfForm, __VkfForm } from '@vunk/form'
+import { computed } from 'vue'
+
+type Row = {
+  username: string
+  password: string
+}
+type FormItem = __VkfForm.FormItem<keyof Row>
+
+const props = defineProps({
+  data: {
+    type: Object as PropType<Row>,
+    required: true
+  }
+})
+
+defineEmits({
+  setData: null,
+})
+
+const formItems = computed<FormItem[]>(() => [
+  {
+    label: '用户名',
+    prop: 'username',
+    templateType: 'VkfInput',
+    rules: { required: true, message: '请输入用户名' }
+  },
+  {
+    label: '密码',
+    prop: 'password',
+    templateType: 'VkfInput',
+    type: 'password',
+    rules: { required: true, message: '请输入密码' }
+  }
+])
+</script>
+
+<template>
+  <VkfForm
+    :data="data"
+    :form-items="formItems"
+    @set-data="$emit('setData', $event)"
+  />
+</template>
+```
+
+```vue
+<!-- 使用 Dialog -->
+<script setup lang="ts">
+import { VkfDialog } from '@vunk-form/components/dialog'
+import { setData } from '@vunk/core'
+import { validateCatch } from '@vunk-form/shared/form'
+import { reactive, ref } from 'vue'
+import UserForm from './UserForm.vue'
+
+const visible = ref(false)
+const formData = reactive({
+  username: '',
+  password: ''
+})
+
+function handleSubmit(validate: () => Promise<any>) {
+  validate().then(() => {
+    // 验证通过，提交数据
+    console.log('提交数据:', formData)
+    visible.value = false
+  }).catch(validateCatch)
+}
+</script>
+
+<template>
+  <el-button type="primary" @click="visible = true">
+    打开表单对话框
+  </el-button>
+  
+  <VkfDialog v-model="visible" title="用户信息">
+    <UserForm
+      :data="formData"
+      @set-data="setData(formData, $event)"
+    />
+    
+    <template #footer="{ validate }">
+      <el-button @click="visible = false">取消</el-button>
+      <el-button type="primary" @click="handleSubmit(validate)">
+        确定
+      </el-button>
+    </template>
+  </VkfDialog>
+</template>
+```
+
+**为什么推荐封装表单组件？**
+
+1. **复用性** - 表单组件可以在多个地方使用（Dialog、页面、抽屉等）
+2. **可维护性** - 表单逻辑和配置集中管理，修改更方便
+3. **职责分离** - Dialog 负责展示和交互，Form 组件负责数据和验证
+4. **可测试性** - 独立的表单组件更容易编写单元测试
+
+### 核心特性
+
+1. **自动表单管理** - 内置 FormsProvider，无需手动管理表单实例
+2. **验证支持** - footer 插槽提供 `validate` 方法，返回 Promise
+3. **自动重置** - Dialog 打开时自动调用 `resetFields()` 重置验证状态
+4. **优化配置** - 默认 `draggable: true`、`closeOnClickModal: false`
+
+### Footer Slot 参数
+
+```ts
+{
+  forms: Array,              // Dialog 内所有表单的实例数组
+  validate: () => Promise<boolean[]>,  // 验证所有表单的方法
+  elForm: Ref<FormInstance>  // 第一个表单的 ElForm 实例引用
+}
+```
+
+
 
 
 
