@@ -83,6 +83,10 @@
       {
         "link": "/information-collection",
         "text": "InformationCollection"
+      },
+      {
+        "link": "/dialog",
+        "text": "Dialog"
       }
     ]
   },
