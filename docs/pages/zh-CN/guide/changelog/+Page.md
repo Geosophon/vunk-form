@@ -1,5 +1,9 @@
 # Changelog 更新日志
 
+## 2.15.0
+
++ [Dialog] 新增 component [VkfDialog](../../component/dialog/+Page.md): 一个更适合表单场景的 Dialog 组件
+
 ## 2.14.21
 
 + [FormItem] feat: 添加 prop `defaultModelValue`: 若 modelValue 为 undefined, 执行 'update:modelValue' 赋予默认值 [查看示例](../../component/form-item/+Page.md#defaultmodelvalue)
