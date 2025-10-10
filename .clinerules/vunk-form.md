@@ -100,7 +100,6 @@ const formItems: FormItem[] = [
   },
 ]
 
-
 </script>
 <template>
   <VkfForm
@@ -367,9 +366,95 @@ function handleSubmit(validate: () => Promise<any>) {
 }
 ```
 
+## Component 组件
+
+Component 是一个特殊的 templateType，允许你在表单中插入任意自定义组件或 JSX 内容。它不同于其他内置的表单组件，Component 不会自动包裹 ElFormItem，而是直接渲染你提供的内容。
+
+### 核心特性
+
+- **灵活性** - 可以渲染任何 Vue 组件或 JSX 元素
+- **无 FormItem 包裹** - 不会自动添加 ElFormItem，适合插入提示文本、分隔线等非表单控件
+- **支持 JSX/TSX** - 可以使用 JSX 语法创建复杂的自定义内容
+- **完全自定义** - 对渲染内容有完全的控制权
+
+### 基本用法
+
+```vue
+<script lang="tsx" setup>
+import { computed } from 'vue'
+import { VkfForm, __VkfForm } from '@vunk/form'
+import { setData } from '@vunk/core'
+
+interface Row {
+  password: string
+  code: string
+}
+type FormItem = __VkfForm.FormItem<keyof Row>
+
+const props = defineProps({
+  data: {
+    type: Object as PropType<Row>,
+    required: true
+  }
+})
+
+defineEmits({
+  setData: null,
+})
+
+const formItems = computed<FormItem[]>(() => [
+  {
+    templateType: 'Component',
+    is: () => <p class="gptb-m">请输入新密码</p>,
+  },
+  {
+    label: '新密码',
+    prop: 'password',
+    templateType: 'VkfInput',
+    type: 'password',
+    showPassword: true,
+    placeholder: '请输入密码',
+  },
+  {
+    templateType: 'Component',
+    is: () => <p class="gptb-m">使用邮箱接收验证码</p>,
+  },
+  {
+    label: '验证码',
+    prop: 'code',
+    templateType: 'VkfInput',
+    placeholder: '请输入验证码',
+  },
+])
+</script>
+
+<template>
+  <VkfForm
+    :data="data"
+    :form-items="formItems"
+    @set-data="$emit('setData', $event)"
+  />
+</template>
+```
 
 
+### 常见使用场景
 
+1. **插入提示文本**
+   ```tsx
+   {
+     templateType: 'Component',
+     is: () => <p class="text-gray-500">请仔细阅读以下内容</p>
+   }
+   ```
+
+2. **添加分隔线**
+   ```tsx
+   {
+     templateType: 'Component',
+     is: () => <el-divider content-position="left">基本信息</el-divider>
+   }
+   ```
 
 ## 默认支持的表单组件
 
@@ -394,6 +479,7 @@ function handleSubmit(validate: () => Promise<any>) {
 - `VkfInputLink`: 链接输入框
 - `VkfSlider`: 滑块
 - `VkfInputTag`: 标签输入框
+- `Component`: 自定义组件（特殊类型，不包含 FormItem）
 
 ## 注意事项
 
@@ -401,3 +487,4 @@ function handleSubmit(validate: () => Promise<any>) {
 2. 表单项配置应该按照业务模块分类管理
 3. 复杂的表单逻辑应该使用 TypeScript 函数而不是字符串
 4. 需要预先注册自定义组件后才能在 templateType 中使用
+5. Component 类型用于插入非表单控件内容，不支持表单验证
