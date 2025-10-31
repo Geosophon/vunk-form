@@ -110,7 +110,7 @@ const formItems: FormItem[] = [
 </template>
 ```
 
- 
+
 ## 填写表单的副作用
 
 InputEffect 允许您在表单项的值发生改变时，执行一些副操作，比如重置其他字段的值、更新校验规则或触发数据联动等
@@ -300,9 +300,9 @@ const formItems = computed<FormItem[]>(() => [
 ```vue
 <!-- 使用 Dialog -->
 <script setup lang="ts">
-import { VkfDialog } from '@vunk-form/components/dialog'
+import { VkfDialog } from '@vunk/form/components/dialog'
 import { setData } from '@vunk/core'
-import { validateCatch } from '@vunk-form/shared/form'
+import { validateCatch } from '@vunk/form/shared/form'
 import { reactive, ref } from 'vue'
 import UserForm from './UserForm.vue'
 
@@ -488,3 +488,4 @@ const formItems = computed<FormItem[]>(() => [
 3. 复杂的表单逻辑应该使用 TypeScript 函数而不是字符串
 4. 需要预先注册自定义组件后才能在 templateType 中使用
 5. Component 类型用于插入非表单控件内容，不支持表单验证
+
