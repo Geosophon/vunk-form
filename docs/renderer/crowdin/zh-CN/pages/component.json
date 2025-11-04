@@ -155,6 +155,10 @@
       {
         "link": "/date-picker-range",
         "text": "DatePickerRange"
+      },
+      {
+        "link": "/input-file",
+        "text": "InputFile"
       }
     ]
   },
