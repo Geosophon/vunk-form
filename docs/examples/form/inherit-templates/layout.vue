@@ -3,6 +3,7 @@ import { VkfTemplatesLayout, VkfFormItemRendererTemplate } from '@vunk/form'
 import { VkfTemplateInstancesProvider } from '@vunk-form/components/template-instances-provider'
 import { VkfInputCollection } from '@vunk-form/components/input-collection'
 import { defineAsyncComponent } from 'vue'
+import { VkfInputFileTemplate } from '@vunk-form/components/input-file'
 const VkfTemplatesDefault = defineAsyncComponent(() => import('@vunk-form/components/templates-default'))
 
 </script>
@@ -10,6 +11,7 @@ const VkfTemplatesDefault = defineAsyncComponent(() => import('@vunk-form/compon
   <VkfTemplateInstancesProvider>
     <VkfTemplatesDefault></VkfTemplatesDefault>
     <VkfTemplatesLayout></VkfTemplatesLayout>
+    <VkfInputFileTemplate></VkfInputFileTemplate>
     <VkfFormItemRendererTemplate
       type="VkfInputCollection"
     >

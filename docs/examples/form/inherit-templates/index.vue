@@ -31,6 +31,14 @@ const formItems1: FormItem[] = [
       },
     ],
   },
+
+  {
+    templateType: 'VkfInputFile',
+    prop: 'file',
+    label: '文件',
+    listType: 'text',
+
+  },
 ]
 
 const data1 = ref({} as NormalObject)
