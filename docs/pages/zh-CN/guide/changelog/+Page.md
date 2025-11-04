@@ -1,5 +1,9 @@
 # Changelog 更新日志
 
+## 2.16.0
+
++ [InputFile] 新增 component [VkfInputFile](../../component/input-file/+Page.md): 文件上传组件
+
 ## 2.15.0
 
 + [Dialog] 新增 component [VkfDialog](../../component/dialog/+Page.md): 一个更适合表单场景的 Dialog 组件
