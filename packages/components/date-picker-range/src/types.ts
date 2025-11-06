@@ -10,10 +10,10 @@ export interface SelectMedia {
 
 
 
-export interface Source<P extends string = string> 
+export interface Source<P = string> 
 extends VueComponentPropsType<typeof Core>, BasicSource { 
-  endprop?: P | P[],
-  startprop?: P | P[],
+  endprop?: P,
+  startprop?: P,
   templateType: 'VkfDatePickerRange',
 }
 

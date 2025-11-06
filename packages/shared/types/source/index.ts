@@ -62,9 +62,9 @@ export interface BasicSource {
  * import { __VkfTemplatesDefault } from '@vunk-form/components/templates-default'
  * ```
  */
-export type FormItemRendererSource<P extends string = string> = __VkfTemplatesDefault.Source<P>
+export type FormItemRendererSource<P = string> = __VkfTemplatesDefault.Source<P>
 
-export type AllTemplatesSource<P extends string = string> =
+export type AllTemplatesSource<P = string> =
   __VkfTemplatesDefault.Source<P>
 | __VkfTemplatesEsri.Source<P>
 | __VkfTemplatesLayout.ElRowSource<AllTemplatesSource<P>> 

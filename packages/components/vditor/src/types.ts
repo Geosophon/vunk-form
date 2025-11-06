@@ -2,9 +2,9 @@ import { VueComponentPropsType } from '@vunk/shared'
 import Core from './index.vue'
 import { BasicSource } from '@vunk-form/shared'
 
-export interface Source<P extends string = string> 
+export interface Source<P = string> 
 extends VueComponentPropsType<typeof Core>, BasicSource { 
-  prop?: P | P[],
+  prop?: P
   templateType: 'VkfVditor',
 }
 

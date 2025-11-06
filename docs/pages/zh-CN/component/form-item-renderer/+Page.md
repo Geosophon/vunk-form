@@ -39,11 +39,6 @@ export interface RendererTreeData {
    */
   templateProps?: NormalObject | ((e: NormalObject) => NormalObject)
 
-  /**
-   * @description 当被 Information 渲染时, 提供的 props
-   * 
-   */
-  informationProps?: NormalObject | ((e: NormalObject) => NormalObject)
 
   [k: string]: any
 }

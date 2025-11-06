@@ -54,15 +54,11 @@ const columns: __VkfInputCollection.Column<Row>[] = [
 const formRef = ref() as Ref<InstanceType<typeof ElForm>>
 
 
-const testValidate = () => {
-  console.log('validate', formRef.value)
-  formRef.value.validate((valid) => {
-    if (valid) {
-      console.log('success')
-    } else {
-      console.log('error')
-    }
-  })
+const testValidate = () => {-
+console.log('validate', formRef.value)
+formRef.value.validate().catch((err) => {
+  console.error('Validation failed:', err)
+})
 }
 </script>
 <template>

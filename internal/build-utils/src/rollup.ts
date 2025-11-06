@@ -35,6 +35,7 @@ export const rollupFiles = async (
     outputOptions: {
       paths: fixPath,
       chunkFileNames: `[name]${outputExtname}`,
+      exports: 'named',
       ...settings.outputOptions,
     },
 

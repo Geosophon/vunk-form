@@ -9,9 +9,9 @@ export type InputSlots = {
   append?: Func
 }
 
-export interface Source<P extends string = string> 
+export interface Source<P = string> 
 extends VueComponentPropsType<typeof VkfInput>, BasicSource { 
-  prop?: P | P[],
+  prop?: P,
   templateType: 'VkfInput',
 }
 

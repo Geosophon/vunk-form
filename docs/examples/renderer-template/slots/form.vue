@@ -3,7 +3,7 @@ import { VkfForm, VkfFormItemRendererTemplate, __VkfForm } from '@vunk/form'
 import { VkfInputCollection, __VkfInputCollection } from '@vunk-form/components/input-collection'
 
 // 扩展 FormItem 类型
-export type FormItem<P extends string = string> = 
+export type FormItem<P = string> = 
   __VkfForm.FormItem<P> 
   | __VkfInputCollection.Source<P>
 

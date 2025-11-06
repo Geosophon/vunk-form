@@ -20,13 +20,12 @@ export const props = {
     default: undefined,
   },
 
+  selectRef: null,
+
   optionsUrl: {
     type: String,
     default: '',
   },
-
-  defaultModelValue: null,
-
 
   /**
    * multiple模式下，是否将选中的值转为字符串 
@@ -35,6 +34,8 @@ export const props = {
     type: Boolean,
     default: false,
   },
+
+  slots: null,
   
 }
 

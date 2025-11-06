@@ -1,10 +1,17 @@
 <script lang="tsx" setup>
-import { VkfCardInputCollection } from '@vunk-form/components/card-input-collection'
+import { VkfCardInputCollection, __VkfCardInputCollection } from '@vunk-form/components/card-input-collection'
 import { __VkfForm, VkfForm } from '@vunk/form'
-import { ElButton } from 'element-plus'
 import { ref } from 'vue'
 const value = ref([{}])
-const formItems: __VkfForm.FormItem[] = [
+
+type Row = {
+  question: string
+  answer: string
+}
+
+type InputCol = __VkfCardInputCollection.Column<Row, __VkfForm.FormItem>
+
+const columns: InputCol[] = [
   {
     templateType: 'VkfInput',
     prop: 'question',
@@ -16,17 +23,21 @@ const formItems: __VkfForm.FormItem[] = [
     label: '答案',
   },
 ]
-const slots = {
-  options: () => <ElButton>111</ElButton>,
-}
+
 </script>
 <template>
   <VkfForm>
     <VkfCardInputCollection
       v-model="value"
-      :label="'问答'"
-      :form-items="formItems"
-      :slots="slots"
-    ></VkfCardInputCollection>
+      :label="'111'"
+      :columns="columns"
+      :keep-last="true"
+      :label-actions="true"
+      :label-position="'top'"
+      :slots="{
+        labelActions: () => 1231,
+      }"
+    >
+    </VkfCardInputCollection>
   </VkfForm>
 </template>

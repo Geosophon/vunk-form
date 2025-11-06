@@ -1,7 +1,7 @@
 
 import { _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { Func } from '@vunk/core'
-import { NormalObject } from '@vunk/shared'
+import { AnyFunc, NormalObject } from '@vunk/shared'
 import { PropType } from 'vue'
 import { TagProps } from 'element-plus'
 export const props = {
@@ -23,7 +23,7 @@ export const props = {
   },
 
   labelRender: {
-    type: Function as PropType<Func<any, string>>,
+    type: Function as PropType<AnyFunc>,
     default: undefined,
   },
 

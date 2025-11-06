@@ -1,6 +1,6 @@
 import { PropType } from 'vue'
 import { _VkfFormItemCtx } from '@vunk-form/components/form-item'
-import { NormalObject } from '@vunk/shared'
+import { AnyFunc, NormalObject } from '@vunk/shared'
 
 export const props = {
   ..._VkfFormItemCtx.props,
@@ -46,7 +46,33 @@ export const props = {
    * @description 添加记录时的默认值
    */
   defaultItemValue: {
-    type: Object as PropType<NormalObject>,
+    type: [Object, Function] as PropType<NormalObject | (() => NormalObject)>,
+    default: () => ({}),
+  },
+  
+
+  /**
+   * @description 保留最后一个不被删除
+   */
+  keepLast: {
+    type: Boolean,
+    default: false,
+  },
+
+
+  /**
+   * @description 是否开启顶部的添加按钮
+   */
+  topSplicable: {
+    type: Boolean,
+    default: true,
+  },
+
+  slots: {
+    type: Object as PropType<{
+      labelActions?: AnyFunc,
+      default?: AnyFunc,
+    }>,
     default: () => ({}),
   },
 

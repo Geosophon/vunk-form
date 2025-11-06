@@ -25,9 +25,9 @@ export interface BasicSource {
 }
 
 
-export type FormItemRendererSource<P extends string = string> = __VkfTemplatesDefault.Source<P>
+export type FormItemRendererSource<P = string> = __VkfTemplatesDefault.Source<P>
 
-export type AllTemplatesSource<P extends string = string> =
+export type AllTemplatesSource<P = string> =
   __VkfTemplatesDefault.Source<P>
 | __VkfTemplatesLayout.ElRowSource<AllTemplatesSource<P>> 
 | __VkfTemplatesLayout.ElColSource<AllTemplatesSource<P>> 

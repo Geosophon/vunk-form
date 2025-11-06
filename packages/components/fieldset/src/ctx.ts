@@ -9,6 +9,11 @@ export const props = {
     type: String as PropType<'left' | 'right' | 'top'>,
     default: undefined,
   },
+
+  labelSuffix: {
+    type: String,
+    default: undefined,
+  },
 }
 
 export const emits = {

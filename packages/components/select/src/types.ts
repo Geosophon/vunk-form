@@ -1,13 +1,15 @@
-import type { Func, VueComponentPropsType } from '@vunk/core'
+import type { VueComponentPropsType } from '@vunk/core'
 import { BasicSource } from '@vunk-form/shared'
 import VkfSelect from './index.vue'
+import { AnyFunc } from '@vunk/shared'
 
 export type SelectSlots = {
-  prefix?: Func
-  empty?: Func
+  prefix?: AnyFunc
+  empty?: AnyFunc
+  label?: AnyFunc
 }
 
-export interface Source<P extends string = string> extends VueComponentPropsType<typeof VkfSelect>, BasicSource{ 
+export interface Source<P = string> extends VueComponentPropsType<typeof VkfSelect>, BasicSource{ 
   prop: P,
   templateType: 'VkfSelect',
 }

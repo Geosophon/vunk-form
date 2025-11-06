@@ -42,6 +42,11 @@ const _props = {
     default: false,
   },
 
+  prop: null,
+
+
+  defaultModelValue: null,
+
 }
 Reflect.deleteProperty(_props, 'size')
 

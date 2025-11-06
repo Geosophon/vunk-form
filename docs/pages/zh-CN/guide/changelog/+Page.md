@@ -1,5 +1,34 @@
 # Changelog 更新日志
 
+## 2.16.0
+
++ [InputFile] 新增 component [VkfInputFile](../../component/input-file/+Page.md): 文件上传组件
+
+## 2.15.0
+
++ [Dialog] 新增 component [VkfDialog](../../component/dialog/+Page.md): 一个更适合表单场景的 Dialog 组件
+
+## 2.14.21
+
++ [FormItem] feat: 添加 prop `defaultModelValue`: 若 modelValue 为 undefined, 执行 'update:modelValue' 赋予默认值 [查看示例](../../component/form-item/+Page.md#defaultmodelvalue)
+
+## 2.14.4
+
++ [CardInputCollection] feat: prop `formItems` 转为 `columns` prop, 和 [InputCollection](../../component/input-collection/+Page.md) 保持一致
++ [CardInputCollection] fix:  `update:modelValue` 注册
+
+## 2.14.1
+
++ [InputArray] 新增 component [InputArray](../../component/input-array/+Page.md): 数组输入组件
+
+## 2.13.0
+
++ types: 取消 `FormItem<P>` prop 的 `string` 类型限制
+
+## 2.12.2
+
++ [DialogInputCollection] 新增 component [DialogInputCollection](../../component/dialog-input-collection/+Page.md): 弹窗式输入集合
+
 ## 2.11.0
 + [FormsProvider] 新增 component [FormsProvider](../../component/forms-provider/+Page.md): 用于管理多个表单的状态和验证
 

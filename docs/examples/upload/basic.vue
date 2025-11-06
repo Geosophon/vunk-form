@@ -31,6 +31,7 @@ const preview = (uploadFile: UploadFile) => {
     :limit="2"
     :exceedable="true"
     :confirm-exceed="true"
+    :preview="true"
     @preview="preview"
   ></VkfUpload>
 </template>
