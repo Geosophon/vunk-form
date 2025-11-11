@@ -20,8 +20,16 @@ export const props = {
     default: undefined,
   },
 
+
+  /**
+   * @description el组件实例ref
+   */
   selectRef: null,
 
+
+  /**
+   * @description a url which's response is options
+   */
   optionsUrl: {
     type: String,
     default: '',
@@ -35,7 +43,20 @@ export const props = {
     default: false,
   },
 
+
+  /**
+   * @description 同插槽
+   */
   slots: null,
+
+
+  /**
+   * @description 若 option中含有该字段内容，则渲染为 Group
+   */
+  optionChildrenProp: {
+    type: String,
+    default: '',
+  },
   
 }
 
