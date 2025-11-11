@@ -1,5 +1,10 @@
 # Changelog 更新日志
 
+## 2.16.1
+
++ [Select] feat: 添加 prop `optionChildrenProp` 用于支持树形结构的 options 数据
++ [Select] feat: 添加 slot `footer` 用于自定义下拉列表底部内容
+
 ## 2.16.0
 
 + [InputFile] 新增 component [VkfInputFile](../../component/input-file/+Page.md): 文件上传组件
