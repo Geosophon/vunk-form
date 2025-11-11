@@ -6,6 +6,7 @@ import { createSelectBindProps, createSelectOnEmits } from '@vunk-form/shared/el
 import { ElSelect, ElOption } from 'element-plus'
 import { isNotEmptyObject, isPlainObject } from '@vunk/core/shared/utils-object'
 import { useComputedReadonly } from '@vunk-form/composables'
+import Options from './options.vue'
 
 export default defineComponent({
   name: 'VkfSelect',
@@ -13,6 +14,7 @@ export default defineComponent({
     VkfFormItem, 
     ElSelect: ElSelect as never, 
     ElOption,
+    Options,
   },
   props,
   emits,
@@ -150,13 +152,17 @@ export default defineComponent({
         <component :is="item?.(e)"></component>
       </template>
 
-      <ElOption 
-        v-for="item of selectOptions" 
-        v-bind="item"
-        :key="item.key"
+
+      <Options
+        :data="selectOptions"
+        :option-children-prop="optionChildrenProp"
       >
-        <slot name="option" v-bind="item"></slot>
-      </ElOption>
+        <template #option="e">
+          <slot name="option" v-bind="e"></slot>
+        </template>
+      </Options>
+
+      <slot name="footer"></slot>
     </ElSelect>
     <slot></slot>
   </VkfFormItem>
