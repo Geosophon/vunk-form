@@ -98,7 +98,7 @@ function handleSubmit(validate: () => Promise<any>) {
 
 ## 注意事项
 
-1. Dialog 打开时会自动调用内部表单的 `resetFields()` 方法重置验证状态
+1. Dialog 打开时会自动调用内部表单的 `clearValidate()` 方法重置验证状态
 2. 使用 `v-model` 控制 Dialog 的显示/隐藏
 3. footer 插槽的 `validate` 方法返回 Promise，建议使用 `.then()/.catch()` 处理验证结果
 4. 默认关闭了点击遮罩关闭功能，避免用户误操作丢失表单数据

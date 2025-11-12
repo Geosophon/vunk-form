@@ -39,7 +39,12 @@ export default defineComponent({
         <ElOption
           key={item.value}
           value={item.value}
-          {...item}
+          class={item.class}
+          created={item.created}
+          disabled={item.disabled}
+          label={item.label}
+          ref={item.ref}
+          style={item.style}
         >
           {{
             default: () => slots.option ? slots.option(item) : item.label,
