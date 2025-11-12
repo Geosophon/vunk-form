@@ -8,11 +8,13 @@ import { createRadioGroupBindProps, createRadioGroupOnEmits, isGte2_6_0 } from '
 import { pickObject } from '@vunk/core/shared/utils-object'
 import { useComputedReadonly } from '@vunk-form/composables'
 import { NormalObject } from '@vunk/core'
+import OptionView from './option.vue'
 
 export default defineComponent({
-  name: 'VkfRadio',
+
   components: {
-    VkfFormItem, ElRadio, ElRadioGroup, ElRadioButton,
+    VkfFormItem, ElRadioGroup,
+    OptionView,
   },
   props,
   emits,
@@ -74,14 +76,18 @@ export default defineComponent({
       :disabled="readonly || disabled"
       v-on="coreOnEmits"
     >
-      <component
-        :is="type === 'button' ? 'ElRadioButton' : 'ElRadio'"
-        v-for="item of options"
-        :key="item.value"
-        v-bind="pickRadioProps(item)"
+      <OptionView
+        v-for="(item, index) of options"
+        :key="`${item.value || item.label || index}`"
+        :type="type"
+        :item="item"
+        :model-value="modelValue"
+        @update:model-value="$emit('update:modelValue', $event)"
       >
-        {{ item.label ?? item.value }}
-      </component>
+        <template #option="optionProps">
+          <slot name="option" v-bind="optionProps" />
+        </template>
+      </OptionView>
     </ElRadioGroup>
   </VkfFormItem>
 </template>
