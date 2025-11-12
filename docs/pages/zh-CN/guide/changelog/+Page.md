@@ -1,5 +1,12 @@
 # Changelog 更新日志
 
+## 2.16.2
+
++ [Radio] feat: 添加 slot `option` 用于自定义选项渲染
++ [Radio] feat: 添加 prop `type` 支持 'card' 类型的单
++ [Dialog] fix: 打开 Dialog 时调用 `clearValidate()` 而非 `resetFields()`
++ [Select] fix: Option props 按需绑定
+
 ## 2.16.1
 
 + [Select] feat: 添加 prop `optionChildrenProp` 用于支持树形结构的 options 数据
