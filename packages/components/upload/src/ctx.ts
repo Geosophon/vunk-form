@@ -46,7 +46,12 @@ export const props = {
     default: false,
   },
 
-  
+
+  /**
+   * @description 同 el-upload 的 slots
+   */
+  slots: null,
+
 }
 
 export const createBindProps = bindPropsFactory(props)
