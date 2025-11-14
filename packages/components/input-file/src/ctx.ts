@@ -21,6 +21,8 @@ export const props = {
   // 复用 upload 的其他展示相关属性
   showFileList: uploadProps.showFileList,
   drag: uploadProps.drag,
+
+  slots: null,
 }
 
 export const emits = {
