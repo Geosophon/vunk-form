@@ -14,7 +14,7 @@ import type {} from 'element-plus/es/utils'
 import type { UploadRawFile, OnExceed } from './types'
 
 export default defineComponent({
-  name: 'VkfUpload',
+
   components: {
     VkfFormItem,
     ElUpload,

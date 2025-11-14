@@ -1,5 +1,9 @@
 # Changelog 更新日志
 
+## 2.16.3
+
++ [Upload] feat: 添加 prop `slots` 用于自定义上传组件的 slot
+
 ## 2.16.2
 
 + [Radio] feat: 添加 slot `option` 用于自定义选项渲染
