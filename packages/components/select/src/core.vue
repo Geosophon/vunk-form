@@ -9,7 +9,6 @@ import { useComputedReadonly } from '@vunk-form/composables'
 import Options from './options.vue'
 
 export default defineComponent({
-  name: 'VkfSelect',
   components: {
     VkfFormItem, 
     ElSelect: ElSelect as never, 
