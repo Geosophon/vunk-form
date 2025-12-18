@@ -1,8 +1,9 @@
 # Changelog 更新日志
 
-## 2.16.6
+## 2.16.8
 
 + [Select] fix: 继承 ElSelect 的 props、emit
++ [Select] fix: prop `props` 未生效 
 
 ## 2.16.4
 
