@@ -1,10 +1,11 @@
 import { PropType } from 'vue'
-import { formProps, formEmits, ElForm } from 'element-plus'
+import { formProps, formEmits } from 'element-plus'
 import { bindPropsFactory, onEmitsFactory } from '@vunk/core/shared/utils-vue'
 import type {} from 'element-plus/es/utils'
-import type { Func, SetDataEvent } from '@vunk/core'
+import type { SetDataEvent } from '@vunk/core'
 import { NOOP } from '@vunk/core/shared/utils-function'
 import { ColItem, RowItem } from './types'
+import { AnyFunc } from '@vunk/shared'
 
 export const props = {
   ...formProps,
@@ -20,7 +21,7 @@ export const props = {
     type: Boolean,
   },
   elRef: {
-    type: Function as PropType<Func<InstanceType<typeof ElForm>>>,
+    type: Function as PropType<AnyFunc>,
     default: () => NOOP,
   },
 
