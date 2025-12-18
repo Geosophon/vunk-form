@@ -4,23 +4,17 @@ import { Media } from '@vunk/shared'
 import { ref } from 'vue'
 const multiple = ref(false)
 const value = ref('')
-// const options = [
-//   {
-//     value: '1',
-//   },
-//   {
-//     value: '2',
-//   },
-// ]
 
 const options = [
   {
     label: '是',
     value: true,
+    text: 'this is true',
   },
   {
     label: '否',
     value: false,
+    text: 'this is false',
   },
 ]
 

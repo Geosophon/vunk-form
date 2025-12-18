@@ -65,6 +65,7 @@ export const props = {
 
   /**
    * @description 若 option中含有该字段内容，则渲染为 Group
+   * @deprecated use props.options instead
    */
   optionChildrenProp: {
     type: String,

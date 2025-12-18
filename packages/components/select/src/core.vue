@@ -154,7 +154,10 @@ export default defineComponent({
 
       <Options
         :data="selectOptions"
-        :option-children-prop="optionChildrenProp"
+        :option-children-prop="props.options ?? optionChildrenProp"
+        :label-prop="props.label"
+        :value-prop="props.value"
+        :disabled-prop="props.disabled"
       >
         <template #option="e">
           <slot name="option" v-bind="e"></slot>
