@@ -12,6 +12,7 @@ export const props = {
   ..._VkfFormItemCtx.props,
   ...selectProps,
 
+  modelValue: null,
   props: { // For Type
     type: Object as PropType<{
       label?: string;
@@ -77,6 +78,7 @@ export const createBindProps = bindPropsFactory(props)
 
 export const emits = {
   ...selectEmits,
+  'update:modelValue': null,
 }
 
 export const createOnEmits = onEmitsFactory(emits)
