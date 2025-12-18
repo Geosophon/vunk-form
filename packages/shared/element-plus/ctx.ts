@@ -4,9 +4,11 @@ import { inputProps, inputNumberProps, inputNumberEmits, inputEmits, formItemPro
   inputTagEmits,
   tagProps,
   tagEmits,
+  selectProps,
+  selectEmits,
 } from 'element-plus'
 import { bindPropsFactory, onEmitsFactory } from '@vunk/core/shared/utils-vue'
-import { selectEmits, selectProps, datePickerProps, datePickerEmits } from './instances'
+import { datePickerProps, datePickerEmits } from './instances'
 
 
 export const createInputBindProps = bindPropsFactory(inputProps)

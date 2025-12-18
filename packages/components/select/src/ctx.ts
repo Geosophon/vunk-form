@@ -1,15 +1,27 @@
 import { _VkfFormItemCtx } from '@vunk-form/components/form-item'
-import { ElOption } from 'element-plus'
-import { selectProps, selectEmits } from '@vunk-form/shared/element-plus'
+import { selectProps, selectEmits } from 'element-plus'
 import { PropType } from 'vue'
 import { SelectSlots } from './types'
-import type { VueComponentPropsType } from '@vunk/core'
 import { bindPropsFactory, onEmitsFactory } from '@vunk/core/shared/utils-vue'
+import type { VueComponentPropsType } from '@vunk/shared'
+import type { ElOption } from 'element-plus'
+
 
 
 export const props = {
   ..._VkfFormItemCtx.props,
   ...selectProps,
+
+  props: { // For Type
+    type: Object as PropType<{
+      label?: string;
+      value?: string;
+      disabled?: string;
+      options?: string;
+    }>,
+    default: () => ({}),
+  },
+
   options: {
     type: Array as PropType<VueComponentPropsType<typeof ElOption>[]> ,
     default: () => [],
