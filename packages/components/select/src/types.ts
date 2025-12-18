@@ -13,3 +13,11 @@ export interface Source<P = string> extends VueComponentPropsType<typeof VkfSele
   prop: P,
   templateType: 'VkfSelect',
 }
+
+
+export interface Props {
+  label?: string;
+  value?: string;
+  disabled?: string;
+  options?: string;
+}
