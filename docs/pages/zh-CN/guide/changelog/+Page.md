@@ -1,5 +1,9 @@
 # Changelog 更新日志
 
+## 2.16.6
+
++ [Select] fix: 继承 ElSelect 的 props、emit
+
 ## 2.16.4
 
 + [InputFile] fix: 添加 prop `slots` 用于自定义上传组件的 slot
