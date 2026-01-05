@@ -51,6 +51,11 @@ export default defineComponent({
       type: [Boolean, Function],
       default: false,
     },
+
+    previewLabel: {
+      type: String,
+      default: '预览',
+    },
   },
   emits: {
     remove: (e: UploadFile) => e,
@@ -175,7 +180,7 @@ export default defineComponent({
         round 
         @click="handlePreview(file)"
       >
-        预览
+        {{ previewLabel }}
       </ElButton>
 
       <!-- 下载 -->

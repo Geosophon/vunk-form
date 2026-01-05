@@ -177,6 +177,7 @@ export default defineComponent({
           :on-preview="onPreview"
           :preview="preview"
           :on-download="onDownload"
+          :preview-label="previewLabel"
           @remove="handleRemove"
         ></FileVue>
       </template>
