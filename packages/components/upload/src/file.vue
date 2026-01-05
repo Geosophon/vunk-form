@@ -166,13 +166,13 @@ export default defineComponent({
     <div
       v-if="listType === 'picture'"
       :class="nsUpload.be('list', 'item-file-actions')"
-    >
-      <!-- 预览 -->
+    > 
       <ElButton
         :disabled="!previewable"
+        :class="nsUpload.be('list', 'item-file-action-preview')"
         plain
         size="small"
-        round
+        round 
         @click="handlePreview(file)"
       >
         预览
@@ -237,6 +237,7 @@ export default defineComponent({
     v-if="listType === 'picture-card'"
     :class="nsUpload.be('list', 'item-actions')"
   >
+
     <!-- 预览 -->
     <span
       v-if="previewable"
