@@ -32,6 +32,7 @@ const preview = (uploadFile: UploadFile) => {
     :exceedable="true"
     :confirm-exceed="true"
     :preview="true"
+    :preview-label="'预览文件'"
     @preview="preview"
   ></VkfUpload>
 </template>
