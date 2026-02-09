@@ -6,6 +6,7 @@ import { NormalObject } from '@vunk/shared'
 import { VkfForm } from '@vunk/form'
 import { setData } from '@vunk/core'
 import { debounce } from 'lodash-es'
+import { useDataComputed } from '@vunk/core/composables'
 
 
 defineOptions({
@@ -19,7 +20,10 @@ const debounceRead = debounce(read, 300)
 const coreProps = _VkfTablesSelectCtx.createBindProps(props, ['getRows'])
 const coreEmits = _VkfTablesSelectCtx.createOnEmits(emit)
 
-const queryData = ref({} as NormalObject)
+const [queryData, setQueryData] = useDataComputed({
+  default: {},
+  key: 'query',
+}, props, emit)
 
 const tableState = reactive({
   data: [] as NormalObject[],
@@ -69,7 +73,7 @@ const defaultGetRows = async (ids: string[]) => {
         :form-items="queryItems"
         :inline="true"
         :data="queryData"
-        @set-data="setData(queryData, $event)"
+        @set-data="setQueryData"
       ></VkfForm>
       <slot name="dialog"></slot>
     </template>
