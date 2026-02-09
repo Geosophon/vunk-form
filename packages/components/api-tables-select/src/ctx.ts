@@ -44,10 +44,16 @@ export const props = {
     default: () => ([]),
   },
 
+  query: {
+    type: Object,
+    default: undefined,
+  },
+
 
 }
 
 export const emits = {
   ..._VkfTablesSelectCtx.emits,
+  'setData:query': null,
 }
 
