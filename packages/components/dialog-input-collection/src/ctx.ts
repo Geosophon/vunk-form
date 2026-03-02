@@ -60,8 +60,17 @@ export const props = {
     type: Array as PropType<Modules[]>,
     default: () => ['operations:add'],
   },
+
+  /**
+   * @description 正在编辑的 dialog 表单数据
+   */
+  formdata: {
+    type: Object as PropType<NormalObject>,
+    default: undefined,
+  },
 }
 
 export const emits = {
   'update:modelValue': null,
+  'update:formdata': null,
 }
