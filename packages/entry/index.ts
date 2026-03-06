@@ -22,6 +22,7 @@ export * from '@vunk-form/components/color-picker'
 export * from '@vunk-form/components/upload'
 
 export * from '@vunk-form/components/date-picker'
+export * from '@vunk-form/components/time-picker'
 export * from '@vunk-form/components/button'
 export * from '@vunk-form/components/cascader'
 export * from '@vunk-form/components/input-link'

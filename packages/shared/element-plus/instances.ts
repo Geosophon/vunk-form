@@ -20,5 +20,15 @@ export const datePickerEmits = {
   'keydown': null,
 }
 
+export const timePickerProps = {
+  ...timePickerDefaultProps,
+}
 
-
+export const timePickerEmits = {
+  'update:modelValue': null,
+  'change': null,
+  'focus': null,
+  'blur': null,
+  'visible-change': null,
+  'keydown': null,
+}
