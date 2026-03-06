@@ -1,5 +1,9 @@
 # Changelog 更新日志
 
+## 2.17.0
+
++ [TimePicker] 新增 component [VkfTimePicker](../../component/time-picker/+Page.md): 时间选择组件
+
 ## 2.16.8
 
 + [Select] fix: 继承 ElSelect 的 props、emit
