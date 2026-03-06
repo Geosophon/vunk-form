@@ -8,17 +8,6 @@ export type TimePickerSlots = {
   'range-separator'?: Func
 }
 
-export const timePickerEmits = {
-  'update:modelValue': null,
-  'change': null,
-  'focus': null,
-  'blur': null,
-  'visible-change': null,
-  'keydown': null,
-}
-
-
-
 export interface Source<P = string> 
 extends VueComponentPropsType<typeof VkfTimePicker>, BasicSource { 
   prop?: P,
