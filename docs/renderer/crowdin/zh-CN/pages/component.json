@@ -64,6 +64,10 @@
         "text": "DatePicker"
       },
       {
+        "link": "/time-picker",
+        "text": "TimePicker"
+      },
+      {
         "link": "/slider",
         "text": "Slider"
       },
