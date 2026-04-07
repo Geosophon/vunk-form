@@ -3,6 +3,7 @@ import { __VkfFormsProvider, VkfFormsProvider, VkfFormsView } from '@vunk-form/c
 import { __VkfForm, VkfForm } from '@vunk-form/components/form'
 import { reactive, ref } from 'vue'
 import { setData } from '@vunk/core'
+import { ElButton } from 'element-plus'
 
 const formItems1: __VkfForm.FormItem[] = [
   {
@@ -53,6 +54,9 @@ function hanleValidate () {
     <VkfForm
       :data="data1"
       :form-items="formItems1"
+      :segment-attrs="{
+        id: 'form1'
+      }"
       @set-data="setData(data1, $event)"
     ></VkfForm>
     <VkfForm
@@ -68,12 +72,16 @@ function hanleValidate () {
     </el-button>
     
     <VkfFormsView ref="formsRef">
-      <template #default="{ validate }">
+      <template #default="formCtx">
         <el-button
-          @click="validate"
+          @click="formCtx.validate"
         >
           验证
         </el-button>
+
+        <ElButton @click="() => console.log(formCtx)">
+          formCtx
+        </ElButton>
       </template>
     </VkfFormsView>
   </VkfFormsProvider>

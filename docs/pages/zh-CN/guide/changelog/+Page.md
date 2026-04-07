@@ -1,5 +1,29 @@
 # Changelog 更新日志
 
+## 2.17.0
+
++ [TimePicker] 新增 component [VkfTimePicker](../../component/time-picker/+Page.md): 时间选择组件
+
+## 2.16.8
+
++ [Select] fix: 继承 ElSelect 的 props、emit
++ [Select] fix: prop `props` 未生效 
+
+## 2.16.4
+
++ [InputFile] fix: 添加 prop `slots` 用于自定义上传组件的 slot
+
+## 2.16.3
+
++ [Upload] feat: 添加 prop `slots` 用于自定义上传组件的 slot
+
+## 2.16.2
+
++ [Radio] feat: 添加 slot `option` 用于自定义选项渲染
++ [Radio] feat: 添加 prop `type` 支持 'card' 类型的单
++ [Dialog] fix: 打开 Dialog 时调用 `clearValidate()` 而非 `resetFields()`
++ [Select] fix: Option props 按需绑定
+
 ## 2.16.1
 
 + [Select] feat: 添加 prop `optionChildrenProp` 用于支持树形结构的 options 数据

@@ -1,6 +1,6 @@
 <script lang="ts">
 import { props, emits } from './ctx'
-import { defineComponent, ref, watch, computed } from 'vue'
+import { defineComponent, ref, watch, computed, h, useSlots } from 'vue'
 import { VkfUpload } from '@vunk-form/components/upload'
 import { UploadFile, genFileId, UploadRawFile } from 'element-plus'
 
@@ -13,6 +13,7 @@ export default defineComponent({
   emits,
   setup (props, { emit }) {
     const fileList = ref<UploadFile[]>([])
+    const slots = useSlots()
 
     // File 转 UploadFile
     const fileToUploadFile = (file: File): UploadFile => {
@@ -77,19 +78,17 @@ export default defineComponent({
       action: '#', // 占位符，不会实际触发
     }))
 
-    return {
-      fileList,
-      uploadProps,
-      handleFileListChange,
-    }
+    return () => h(
+      VkfUpload,
+      {
+        ...uploadProps.value,
+        'onUpdate:file-list': handleFileListChange,
+      },
+      {
+        ...slots,
+        ...props.slots,
+      },
+    )
   },
 })
 </script>
-<template>
-  <VkfUpload
-    v-bind="uploadProps"
-    @update:file-list="handleFileListChange"
-  >
-    <slot></slot>
-  </VkfUpload>
-</template>

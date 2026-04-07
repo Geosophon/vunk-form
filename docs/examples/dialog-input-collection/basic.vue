@@ -86,11 +86,14 @@ const columns: __VkfDialogInputCollection.Column[] = [
 
 ]
 
+const formdata = ref({})
+
 
 </script>
 <template>
   <VkfDialogInputCollection
     v-model="data"
+    v-model:formdata="formdata"
     :columns="columns"
     :label="'Dialog Input Collection Example'"
     :label-actions="true"
@@ -109,4 +112,8 @@ const columns: __VkfDialogInputCollection.Column[] = [
       </ElButton>
     </template>
   </VkfDialogInputCollection>
+
+  <p>
+    当前正在编辑的表单数据：{{ formdata }}
+  </p>
 </template>

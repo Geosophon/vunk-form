@@ -2,11 +2,11 @@
 import type { AnyFunc } from '@vunk/shared'
 import type { ElForm } from 'element-plus'
 import { setData } from '@vunk/core'
-import { useDeferred } from '@vunk/core/composables'
+import { useDeferred, useModelComputed } from '@vunk/core/composables'
 import { VkfForm } from '@vunk-form/components/form'
 import { validateCatch as defaultValidateCatch } from '@vunk-form/shared/form'
 import { ElDialog } from 'element-plus'
-import { type PropType, ref, watch } from 'vue'
+import { type PropType, watch } from 'vue'
 
 const props = defineProps({
   title: {
@@ -38,10 +38,16 @@ const props = defineProps({
     type: Function as PropType<AnyFunc>,
     default: defaultValidateCatch,
   },
+  
+  formdata: null,
 })
-const emit = defineEmits(['update:modelValue', 'update:visible', 'change'])
+const emit = defineEmits(['update:modelValue', 'update:visible', 'change', 'update:formdata'])
 
-const formData = ref(props.modelValue)
+const formData = useModelComputed({
+  key: 'formdata',
+  default: {},
+}, props, emit)
+
 const formDef = useDeferred<InstanceType<typeof ElForm>>()
 formDef.promise.then((form) => {
   props.dialogFormProps.elRef?.(form)

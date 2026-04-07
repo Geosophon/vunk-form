@@ -2,6 +2,7 @@ import { BasicSource } from '@vunk-form/shared'
 import { __VkfButton } from '@vunk-form/components/button'
 import { __VkfInput } from '@vunk-form/components/input'
 import { __VkfDatePicker } from '@vunk-form/components/date-picker'
+import { __VkfTimePicker } from '@vunk-form/components/time-picker'
 import { __VkfSelect } from '@vunk-form/components/select'
 import { __VkfSwitch } from '@vunk-form/components/switch'
 import { __VkfInputNumber } from '@vunk-form/components/input-number'
@@ -19,6 +20,7 @@ import { IntoUndefined, Func } from '@vunk/core'
 export type VkfButtonSource<P = string>  = __VkfButton.Source<P>
 export type VkfInputSource<P = string>  = __VkfInput.Source<P>
 export type VkfDatePickerSource<P = string>  = __VkfDatePicker.Source<P>
+export type VkfTimePickerSource<P = string>  = __VkfTimePicker.Source<P>
 export type VkfSelectSource<P = string>  = __VkfSelect.Source<P>
 export type VkfSwitchSource<P = string>  = __VkfSwitch.Source<P>
 export type VkfInputNumberSource<P = string>  = __VkfInputNumber.Source<P>
@@ -42,6 +44,7 @@ export type CoreSource<P = string> = VkfInputSource<P>
 | VkfSwitchSource<P> 
 | VkfSelectSource<P>
 | VkfDatePickerSource<P>
+| VkfTimePickerSource<P>
 | VkfInputNumberSource<P>
 | VkfRadioSource<P>
 | VkfCheckboxSource<P>

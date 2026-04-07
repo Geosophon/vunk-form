@@ -21,7 +21,8 @@ const hasFooterSlot = computed(() => !!slots.footer)
 
 watch(() => props.modelValue, () => { // open 的时候，重置表单验证
   props.modelValue  && nextTick(() => {
-    formsRef.value?.forms.forEach(({ form }) => form.resetFields?.())
+    console.log('reset forms', formsRef.value?.forms)
+    formsRef.value?.forms.forEach(({ form }) => form.clearValidate?.())
   })
 })
 

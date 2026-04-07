@@ -14,6 +14,10 @@ export const props = {
     default: '',
   },
   preview: null,
+  previewLabel: {
+    type: String,
+    default: '预览',
+  },
   beforeUpload: {
     type: Function,
     default: undefined,
@@ -46,7 +50,12 @@ export const props = {
     default: false,
   },
 
-  
+
+  /**
+   * @description 同 el-upload 的 slots
+   */
+  slots: null,
+
 }
 
 export const createBindProps = bindPropsFactory(props)

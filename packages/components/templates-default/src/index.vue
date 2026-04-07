@@ -6,6 +6,7 @@ import { VkfInput } from '@vunk-form/components/input'
 import { VkfSwitch } from '@vunk-form/components/switch'
 import { VkfSelect } from '@vunk-form/components/select'
 import { VkfDatePicker } from '@vunk-form/components/date-picker'
+import { VkfTimePicker } from '@vunk-form/components/time-picker'
 import { pickObject } from '@vunk/core/shared/utils-object'
 import { VkfInputNumber } from '@vunk-form/components/input-number'
 import { VkfRadio } from '@vunk-form/components/radio'
@@ -26,6 +27,7 @@ export default defineComponent({
     VkfSwitch,
     VkfSelect,
     VkfDatePicker,
+    VkfTimePicker,
     VkfInputNumber,
     VkfRadio,
     VkfCheckbox,
@@ -146,6 +148,16 @@ export default defineComponent({
         v-bind="props" 
         @update:model-value="input"
       ></VkfDatePicker>
+    </template>
+  </VkfFormItemRendererTemplate>
+
+  <VkfFormItemRendererTemplate type="VkfTimePicker">
+    <template #default="{ props, value, input }">
+      <VkfTimePicker 
+        :model-value="value" 
+        v-bind="props" 
+        @update:model-value="input"
+      ></VkfTimePicker>
     </template>
   </VkfFormItemRendererTemplate>
 

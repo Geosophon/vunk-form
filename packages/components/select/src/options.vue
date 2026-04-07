@@ -12,6 +12,18 @@ export default defineComponent({
       type: String,
       default: '',
     },
+    labelProp: {
+      type: String,
+      default: 'label',
+    },
+    valueProp: {
+      type: String,
+      default: 'value',
+    },
+    disabledProp: {
+      type: String,
+      default: 'disabled',
+    },
   },
   setup (props, { slots }) {
     const ItemView = (item: NormalObject) => {
@@ -22,9 +34,9 @@ export default defineComponent({
 
       return isGroup ? (
         <ElOptionGroup
-          label={item.label}
-          key={item.value || item.label}
-          disabled={item.disabled}
+          label={item[props.labelProp]}
+          key={item[props.valueProp] || item[props.labelProp]}
+          disabled={item[props.disabledProp]}
         >
           {
             item[props.optionChildrenProp].map((childOption: NormalObject) => (
@@ -37,12 +49,17 @@ export default defineComponent({
         </ElOptionGroup>
       ) : (
         <ElOption
-          key={item.value}
-          value={item.value}
-          {...item}
+          key={item[props.valueProp] || item[props.labelProp]}
+          value={item[props.valueProp]}
+          class={item.class}
+          created={item.created}
+          disabled={item[props.disabledProp]}
+          label={item[props.labelProp]}
+          ref={item.ref}
+          style={item.style}
         >
           {{
-            default: () => slots.option ? slots.option(item) : item.label,
+            default: () => slots.option ? slots.option(item) : item[props.labelProp],
           }}
         </ElOption>
       )

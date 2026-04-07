@@ -1,6 +1,5 @@
-import { timePickerDefaultProps, ComponentSize, tagProps, useTooltipContentProps, DatePickType } from 'element-plus'
-import { PropType, Component } from 'vue'
-import { CircleClose, ArrowDown } from '@element-plus/icons-vue'
+import { timePickerDefaultProps,  DatePickType } from 'element-plus'
+import { PropType } from 'vue'
 
 export const datePickerProps = {
   ...timePickerDefaultProps,
@@ -21,154 +20,15 @@ export const datePickerEmits = {
   'keydown': null,
 }
 
-export const selectProps = {
-  name: String,
-  id: String,
-  modelValue: {
-    type: [Array, String, Number, Boolean, Object],
-    default: undefined,
-  },
-  autocomplete: {
-    type: String,
-    default: 'off',
-  },
-  automaticDropdown: Boolean,
-  size: {
-    type: String as PropType<ComponentSize>,
-  },
-  effect: {
-    type: String as PropType<'light' | 'dark' | string>,
-    default: 'light',
-  },
-  disabled: Boolean,
-  clearable: Boolean,
-  filterable: Boolean,
-  allowCreate: Boolean,
-  loading: Boolean,
-  popperClass: {
-    type: String,
-    default: '',
-  },
-  remote: Boolean,
-  loadingText: String,
-  noMatchText: String,
-  noDataText: String,
-  remoteMethod: Function,
-  filterMethod: Function,
-  multiple: Boolean,
-  multipleLimit: {
-    type: Number,
-    default: 0,
-  },
-  placeholder: {
-    type: String,
-  },
-  defaultFirstOption: Boolean,
-  reserveKeyword: {
-    type: Boolean,
-    default: true,
-  },
-  valueKey: {
-    type: String,
-    default: 'value',
-  },
-  collapseTags: Boolean,
-  collapseTagsTooltip: {
-    type: Boolean,
-    default: false,
-  },
-  teleported: useTooltipContentProps.teleported,
-  persistent: {
-    type: Boolean,
-    default: true,
-  },
-  clearIcon: {
-    type: [String, Object] as PropType<string | Component>,
-    default: CircleClose,
-  },
-  fitInputWidth: {
-    type: Boolean,
-    default: false,
-  },
-  suffixIcon: {
-    type: [String, Object] as PropType<string | Component>,
-    default: ArrowDown,
-  },
-   
-  tagType: { ...tagProps.type, default: 'info' },
+export const timePickerProps = {
+  ...timePickerDefaultProps,
 }
-export const selectEmits = {
+
+export const timePickerEmits = {
   'update:modelValue': null,
   'change': null,
-  'remove-tag': null,
-  'clear': null,
-  'visible-change': null,
   'focus': null,
   'blur': null,
+  'visible-change': null,
+  'keydown': null,
 }
-
-
-
-
-
-// export const cascaderProps = {
-//   ...CommonProps,
-//   size: {
-//     type: String as PropType<ComponentSize>,
-//     validator: isValidComponentSize,
-//   },
-//   placeholder: {
-//     type: String,
-//   },
-//   disabled: Boolean,
-//   clearable: Boolean,
-//   filterable: Boolean,
-//   filterMethod: {
-//     type: Function as PropType<
-//       (node: CascaderNode, keyword: string) => boolean
-//     >,
-//     default: (node: CascaderNode, keyword: string) =>
-//       node.text.includes(keyword),
-//   },
-//   separator: {
-//     type: String,
-//     default: ' / ',
-//   },
-//   showAllLevels: {
-//     type: Boolean,
-//     default: true,
-//   },
-//   collapseTags: Boolean,
-//   collapseTagsTooltip: {
-//     type: Boolean,
-//     default: false,
-//   },
-//   debounce: {
-//     type: Number,
-//     default: 300,
-//   },
-//   beforeFilter: {
-//     type: Function as PropType<(value: string) => boolean | Promise<any>>,
-//     default: () => true,
-//   },
-//   popperClass: {
-//     type: String,
-//     default: '',
-//   },
-//   teleported: useTooltipContentProps.teleported,
-
-//   tagType: { ...tagProps.type, default: 'info' },
-//   validateEvent: {
-//     type: Boolean,
-//     default: true,
-//   },
-// }
-// export const cascaderEmits = {
-//   [UPDATE_MODEL_EVENT]: null,
-//   [CHANGE_EVENT]: null,
-//   'focus': null,
-//   'blur': null,
-//   'visible-change': null,
-//   'expand-change': null,
-//   'remove-tag': null,
-// }

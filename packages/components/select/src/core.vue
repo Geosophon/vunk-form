@@ -9,7 +9,6 @@ import { useComputedReadonly } from '@vunk-form/composables'
 import Options from './options.vue'
 
 export default defineComponent({
-  name: 'VkfSelect',
   components: {
     VkfFormItem, 
     ElSelect: ElSelect as never, 
@@ -155,7 +154,10 @@ export default defineComponent({
 
       <Options
         :data="selectOptions"
-        :option-children-prop="optionChildrenProp"
+        :option-children-prop="props.options ?? optionChildrenProp"
+        :label-prop="props.label"
+        :value-prop="props.value"
+        :disabled-prop="props.disabled"
       >
         <template #option="e">
           <slot name="option" v-bind="e"></slot>

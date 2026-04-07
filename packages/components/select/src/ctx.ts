@@ -1,15 +1,28 @@
 import { _VkfFormItemCtx } from '@vunk-form/components/form-item'
-import { ElOption } from 'element-plus'
-import { selectProps, selectEmits } from '@vunk-form/shared/element-plus'
+import { selectProps, selectEmits } from 'element-plus'
 import { PropType } from 'vue'
 import { SelectSlots } from './types'
-import type { VueComponentPropsType } from '@vunk/core'
 import { bindPropsFactory, onEmitsFactory } from '@vunk/core/shared/utils-vue'
+import type { VueComponentPropsType } from '@vunk/shared'
+import type { ElOption } from 'element-plus'
+
 
 
 export const props = {
   ..._VkfFormItemCtx.props,
   ...selectProps,
+
+  modelValue: null,
+  props: { // For Type
+    type: Object as PropType<{
+      label?: string;
+      value?: string;
+      disabled?: string;
+      options?: string;
+    }>,
+    default: () => ({}),
+  },
+
   options: {
     type: Array as PropType<VueComponentPropsType<typeof ElOption>[]> ,
     default: () => [],
@@ -52,6 +65,7 @@ export const props = {
 
   /**
    * @description 若 option中含有该字段内容，则渲染为 Group
+   * @deprecated use props.options instead
    */
   optionChildrenProp: {
     type: String,
@@ -65,6 +79,7 @@ export const createBindProps = bindPropsFactory(props)
 
 export const emits = {
   ...selectEmits,
+  'update:modelValue': null,
 }
 
 export const createOnEmits = onEmitsFactory(emits)

@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { VkfApiTablesSelect, __VkfApiTablesSelect } from '@vunk-form/components/api-tables-select'
+import { setData } from '@vunk/core'
 import { __VkfForm } from '@vunk/form'
 import { ref } from 'vue'
 const data = Array.from({ length: 100 }).map((_, index) => ({
@@ -49,14 +50,19 @@ const queryItems: __VkfForm.FormItem[] = [
 
 
 const value = ref([])
+const query = ref({
+  label: 1,
+})
 </script>
 <template>
   {{ value }}
   <VkfApiTablesSelect
     v-model="value"
+    :query="query"
     :read-api="readApi"
     :columns="columns"
     :query-items="queryItems"
     class="select-w-full"
+    @set-data:query="setData(query, $event)"
   ></VkfApiTablesSelect>
 </template>

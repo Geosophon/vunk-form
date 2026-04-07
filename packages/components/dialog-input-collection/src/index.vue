@@ -266,9 +266,11 @@ const handleFormSetData = (e: SetDataEvent) => {
     <DialogForm
       v-model:visible="cuState.dialogVisible"
       v-model="cuState.data"
+      :formdata="formdata"
       :form-items="cuFormItems"
       :dialog-form-props="dialogFormProps"
       :validate-catch="validateCatch"
+      @update:formdata="$emit('update:formdata', $event)"
       @change="handleDialogFormChange"
     >
       <template #header>

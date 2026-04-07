@@ -14,7 +14,7 @@ import type {} from 'element-plus/es/utils'
 import type { UploadRawFile, OnExceed } from './types'
 
 export default defineComponent({
-  name: 'VkfUpload',
+
   components: {
     VkfFormItem,
     ElUpload,
@@ -177,6 +177,7 @@ export default defineComponent({
           :on-preview="onPreview"
           :preview="preview"
           :on-download="onDownload"
+          :preview-label="previewLabel"
           @remove="handleRemove"
         ></FileVue>
       </template>
