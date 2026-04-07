@@ -6,7 +6,7 @@ import { AnyFunc } from '@vunk/shared'
 
 export type SelectSlotsType = 'prefix' | 'empty' | 'label' | 'header' | 'footer' | 'tag' | 'loading' | 'label'
 
-export type SelectSlots = Record<SelectSlotsType, AnyFunc>
+export type SelectSlots = Partial<Record<SelectSlotsType, AnyFunc>> 
 
 export interface Source<P = string> extends VueComponentPropsType<typeof VkfSelect>, BasicSource{ 
   prop: P,
