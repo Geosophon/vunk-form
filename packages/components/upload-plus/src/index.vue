@@ -13,6 +13,7 @@ import { useModelComputed } from '@vunk/core/composables'
 import { restFetch as platformRestFetch } from '@skzz/platform/shared/fetch/platform'
 import { ToggleHandler as _ToggleHandler } from '@vunk/shared/class'
 import { AnyFunc } from '@vunk/core'
+import { useLocale } from '@vunk-form/composables/element-plus'
 import type { } from '@vunk/shared/class'
 
 const vLoading = _vLoading as never
@@ -24,6 +25,7 @@ defineOptions({
 
 const props = defineProps(dProps)
 const emit = defineEmits(emits)
+const { tr } = useLocale()
 const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
 const uuid = Math.random().toString(36).slice(-8)
 const containerFile = useModelComputed({
@@ -117,7 +119,7 @@ const handleUpload = async () => {
     fileStatus.value = Status.error
     ElMessage({
       type: 'error',
-      message: '上传失败',
+      message: tr('vkf.uploadPlus.uploadFailed', '上传失败'),
     })
     return
   }
@@ -134,7 +136,7 @@ const handleUpload = async () => {
         
     ElMessage({
       type: 'success',
-      message: '上传成功',
+      message: tr('vkf.uploadPlus.uploadSuccess', '上传成功'),
     })
     emit('success', mergedFile as FileInfo)
     fileStatus.value = Status.done
@@ -179,7 +181,7 @@ const handleUpload = async () => {
     fileStatus.value = Status.error
     ElMessage({
       type: 'error',
-      message: '上传失败',
+      message: tr('vkf.uploadPlus.uploadFailed', '上传失败'),
     })  
   })
 
@@ -287,7 +289,7 @@ function cFile () {
         
     ElMessage({
       type: 'error',
-      message: '合并失败',
+      message: tr('vkf.uploadPlus.mergeFailed', '合并失败'),
     })
 
     throw err
@@ -348,7 +350,7 @@ onBeforeUnmount(() => {
           }"
           :model-value="containerFile?.name"
           :prefix-icon="filePrefixIcon"
-          :placeholder="'请选择文件'"
+          :placeholder="tr('vkf.uploadPlus.selectFile', '请选择文件')"
         >
         </ElInput>
           
@@ -361,7 +363,7 @@ onBeforeUnmount(() => {
             <SuccessFilled></SuccessFilled>
           </ElIcon>
           <span class="vkf-upload-plus-msg">
-            上传成功
+            {{ tr('vkf.uploadPlus.uploadSuccess', '上传成功') }}
           </span>
 
            
@@ -416,7 +418,7 @@ onBeforeUnmount(() => {
           v-loading="merging"
           type="success"
         >
-          合并
+          {{ tr('vkf.uploadPlus.merge', '合并') }}
         </ElButton>
 
         <ElButton
@@ -424,7 +426,7 @@ onBeforeUnmount(() => {
           type="danger"
           @click="handlePause"
         >
-          暂停
+          {{ tr('vkf.common.pause', '暂停') }}
         </ElButton>
 
         <ElButton 
@@ -432,7 +434,7 @@ onBeforeUnmount(() => {
           type="success"
           disabled
         >
-          已传
+          {{ tr('vkf.uploadPlus.uploaded', '已传') }}
         </ElButton>
         
         <el-button 
@@ -441,7 +443,7 @@ onBeforeUnmount(() => {
           :disabled="!containerFile"
           @click="handleUpload"
         >
-          上传
+          {{ tr('vkf.common.upload', '上传') }}
         </el-button>
       </el-button-group>
     </div>

@@ -11,6 +11,7 @@ import { VkfRendererData } from '@vunk-form/components/renderer-data'
 import { VkfTemplateInstancesProvider } from '@vunk-form/components/template-instances-provider'
 import { VkfTemplatesDefault } from '@vunk-form/components/templates-default'
 import { useComputedReadonly } from '@vunk-form/composables'
+import { useLocale } from '@vunk-form/composables/element-plus'
 import { VkTableColumns } from '@vunk/plus/components/table-columns'
 import { ElButton, ElTable as _ElTable } from 'element-plus'
 import { cloneDeep } from 'lodash-es'
@@ -26,6 +27,7 @@ defineOptions({
 
 const props = defineProps(dProps)
 const emit = defineEmits(emits)
+const { tr } = useLocale()
 const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
 const readonly = useComputedReadonly(props)
 const formData = computed(() => {
@@ -132,7 +134,7 @@ const expandColumn = {
 } as __VkTableColumns.Source
 
 const buttonsColumn = computed(() => ({
-  label: '操作',
+  label: tr('vkf.inputCollection.operations', '操作'),
   align: 'center',
   width: '85',
   hidden: readonly.value || !props.splicable,

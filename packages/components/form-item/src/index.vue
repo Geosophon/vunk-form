@@ -2,8 +2,9 @@
 import { props } from './ctx'
 import { computed, defineComponent , h } from 'vue'
 import { createFormItemBindProps } from '@vunk-form/shared/element-plus'
-import { FormItemRule, useGlobalConfig } from 'element-plus'
+import { FormItemRule } from 'element-plus'
 import { useComputedReadonly, useRendererData } from '@vunk-form/composables'
+import { useLocale } from '@vunk-form/composables/element-plus'
 import { isPlainObject } from '@vunk/core/shared/utils-object'
 import { PATTERN_OPTIONS } from '@vunk-form/shared/rules'
 import FormItemCore from './core.vue'
@@ -20,29 +21,25 @@ export default defineComponent({
 
     const formItemBindProps = createFormItemBindProps(props, ['rules'])
     const readonly = useComputedReadonly(props)
-    const globalConfig = useGlobalConfig()
-
-    /**
-     * @example 'zh-cn'
-     */
-    const localeName = computed(() => {
-      return globalConfig.value?.locale?.name
-    })
+    const { tr } = useLocale()
 
     /* set Message */
-    const requiredMessage = `${props.label || '该字段'}不能为空`
+    const getDefaultLabel = () => props.label || tr('vkf.formItem.defaultField', '该字段')
     const setDefaultMessage = (rule: FormItemRule) => {
-      if (localeName.value === 'zh-cn')  {
-        if (rule.message) return
-        if (rule.required) {
-          rule.message = requiredMessage
-        } 
+      if (rule.message) return
+      if (rule.required) {
+        rule.message = tr('vkf.formItem.required', '{label}不能为空', {
+          label: getDefaultLabel(),
+        })
+      } 
 
-        const ruleInfo = PATTERN_OPTIONS.find(i => i.value === rule.pattern)
+      const ruleInfo = PATTERN_OPTIONS.find(i => i.value === rule.pattern)
 
-        if (ruleInfo) {
-          rule.message = `输入 ${props.label || '该字段'} ${ruleInfo.title}`
-        }
+      if (ruleInfo) {
+        rule.message = tr('vkf.formItem.pattern', '输入 {label} {pattern}', {
+          label: getDefaultLabel(),
+          pattern: ruleInfo.title,
+        })
       }
     }
     const rules = computed(() => {

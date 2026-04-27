@@ -6,6 +6,7 @@ import { ElButton, ElIcon, FormItemRule } from 'element-plus'
 import { Right } from '@element-plus/icons-vue'
 import { isPlainObject } from '@vunk/core/shared/utils-object'
 import { useComputedReadonly } from '@vunk-form/composables'
+import { useLocale } from '@vunk-form/composables/element-plus'
 export default defineComponent({
   name: 'VkfInputLink',
   components: {
@@ -17,6 +18,11 @@ export default defineComponent({
     const coreProps = _VkfInputCtx.createBindProps(props)
     const coreEmits = _VkfInputCtx.createOnEmits(emit)
     const readonly = useComputedReadonly(props)
+    const { tr } = useLocale()
+
+    const inputLabel = computed(() => props.label || tr('vkf.inputLink.label', '回填地址'))
+    const inputPlaceholder = computed(() => props.placeholder || tr('vkf.inputLink.placeholder', '上传文件后, 将文件下载地址粘贴到此处'))
+    const theReferenceLabel = computed(() => props.referenceLabel || tr('vkf.inputLink.referenceLabel', '参考地址'))
 
     const createAppendEl = (url?: string) =>  () => h(
       ElButton, {
@@ -35,7 +41,7 @@ export default defineComponent({
       const data = [
         {
           pattern: /^(http|https):\/\/([\w.]+\/?)\S*$/,
-          message: '请输入正确的链接地址',
+          message: tr('vkf.inputLink.invalidUrl', '请输入正确的链接地址'),
         },
       ] as FormItemRule[]
 
@@ -54,7 +60,10 @@ export default defineComponent({
       coreProps,
       coreEmits,
       createAppendEl,
+      inputLabel,
+      inputPlaceholder,
       rules,
+      theReferenceLabel,
       readonly, 
     }
   },
@@ -63,7 +72,7 @@ export default defineComponent({
 <template>
   <div class="vkf-form-item vkf-input-link">
     <VkfInput 
-      :label="referenceLabel"
+      :label="theReferenceLabel"
       :disabled="true"
       :model-value="referenceUrl ?? uploadUrl"
       :input-slots="{
@@ -75,6 +84,8 @@ export default defineComponent({
     <VkfInput
       v-if="!referenceOnly"
       v-bind="coreProps"
+      :label="inputLabel"
+      :placeholder="inputPlaceholder"
       :rules="rules"
       :readonly="readonly"
       :type="readonly ? 'text' : type"

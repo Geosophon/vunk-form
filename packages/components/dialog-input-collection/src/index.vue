@@ -7,6 +7,7 @@ import { ensetData, getValue } from '@vunk/core'
 import { _VkfFormItemCtx, VkfFormItem } from '@vunk-form/components/form-item'
 import { VkfInformationRenderer } from '@vunk-form/components/information-renderer'
 import { useComputedReadonly } from '@vunk-form/composables'
+import { useLocale } from '@vunk-form/composables/element-plus'
 import { VkAvatar } from '@vunk/plus/components/avatar'
 import { VkTableColumns } from '@vunk/plus/components/table-columns'
 import { CRUD } from '@vunk/shared/enum'
@@ -31,6 +32,8 @@ defineOptions({
 const props = defineProps(dProps)
 
 const emit = defineEmits(emits)
+
+const { tr } = useLocale()
 
 const ElTable = _ElTable as never
 
@@ -98,7 +101,7 @@ const fullColumns = computed(() => {
 })
 
 const buttonsColumn = computed(() => ({
-  label: '操作',
+  label: tr('vkf.dialogInputCollection.operations', '操作'),
   align: 'center',
   width: '85',
   hidden: readonly.value || !props.splicable,
@@ -126,10 +129,10 @@ const buttonsColumn = computed(() => ({
       </ElButton>
 
       <ElPopconfirm
-        title="确定删除吗？"
+        title={tr('vkf.dialogInputCollection.deleteConfirm', '确定删除吗？')}
         onConfirm={() => handleMinus($index)}
-        confirmButtonText="删除"
-        cancelButtonText="取消"
+        confirmButtonText={tr('el.upload.delete', '删除')}
+        cancelButtonText={tr('el.popconfirm.cancelButtonText', '取消')}
       >
         {{
           reference: () => (
@@ -239,7 +242,7 @@ const handleFormSetData = (e: SetDataEvent) => {
           size="small" :icon="Plus"
           @click="handlePlus(-1)"
         >
-          添加
+          {{ tr('vkf.dialogInputCollection.add', '添加') }}
         </ElButton>
       </template>
 
@@ -248,7 +251,7 @@ const handleFormSetData = (e: SetDataEvent) => {
         class="vkf-dialog-input-collection-options"
       >
         <ElButton type="primary" @click="handlePlus(-1)">
-          添加
+          {{ tr('vkf.dialogInputCollection.add', '添加') }}
         </ElButton>
       </div>
 

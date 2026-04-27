@@ -9,15 +9,16 @@ import { compareArray } from '@vunk/shared/array'
 import { NormalObject } from '@vunk/shared'
 import { isNotEmptyObject } from '@vunk/shared/object'
 import { useComputedReadonly } from '@vunk-form/composables'
+import { useLocale } from '@vunk-form/composables/element-plus'
 
 export default defineComponent({
   name: 'VkfTablesSelect',
-  inheritAttrs: false,
   components: {
     VkfSelect, 
     VkTablesV1Checkbox,
     ElDialog,
   },
+  inheritAttrs: false,
   props,
   emits,
   setup (props, { emit }) {
@@ -25,6 +26,7 @@ export default defineComponent({
     const tablesProps = _VkTablesV1CheckboxCtx.createBindProps(props, ['modelValue'])
     const tablesEmits = _VkTablesV1CheckboxCtx.createOnEmits(emit, ['update:modelValue'])
     const readonly = useComputedReadonly(props)
+    const { tr } = useLocale()
     const dialogVisible = ref(false)
 
 
@@ -153,6 +155,7 @@ export default defineComponent({
       selectValue,
       theModelValue,
       readonly,
+      tr,
     }
   },
 })
@@ -177,7 +180,7 @@ export default defineComponent({
 
   <ElDialog
     v-model="dialogVisible"
-    :title="placeholder || label || '请选择'"
+    :title="placeholder || label || tr('el.select.placeholder', '请选择')"
     append-to-body
     :model-class="'vkf-tables-select__model'"
     class="vkf-tables-select__dialog"

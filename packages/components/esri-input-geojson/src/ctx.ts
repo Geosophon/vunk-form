@@ -75,7 +75,7 @@ export const props = {
   },
   dialogEditTitle: {
     type: String,
-    default: '绘制图斑',
+    default: undefined,
   },
 
   flying: {

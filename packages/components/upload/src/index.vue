@@ -8,6 +8,7 @@ import { createUploadBindProps } from '@vunk-form/shared/element-plus'
 import FileVue from './file.vue'
 import type { AnyFunc, Func } from '@vunk/core'
 import { useComputedReadonly } from '@vunk-form/composables'
+import { useLocale } from '@vunk-form/composables/element-plus'
 import progress, { Effect } from '@vunk-form/shared/progress-it'
 
 import type {} from 'element-plus/es/utils'
@@ -25,6 +26,7 @@ export default defineComponent({
   emits,
   setup (props, { emit }) {
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
+    const { tr } = useLocale()
     const coreBindProps = createUploadBindProps(props, ['disabled', 'fileList', 'beforeUpload', 'onSuccess'])
     const uploadRef = shallowRef<{ 
       handleRemove: AnyFunc,
@@ -58,11 +60,11 @@ export default defineComponent({
 
         if (props.confirmExceed) {
           ElMessageBox.confirm(
-            `已超过最大上传数量限制，是否使用新文件重新上传？`,
-            '提示',
+            tr('vkf.upload.exceedConfirm', '已超过最大上传数量限制，是否使用新文件重新上传？'),
+            tr('el.messagebox.title', '提示'),
             {
-              confirmButtonText: '继续',
-              cancelButtonText: '取消',
+              confirmButtonText: tr('el.upload.continue', '继续'),
+              cancelButtonText: tr('el.messagebox.cancel', '取消'),
               type: 'warning',
             },
           ).then(doUpload)
@@ -129,6 +131,7 @@ export default defineComponent({
       // onProgress,
       beforeUpload,
       handleExceed,
+      tr,
     }
   },
 })
@@ -156,7 +159,7 @@ export default defineComponent({
     >
       <slot>
         <ElLink :type="'primary'">
-          + 选择文件
+          + {{ tr('vkf.upload.selectFile', '选择文件') }}
         </ElLink>
       </slot>
 
@@ -189,7 +192,7 @@ export default defineComponent({
         'is-readonly': readonly,
         'is-empty': fileList?.length === 0
       }"
-    >暂无</span>
+    >{{ tr('vkf.upload.empty', '暂无') }}</span>
   </VkfFormItem>
 </template>
 
