@@ -19,11 +19,11 @@ export const props = {
   },
   endPlaceholder: {
     type: String,
-    default: '结束时间',
+    default: undefined,
   },
   startPlaceholder: {
     type: String,
-    default: '开始时间',
+    default: undefined,
   },
   startValue: {
     type: String,

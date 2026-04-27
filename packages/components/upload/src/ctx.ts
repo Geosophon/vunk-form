@@ -16,7 +16,7 @@ export const props = {
   preview: null,
   previewLabel: {
     type: String,
-    default: '预览',
+    default: undefined,
   },
   beforeUpload: {
     type: Function,

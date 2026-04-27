@@ -6,7 +6,8 @@ import { Check, CircleCheck, Close, Delete, Document, Download, ZoomIn } from '@
 import { RestFetch } from '@vunk/core/shared/utils-fetch'
 import { NOOP } from '@vunk/core/shared/utils-function'
 import { isCallable } from '@vunk/shared/function'
-import { ElButton, ElIcon, ElProgress, useLocale, useNamespace } from 'element-plus'
+import { useLocale } from '@vunk-form/composables/element-plus'
+import { ElButton, ElIcon, ElProgress, useNamespace } from 'element-plus'
 import { computed, defineComponent } from 'vue'
 
 const restFetch = new RestFetch({
@@ -54,7 +55,7 @@ export default defineComponent({
 
     previewLabel: {
       type: String,
-      default: '预览',
+      default: undefined,
     },
   },
   emits: {
@@ -63,7 +64,7 @@ export default defineComponent({
   setup (props, { emit }) {
     const nsUpload = useNamespace('upload')
     const nsIcon = useNamespace('icon')
-    const { t } = useLocale()
+    const { tr } = useLocale()
     const handleRemove = (file = props.file) => {
       emit('remove', file)
     }
@@ -94,6 +95,7 @@ export default defineComponent({
       }
       return props.preview
     })
+    const previewText = computed(() => props.previewLabel || tr('el.upload.preview', '预览'))
 
     const handlePreview = (file = props.file) => {
       previewable.value && props.onPreview(file)
@@ -101,12 +103,13 @@ export default defineComponent({
 
     return {
       handleRemove,
-      t,
       nsIcon,
       nsUpload,
       handleDownload,
       handlePreview,
+      previewText,
       previewable,
+      tr,
     }
   },
 })
@@ -180,7 +183,7 @@ export default defineComponent({
         round 
         @click="handlePreview(file)"
       >
-        {{ previewLabel }}
+        {{ previewText }}
       </ElButton>
 
       <!-- 下载 -->
@@ -191,7 +194,7 @@ export default defineComponent({
         type="primary"
         @click="handleDownload(file)"
       >
-        下载
+        {{ tr('vkf.upload.download', '下载') }}
       </ElButton>
     </div>
 

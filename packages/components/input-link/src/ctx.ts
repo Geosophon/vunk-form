@@ -14,12 +14,12 @@ export const props = {
   
   label: {
     type: String,
-    default: '回填地址',
+    default: undefined,
   },
 
   placeholder: {
     type: String,
-    default: '上传文件后, 将文件下载地址粘贴到此处',
+    default: undefined,
   },
   readonly: {
     type: Boolean,
@@ -55,7 +55,7 @@ export const props = {
    */
   referenceLabel: {
     type: String,
-    default: '参考地址',
+    default: undefined,
   },
 
   modelValue: {
