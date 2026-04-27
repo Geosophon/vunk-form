@@ -1,5 +1,12 @@
 # Changelog 更新日志
 
+## 2.18.0
+
++ [Locale] 新增 package `@vunk-form/locale`: 提供 vunk-form 语言包片段，可与 Element Plus locale 合并后交给 `ElConfigProvider` 控制
++ [Composables] feat: 新增 `@vunk-form/composables/element-plus` 下的 `useLocale()`, 提供带 fallback 的 `tr()` 翻译方法
++ [DialogInputCollection] feat: 默认操作文案、删除确认和弹窗按钮支持 `ElConfigProvider` 国际化 [查看示例](../../component/dialog-input-collection/+Page.md#configprovider-locale)
++ [Components] feat: Upload、UploadPlus、DownloadPlus、InputCollection、InputLink、DatePickerRange、TablesSelect、VarDatetimePicker、EsriInputGeojson、FormItem 等默认文案接入国际化
+
 ## 2.17.0
 
 + [TimePicker] 新增 component [VkfTimePicker](../../component/time-picker/+Page.md): 时间选择组件
