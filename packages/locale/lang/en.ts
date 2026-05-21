@@ -3,13 +3,13 @@ const en = {
   vkf: {
     common: {
       operations: 'Operations',
+      add: 'Add',
+      delete: 'Delete',
       pause: 'Pause',
       upload: 'Upload',
       download: 'Download',
     },
     dialogInputCollection: {
-      operations: 'Operations',
-      add: 'Add',
       deleteConfirm: 'Delete this item?',
     },
     downloadPlus: {
@@ -26,9 +26,6 @@ const en = {
       required: '{label} is required',
       pattern: 'Enter {label}: {pattern}',
     },
-    inputCollection: {
-      operations: 'Operations',
-    },
     inputLink: {
       label: 'Backfill URL',
       placeholder: 'Paste the file download URL here after uploading',
@@ -39,7 +36,6 @@ const en = {
       selectFile: 'Select file',
       empty: 'No file',
       exceedConfirm: 'The file limit has been exceeded. Replace existing files with the new files?',
-      download: 'Download',
     },
     uploadPlus: {
       selectFile: 'Select file',

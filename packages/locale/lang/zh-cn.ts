@@ -3,13 +3,13 @@ const zhCn = {
   vkf: {
     common: {
       operations: '操作',
+      add: '添加',
+      delete: '删除',
       pause: '暂停',
       upload: '上传',
       download: '下载',
     },
     dialogInputCollection: {
-      operations: '操作',
-      add: '添加',
       deleteConfirm: '确定删除吗？',
     },
     downloadPlus: {
@@ -26,9 +26,6 @@ const zhCn = {
       required: '{label}不能为空',
       pattern: '输入 {label} {pattern}',
     },
-    inputCollection: {
-      operations: '操作',
-    },
     inputLink: {
       label: '回填地址',
       placeholder: '上传文件后, 将文件下载地址粘贴到此处',
@@ -39,7 +36,6 @@ const zhCn = {
       selectFile: '选择文件',
       empty: '暂无',
       exceedConfirm: '已超过最大上传数量限制，是否使用新文件重新上传？',
-      download: '下载',
     },
     uploadPlus: {
       selectFile: '请选择文件',

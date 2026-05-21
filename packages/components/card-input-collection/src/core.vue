@@ -11,6 +11,7 @@ import { VkfTemplatesDefault } from '@vunk-form/components/templates-default'
 import { VkfTemplateInstancesProvider } from '@vunk-form/components/template-instances-provider'
 import { VkfFormItemRenderer } from '@vunk-form/components/form-item-renderer'
 import { VkfRendererData } from '@vunk-form/components/renderer-data'
+import { useLocale } from '@vunk-form/composables/element-plus'
 import { isCallable } from '@vunk/shared/function'
 import { Plus } from '@element-plus/icons-vue'
 
@@ -22,6 +23,7 @@ const props = defineProps(dProps)
 const emit = defineEmits(emits)
 const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
 const readonly = useComputedReadonly(props)
+const { tr } = useLocale()
 const formData = computed(() => {
   if (!props.prop || props.prop.length === 0) {
     return props.modelValue
@@ -120,7 +122,7 @@ function createTheFormItems (index: number) {
           size="small" :icon="Plus"
           @click="handlePlus(-1)"
         >
-          添加
+          {{ tr('vkf.common.add', '添加') }}
         </ElButton>
       </template>
 
@@ -129,7 +131,7 @@ function createTheFormItems (index: number) {
         class="vkf-card-input-collection-options"
       >
         <ElButton type="primary" @click="handlePlus(-1)">
-          添加
+          {{ tr('vkf.common.add', '添加') }}
         </ElButton>
       </div>
 
@@ -165,7 +167,7 @@ function createTheFormItems (index: number) {
                 type="primary"
                 @click="() => handlePlus(index)"
               >
-                添加
+                {{ tr('vkf.common.add', '添加') }}
               </ElButton>
 
               <ElButton
@@ -173,7 +175,7 @@ function createTheFormItems (index: number) {
                 :disabled="modelValue.length <= 1 && props.keepLast"
                 @click="() => handleMinus(index)"
               >
-                删除
+                {{ tr('vkf.common.delete', '删除') }}
               </ElButton>
             </div>
           </template>
