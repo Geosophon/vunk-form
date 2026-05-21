@@ -101,7 +101,7 @@ const fullColumns = computed(() => {
 })
 
 const buttonsColumn = computed(() => ({
-  label: tr('vkf.dialogInputCollection.operations', '操作'),
+  label: tr('vkf.common.operations', '操作'),
   align: 'center',
   width: '85',
   hidden: readonly.value || !props.splicable,
@@ -131,7 +131,7 @@ const buttonsColumn = computed(() => ({
       <ElPopconfirm
         title={tr('vkf.dialogInputCollection.deleteConfirm', '确定删除吗？')}
         onConfirm={() => handleMinus($index)}
-        confirmButtonText={tr('el.upload.delete', '删除')}
+        confirmButtonText={tr('vkf.common.delete', '删除')}
         cancelButtonText={tr('el.popconfirm.cancelButtonText', '取消')}
       >
         {{
@@ -242,7 +242,7 @@ const handleFormSetData = (e: SetDataEvent) => {
           size="small" :icon="Plus"
           @click="handlePlus(-1)"
         >
-          {{ tr('vkf.dialogInputCollection.add', '添加') }}
+          {{ tr('vkf.common.add', '添加') }}
         </ElButton>
       </template>
 
@@ -251,7 +251,7 @@ const handleFormSetData = (e: SetDataEvent) => {
         class="vkf-dialog-input-collection-options"
       >
         <ElButton type="primary" @click="handlePlus(-1)">
-          {{ tr('vkf.dialogInputCollection.add', '添加') }}
+          {{ tr('vkf.common.add', '添加') }}
         </ElButton>
       </div>
 

@@ -134,7 +134,7 @@ const expandColumn = {
 } as __VkTableColumns.Source
 
 const buttonsColumn = computed(() => ({
-  label: tr('vkf.inputCollection.operations', '操作'),
+  label: tr('vkf.common.operations', '操作'),
   align: 'center',
   width: '85',
   hidden: readonly.value || !props.splicable,
@@ -286,7 +286,7 @@ function getExpandRowKeys () {
           size="small" :icon="Plus"
           @click="addToFirst"
         >
-          添加
+          {{ tr('vkf.common.add', '添加') }}
         </ElButton>
       </template>
 
@@ -295,7 +295,7 @@ function getExpandRowKeys () {
         class="vkf-input-collection-options"
       >
         <ElButton type="primary" @click="addToFirst">
-          添加
+          {{ tr('vkf.common.add', '添加') }}
         </ElButton>
       </div>
 

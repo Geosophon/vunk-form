@@ -194,7 +194,7 @@ export default defineComponent({
         type="primary"
         @click="handleDownload(file)"
       >
-        {{ tr('vkf.upload.download', '下载') }}
+        {{ tr('vkf.common.download', '下载') }}
       </ElButton>
     </div>
 
