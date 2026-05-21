@@ -61,7 +61,7 @@ export default series(
 
       const cjsPath = replaceRight(item.id, '.mjs', '.cjs')
   
-      let relativePath = path.relative(distDir, item.pid).replace(/\\/g, '/')
+      let relativePath = path.relative(distDir, item.pid as string).replace(/\\/g, '/')
       
       relativePath = relativePath 
         ?  './' + relativePath
@@ -78,11 +78,29 @@ export default series(
   
     })
   
+    const srcTypeEntries = distTree
+      .filter(item => item.filename === 'types.d.ts' && path.basename(item.pid as string) === 'src')
+      
+    srcTypeEntries.forEach(item => {
+      let relativePath = path.relative(distDir, item.pid as string).replace(/\\/g, '/')
+
+      relativePath = relativePath 
+        ?  './' + relativePath
+        : '.'
+
+      const relativeFile = `${relativePath}` + `/${item.filename}`
+      const relativeEntry = replaceRight(relativeFile, '.d.ts', '')
+
+      jsonObj.exports[relativeEntry] = {
+        types: relativeFile,
+      }
+    })
+  
     const cssEntries = distTree
       .filter(item => item.filename === 'index.css')
       
     cssEntries.forEach(item => {
-      let relativePath = path.relative(distDir, item.pid).replace(/\\/g, '/')
+      let relativePath = path.relative(distDir, item.pid as string).replace(/\\/g, '/')
   
       relativePath = relativePath 
         ?  './' + relativePath
