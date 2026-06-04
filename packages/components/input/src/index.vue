@@ -54,3 +54,9 @@ export default defineComponent({
     <slot name="formItem"></slot>
   </VkfFormItem>
 </template>
+<style>
+.el-input .el-input__icon:dir(rtl) {
+  margin-left: 0;
+  margin-inline-start: 8px;
+}
+</style>

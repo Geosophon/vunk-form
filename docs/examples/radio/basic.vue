@@ -1,7 +1,6 @@
 <script lang="tsx" setup>
 import { VkfRadio } from '@vunk-form/components/radio'
 import { NormalObject, VueComponentPropsType } from '@vunk/core'
-import size from 'esri/smartMapping/renderers/size'
 import { ref } from 'vue'
 
 const data = ref('')

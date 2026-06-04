@@ -31,6 +31,7 @@ const coreProps = computed(() => {
   } else {
     obj.label = props.item.value
   }
+
   return obj as RadioProps
 })
     

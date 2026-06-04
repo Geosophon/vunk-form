@@ -18,6 +18,11 @@ export const props = {
     type: Object as PropType<InputNumberSlots>,
     default: undefined,
   },
+
+  width: {
+    type: [String, Number],
+    default: '150px',
+  },
 }
 export const createBindProps = bindPropsFactory(props)
 

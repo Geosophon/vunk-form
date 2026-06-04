@@ -21,7 +21,7 @@ export default defineComponent({
   setup (props, { emit }) {
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
  
-    const coreBindProps = createRadioGroupBindProps(props, ['disabled'])
+    const coreBindProps = createRadioGroupBindProps(props, ['disabled', 'type'])
     const coreOnEmits = createRadioGroupOnEmits(emit)
 
     const options = computed(() => {
@@ -74,6 +74,7 @@ export default defineComponent({
       }"
       v-bind="coreBindProps"
       :disabled="readonly || disabled"
+      :type="type === 'card' ? 'button' : type"
       v-on="coreOnEmits"
     >
       <OptionView
