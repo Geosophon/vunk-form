@@ -12,8 +12,8 @@ export const props = {
     default: () => [],
   },
   type: {
-    type: String as PropType<'button'|'default'>,
-    default: 'default',
+    type: String as PropType<'button'|'checkbox'>,
+    default: 'checkbox',
   },
   defaultModelValue: {
     type: Array as PropType<any[]>,

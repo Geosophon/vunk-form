@@ -145,4 +145,9 @@ export default defineComponent({
 .vkf-form-item.is-empty-label > .el-form-item__label{
   display: none;
 }
+
+.vkf-form-item .el-form-item__label:dir(rtl){
+  padding: 0 0 0 12px;
+}
+
 </style>
