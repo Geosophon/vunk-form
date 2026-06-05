@@ -2,3 +2,7 @@ packages:
   - internal/*
   - packages/*
   - docs
+allowBuilds:
+  '@vaadin/vaadin-usage-statistics': true
+  esbuild: true
+  vue-demi: true
