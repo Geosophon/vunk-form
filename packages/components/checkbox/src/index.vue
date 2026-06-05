@@ -126,4 +126,64 @@ export default defineComponent({
 .el-checkbox-group.is-readonly .el-checkbox-button.is-disabled .el-checkbox-button__inner{
   cursor: var(--el-readonly-cursor);
 }
+
+/* RTL support
+   element-plus 的 checkbox / checkbox-button 使用物理属性编写样式，
+   下面的 :dir(rtl) 块把这些翻到对侧。能用 inline-* 逻辑属性的优先使用。*/
+
+/* 1. el-checkbox 间距 — LTR 是 margin-right: 30px，RTL 用 margin-inline-end 翻到左侧 */
+.el-checkbox:dir(rtl) {
+  margin-right: 0;
+  margin-inline-end: 30px;
+}
+.el-checkbox:last-of-type:dir(rtl) {
+  margin-inline-end: 0;
+}
+
+/* 2. el-checkbox 标签内边距 — LTR 是 padding-left: 8px = padding-inline-start: 8px
+   翻到 RTL 后 inline-start 落在物理右，逻辑属性自动适配。*/
+.el-checkbox__label:dir(rtl) {
+  padding-left: 0;
+  padding-inline-start: 8px;
+}
+
+/* 3. el-checkbox-button 圆角
+   border-radius 没有逻辑版本，按 TL TR BR BL 物理翻即可。*/
+.el-checkbox-button:first-child .el-checkbox-button__inner:dir(rtl) {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-top-right-radius: var(--el-border-radius-base);
+  border-bottom-right-radius: var(--el-border-radius-base);
+}
+.el-checkbox-button:last-child .el-checkbox-button__inner:dir(rtl) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  border-top-left-radius: var(--el-border-radius-base);
+  border-bottom-left-radius: var(--el-border-radius-base);
+}
+
+/* 4. el-checkbox-button 选中态的分割线 box-shadow
+   box-shadow 没有逻辑版本，用 offset-x 翻方向。*/
+.el-checkbox-button.is-checked .el-checkbox-button__inner:dir(rtl) {
+  box-shadow: 1px 0 0 0 var(--el-color-primary-light-7);
+}
+
+/* 5. el-checkbox-button is-checked 第一个的边框 — LTR 是 border-left = border-inline-start
+   翻到 RTL 后 inline-start 自动落在物理右。*/
+.el-checkbox-button.is-checked:first-child .el-checkbox-button__inner:dir(rtl) {
+  border-inline-start-color: var(--el-checkbox-button-checked-border-color);
+}
+
+/* 6. el-checkbox-button is-disabled 第一个的边框 — 同上 */
+.el-checkbox-button.is-disabled:first-child .el-checkbox-button__inner:dir(rtl) {
+  border-inline-start-color: var(--el-button-disabled-border-color);
+}
+
+/* 7. readonly 状态 — 同样需要翻向 */
+.el-checkbox-group.is-readonly .el-checkbox-button.is-checked:first-child .el-checkbox-button__inner:dir(rtl) {
+  border-inline-start-color: var(--el-checkbox-button-checked-border-color);
+}
+.el-checkbox-group.is-readonly .el-checkbox-button.is-checked .el-checkbox-button__inner:dir(rtl) {
+  box-shadow: 1px 0 0 0 var(--el-color-primary-light-7);
+}
 </style>
