@@ -32,17 +32,7 @@ export const useRtl = (
     void tick.value
     const el = target.value
     if (!el) return false
-
-    if (typeof el.matches === 'function') {
-      try {
-        if (el.matches(':dir(rtl)')) return true
-        if (el.matches(':dir(ltr)')) return false
-      } catch {
-        // :dir() unsupported (older Safari), fall through to getComputedStyle
-      }
-    }
-
-    return window.getComputedStyle(el).direction === 'rtl'
+    return el.matches(':dir(rtl)') || getComputedStyle(el).direction === 'rtl'
   })
 
   let observer: MutationObserver | null = null
