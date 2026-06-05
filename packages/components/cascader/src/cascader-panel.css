@@ -1,0 +1,94 @@
+/* RTL support for the el-cascader panel
+   ---------------------------------------------------------------
+   element-plus 的 cascader panel（el-cascader-panel、el-cascader-menu、
+   el-cascader-node、__suggestion-* 等）整体被 teleport 到 body，不在
+   dir="rtl" 祖先作用域内，所以这里用 .el-popper.is-rtl 作为入口选择器。
+   form-item 已经在 .el-popper.is-rtl 根上设了 direction: rtl，flex
+   布局（cascader-panel 的多列菜单、suggestion-item）自动反向。
+   这里只补 element-plus 用物理属性写死的部分。*/
+
+/* 1. cascader-menu 之间的分隔线：LTR 用 border-right，RTL 翻成 border-left
+   :last-child 仍按 DOM 顺序选最右原始菜单；视觉翻向后它到了面板最左，
+   仍把左边框去掉，左边菜单之间由 border-left 分隔。*/
+.el-popper.is-rtl .el-cascader-menu {
+  border-right: none;
+  border-left: var(--el-cascader-menu-border);
+}
+.el-popper.is-rtl .el-cascader-menu:last-child {
+  border-left: none;
+}
+
+/* 2. cascader-node padding：原本 0 30px 0 20px，postfix 在 right: 10px；
+   RTL 下 postfix 改到左边、prefix 改到右边，所以 padding 镜像。*/
+.el-popper.is-rtl .el-cascader-node {
+  padding: 0 20px 0 30px;
+}
+
+/* 3. cascader-node prefix/postfix 翻向 */
+.el-popper.is-rtl .el-cascader-node__prefix {
+  left: auto;
+  right: 10px;
+}
+.el-popper.is-rtl .el-cascader-node__postfix {
+  right: auto;
+  left: 10px;
+}
+/* postfix 里的 arrow-right（节点可展开的指示箭头），RTL 下应指向左 */
+.el-popper.is-rtl .el-cascader-node__postfix.arrow-right {
+  transform: rotate(180deg);
+}
+
+/* 4. cascader-node 文本对齐 */
+.el-popper.is-rtl .el-cascader-node__label {
+  text-align: right;
+}
+
+/* 5. cascader-node 内部 radio 子元素
+   LTR 下级联面板里强制 margin-right: 0、radio__label padding-left: 0；
+   用 logical 属性翻到 inline-start 侧。*/
+.el-popper.is-rtl .el-cascader-node > .el-radio {
+  margin-right: 0;
+  margin-inline-end: 0;
+}
+.el-popper.is-rtl .el-cascader-node > .el-radio .el-radio__label {
+  padding-left: 0;
+  padding-inline-start: 0;
+}
+
+/* 6. 搜索建议（filterable 模式）
+   suggestion-item 是 flex space-between，text-align + span 间距都翻一下。*/
+.el-popper.is-rtl .el-cascader__suggestion-item {
+  text-align: right;
+}
+.el-popper.is-rtl .el-cascader__suggestion-item > span {
+  margin-right: 0;
+  margin-left: 10px;
+}
+
+/* 7. 空状态文字里 loading 图标的间距 */
+.el-popper.is-rtl .el-cascader-menu__empty-text .is-loading {
+  margin-right: 0;
+  margin-left: 2px;
+}
+
+/* 8. popper 的小菱形箭头
+   cascader 在 popperOptions.arrowPosition 里把 popperjs 的 arrow.x 写死
+   成 35（LTR 下贴着 input 左边缘）。RTL 下弹层改用 bottom-end，起点在右，
+   但这个 35 仍然是从 popper 左算，箭头就跑到面板中段而不是第一个 menu 上方。
+   这里把 popperjs 用来定位的内联 transform.x 清零，改用 right: 35px
+   把箭头贴到 popper 右边缘。*/
+.el-popper.is-rtl .el-popper__arrow {
+  transform: translate3d(0, 0, 0) !important;
+  left: auto !important;
+  right: 35px;
+}
+/* 顺手把 ::before 圆角也镜像：LTR bottom 放置给 border-top-left-radius
+   一个小圆角让小菱形有个朝向；RTL 镜像到 top-right。*/
+.el-popper.is-rtl[data-popper-placement^="bottom"] .el-popper__arrow::before {
+  border-top-left-radius: 0;
+  border-top-right-radius: 2px;
+}
+.el-popper.is-rtl[data-popper-placement^="top"] .el-popper__arrow::before {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 2px;
+}
