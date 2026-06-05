@@ -26,8 +26,7 @@ const setValueType = (e: unknown) => {
   <p> value: {{ typeof value }} | {{ value }} </p>
   <VkfRadio 
     :label="'activeValue | inactiveValue :'"
-    :modelValue="(typeof valueType.activeValue)"
-    @update:modelValue="setValueType"
+    :model-value="(typeof valueType.activeValue)"
     :options="[
       {
         label: 'string',
@@ -42,10 +41,11 @@ const setValueType = (e: unknown) => {
         value: 'number'
       }
     ]"
+    @update:model-value="setValueType"
   ></VkfRadio>
   <VkfSwitch
     v-model="value"
-    :activeValue="valueType.activeValue"
-    :inactiveValue="valueType.inactiveValue"
+    :active-value="valueType.activeValue"
+    :inactive-value="valueType.inactiveValue"
   ></VkfSwitch>
 </template>
