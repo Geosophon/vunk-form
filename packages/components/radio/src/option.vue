@@ -77,7 +77,7 @@ const coreProps = computed(() => {
   cursor: pointer;
 }
 .vkf-radio-option-card:not(:last-child) {
-  margin-right: 30px;
+  margin-inline-end: 30px;
 }
 .vkf-radio-option-card > .el-card__body{
   display: flex;
