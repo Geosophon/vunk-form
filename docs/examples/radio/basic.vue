@@ -2,6 +2,7 @@
 import { VkfRadio } from '@vunk-form/components/radio'
 import { NormalObject, VueComponentPropsType } from '@vunk/core'
 import { ref } from 'vue'
+import { VkfForm } from '@vunk-form/components/form'
 
 const data = ref('')
 const options: VueComponentPropsType<typeof VkfRadio>['options'] = [
@@ -42,5 +43,16 @@ const optionRender = (item: NormalObject) => {
     }"
     :size="'large'"
   ></VkfRadio>
+
+
+  <VkfForm dir="rtl">
+    <VkfRadio
+      v-model="data"
+      :options="options"
+      :label="'test'"
+
+      :size="'large'"
+    ></VkfRadio>
+  </VkfForm>
 </template>
 
