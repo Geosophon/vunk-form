@@ -291,5 +291,7 @@ export default defineComponent({
 }
 .el-upload-list__item-file-actions{
   margin-top: 4px;
+  display: flex;
+  gap: 8px;
 }
 </style>
