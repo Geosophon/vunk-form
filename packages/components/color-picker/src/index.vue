@@ -52,11 +52,12 @@ const thePopperClass = computed(() => normalizeClass([
 </template>
 
 <style>
-/* RTL support
-   */
-.el-color-picker-panel.is-rtl {
-  direction: rtl;
-}
 
+/* element-plus 用了 float: right 把 hue 滑块钉到面板右边，
+   float 是物理属性，direction: rtl 影响不到它。
+   RTL 下需要把浮向翻到左边，让 hue 滑块靠左、SV 面板靠右。*/
+.el-popper.is-rtl .el-color-picker-panel .el-color-hue-slider {
+  float: left;
+}
 
 </style>
