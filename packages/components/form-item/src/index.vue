@@ -150,4 +150,14 @@ export default defineComponent({
   padding: 0 0 0 12px;
 }
 
+
+/* popper: teleported to body, JS adds is-rtl via popper-class.
+   The popper has no RTL ancestor in the teleport target, so we must
+   set direction/alignment here. element-plus option.scss gives items
+   no explicit text-align, relying on the parent's direction — hence
+   why direction: rtl is required (not just flipped padding). */
+.el-popper.is-rtl {
+  direction: rtl;
+  text-align: right;
+}
 </style>
