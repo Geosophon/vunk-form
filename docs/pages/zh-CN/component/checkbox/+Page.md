@@ -14,6 +14,14 @@ Checkbox 多选框
 checkbox/basic
 :::
 
+## RTL 适配
+
+只要 checkbox 所在容器处于 RTL 方向（任意祖先元素或 `html` 上设置 `dir="rtl"`，例如 `VkfForm dir="rtl"`）即生效。覆盖 default / border / button / readonly 等场景。
+
+:::demo 
+checkbox/rtl
+:::
+
 
 ## Checkbox Props
 
