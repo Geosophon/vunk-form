@@ -1,0 +1,167 @@
+/* RTL support for el-picker-panel / el-date-picker / el-date-range-picker
+   ---------------------------------------------------------------
+   date-picker / date-range-picker / time-picker 的弹层整体被 teleport 到
+   body，不在 dir="rtl" 祖先作用域内。这里用 .el-popper.is-rtl 作为入口
+   选择器；form-item 已经在 .el-popper.is-rtl 根上设了 direction: rtl，
+   纯 flex / inline-block 反向的部分不用再写，只补 element-plus 用物理
+   属性写死的 left/right / float / margin / border-radius / border 等。*/
+
+/* ============ 公共 picker-panel（sidebar / footer / shortcut） ============ */
+
+.el-date-editor .el-input__prefix-inner>:last-child {
+  margin-right: 0;
+  margin-inline-end: 8px;
+}
+
+/* 1. sidebar 在 LTR 下靠左、border-right；RTL 下翻到右边、border-left。
+   紧跟 sidebar 的 body 也需要从 margin-left 翻到 margin-right。*/
+.el-popper.is-rtl .el-picker-panel__sidebar {
+  border-right: 0;
+  border-left: 1px solid var(--el-datepicker-inner-border-color);
+}
+.el-popper.is-rtl .el-picker-panel__sidebar + .el-picker-panel__body {
+  margin-left: 0;
+  margin-right: 110px;
+}
+
+/* 2. shortcut 文字：LTR 贴左 12px；RTL 翻到贴右 */
+.el-popper.is-rtl .el-picker-panel__shortcut {
+  padding-left: 0;
+  padding-right: 12px;
+  text-align: right;
+}
+
+/* ============ date-picker 头部的 prev / next 按钮 ============ */
+
+/* 3. LTR 下 prev 浮左、next 浮右；RTL 下 start 翻到右，prev 跟着翻到右。*/
+.el-popper.is-rtl .el-date-picker__prev-btn {
+  float: right;
+}
+.el-popper.is-rtl .el-date-picker__next-btn {
+  float: left;
+}
+
+.el-popper.is-rtl .el-picker-panel__body .el-picker-panel__icon-btn {
+  transform: rotate(180deg);
+}
+
+/* 4. time-label（"选择时间" 那个链接）：LTR 下浮左 + 跟右侧留 10px；RTL 翻向 */
+.el-popper.is-rtl .el-date-picker__time-label {
+  float: right;
+  margin-left: 0;
+  margin-right: 10px;
+}
+
+/* ============ date-range-picker ============ */
+
+/* 5. 头部 arrow-left / arrow-right：LTR 下 arrow-left 浮左、arrow-right 浮右；
+   RTL 下「左箭头」语义上指向过去（应该在右），「右箭头」指向未来（在左）。
+   直接 float 翻向即可。*/
+.el-popper.is-rtl .el-date-range-picker__header [class*='arrow-left'] {
+  float: right;
+}
+.el-popper.is-rtl .el-date-range-picker__header [class*='arrow-right'] {
+  float: left;
+}
+
+/* 6. 两个 panel（start / end）的分隔线。
+   LTR 下 is(left) 的 panel 右边有 border；RTL 下 start panel 视觉在右，
+   它的左边缘才需要 border 跟 end panel 分隔。*/
+.el-popper.is-rtl .el-date-range-picker__content.is-left {
+  border-right: 0;
+  border-left: 1px solid var(--el-datepicker-inner-border-color);
+}
+
+/* 7. editors-wrap 在 is(right) 时文字靠右（LTR 下 end 输在右）。
+   RTL 下视觉上 end 输在左，文字应该靠左。*/
+.el-popper.is-rtl .el-date-range-picker__editors-wrap.is-right {
+  text-align: left;
+}
+
+/* 8. 头部 div 留空：LTR 是 margin-right: 50px 让位给左浮的 prev 按钮。
+   RTL 下 prev 翻到右浮，对应留空翻到 margin-left。*/
+.el-popper.is-rtl .el-date-range-picker__header div {
+  margin-right: 0;
+  margin-left: 50px;
+}
+.el-popper.is-rtl .el-date-range-picker__content .el-date-range-picker__header div {
+  margin-left: 0;
+  margin-right: 50px;
+}
+
+/* 9. time-picker-wrap 内部嵌套的 picker-panel 用 right: 0 定位（LTR 下 end 列
+   在右，时段面板挂在右）。RTL 下 end 视觉在左，挂在左。*/
+.el-popper.is-rtl .el-date-range-picker__time-picker-wrap .el-picker-panel {
+  right: auto;
+  left: 0;
+}
+
+/* ============ date-table / month-table / year-table ============ */
+
+/* 10. start / end 单元格的圆角和 margin。
+   LTR 下 start 在行首（margin-left + top-left / bottom-left 圆角），
+   end 在行尾（margin-right + top-right / bottom-right 圆角）。
+   RTL 下 start 视觉在右，end 在左，正好左右对调。
+   selected 状态本来就是左右各 5px 对称，不需要翻。*/
+.el-popper.is-rtl .el-date-table td.start-date .el-date-table-cell,
+.el-popper.is-rtl .el-month-table td.start-date .el-date-table-cell {
+  margin-left: 0;
+  margin-right: 5px;
+  border-top-left-radius: 0;
+  border-top-right-radius: 15px;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 15px;
+}
+.el-popper.is-rtl .el-date-table td.end-date .el-date-table-cell,
+.el-popper.is-rtl .el-month-table td.end-date .el-date-table-cell {
+  margin-right: 0;
+  margin-left: 5px;
+  border-top-right-radius: 0;
+  border-top-left-radius: 15px;
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 15px;
+}
+.el-popper.is-rtl .el-year-table td.start-date .el-date-table-cell {
+  border-top-left-radius: 0;
+  border-top-right-radius: 24px;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 24px;
+}
+.el-popper.is-rtl .el-year-table td.end-date .el-date-table-cell {
+  border-top-right-radius: 0;
+  border-top-left-radius: 24px;
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 24px;
+}
+
+/* 11. week-mode 行 hover：first / last child 圆角和 margin 跟 start / end 同理。*/
+.el-popper.is-rtl .el-date-table.is-week-mode .el-date-table__row:hover td:first-child .el-date-table-cell {
+  margin-left: 0;
+  margin-right: 5px;
+  border-top-left-radius: 0;
+  border-top-right-radius: 15px;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 15px;
+}
+.el-popper.is-rtl .el-date-table.is-week-mode .el-date-table__row:hover td:last-child .el-date-table-cell {
+  margin-right: 0;
+  margin-left: 5px;
+  border-top-right-radius: 0;
+  border-top-left-radius: 15px;
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 15px;
+}
+
+/* ============ time-panel（时段选择子面板）============ */
+
+/* 12. time-panel 自身挂在 trigger 左下角（LTR 下 left: 0）；
+   RTL 下应挂在右下角。*/
+.el-popper.is-rtl .el-date-picker .el-time-panel {
+  left: auto;
+  right: 0;
+}
+
+/* 13. time-panel content 内的两个伪元素画高亮条带：
+   LTR 用 padding-left: 50% / margin-left: 12% 居中。
+   这些是物理定位，RTL 不需要翻——时段选择是垂直滚动，
+   左右条带位置和中间文本位置在 RTL 下应保持视觉一致。*/

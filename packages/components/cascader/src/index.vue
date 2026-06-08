@@ -2,7 +2,7 @@
 import { props as dprops, emits } from './ctx'
 import { ref, normalizeClass, computed } from 'vue'
 import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
-import { ElCascader } from 'element-plus'
+import { ElCascader, Placement } from 'element-plus'
 import { useComputedReadonly, useRtl } from '@vunk-form/composables'
 import { createCascaderBindProps, createCascaderOnEmits } from '@vunk-form/shared/element-plus'
 import { useOptions } from './use'
@@ -18,7 +18,7 @@ const emit = defineEmits(emits)
 const coreBindProps = createCascaderBindProps(props, ['options', 'popperClass', 'placement', 'fallbackPlacements'])
 const coreOnEmits = createCascaderOnEmits(emit)
 
-const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
+const formItemBindProps = _VkfFormItemCtx.createBindProps(props, [])
 const readonly = useComputedReadonly(props)
 const options = useOptions(props, emit)
 
@@ -26,7 +26,7 @@ const options = useOptions(props, emit)
 // 用 useRtl 检测宿主上下文，通过 popperClass 把 is-rtl 注入到弹层根节点。
 const formItemEl = ref<HTMLElement>()
 const formItemRefResolve = (e: any) => {
-  formItemBindProps.elRef?.(e)
+  formItemBindProps.value.elRef?.(e)
   formItemEl.value = e?.$el
 }
 const isRtl = useRtl(formItemEl)
@@ -51,12 +51,12 @@ const mirrorPlacement = (p: string): string => {
   return p
 }
 
-const thePlacement = computed(() => mirrorPlacement(props.placement ?? 'bottom-start'))
+const thePlacement = computed<any>(() => mirrorPlacement(props.placement ?? 'bottom-start'))
 const theFallbackPlacements = computed(() => {
   const fp = props.fallbackPlacements ?? [
     'bottom-start', 'bottom', 'top-start', 'top', 'right', 'left',
   ]
-  return fp.map(mirrorPlacement)
+  return fp.map(mirrorPlacement) as Placement[]
 })
 </script>
 <template>
