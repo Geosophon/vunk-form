@@ -165,3 +165,10 @@
    LTR 用 padding-left: 50% / margin-left: 12% 居中。
    这些是物理定位，RTL 不需要翻——时段选择是垂直滚动，
    左右条带位置和中间文本位置在 RTL 下应保持视觉一致。*/
+
+/* 14. time-spinner 列顺序：保持 LTR 的 时|分|秒 顺序（从左到右）。
+   原因：1) 输入框显示 "15:19:50" 是时:分:秒；2) 数字本质，阿拉伯语数字也是 LTR；
+   3) 弹窗列顺序应与输入框一致。用 direction: ltr 覆盖父级的 rtl。*/
+.el-popper.is-rtl .el-time-spinner {
+  direction: ltr;
+}
