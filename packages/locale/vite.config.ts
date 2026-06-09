@@ -33,9 +33,6 @@ export default defineConfig(async () => {
         external: libExternal,
         output: {
           exports: 'named',
-          chunkFileNames: (chunkInfo: any) => {
-            return `[name].${chunkInfo.format === 'es' ? 'mjs' : 'cjs'}`
-          },
         },
       },
     },
