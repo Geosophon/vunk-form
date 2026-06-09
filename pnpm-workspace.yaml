@@ -3,6 +3,7 @@ packages:
   - packages/*
   - docs
 allowBuilds:
+  '@parcel/watcher': true
   '@vaadin/vaadin-usage-statistics': true
   esbuild: true
   vue-demi: true

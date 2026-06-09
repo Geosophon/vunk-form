@@ -58,6 +58,16 @@ export default defineConfig(async ({ mode }) => {
     server: {
       port: 9995,
     },
+    css: {
+      preprocessorOptions: {
+        scss: {
+          api: 'modern',
+        },
+        sass: {
+          api: 'modern',
+        },
+      },
+    },
     ssr: {
       noExternal: [
         '@vuesri-core/**',

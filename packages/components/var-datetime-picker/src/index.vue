@@ -11,8 +11,8 @@ import { DatePicker, TimePicker } from '@varlet/ui'
 import { ElTabPane, ElTabs, dayjs, ElDatePicker } from 'element-plus'
 
 import 'vant/es/popup/style'
-import '@varlet/ui/es/date-picker/style'
-import '@varlet/ui/es/time-picker/style'
+import '@varlet/ui/es/date-picker/date-picker.css'
+import '@varlet/ui/es/time-picker/timePicker.css'
 
 import type { } from 'element-plus/es/utils'
 import { ElDatePickerTypeReflect, VarDatePickerTypeReflect } from './const'
