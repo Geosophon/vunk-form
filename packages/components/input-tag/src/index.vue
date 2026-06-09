@@ -50,3 +50,37 @@ export default defineComponent({
     <slot name="formItem"></slot>
   </VkfFormItem>
 </template>
+
+<style>
+/* RTL support for InputTag
+   InputTag 主要使用 flexbox 布局，会自动适配 RTL。
+   只需要处理一些物理属性的 margin。*/
+
+/* 1. inner 容器的 margin：LTR 下使用 margin-left/margin-right，RTL 下使用逻辑属性 */
+.el-input-tag:dir(rtl) .el-input-tag__inner.is-left-space {
+  margin-left: 0;
+  margin-inline-start: var(--el-input-tag-inner-padding);
+}
+
+.el-input-tag:dir(rtl) .el-input-tag__inner.is-right-space {
+  margin-right: 0;
+  margin-inline-end: var(--el-input-tag-inner-padding);
+}
+
+/* 2. input-tag-list 的 near 状态 margin */
+.el-input-tag:dir(rtl) .el-input-tag__input-tag-list.is-near {
+  margin-left: 0;
+  margin-inline-start: var(--el-select-near-margin-left, 8px);
+}
+
+/* 3. prefix 和 suffix 的 padding：使用逻辑属性 */
+.el-input-tag:dir(rtl) .el-input-tag__prefix {
+  padding: 0;
+  padding-inline: var(--el-input-tag-inner-padding);
+}
+
+.el-input-tag:dir(rtl) .el-input-tag__suffix {
+  padding: 0;
+  padding-inline: var(--el-input-tag-inner-padding);
+}
+</style>
