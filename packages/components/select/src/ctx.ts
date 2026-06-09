@@ -1,6 +1,6 @@
 import { _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { selectProps, selectEmits } from 'element-plus'
-import { PropType } from 'vue'
+import type { PropType } from 'vue'
 import { SelectSlots } from './types'
 import { bindPropsFactory, onEmitsFactory } from '@vunk/core/shared/utils-vue'
 import type { VueComponentPropsType } from '@vunk/shared'

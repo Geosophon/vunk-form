@@ -23,7 +23,7 @@ export const useMarks = (props: SliderProps) => {
           point,
           position: ((point - props.min) * 100) / (props.max - props.min),
           mark: props.marks![point],
-        })
+        }),
       )
   })
 
@@ -40,7 +40,7 @@ export const useMarks = (props: SliderProps) => {
       })
       if (invalidKeys.length > 0) {
         console.warn(
-          `[ElSlider] Some marks keys are invalid (not a number or out of [min, max]): [${invalidKeys.map((k) => `'${k}'`).join(', ')}] and will be ignored.`
+          `[ElSlider] Some marks keys are invalid (not a number or out of [min, max]): [${invalidKeys.map((k) => `'${k}'`).join(', ')}] and will be ignored.`,
         )
       }
     }

@@ -87,7 +87,7 @@ export default defineComponent({
       uploadFiles: UploadFiles,
     ) => {
       const raw = uploadFile.raw as UploadRawFile
-      raw.progress(true)
+      raw.progress?.(true)
       uploadFile.percentage = 100
       uploadFile.status = 'success'
 

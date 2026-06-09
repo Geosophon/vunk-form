@@ -1,6 +1,6 @@
 import { _VkfInputCtx } from '@vunk-form/components/input'
-import { PropType } from 'vue'
-import { FeatureCollection, Geometry } from 'geojson'
+import type { PropType } from 'vue'
+import type { FeatureCollection, Geometry } from 'geojson'
 import { bindPropsFactory, onEmitsFactory } from '@vunk/core/shared/utils-vue'
 import { EDIT_TYPE, EMPTY_FEATURE_COLLECTION } from './const'
 

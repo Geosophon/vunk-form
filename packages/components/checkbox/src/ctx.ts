@@ -1,4 +1,4 @@
-import { PropType } from 'vue'
+import type { PropType } from 'vue'
 import { _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { CheckboxProps } from '@vunk-form/shared/types/form'
 import { checkboxGroupEmits, checkboxGroupProps } from 'element-plus'

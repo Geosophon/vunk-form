@@ -1,4 +1,4 @@
-import { PropType } from 'vue'
+import type { PropType } from 'vue'
 import { ReadApi } from './types'
 import { _VkfTablesSelectCtx } from '@vunk-form/components/tables-select'
 import { pickObject } from '@vunk/shared/object'

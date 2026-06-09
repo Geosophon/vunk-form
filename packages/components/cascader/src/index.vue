@@ -15,12 +15,21 @@ defineOptions({
 const props = defineProps(dprops)
 const emit = defineEmits(emits)
 
-const coreBindProps = createCascaderBindProps(props, ['options', 'popperClass', 'placement', 'fallbackPlacements'])
 const coreOnEmits = createCascaderOnEmits(emit)
+
+const coreBindProps = createCascaderBindProps(props, [
+  'options',
+  'popperClass',
+  'placement',
+  'fallbackPlacements',
+  'showCheckedStrategy',
+])
 
 const formItemBindProps = _VkfFormItemCtx.createBindProps(props, [])
 const readonly = useComputedReadonly(props)
 const options = useOptions(props, emit)
+
+const theDisabled = computed(() => !!(props.readonly || props.disabled))
 
 // 弹层默认 teleport 到 body，不在 dir="rtl" 祖先作用域内。
 // 用 useRtl 检测宿主上下文，通过 popperClass 把 is-rtl 注入到弹层根节点。
@@ -38,25 +47,25 @@ const thePopperClass = computed(() => normalizeClass([
 
 // 镜像 popper placement：LTR 默认 bottom-start，RTL 翻成 bottom-end，
 // 让弹层贴着 input 的右边缘打开，而不是左边。
-const mirrorPlacement = (p: string): string => {
+const mirrorPlacement = (p: Placement): Placement => {
   if (!isRtl.value) return p
-  if (p === 'bottom-start') return 'bottom-end'
-  if (p === 'top-start') return 'top-end'
-  if (p === 'left-start') return 'right-start'
-  if (p === 'left-end') return 'right-end'
-  if (p === 'left') return 'right'
-  if (p === 'right-start') return 'left-start'
-  if (p === 'right-end') return 'left-end'
-  if (p === 'right') return 'left'
+  if (p === 'bottom-start') return 'bottom-end' as Placement
+  if (p === 'top-start') return 'top-end' as Placement
+  if (p === 'left-start') return 'right-start' as Placement
+  if (p === 'left-end') return 'right-end' as Placement
+  if (p === 'left') return 'right' as Placement
+  if (p === 'right-start') return 'left-start' as Placement
+  if (p === 'right-end') return 'left-end' as Placement
+  if (p === 'right') return 'left' as Placement
   return p
 }
 
-const thePlacement = computed<any>(() => mirrorPlacement(props.placement ?? 'bottom-start'))
+const thePlacement = computed(() => mirrorPlacement(props.placement ?? 'bottom-start'))
 const theFallbackPlacements = computed(() => {
   const fp = props.fallbackPlacements ?? [
     'bottom-start', 'bottom', 'top-start', 'top', 'right', 'left',
   ]
-  return fp.map(mirrorPlacement) as Placement[]
+  return fp.map((p) => mirrorPlacement(p as Placement))
 })
 </script>
 <template>
@@ -68,7 +77,7 @@ const theFallbackPlacements = computed(() => {
       :ref="cascaderRef"
       v-bind="coreBindProps"
       :readonly="readonly"
-      :disabled="readonly || disabled"
+      :disabled="theDisabled"
       :options="options"
       :popper-class="thePopperClass"
       :placement="thePlacement"

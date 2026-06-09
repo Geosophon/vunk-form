@@ -1,11 +1,13 @@
 import { placements } from '@popperjs/core'
 import { UPDATE_MODEL_EVENT } from 'element-plus'
+import type { Placement } from 'element-plus'
 
 import type {
   ComponentPublicInstance,
   ExtractPropTypes,
   ExtractPublicPropTypes,
   Ref,
+  PropType,
 } from 'vue'
 import type Button from './button.vue'
 
@@ -17,7 +19,7 @@ export const sliderButtonProps = {
   vertical: Boolean,
   tooltipClass: String,
   placement: {
-    type: String,
+    type: String as PropType<Placement>,
     values: placements,
     default: 'top',
   },

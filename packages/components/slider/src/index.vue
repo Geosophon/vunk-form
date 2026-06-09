@@ -24,7 +24,7 @@ const coreEmits = createSliderOnEmits(emit)
 // RTL detection at VkfSlider layer
 const formItemEl = ref<HTMLElement>()
 const formItemRefResolve = (e: any) => {
-  formItemBindProps.elRef?.(e)
+  props.elRef?.(e)
   formItemEl.value = e?.$el
 }
 

@@ -1,5 +1,5 @@
 import { SetDataEvent } from '@vunk/core/shared/types'
-import { PropType } from 'vue'
+import type { PropType } from 'vue'
 import { CreateIntoUndefined } from './types'
 import { NOOP } from '@vunk/core/shared/utils-function'
 

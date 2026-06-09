@@ -14,7 +14,7 @@
     <el-tooltip
       ref="tooltip"
       :visible="tooltipVisible"
-      :placement="placement"
+      :placement="thePlacement"
       :fallback-placements="['top', 'bottom', 'right', 'left']"
       :stop-popper-mouse-event="false"
       :popper-class="tooltipClass"
@@ -32,6 +32,7 @@
 <script lang="ts" setup>
 import { computed, reactive, toRefs } from 'vue'
 import { ElTooltip, useNamespace } from 'element-plus'
+import type { Placement } from 'element-plus'
 import { useSliderButton } from './composables'
 import { sliderButtonEmits, sliderButtonProps } from './button'
 
@@ -45,6 +46,8 @@ const props = defineProps(sliderButtonProps)
 const emit = defineEmits(sliderButtonEmits)
 
 const ns = useNamespace('slider')
+
+const thePlacement = computed<Placement>(() => (props.placement as Placement) || 'top')
 
 const initData = reactive<SliderButtonInitData>({
   hovering: false,
@@ -60,7 +63,7 @@ const initData = reactive<SliderButtonInitData>({
 })
 
 const tooltipPersistent = computed(() =>
-  !showTooltip.value ? false : persistent.value
+  !showTooltip.value ? false : persistent.value,
 )
 
 const {

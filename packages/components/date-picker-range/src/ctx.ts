@@ -1,4 +1,4 @@
-import { PropType } from 'vue'
+import type { PropType } from 'vue'
 import { _VkfDatePickerCtx } from '@vunk-form/components/date-picker'
 import { pickObject } from '@vunk/core/shared/utils-object'
 import { SelectMedia } from './types'

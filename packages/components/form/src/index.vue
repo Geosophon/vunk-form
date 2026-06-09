@@ -36,7 +36,7 @@ export default defineComponent({
     provide('vkfFormVm', vm)
     provide('elFormRef', formRef)
 
-    const getRef = (e: InstanceType<typeof ElForm>) => {
+    const getRef = (e) => {
       formRef.value = e
       props.elRef(e)
     } 

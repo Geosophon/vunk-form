@@ -2,7 +2,7 @@
 import { _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { Func } from '@vunk/core'
 import { AnyFunc, NormalObject } from '@vunk/shared'
-import { PropType } from 'vue'
+import type { PropType } from 'vue'
 import { TagProps } from 'element-plus'
 export const props = {
   ..._VkfFormItemCtx.props,

@@ -1,6 +1,6 @@
 import { FormItemSlots } from './types'
 import { formItemProps } from 'element-plus'
-import { PropType } from 'vue'
+import type { PropType } from 'vue'
 import { bindPropsFactory } from '@vunk/core/shared/utils-vue'
 
 const _props = {
