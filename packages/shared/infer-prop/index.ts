@@ -20,13 +20,13 @@ const inferBoolean: InferPropInfo = (item) => ({
   prop: item.prop,
   type: 'Boolean',
 }) 
-const inferNumber: InferPropInfo = (item: __VkfInputNumber.Source) => {
+const inferNumber: InferPropInfo = (item) => {
   const info:NormalObject = {
     prop: item.prop,
     type: 'Number',
   }
-  if (item.precision) {
-    info.precision = item.precision
+  if ((item as __VkfInputNumber.Source).precision) {
+    info.precision = (item as __VkfInputNumber.Source).precision
   }
   return info
 } 
