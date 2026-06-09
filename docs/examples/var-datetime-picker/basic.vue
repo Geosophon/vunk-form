@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { VkfVarDatetimePicker } from '@vunk-form/components/var-datetime-picker'
 import { ref } from 'vue'
-import dayjs from 'dayjs'
+import { dayjs } from 'element-plus'
 const value = ref('')
 
 const allowedDates = (date: string) => {
@@ -12,13 +12,15 @@ const allowedDates = (date: string) => {
 </script>
 <template>
   <ElButton
-  @click="value = '2021-09-01 12:00'"
-  >change</ElButton>
-  {{  value  }}
+    @click="value = '2021-09-01 12:00'"
+  >
+    change
+  </ElButton>
+  {{ value }}
   <VkfVarDatetimePicker
     v-model="value"
     :type="'datetime'"
-    :allowedDates="allowedDates"
+    :allowed-dates="allowedDates"
     :value-format="'YYYY-MM-DD HH:mm'"
   ></VkfVarDatetimePicker>
 </template>
