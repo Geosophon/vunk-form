@@ -1,5 +1,5 @@
 import { NormalObject, SetDataEvent } from '@vunk/core'
-import { PropType } from 'vue'
+import type { PropType } from 'vue'
 
 export const props = {
   data: {

@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { props as dprops, emits } from './ctx'
 import { ref, normalizeClass, computed } from 'vue'
-import { ElTimePicker } from 'element-plus'
+import { ElTimePicker, Placement } from 'element-plus'
 import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { createTimePickerBindProps, createTimePickerOnEmits } from '@vunk-form/shared/element-plus'
 import { useComputedReadonly, useRtl } from '@vunk-form/composables'
@@ -26,9 +26,9 @@ const readonly = useComputedReadonly(props)
 
 // 弹层默认 teleport 到 body，不在 dir="rtl" 祖先作用域内。
 // 用 useRtl 检测宿主上下文，通过 popperClass 把 is-rtl 注入到弹层根节点。
-const formItemEl = ref<HTMLElement>()
+const formItemEl = ref<HTMLDivElement>()
 const formItemRefResolve = (e: any) => {
-  formItemBindProps.elRef?.(e)
+  props.elRef?.(e)
   formItemEl.value = e?.$el
 }
 const isRtl = useRtl(formItemEl)
@@ -39,7 +39,7 @@ const thePopperClass = computed(() => normalizeClass([
 ]))
 
 // 镜像 popper placement：RTL 下 start↔end、left↔right 互换。
-const mirrorPlacement = (p: string): string => {
+const mirrorPlacement = (p: Placement): Placement => {
   if (!isRtl.value) return p
   if (p === 'bottom-start') return 'bottom-end'
   if (p === 'top-start') return 'top-end'

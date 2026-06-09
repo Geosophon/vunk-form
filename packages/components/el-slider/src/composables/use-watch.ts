@@ -14,9 +14,9 @@ export const useWatch = (
   emit: SetupContext<SliderEmits>['emit'],
   elFormItem: FormItemContext,
 ) => {
-  const _emit = (val: number[]) => {
-    emit(UPDATE_MODEL_EVENT, val)
-    emit(INPUT_EVENT, val)
+  const _emit = (val: number | number[]) => {
+    emit(UPDATE_MODEL_EVENT, val as any)
+    emit(INPUT_EVENT, val as any)
   }
 
   const valueChanged = () => {

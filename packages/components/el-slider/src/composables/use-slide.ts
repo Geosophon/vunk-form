@@ -8,6 +8,7 @@ import {
 import type { CSSProperties, ComputedRef, Ref, SetupContext } from 'vue'
 import type { SliderEmits, SliderInitData, SliderProps } from '../slider'
 import type { ButtonRefs, SliderButtonInstance } from '../button'
+import { MaybeArray } from '@vunk/shared'
 
 export const useSlide = (
   props: SliderProps,
@@ -123,9 +124,8 @@ export const useSlide = (
 
   const setFirstValue = (firstValue: number | undefined) => {
     initData.firstValue = firstValue ?? props.min
-    _emit(
-      props.range ? [minValue.value, maxValue.value] : (firstValue ?? props.min),
-    )
+    const val = (props.range ? [minValue.value, maxValue.value] : (firstValue ?? props.min))
+    _emit(val)
   }
 
   const setSecondValue = (secondValue: number) => {
@@ -136,7 +136,7 @@ export const useSlide = (
     }
   }
 
-  const _emit = (val: number[]) => {
+  const _emit = (val:MaybeArray<number>) => {
     emit(UPDATE_MODEL_EVENT, val)
     emit(INPUT_EVENT, val)
   }

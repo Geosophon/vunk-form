@@ -1,4 +1,4 @@
-import { PropType } from 'vue'
+import type { PropType } from 'vue'
 import { Placement } from '@sxzz/popperjs-es'
 import { NormalObject } from '@vunk/shared'
 import { tagProps, tagEmits } from 'element-plus'

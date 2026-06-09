@@ -1,13 +1,17 @@
 {
   "name": "@vunk-form/components",
   "scripts": {
-    "build": "gulp -f gulpfile.ts"
+    "build": "run-p build:es build:types",
+    "build:es": "vite build",
+    "build:types": "vue-tsc"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "description": "",
   "dependencies": {
-    "@popperjs/core": "^2.11.8"
+    "@popperjs/core": "^2.11.8",
+    "@vue/shared": "^3.5.35",
+    "async-validator": "^4.2.5"
   }
 }

@@ -180,7 +180,7 @@ export const useSliderButton = (
   const onLeftKeyDown = () => {
     if (shouldMoveToMark.value) {
       moveToMark(-1)
-    } else if (isNumber(step.value)) {
+    } else if (typeof step.value === 'number') {
       incrementPosition(-step.value)
     }
   }
@@ -188,7 +188,7 @@ export const useSliderButton = (
   const onRightKeyDown = () => {
     if (shouldMoveToMark.value) {
       moveToMark(1)
-    } else if (isNumber(step.value)) {
+    } else if (typeof step.value === 'number') {
       incrementPosition(step.value)
     }
   }
@@ -196,7 +196,7 @@ export const useSliderButton = (
   const onPageDownKeyDown = () => {
     if (shouldMoveToMark.value) {
       moveToMark(-4)
-    } else if (isNumber(step.value)) {
+    } else if (typeof step.value === 'number') {
       incrementPosition(-step.value * 4)
     }
   }
@@ -204,7 +204,7 @@ export const useSliderButton = (
   const onPageUpKeyDown = () => {
     if (shouldMoveToMark.value) {
       moveToMark(4)
-    } else if (isNumber(step.value)) {
+    } else if (typeof step.value === 'number') {
       incrementPosition(step.value * 4)
     }
   }

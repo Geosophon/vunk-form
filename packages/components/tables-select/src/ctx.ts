@@ -1,6 +1,6 @@
-import { PropType } from 'vue'
+import type { PropType } from 'vue'
 import { NormalObject } from '@vunk/shared'
-import { _VkTablesV1CheckboxCtx } from '@vunk/plus/components/tables-v1-checkbox'
+import { _VkTablesV1CheckboxCtx, __VkTablesV1Checkbox } from '@vunk/plus/components/tables-v1-checkbox'
 import { _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { bindPropsFactory, onEmitsFactory } from '@vunk/core/shared/utils-vue'
 
@@ -12,6 +12,10 @@ export const props = {
 
   ..._VkTablesV1CheckboxCtx.props,
 
+  columns: {
+    type: Array as PropType<any[]>,
+    default: () => ([]),
+  },
   prop: null,
 
 

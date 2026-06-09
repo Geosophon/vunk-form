@@ -3,7 +3,7 @@ import { _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { Func } from '@vunk/core'
 import { bindPropsFactory, onEmitsFactory } from '@vunk/core/shared/utils-vue'
 import { uploadProps, UploadFile } from 'element-plus'
-import { PropType } from 'vue'
+import type { PropType } from 'vue'
 import { OnExceed } from './types'
 
 export const props = {
