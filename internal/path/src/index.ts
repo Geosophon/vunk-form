@@ -6,6 +6,12 @@ export const packagesDir = path.resolve(workRoot, './packages')
 
 // components
 export const pkgsComponentsDir = path.resolve(packagesDir, './components')
+// shared
+export const pkgsSharedDir = path.resolve(packagesDir, './shared')
+// composables
+export const pkgsComposablesDir = path.resolve(packagesDir, './composables')
+// locale
+export const pkgsLocaleDir = path.resolve(packagesDir, './locale')
 
 // entry
 export const pkgsEntryDir = path.resolve(packagesDir, './entry')

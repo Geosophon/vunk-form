@@ -23,10 +23,13 @@ export default defineConfig(async () => {
 
         fileName (format, entryName) {
           const ext = format === 'es' ? 'mjs' : 'cjs'
+          if (entryName === 'index') {
+            return `index.${ext}`
+          }
           return `${entryName}/index.${ext}`
         },
       },
-      emptyOutDir: true,
+      emptyOutDir: false,
       rollupOptions: {
         external: libExternal,
         output: {

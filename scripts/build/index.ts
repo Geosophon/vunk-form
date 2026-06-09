@@ -3,9 +3,9 @@ import { gulpTask } from '@vunk/shared/function'
 import { run } from '@vunk/shared/node/process'
 
 import clearDist from './clear-dist'
-import toDistType from './to-dist-type'
 import mergeCssToDist from './merge-css-to-dist'
 import { workRoot } from '@lib-env/path'
+import distPackages from './dist-packages'
 
 export default series(
 
@@ -16,7 +16,7 @@ export default series(
     'pnpm run --filter "./packages/**/*" --parallel build', 
     workRoot,
   )),
+  distPackages,
   
-  toDistType,
   mergeCssToDist,
 )
