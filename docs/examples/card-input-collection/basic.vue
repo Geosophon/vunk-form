@@ -1,6 +1,6 @@
 <script lang="tsx" setup>
 import { VkfCardInputCollection, __VkfCardInputCollection } from '@vunk-form/components/card-input-collection'
-import { __VkfForm, VkfForm } from '@vunk/form'
+import { __VkfForm, VkfForm, VkfInput } from '@vunk/form'
 import { ref } from 'vue'
 const value = ref([{}])
 
@@ -29,7 +29,7 @@ const columns: InputCol[] = [
   <VkfForm>
     <VkfCardInputCollection
       v-model="value"
-      :label="'111'"
+      :label="'问题列表'"
       :columns="columns"
       :keep-last="true"
       :label-actions="true"
@@ -39,5 +39,9 @@ const columns: InputCol[] = [
       }"
     >
     </VkfCardInputCollection>
+
+    <VkfInput
+      :label="'当前值'"
+    ></VkfInput>
   </VkfForm>
 </template>

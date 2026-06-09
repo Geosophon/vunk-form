@@ -66,3 +66,38 @@ const forms = computed(() => formsRef.value?.forms ?? [])
     </ElDialog>
   </VkfFormsProvider>
 </template>
+<style>
+/* RTL support for Dialog */
+.el-button + .el-button:dir(rtl) {
+  margin-left: 0;
+  margin-inline-start: 12px;
+}
+
+/* Dialog header close button positioning */
+.el-dialog__header.show-close:dir(rtl) {
+  padding-right: var(--el-dialog-padding-primary);
+  padding-left: calc(
+    var(--el-dialog-padding-primary) +
+    var(--el-message-close-size, 16px)
+  );
+}
+
+.el-dialog__headerbtn:dir(rtl) {
+  right: auto;
+  left: 0;
+}
+
+/* Dialog footer text alignment */
+.el-dialog__footer:dir(rtl) {
+  text-align: left;
+}
+
+/* Center layout should not be affected by RTL */
+.el-dialog--center:dir(rtl) {
+  text-align: center;
+}
+
+.el-dialog--center .el-dialog__footer:dir(rtl) {
+  text-align: inherit;
+}
+</style>
