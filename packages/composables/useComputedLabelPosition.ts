@@ -26,7 +26,7 @@ export function useComputedLabelPosition (
 
   return computed(() => {
     noop(elRef.value) // ensure elRef is tracked
-    const position = raw.value ?? unref(formContext.labelPosition)
+    const position = raw.value ?? unref(formContext?.labelPosition)
     if (position === 'start') return isRtl.value ? 'right' : 'left'
     if (position === 'end') return isRtl.value ? 'left' : 'right'
     return position
