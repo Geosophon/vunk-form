@@ -1,5 +1,6 @@
 import { computed, type ComputedRef, type Ref } from 'vue'
 import { useRtl } from './useRtl'
+import { noop } from '@vunk/shared/function'
 
 /**
  * Resolve a logical label-position (`start`/`end`) to the physical
@@ -21,6 +22,7 @@ export function useComputedLabelPosition (
   const isRtl = useRtl(elRef)
 
   return computed(() => {
+    noop(elRef.value) // ensure elRef is tracked
     const position = raw.value
     if (position === 'start') return isRtl.value ? 'right' : 'left'
     if (position === 'end') return isRtl.value ? 'left' : 'right'
