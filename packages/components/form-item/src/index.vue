@@ -25,7 +25,7 @@ export default defineComponent({
 
     const formItemEl = ref<HTMLElement>()
     const rawLabelPosition = computed(() => {
-      return formItemBindProps.value.labelPosition ?? props.labelPosition
+      return props.labelPosition
     })
     const resolvedLabelPosition = useComputedLabelPosition(formItemEl, rawLabelPosition)
 
@@ -205,6 +205,14 @@ export default defineComponent({
   margin-left: 0;
   margin-right: 10px;
 }
+
+.el-form-item--label-right .el-form-item__label:dir(rtl) {
+  justify-content: flex-start;
+}
+.el-form-item--label-left .el-form-item__label:dir(rtl) {
+  justify-content: flex-end;
+}
+
 
 
 </style>

@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import { ElForm, ElInput } from 'element-plus'
 import { VkfFormItem } from '@vunk-form/components/form-item'
 import { VkfFieldset } from '@vunk-form/components/fieldset'
+import { VkfSwitch } from '@vunk/form'
 
 const form = ref({
   name: '',
@@ -10,11 +11,19 @@ const form = ref({
   email: '',
   address: '',
 })
+const dir = ref<'ltr' | 'rtl'>('ltr')
+const changeDir = () => {
+  dir.value = dir.value === 'ltr' ? 'rtl' : 'ltr'
+}
 </script>
 
 <template>
+  <el-button @click="changeDir">
+    Toggle Direction (Current: {{ dir }})
+  </el-button>
+
   <!-- Form 设置 labelWidth 为 auto -->
-  <ElForm :model="form" label-width="auto">
+  <ElForm :model="form" label-width="auto" :dir="dir" label-position="right">
     <!-- Form 直接子级的 FormItem 使用 Form 的 labelWidth -->
     <VkfFormItem 
       label="Name" 
@@ -27,12 +36,12 @@ const form = ref({
     <!-- Fieldset 设置自己的 labelWidth，会覆盖 Form 的配置 -->
     <VkfFieldset
       label-width="300px"
-      :label-position="'left'"
     >
       <!-- Fieldset 内的 FormItem 使用 Fieldset 的 labelWidth -->
       <VkfFormItem
         label="Age"
         prop="age"
+        label-position="start"
       >
         <ElInput v-model="form.age" />
       </VkfFormItem>
@@ -41,9 +50,16 @@ const form = ref({
       <VkfFormItem
         label="Email Address (Work)"
         prop="email"
+        label-position="start"
       >
         <ElInput v-model="form.email" />
       </VkfFormItem>
+
+      <VkfSwitch
+        label="Switch Label"
+        label-position="end"
+      >
+      </VkfSwitch>
     </VkfFieldset>
 
     <VkfFormItem
