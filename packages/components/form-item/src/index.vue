@@ -1,9 +1,9 @@
 <script lang="tsx">
 import { props } from './ctx'
-import { computed, defineComponent , h } from 'vue'
+import { computed, defineComponent , h, ref } from 'vue'
 import { createFormItemBindProps } from '@vunk-form/shared/element-plus'
 import { FormItemRule } from 'element-plus'
-import { useComputedReadonly, useRendererData } from '@vunk-form/composables'
+import { useComputedReadonly, useRendererData, useComputedLabelPosition } from '@vunk-form/composables'
 import { useLocale } from '@vunk-form/composables/element-plus'
 import { isPlainObject } from '@vunk/core/shared/utils-object'
 import { PATTERN_OPTIONS } from '@vunk-form/shared/rules'
@@ -22,6 +22,12 @@ export default defineComponent({
     const formItemBindProps = createFormItemBindProps(props, ['rules'])
     const readonly = useComputedReadonly(props)
     const { tr } = useLocale()
+
+    const formItemEl = ref<HTMLElement>()
+    const rawLabelPosition = computed(() => {
+      return formItemBindProps.value.labelPosition ?? props.labelPosition
+    })
+    const resolvedLabelPosition = useComputedLabelPosition(formItemEl, rawLabelPosition)
 
     /* set Message */
     const getDefaultLabel = () => props.label || tr('vkf.formItem.defaultField', '该字段')
@@ -111,9 +117,17 @@ export default defineComponent({
     })
     /* Set Default Model Value END */
 
+    const setElRef = (el: any) => {
+      formItemEl.value = el?.$el ?? el
+      if (typeof props.elRef === 'function') {
+        props.elRef(el)
+      }
+    }
+
     return () =>  h(FormItemCore, {
       ...formItemBindProps.value,
-      elRef: props.elRef,
+      'label-position': resolvedLabelPosition.value,
+      elRef: setElRef,
       class: {
         'is-readonly': readonly.value,
         'vkf-form-item--inline': props.inline,

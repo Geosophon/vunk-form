@@ -5,9 +5,13 @@ import { bindPropsFactory } from '@vunk/core/shared/utils-vue'
 
 const _props = {
   ...formItemProps,
+  labelPosition: {
+    type: String as PropType<'left' | 'right' | 'top' | 'start' | 'end'>,
+    default: undefined,
+  },
   formItemSize: {
     type: String as PropType<'default' | 'small' | 'large'>,
-    default: undefined as unknown as 'default' | 'small' | 'large',
+    default: undefined,
   },
   formItemSlots: {
     type: Object as PropType<FormItemSlots>,

@@ -25,7 +25,10 @@ const form = ref({
     </VkfFormItem>
 
     <!-- Fieldset 设置自己的 labelWidth，会覆盖 Form 的配置 -->
-    <VkfFieldset label-width="auto">
+    <VkfFieldset
+      label-width="300px"
+      :label-position="'left'"
+    >
       <!-- Fieldset 内的 FormItem 使用 Fieldset 的 labelWidth -->
       <VkfFormItem
         label="Age"

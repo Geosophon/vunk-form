@@ -6,7 +6,8 @@ export const props = {
     default: undefined,
   },
   labelPosition: {
-    type: String as PropType<'left' | 'right' | 'top'>,
+    type: String as PropType<'left' | 'right' | 'top' | 'start' | 'end'>,
+    // 默认值为 undefined，表示继承自 Form 的 labelPosition
     default: undefined,
   },
 
