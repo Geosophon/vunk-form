@@ -16,8 +16,8 @@ import { useRtl } from './useRtl'
  */
 export function useComputedLabelPosition (
   elRef: Ref<HTMLElement | undefined | null>,
-  raw: Ref<string | undefined>,
-): ComputedRef<string | undefined> {
+  raw: Ref< 'left' | 'right' | 'top' | 'start' | 'end' | undefined>,
+): ComputedRef<'left' | 'right' | 'top' | undefined> {
   const isRtl = useRtl(elRef)
 
   return computed(() => {

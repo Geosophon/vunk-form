@@ -29,14 +29,14 @@ export default defineComponent({
   props,
   emits,
   setup (props, { emit }) {
-    const formProps = createFormBindProps(props, ['model'])
+    const formProps = createFormBindProps(props, ['model', 'labelPosition'])
     const formEmits = createFormOnEmits(emit)
     const formRef = shallowRef<InstanceType<typeof ElForm>>()
     const vm = getCurrentInstance()
 
     const elFormRef = computed(() => formRef.value?.$el as HTMLElement | undefined)
     const rawLabelPosition = computed(() => {
-      return formProps.value['label-position'] ?? formProps.value.labelPosition ?? props.labelPosition
+      return props.labelPosition
     })
     const resolvedLabelPosition = useComputedLabelPosition(elFormRef, rawLabelPosition)
     const resolvedFormProps = computed(() => ({
