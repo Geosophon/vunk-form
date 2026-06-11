@@ -37,12 +37,13 @@ const radioOptions = [
 </script>
 
 <template>
-  <h4>LTR（对照组）</h4>
+  <h4>LTR（对照组 · label-position="end"）</h4>
   <VkfForm
     :model="data"
     :label-width="'auto'"
     :label-suffix="':'"
-    :label-position="'right'"
+    :label-position="'start'"
+    require-asterisk-position="right"
   >
     <VkfInput
       v-model="data.username"
@@ -103,6 +104,8 @@ const radioOptions = [
     dir="rtl"
     :label-width="'auto'"
     :label-suffix="':'"
+    :label-position="'start'"
+    require-asterisk-position="right"
   >
     <VkfInput
       v-model="data.username"

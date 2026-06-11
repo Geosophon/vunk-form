@@ -9,6 +9,10 @@ import { AnyFunc } from '@vunk/shared'
 
 export const props = {
   ...formProps,
+  labelPosition: {
+    type: String as PropType<'left' | 'right' | 'top' | 'start' | 'end'>,
+    default: 'end',
+  },
   data: {
     type: Object as PropType<Record<string, any>>,
     default: () => ({}),

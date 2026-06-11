@@ -14,6 +14,7 @@ import { genTemplateIfFunc } from '@vunk-form/shared/form'
 import { VkfRendererData } from '@vunk-form/components/renderer-data'
 import { pickObject } from '@vunk/shared/object'
 import { VkfFormsSegment } from '@vunk-form/components/forms-provider'
+import { useComputedLabelPosition } from '@vunk-form/composables'
 
 
 export default defineComponent({
@@ -32,6 +33,16 @@ export default defineComponent({
     const formEmits = createFormOnEmits(emit)
     const formRef = shallowRef<InstanceType<typeof ElForm>>()
     const vm = getCurrentInstance()
+
+    const elFormRef = computed(() => formRef.value?.$el as HTMLElement | undefined)
+    const rawLabelPosition = computed(() => {
+      return formProps.value['label-position'] ?? formProps.value.labelPosition ?? props.labelPosition
+    })
+    const resolvedLabelPosition = useComputedLabelPosition(elFormRef, rawLabelPosition)
+    const resolvedFormProps = computed(() => ({
+      ...formProps.value,
+      'label-position': resolvedLabelPosition.value,
+    }))
 
     provide('vkfFormVm', vm)
     provide('elFormRef', formRef)
@@ -101,7 +112,7 @@ export default defineComponent({
     }
     
     return {
-      formProps,
+      formProps: resolvedFormProps,
       formEmits,
       getValue,
       getRef,

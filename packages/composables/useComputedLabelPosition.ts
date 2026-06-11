@@ -1,0 +1,29 @@
+import { computed, type ComputedRef, type Ref } from 'vue'
+import { useRtl } from './useRtl'
+
+/**
+ * Resolve a logical label-position (`start`/`end`) to the physical
+ * value (`left`/`right`) that element-plus understands, according to
+ * the current RTL direction.
+ *
+ * LTR:      start → left,   end → right
+ * RTL:      start → right,  end → left
+ * Physical values (`left`/`right`/`top`) pass through unchanged.
+ *
+ * @param elRef - DOM element ref for RTL detection
+ * @param raw   - raw label-position value (may contain `start`/`end`)
+ * @returns     resolved physical label-position value
+ */
+export function useComputedLabelPosition (
+  elRef: Ref<HTMLElement | undefined | null>,
+  raw: Ref<string | undefined>,
+): ComputedRef<string | undefined> {
+  const isRtl = useRtl(elRef)
+
+  return computed(() => {
+    const position = raw.value
+    if (position === 'start') return isRtl.value ? 'right' : 'left'
+    if (position === 'end') return isRtl.value ? 'left' : 'right'
+    return position
+  })
+}
