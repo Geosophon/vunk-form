@@ -160,4 +160,37 @@ export default defineComponent({
   direction: rtl;
   text-align: right;
 }
+
+.el-form-item--label-top .el-form-item__label:dir(rtl) {
+  text-align: right;
+}
+.vkf-form-item-label__actions:dir(rtl) {
+  float: left;
+}
+
+/* Required asterisk position in RTL */
+.el-form-item.is-required:not(.is-no-asterisk):dir(rtl).asterisk-left > .el-form-item__label:before,
+.el-form-item.is-required:not(.is-no-asterisk):dir(rtl).asterisk-left > .el-form-item__label-wrap > .el-form-item__label:before {
+  margin-right: 0;
+  margin-left: 4px;
+}
+
+.el-form-item.is-required:not(.is-no-asterisk):dir(rtl).asterisk-right > .el-form-item__label:after,
+.el-form-item.is-required:not(.is-no-asterisk):dir(rtl).asterisk-right > .el-form-item__label-wrap > .el-form-item__label:after {
+  margin-left: 0;
+  margin-right: 4px;
+}
+
+/* Error message position in RTL */
+.el-form-item__error:dir(rtl) {
+  left: auto;
+  right: 0;
+}
+
+.el-form-item__error--inline:dir(rtl) {
+  margin-left: 0;
+  margin-right: 10px;
+}
+
+
 </style>

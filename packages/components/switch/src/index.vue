@@ -56,7 +56,6 @@ const theModelValue = computed(
 }
 
 /* RTL support
-   1. switch 根在 RTL 下强制 direction: ltr。
       el-switch 是 display: inline-flex，子元素顺序 [input][label--left][core][label--right]
       跟着祖先的 direction: rtl 会自动反序，导致：
         - unchecked（label--left 含 OFF 且 is-active）视觉跑右
@@ -65,7 +64,6 @@ const theModelValue = computed(
       亮文字永远跟按钮同侧（OFF 在左跟按钮一起，ON 在右跟按钮一起）。
 */
 .el-switch:dir(rtl) {
-  direction: ltr;
+ flex-direction: row-reverse;
 }
-
 </style>

@@ -88,14 +88,15 @@ defineOptions({
   margin-top: -0.18em;
 }
 .vkf-form-item-label-tip-button.el-button{
-  margin-left: 4px;
+  margin-inline-start: 4px;
   padding: 4px;
 }
 
 .el-form-item--label-top.vkf-form-item.has-label-actions > .el-form-item__label {
   width: 100%;
-  padding-right: 0;
+  padding: 0;
 }
+
 
 .vkf-form-item__tip {
   color: var(--el-text-color-secondary);
