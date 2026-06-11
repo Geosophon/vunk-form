@@ -1,11 +1,10 @@
 <script lang="ts">
 import { props, emits } from './ctx'
-import { computed, defineComponent, inject, provide, reactive, ref, toRefs } from 'vue'
+import { computed, defineComponent, inject, provide, reactive, toRefs } from 'vue'
 import { FormContext, formContextKey } from 'element-plus'
 import { useFormLabelWidth } from 'element-plus/es/components/form/src/utils'
 import { NormalObject } from '@vunk/shared'
 import { noop } from '@vunk/shared/function'
-import { useComputedLabelPosition } from '@vunk-form/composables'
 
 export default defineComponent({
   name: 'VkfFieldset',
@@ -17,12 +16,9 @@ export default defineComponent({
     } 
     const formContext = inject(formContextKey, backupFormContext) as FormContext 
 
-    const fieldsetRef = ref<HTMLElement>()
     const rawLabelPosition = computed(() => {
       return props.labelPosition ?? formContext.labelPosition
     })
-    const labelPosition = useComputedLabelPosition(fieldsetRef, rawLabelPosition)
-
 
     const labelWidth = computed(() => {
       return props.labelWidth ?? formContext.labelWidth
@@ -40,7 +36,7 @@ export default defineComponent({
             : toRefs(formContext)
         ),
         labelWidth,
-        labelPosition,
+        labelPosition: rawLabelPosition,
         labelSuffix,
         ...useFormLabelWidth(),
       }) as FormContext,
@@ -54,7 +50,7 @@ export default defineComponent({
 </script>
 
 <template>
-  <fieldset ref="fieldsetRef" class="vkf-fieldset">
+  <fieldset class="vkf-fieldset">
     <slot></slot>
   </fieldset>
 </template>

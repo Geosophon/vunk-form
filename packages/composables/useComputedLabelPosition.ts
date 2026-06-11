@@ -1,6 +1,8 @@
-import { computed, type ComputedRef, type Ref } from 'vue'
+import { computed, inject, unref, type ComputedRef, type Ref } from 'vue'
 import { useRtl } from './useRtl'
 import { noop } from '@vunk/shared/function'
+import { FormContext, formContextKey } from 'element-plus'
+
 
 /**
  * Resolve a logical label-position (`start`/`end`) to the physical
@@ -20,10 +22,11 @@ export function useComputedLabelPosition (
   raw: Ref< 'left' | 'right' | 'top' | 'start' | 'end' | undefined>,
 ): ComputedRef<'left' | 'right' | 'top' | undefined> {
   const isRtl = useRtl(elRef)
+  const formContext = inject(formContextKey) as FormContext 
 
   return computed(() => {
     noop(elRef.value) // ensure elRef is tracked
-    const position = raw.value
+    const position = raw.value ?? unref(formContext.labelPosition)
     if (position === 'start') return isRtl.value ? 'right' : 'left'
     if (position === 'end') return isRtl.value ? 'left' : 'right'
     return position
