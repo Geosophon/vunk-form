@@ -14,7 +14,6 @@ import { genTemplateIfFunc } from '@vunk-form/shared/form'
 import { VkfRendererData } from '@vunk-form/components/renderer-data'
 import { pickObject } from '@vunk/shared/object'
 import { VkfFormsSegment } from '@vunk-form/components/forms-provider'
-import { useComputedLabelPosition } from '@vunk-form/composables'
 
 
 export default defineComponent({
@@ -30,19 +29,12 @@ export default defineComponent({
   emits,
   setup (props, { emit }) {
     const formProps = createFormBindProps(props, ['model', 'labelPosition'])
+    const labelPosition = computed(() => {
+      return props.labelPosition as never
+    })
     const formEmits = createFormOnEmits(emit)
     const formRef = shallowRef<InstanceType<typeof ElForm>>()
     const vm = getCurrentInstance()
-
-    const elFormRef = computed(() => formRef.value?.$el as HTMLElement | undefined)
-    const rawLabelPosition = computed(() => {
-      return props.labelPosition
-    })
-    const resolvedLabelPosition = useComputedLabelPosition(elFormRef, rawLabelPosition)
-    const resolvedFormProps = computed(() => ({
-      ...formProps.value,
-      'label-position': resolvedLabelPosition.value,
-    }))
 
     provide('vkfFormVm', vm)
     provide('elFormRef', formRef)
@@ -112,13 +104,14 @@ export default defineComponent({
     }
     
     return {
-      formProps: resolvedFormProps,
+      formProps,
       formEmits,
       getValue,
       getRef,
       computed,
       rendererSource,
       handleSubmit,
+      labelPosition,
     }
   },
 })
@@ -131,6 +124,7 @@ export default defineComponent({
       'is-readonly': readonly
     }" 
     :model="model || data" 
+    :label-position="labelPosition"
     v-on="formEmits"
     @submit="handleSubmit"
   >
