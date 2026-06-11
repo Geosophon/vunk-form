@@ -51,6 +51,13 @@ form-item/message
 form-item/default-model-value
 :::
 
+## RTL 支持
+
+FormItem 支持 RTL（从右到左）布局。当父容器设置 `dir="rtl"` 时，会自动适配 RTL 布局。
+
+:::demo
+form-item/rtl
+:::
 
 ## FormItem Props
 

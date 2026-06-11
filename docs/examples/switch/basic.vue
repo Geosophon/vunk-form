@@ -2,11 +2,12 @@
 import { VkfSwitch } from '@vunk-form/components/switch'
 import { reactive, ref } from 'vue'
 import { VkfRadio } from '@vunk-form/components/radio'
+import { NormalObject } from '@vunk/core'
 const value = ref()
 
-const valueType = reactive({
-  activeValue: 1 as unknown,
-  inactiveValue: 0 as unknown,
+const valueType = reactive<NormalObject>({
+  activeValue: 1,
+  inactiveValue: 0,
 })
 
 const setValueType = (e: unknown) => {
