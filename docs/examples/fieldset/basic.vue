@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { ElForm, ElInput } from 'element-plus'
+import { ElInput } from 'element-plus'
 import { VkfFormItem } from '@vunk-form/components/form-item'
 import { VkfFieldset } from '@vunk-form/components/fieldset'
 import { VkfSwitch } from '@vunk/form'
@@ -24,7 +24,7 @@ const changeDir = () => {
   </el-button>
 
   <!-- Form 设置 labelWidth 为 auto -->
-  <VkfForm :model="form" label-width="auto" :dir="dir" label-position="start">
+  <VkfForm :model="form" label-width="auto" :dir="dir">
     <!-- Form 直接子级的 FormItem 使用 Form 的 labelWidth -->
     <VkfFormItem 
       label="Name" 
@@ -50,6 +50,7 @@ const changeDir = () => {
       <VkfFormItem
         label="Age"
         prop="age"
+        label-position="start"
       >
         <ElInput v-model="form.age" />
       </VkfFormItem>
