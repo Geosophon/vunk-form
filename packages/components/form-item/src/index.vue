@@ -213,6 +213,18 @@ export default defineComponent({
   justify-content: flex-end;
 }
 
+.el-form--inline:dir(rtl) .el-form-item {
+  margin-right: 0;
+  margin-inline-end: 32px;
+}
 
+.el-form--inline:dir(rtl) .el-form-item:last-child {
+  margin-inline-end: 0;
+}
+
+.el-button+.el-button:dir(rtl) {
+  margin-left: 0;
+  margin-inline-start: 8px;
+}
 
 </style>
