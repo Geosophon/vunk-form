@@ -31,6 +31,11 @@
       {
         "link": "/input-effect",
         "text": "InputEffect 副作用"
+      },
+
+      {
+        "link": "/i18n",
+        "text": "I18n 国际化"
       }
 
     ]
