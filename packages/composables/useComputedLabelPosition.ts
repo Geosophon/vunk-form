@@ -22,7 +22,7 @@ export function useComputedLabelPosition (
   raw: Ref< 'left' | 'right' | 'top' | 'start' | 'end' | undefined>,
 ): ComputedRef<'left' | 'right' | 'top' | undefined> {
   const isRtl = useRtl(elRef)
-  const formContext = inject(formContextKey) as FormContext 
+  const formContext = inject(formContextKey, null) as FormContext | null
 
   return computed(() => {
     noop(elRef.value) // ensure elRef is tracked
