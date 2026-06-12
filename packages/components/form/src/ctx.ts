@@ -11,7 +11,7 @@ export const props = {
   ...formProps,
   labelPosition: {
     type: String as PropType<'left' | 'right' | 'top' | 'start' | 'end'>,
-    default: 'end',
+    default: undefined,
   },
   data: {
     type: Object as PropType<Record<string, any>>,
