@@ -14,6 +14,7 @@ import { genTemplateIfFunc } from '@vunk-form/shared/form'
 import { VkfRendererData } from '@vunk-form/components/renderer-data'
 import { pickObject } from '@vunk/shared/object'
 import { VkfFormsSegment } from '@vunk-form/components/forms-provider'
+import ProvideLabelPostion from './provide-label-postion.vue'
 
 
 export default defineComponent({
@@ -24,14 +25,13 @@ export default defineComponent({
     VkfTemplatesDefault: VkfTemplatesDefault as never, 
     VkfTemplatesLayout,
     VkfFormsSegment,
+    ProvideLabelPostion,
+
   },
   props,
   emits,
   setup (props, { emit }) {
     const formProps = createFormBindProps(props, ['model', 'labelPosition'])
-    const labelPosition = computed(() => {
-      return props.labelPosition as never
-    })
     const formEmits = createFormOnEmits(emit)
     const formRef = shallowRef<InstanceType<typeof ElForm>>()
     const vm = getCurrentInstance()
@@ -111,7 +111,6 @@ export default defineComponent({
       computed,
       rendererSource,
       handleSubmit,
-      labelPosition,
     }
   },
 })
@@ -124,31 +123,32 @@ export default defineComponent({
       'is-readonly': readonly
     }" 
     :model="model || data" 
-    :label-position="labelPosition"
     v-on="formEmits"
     @submit="handleSubmit"
   >
-    <VkfRendererData
-      :data="data"
-      @set-data="$emit('setData', $event)"
-    >
-      <VkfFormsSegment
+    <ProvideLabelPostion :label-position="labelPosition">
+      <VkfRendererData
         :data="data"
-        v-bind="segmentAttrs"
-      ></VkfFormsSegment>
+        @set-data="$emit('setData', $event)"
+      >
+        <VkfFormsSegment
+          :data="data"
+          v-bind="segmentAttrs"
+        ></VkfFormsSegment>
 
-      <VkfFormItemRenderer :source="rendererSource">
-        <template #placeholder>
-          <VkfTemplatesDefault />
-          <VkfTemplatesLayout />
-        </template>
+        <VkfFormItemRenderer :source="rendererSource">
+          <template #placeholder>
+            <VkfTemplatesDefault />
+            <VkfTemplatesLayout />
+          </template>
 
-        <slot name="rendererTemplate"></slot>
-      </VkfFormItemRenderer>
+          <slot name="rendererTemplate"></slot>
+        </VkfFormItemRenderer>
 
 
 
-      <slot></slot>
-    </VkfRendererData>
+        <slot></slot>
+      </VkfRendererData>
+    </ProvideLabelPostion>
   </ElForm>
 </template>
