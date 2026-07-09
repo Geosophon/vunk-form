@@ -1,3 +1,5 @@
+import { VkfFieldset } from '@vunk-form/components/fieldset'
+import type { VueComponentPropsType } from '@vunk/shared'
 import type { PropType } from 'vue'
 import { _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { NormalObject } from '@vunk/shared'
@@ -77,6 +79,11 @@ export const props = {
    */
   cardProps: {
     type: Object as PropType<Partial<CardProps>>,
+    default: () => ({}),
+  },
+
+  fieldsetProps: {
+    type: Object as PropType<VueComponentPropsType<typeof VkfFieldset>>,
     default: () => ({}),
   },
 

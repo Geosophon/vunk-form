@@ -9,6 +9,7 @@ import { NormalObject } from '@vunk/shared'
 import { ensetData, getValue, SetDataEvent } from '@vunk/core'
 import { VkfTemplatesDefault } from '@vunk-form/components/templates-default'
 import { VkfTemplateInstancesProvider } from '@vunk-form/components/template-instances-provider'
+import { VkfFieldset } from '@vunk-form/components/fieldset'
 import { VkfFormItemRenderer } from '@vunk-form/components/form-item-renderer'
 import { VkfRendererData } from '@vunk-form/components/renderer-data'
 import { useLocale } from '@vunk-form/composables/element-plus'
@@ -157,9 +158,11 @@ function createTheFormItems (index: number) {
           class="vkf-card-input-collection-card"
           v-bind="cardProps"
         >
-          <VkfFormItemRenderer
-            :source="createTheFormItems(index)"
-          ></VkfFormItemRenderer>
+          <VkfFieldset v-bind="fieldsetProps">
+            <VkfFormItemRenderer
+              :source="createTheFormItems(index)"
+            ></VkfFormItemRenderer>
+          </VkfFieldset>
 
           <template v-if="!readonly && splicable" #footer>
             <div class="vkf-card-input-collection-card__footer">
