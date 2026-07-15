@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { VkfInputNumber } from '@vunk-form/components/input-number'
+import { VkfSlider } from '@vunk-form/components/slider'
 import { VkfForm } from '@vunk/form'
 import { ref } from 'vue'
 const value = ref(1)
@@ -11,6 +12,10 @@ const value = ref(1)
     :label="'input number'"
     :unit="'unit'"
   ></VkfInputNumber>
+
+  <VkfSlider
+    :show-input="true"
+  ></VkfSlider>
   
 
   <VkfForm dir="rtl">
@@ -21,5 +26,8 @@ const value = ref(1)
       :unit="'unit'"
       controls-position="right"
     ></VkfInputNumber>
+    <VkfSlider
+      :show-input="true"
+    ></VkfSlider>
   </VkfForm>
 </template>

@@ -75,7 +75,7 @@ export default defineComponent({
 
 <style>
 
-.vkf-form-item .el-input-number {
+.vkf-form-item .el-input-number:not(.el-slider__input) {
   width: var(--vkf-input-number-w);
 }
 
