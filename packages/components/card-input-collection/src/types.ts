@@ -26,6 +26,7 @@ export type Column<
 
 export interface Slots {
   labelActions?: AnyFunc
+  footerActions?: AnyFunc
 }
 
 
