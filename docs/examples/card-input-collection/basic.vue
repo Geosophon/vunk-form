@@ -36,6 +36,7 @@ const columns: InputCol[] = [
       :label-position="'top'"
       :slots="{
         labelActions: () => 1231,
+        footerActions: () => 1231,
       }"
     >
     </VkfCardInputCollection>

@@ -166,6 +166,8 @@ function createTheFormItems (index: number) {
 
           <template v-if="!readonly && splicable" #footer>
             <div class="vkf-card-input-collection-card__footer">
+              <slot name="footerActions"></slot>
+
               <ElButton
                 type="primary"
                 @click="() => handlePlus(index)"
