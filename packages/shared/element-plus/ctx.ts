@@ -6,6 +6,7 @@ import { inputProps, inputNumberProps, inputNumberEmits, inputEmits, formItemPro
   tagEmits,
   selectProps,
   selectEmits,
+  collapseItemProps,
 } from 'element-plus'
 import { bindPropsFactory, onEmitsFactory } from '@vunk/core/shared/utils-vue'
 import { datePickerProps, datePickerEmits, timePickerProps, timePickerEmits } from './instances'
@@ -73,3 +74,7 @@ export const createTagBindProps = bindPropsFactory(tagProps)
 export const createTagOnEmits = onEmitsFactory(tagEmits)
 
 
+
+
+// collapse item
+export const createCollapseItemBindProps = bindPropsFactory(collapseItemProps)

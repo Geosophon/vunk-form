@@ -91,6 +91,10 @@
       {
         "link": "/dialog",
         "text": "Dialog"
+      },
+      {
+        "link": "/collapse",
+        "text": "Collapse 折叠面板"
       }
     ]
   },

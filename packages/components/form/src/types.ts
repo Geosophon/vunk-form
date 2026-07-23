@@ -2,9 +2,11 @@
 import { __VkfTemplatesDefault } from '@vunk-form/components/templates-default'
 import { __VkfTemplatesLayout } from '@vunk-form/components/templates-layout'
 import { VueComponentPropsType } from '@vunk/shared'
-import { ElCol } from 'element-plus'
+import { ElCol, FormItemProp } from 'element-plus'
 
 
+
+export type OnValidate = (prop: FormItemProp, isValid: boolean, message: string) => any  
 
 export type LayoutProps = {
   /**
