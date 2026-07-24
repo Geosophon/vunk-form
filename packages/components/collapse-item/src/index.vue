@@ -32,9 +32,21 @@ initCollapseItemContext({ name })
   >
     <template
       v-if="$slots.title"
-      #title
+      #title="titleSlotProps"
     >
-      <slot name="title" />
+      <slot
+        name="title"
+        v-bind="titleSlotProps"
+      />
+    </template>
+    <template
+      v-if="$slots.icon"
+      #icon="iconSlotProps"
+    >
+      <slot
+        name="icon"
+        v-bind="iconSlotProps"
+      />
     </template>
     <slot />
   </ElCollapseItem>
