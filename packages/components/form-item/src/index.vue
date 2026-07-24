@@ -140,6 +140,7 @@ export default defineComponent({
       formItemTipClass: props.formItemTipClass,
       labelTip: props.labelTip,
       label: props.label,
+      labelTipProps: props.labelTipProps,
     }, {
       ...slots,
       ...props.formItemSlots,

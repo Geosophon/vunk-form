@@ -17,6 +17,7 @@ const props = defineProps({
   elRef: null,
   label: null,
   prop: null,
+  labelTipProps: null,
 })
 
 defineOptions({
@@ -90,6 +91,7 @@ mittOn('afterValidate', ({ invalidFields }) => {
         <ElTooltip
           v-if="labelTip" 
           :content="labelTip"
+          v-bind="labelTipProps"
         >
           <ElButton text class="vkf-form-item-label-tip-button">
             <ElIcon><Warning /></ElIcon>

@@ -22,9 +22,12 @@ const data = ref({} as NormalObject)
 
     <VkfFormItem
       :label="'名称'"
-      :label-tip="'这是一个提示信息'"
+      :label-tip="'这是一个提示信息这是一个提示信息这是一个提示信息这是一个提示信息这是一个提示信息这是一个提示信息这是一个提示信息'"
       class="w-full sk-flex-row-between"
       :label-position="'left'"
+      :label-tip-props="{
+        popperClass: 'w-200px',
+      }"
     >
       <template #labelActions>
         <el-button
