@@ -1,5 +1,5 @@
 import { FormItemSlots } from './types'
-import { formItemProps } from 'element-plus'
+import { formItemProps, UseTooltipProps  } from 'element-plus'
 import type { PropType } from 'vue'
 import { bindPropsFactory } from '@vunk/core/shared/utils-vue'
 
@@ -51,6 +51,11 @@ const _props = {
 
   defaultModelValue: null,
 
+
+  labelTipProps: {
+    type: Object as PropType<UseTooltipProps>,
+    default: () => ({}),
+  },
 }
 Reflect.deleteProperty(_props, 'size')
 
