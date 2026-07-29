@@ -205,6 +205,9 @@ async function cUploadedChunks (
   max = 4,
   retrys = 10,
 ) {
+  if (urls.length === 0) {
+    return Promise.resolve(undefined)
+  }
 
   return new Promise((resolve, reject) => {
     const len = urls.length
@@ -329,6 +332,14 @@ onBeforeUnmount(() => {
   offlineToggle.remove()
 })
 /* end of 断网重连逻辑 */
+
+defineExpose({
+  chunks,
+  fileStatus,
+  merging,
+  handleUpload,
+  handlePause,
+})
 
   
 </script>
