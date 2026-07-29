@@ -18,6 +18,7 @@ import type { } from '@vunk/shared/class'
 
 const vLoading = _vLoading as never
 const ToggleHandler = _ToggleHandler as any
+const PAUSE_ERROR = 'VKF_UPLOAD_PLUS_PAUSED'
 
 defineOptions({
   name: 'VkfUploadPlus',
@@ -149,6 +150,7 @@ const handleUpload = async () => {
   chunks.value = chunkFiles.map((chunk, index) => {
     // const _container = container as Required<FileContainer>
     const chunkHash = containerHash.value + '-' + index
+    const isUploaded = uploadedList.includes(chunkHash)
     return {
       fileName: containerFile.value.name,
       fileHash: containerHash.value,
@@ -157,12 +159,12 @@ const handleUpload = async () => {
       chunk: chunk,
       hash: chunkHash,
       index,
-      progress: uploadedList.indexOf(chunkHash) > -1 ? 100 : 0,
+      progress: isUploaded ? 100 : 0,
           
       // 其他
       chunksLength: chunkFiles.length,
       sliceSize: sliceSize,
-      status: Status.wait,
+      status: isUploaded ? Status.done : Status.wait,
     }
   })
 
@@ -177,7 +179,10 @@ const handleUpload = async () => {
     return cFile()
   }).then(() => {
     fileStatus.value = Status.done
-  }).catch(() => {
+  }).catch((err) => {
+    if (err instanceof Error && err.message === PAUSE_ERROR) {
+      return
+    }
     fileStatus.value = Status.error
     ElMessage({
       type: 'error',
@@ -208,6 +213,11 @@ async function cUploadedChunks (
 
   return new Promise((resolve, reject) => {
     const len = urls.length
+    if (len === 0) {
+      resolve(undefined)
+      return
+    }
+
     let counter = 0
     const retryArr:number[] = []
     const start = async () => {
@@ -234,6 +244,12 @@ async function cUploadedChunks (
             }
           }).catch(() => {
             const index = urls[i].index
+
+            if (fileStatus.value === Status.pause || fileStatus.value === Status.doPause) {
+              urls[i].status = Status.wait
+              reject(new Error(PAUSE_ERROR))
+              return
+            }
                 
             urls[i].status = Status.error
             if (typeof retryArr[index] !== 'number'){

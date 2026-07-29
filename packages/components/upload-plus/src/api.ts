@@ -78,6 +78,16 @@ export const upload = async (
 
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest()
+    const removeXhr = () => {
+      if (!init?.xhrs) {
+        return
+      }
+      const i = init.xhrs.findIndex(req => req === xhr)
+      if (i > -1) {
+        init.xhrs.splice(i, 1)
+      }
+    }
+
     xhr.upload.onprogress = init?.onprogress || null
     xhr.open('post', restFetch.baseURL + '/file/chunk/upload')
 
@@ -106,7 +116,13 @@ export const upload = async (
 
     // 断网抛出异常
     xhr.onerror = (e) => {
+      removeXhr()
       reject(e)
+    }
+
+    xhr.onabort = () => {
+      removeXhr()
+      reject(new DOMException('Upload aborted', 'AbortError'))
     }
 
     xhr.send(form)
@@ -115,15 +131,13 @@ export const upload = async (
       const target = e.target as XMLHttpRequest
       if (xhr.readyState === 4) {
         if (xhr.status === 200){
-          if (init?.xhrs) {
-            const i = init.xhrs.findIndex(req => req === xhr)
-            init.xhrs.splice(i, 1)
-          }
+          removeXhr()
           resolve({
             data: target.response,
           })
     
-        } else if (xhr.status === 500){
+        } else {
+          removeXhr()
           reject(target.response)
         }
       }
@@ -131,6 +145,7 @@ export const upload = async (
 
     xhr.timeout = 5 * 1000
     xhr.ontimeout = (e) => {
+      removeXhr()
       reject(e)
     }
 
