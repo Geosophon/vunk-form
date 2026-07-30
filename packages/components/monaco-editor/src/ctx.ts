@@ -12,7 +12,11 @@ export const props = {
 
   height: {
     type: String,
-    default: '200px',
+  },
+  maxHeight: null,
+  autoHeight: {
+    type: Boolean,
+    default: true,
   },
 }
 
