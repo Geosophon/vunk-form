@@ -59,6 +59,7 @@ mittOn('afterValidate', ({ invalidFields }) => {
 <template>
   <ElFormItem
     v-bind="$attrs"
+    :ref="(e) => props.elRef?.(e)"
     :prop="prop"
     class="vkf-form-item"
     :class="{
