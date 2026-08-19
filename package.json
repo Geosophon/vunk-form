@@ -37,7 +37,7 @@
 		"vue-tsc": "^3.3.4"
 	},
 	"dependencies": {
-		"@arcgis/core": "^4.27.6",
+		"@arcgis/core": "4.31.6",
 		"@element-plus/icons-vue": "^2.3.2",
 		"@mapbox/mapbox-gl-draw": "^1.4.1",
 		"@skzz/platform": "0.0.0-alpha.73",
