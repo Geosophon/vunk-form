@@ -4,6 +4,7 @@ import type { ElForm } from 'element-plus'
 import { setData } from '@vunk/core'
 import { useDeferred, useModelComputed } from '@vunk/core/composables'
 import { VkfForm } from '@vunk-form/components/form'
+import { useLocale } from '@vunk-form/composables/element-plus'
 import { validateCatch as defaultValidateCatch } from '@vunk-form/shared/form'
 import { ElDialog } from 'element-plus'
 import { type PropType, watch } from 'vue'
@@ -42,6 +43,8 @@ const props = defineProps({
   formdata: null,
 })
 const emit = defineEmits(['update:modelValue', 'update:visible', 'change', 'update:formdata'])
+
+const { tr } = useLocale()
 
 const formData = useModelComputed({
   key: 'formdata',
@@ -93,10 +96,10 @@ function handleSubmit () {
 
     <template #footer>
       <ElButton @click="$emit('update:visible', false)">
-        取消
+        {{ tr('el.messagebox.cancel', '取消') }}
       </ElButton>
       <ElButton type="primary" @click="handleSubmit">
-        确定
+        {{ tr('el.messagebox.confirm', '确定') }}
       </ElButton>
     </template>
   </ElDialog>

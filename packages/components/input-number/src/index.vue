@@ -49,6 +49,9 @@ export default defineComponent({
 <template>
   <VkfFormItem
     v-bind="formItemBindProps"
+    :style="{
+      '--vkf-input-number-w': width
+    }"
   >
     <ElInputNumber
       :class="{
@@ -72,6 +75,10 @@ export default defineComponent({
 
 <style>
 
+.vkf-form-item .el-input-number:not(.el-slider__input) {
+  width: var(--vkf-input-number-w);
+}
+
 .el-input-number.is-readonly{
   --el-readonly-cursor: text;
   --el-disabled-bg-color: initial;
@@ -84,5 +91,10 @@ export default defineComponent({
 .el-input-number.is-readonly .el-input.is-disabled,
 .el-input-number.is-readonly .el-input.is-disabled .el-input__inner{
   cursor: var(--el-readonly-cursor);
+}
+
+.el-input__suffix-inner>:first-child:dir(rtl) {
+  margin-left: 0;
+  margin-inline-start: 8px;
 }
 </style>

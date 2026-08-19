@@ -4,7 +4,7 @@ import { LIB_PRE } from '@lib-env/build-constants'
 // vk => Vk
 const pre = capitalize(LIB_PRE)
 
-export const createIndexStr = capName => `import { App } from 'vue'
+export const createIndexStr = capName => `import type { App } from 'vue'
 import ${pre}${capName} from './src/index.vue'
 export * as __${pre}${capName} from './src/types'
 
@@ -38,7 +38,7 @@ export default defineComponent({
 </template>
 `
 
-export const createCtxStr = () => `import { PropType } from 'vue'
+export const createCtxStr = () => `import type { PropType } from 'vue'
 
 export const props = {
   modelValue: {

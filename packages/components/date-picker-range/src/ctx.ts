@@ -1,4 +1,4 @@
-import { PropType } from 'vue'
+import type { PropType } from 'vue'
 import { _VkfDatePickerCtx } from '@vunk-form/components/date-picker'
 import { pickObject } from '@vunk/core/shared/utils-object'
 import { SelectMedia } from './types'
@@ -19,11 +19,11 @@ export const props = {
   },
   endPlaceholder: {
     type: String,
-    default: '结束时间',
+    default: undefined,
   },
   startPlaceholder: {
     type: String,
-    default: '开始时间',
+    default: undefined,
   },
   startValue: {
     type: String,

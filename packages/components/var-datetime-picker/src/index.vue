@@ -5,13 +5,14 @@ import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
 // import { VkfDatePicker } from '@vunk-form/components/date-picker'
 
 import { useComputedReadonly } from '@vunk-form/composables'
+import { useLocale } from '@vunk-form/composables/element-plus'
 import { Popup } from 'vant'
 import { DatePicker, TimePicker } from '@varlet/ui'
 import { ElTabPane, ElTabs, dayjs, ElDatePicker } from 'element-plus'
 
 import 'vant/es/popup/style'
-import '@varlet/ui/es/date-picker/style'
-import '@varlet/ui/es/time-picker/style'
+import '@varlet/ui/es/date-picker/date-picker.css'
+import '@varlet/ui/es/time-picker/timePicker.css'
 
 import type { } from 'element-plus/es/utils'
 import { ElDatePickerTypeReflect, VarDatePickerTypeReflect } from './const'
@@ -27,10 +28,11 @@ export default defineComponent({
     Popup,
     ElTabPane, ElTabs,
   },
-  emits,
   props,
+  emits,
   setup (props, { emit }) {
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
+    const { tr } = useLocale()
     const varDatePickerType = computed(() => {
       return ElDatePickerTypeReflect[props.type].varDatePickerType
     })
@@ -136,6 +138,7 @@ export default defineComponent({
       currentTab,
       valueTime,
       valueDate,
+      tr,
     }
   },
 })
@@ -143,58 +146,48 @@ export default defineComponent({
 <template>
   <VkfFormItem v-bind="formItemBindProps">
     <div @click.capture="preInput">
-
       <ElDatePicker     
         :popper-class="'var-datetime-picker-el-popover'" :model-value="modelValue" 
-        @focus="inputBlur"
         :type="type"
         :readonly="true"
         :value-format="valueFormat"
-      
+        @focus="inputBlur"
       ></ElDatePicker>
-
     </div>
 
-    <Popup :position="'bottom'" v-model:show="popupShow" round>
+    <Popup v-model:show="popupShow" :position="'bottom'" round>
       <ElTabs 
       
+        v-model="currentTab"
         class="var-datetime-picker-el-tabs"
         :class="{
           'is-hidden': !hasTime,
         }"
-        v-model="currentTab"
       >
-        
-        <ElTabPane :label="valueDate || '选择日期'" name="date">
+        <ElTabPane :label="valueDate || tr('el.datepicker.selectDate', '选择日期')" name="date">
           <DatePicker 
      
-            :type="varDatePickerType" 
-            :range="isRange"
+            v-model="valueDate" 
+            :type="varDatePickerType"
 
-            v-model="valueDate"
+            :range="isRange"
             :allowed-dates="allowedDates"
           ></DatePicker>
         </ElTabPane>
 
         <ElTabPane 
-          :label="valueTime || '选择时间'" 
-          name="time" 
-          v-if="hasTime"
+          v-if="hasTime" 
+          :label="valueTime || tr('el.datepicker.selectTime', '选择时间')" 
+          name="time"
         >
           <TimePicker 
             v-model="valueTime"
             format="24hr"
           >
-
           </TimePicker>
         </ElTabPane>
-
       </ElTabs>
-
-
-
     </Popup>
-
   </VkfFormItem>
 </template>
 <style>

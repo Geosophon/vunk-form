@@ -1,9 +1,10 @@
 <script lang="tsx">
 import { props } from './ctx'
-import { computed, defineComponent , h } from 'vue'
+import { computed, defineComponent , h, ref } from 'vue'
 import { createFormItemBindProps } from '@vunk-form/shared/element-plus'
-import { FormItemRule, useGlobalConfig } from 'element-plus'
-import { useComputedReadonly, useRendererData } from '@vunk-form/composables'
+import { FormItemRule } from 'element-plus'
+import { useComputedReadonly, useRendererData, useComputedLabelPosition } from '@vunk-form/composables'
+import { useLocale } from '@vunk-form/composables/element-plus'
 import { isPlainObject } from '@vunk/core/shared/utils-object'
 import { PATTERN_OPTIONS } from '@vunk-form/shared/rules'
 import FormItemCore from './core.vue'
@@ -20,29 +21,31 @@ export default defineComponent({
 
     const formItemBindProps = createFormItemBindProps(props, ['rules'])
     const readonly = useComputedReadonly(props)
-    const globalConfig = useGlobalConfig()
+    const { tr } = useLocale()
 
-    /**
-     * @example 'zh-cn'
-     */
-    const localeName = computed(() => {
-      return globalConfig.value?.locale?.name
+    const formItemEl = ref<HTMLElement>()
+    const rawLabelPosition = computed(() => {
+      return props.labelPosition
     })
+    const resolvedLabelPosition = useComputedLabelPosition(formItemEl, rawLabelPosition)
 
     /* set Message */
-    const requiredMessage = `${props.label || '该字段'}不能为空`
+    const getDefaultLabel = () => props.label || tr('vkf.formItem.defaultField', '该字段')
     const setDefaultMessage = (rule: FormItemRule) => {
-      if (localeName.value === 'zh-cn')  {
-        if (rule.message) return
-        if (rule.required) {
-          rule.message = requiredMessage
-        } 
+      if (rule.message) return
+      if (rule.required) {
+        rule.message = tr('vkf.formItem.required', '{label}不能为空', {
+          label: getDefaultLabel(),
+        })
+      } 
 
-        const ruleInfo = PATTERN_OPTIONS.find(i => i.value === rule.pattern)
+      const ruleInfo = PATTERN_OPTIONS.find(i => i.value === rule.pattern)
 
-        if (ruleInfo) {
-          rule.message = `输入 ${props.label || '该字段'} ${ruleInfo.title}`
-        }
+      if (ruleInfo) {
+        rule.message = tr('vkf.formItem.pattern', '输入 {label} {pattern}', {
+          label: getDefaultLabel(),
+          pattern: ruleInfo.title,
+        })
       }
     }
     const rules = computed(() => {
@@ -114,9 +117,17 @@ export default defineComponent({
     })
     /* Set Default Model Value END */
 
+    const setElRef = (el: any) => {
+      formItemEl.value = el?.$el ?? el
+      if (typeof props.elRef === 'function') {
+        props.elRef(el)
+      }
+    }
+
     return () =>  h(FormItemCore, {
       ...formItemBindProps.value,
-      elRef: props.elRef,
+      'label-position': resolvedLabelPosition.value,
+      elRef: setElRef,
       class: {
         'is-readonly': readonly.value,
         'vkf-form-item--inline': props.inline,
@@ -129,6 +140,7 @@ export default defineComponent({
       formItemTipClass: props.formItemTipClass,
       labelTip: props.labelTip,
       label: props.label,
+      labelTipProps: props.labelTipProps,
     }, {
       ...slots,
       ...props.formItemSlots,
@@ -148,4 +160,72 @@ export default defineComponent({
 .vkf-form-item.is-empty-label > .el-form-item__label{
   display: none;
 }
+
+.vkf-form-item .el-form-item__label:dir(rtl){
+  padding: 0 0 0 12px;
+}
+
+
+/* popper: teleported to body, JS adds is-rtl via popper-class.
+   The popper has no RTL ancestor in the teleport target, so we must
+   set direction/alignment here. element-plus option.scss gives items
+   no explicit text-align, relying on the parent's direction — hence
+   why direction: rtl is required (not just flipped padding). */
+.el-popper.is-rtl {
+  direction: rtl;
+  text-align: right;
+}
+
+.el-form-item--label-top .el-form-item__label:dir(rtl) {
+  text-align: right;
+}
+.vkf-form-item-label__actions:dir(rtl) {
+  float: left;
+}
+
+/* Required asterisk position in RTL */
+.el-form-item.is-required:not(.is-no-asterisk):dir(rtl).asterisk-left > .el-form-item__label:before,
+.el-form-item.is-required:not(.is-no-asterisk):dir(rtl).asterisk-left > .el-form-item__label-wrap > .el-form-item__label:before {
+  margin-right: 0;
+  margin-left: 4px;
+}
+
+.el-form-item.is-required:not(.is-no-asterisk):dir(rtl).asterisk-right > .el-form-item__label:after,
+.el-form-item.is-required:not(.is-no-asterisk):dir(rtl).asterisk-right > .el-form-item__label-wrap > .el-form-item__label:after {
+  margin-left: 0;
+  margin-right: 4px;
+}
+
+/* Error message position in RTL */
+.el-form-item__error:dir(rtl) {
+  left: auto;
+  right: 0;
+}
+
+.el-form-item__error--inline:dir(rtl) {
+  margin-left: 0;
+  margin-right: 10px;
+}
+
+.el-form-item--label-right .el-form-item__label:dir(rtl) {
+  justify-content: flex-start;
+}
+.el-form-item--label-left .el-form-item__label:dir(rtl) {
+  justify-content: flex-end;
+}
+
+.el-form--inline:dir(rtl) .el-form-item {
+  margin-right: 0;
+  margin-inline-end: 32px;
+}
+
+.el-form--inline:dir(rtl) .el-form-item:last-child {
+  margin-inline-end: 0;
+}
+
+.el-button+.el-button:dir(rtl) {
+  margin-left: 0;
+  margin-inline-start: 8px;
+}
+
 </style>

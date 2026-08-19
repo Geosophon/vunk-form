@@ -26,6 +26,20 @@ dialog/basic
 >>>
 :::
 
+## RTL 支持
+
+Dialog 组件支持 RTL（从右到左）布局，当父容器设置 `dir="rtl"` 时会自动适配：
+- 关闭按钮位置调整到左侧
+- 底部按钮对齐方式反转
+- 内部表单组件自动适配 RTL
+
+:::demo 
+dialog/rtl
+>>>subs
+[dialog/test-form]
+>>>
+:::
+
 ## Dialog Props
 
 |prop|type|default|description|

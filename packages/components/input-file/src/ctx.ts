@@ -1,4 +1,4 @@
-import { PropType } from 'vue'
+import type { PropType } from 'vue'
 import { uploadProps } from 'element-plus'
 
 export const props = {

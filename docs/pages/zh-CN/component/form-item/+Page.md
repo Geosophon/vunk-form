@@ -51,6 +51,21 @@ form-item/message
 form-item/default-model-value
 :::
 
+## RTL 支持
+
+FormItem 支持 RTL（从右到左）布局。当父容器设置 `dir="rtl"` 时，会自动适配 RTL 布局。
+
+:::demo
+form-item/rtl
+:::
+
+### RTL Inline 模式
+
+行内表单在 RTL 下自动翻转间距方向。
+
+:::demo
+form-item/rtl-inline
+:::
 
 ## FormItem Props
 

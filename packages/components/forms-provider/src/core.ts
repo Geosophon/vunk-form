@@ -1,4 +1,7 @@
-import { createSegmentRenderer } from '@vunk/core/components/segment-renderer'
+import { 
+  createSegmentRenderer, 
+  __VkSegmentRenderer, 
+} from '@vunk/core/components/segment-renderer'
 
 
 const {
@@ -8,9 +11,11 @@ const {
   useSegmentRendererContext,
 } = createSegmentRenderer('@vunk/form:provider')
 
+
 export {
   SegmentRenderer,
   Segment,
   SegmentView,
   useSegmentRendererContext,
+  type __VkSegmentRenderer,
 }

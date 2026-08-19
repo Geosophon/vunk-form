@@ -2,6 +2,7 @@
 import { VkfSelect } from '@vunk-form/components/select'
 import { Media } from '@vunk/shared'
 import { ref } from 'vue'
+import { VkfForm } from '@vunk-form/components/form'
 const multiple = ref(false)
 const value = ref('')
 
@@ -45,6 +46,18 @@ const optionRender = (option: Media) => {
     :popper-class="'select-demo-basic-popper'"
   >
   </VkfSelect>
+
+
+  <VkfForm dir="rtl">
+    <VkfSelect 
+      v-model="value"
+      :options="options"
+      :multiple="multiple"
+      class="select-demo-basic"
+      :label="'test'"
+    >
+    </VkfSelect>
+  </VkfForm>
 </template>
 <style>
 .select-demo-basic-popper .el-select-dropdown__item{

@@ -1,4 +1,4 @@
-import { PropType } from 'vue'
+import type { PropType } from 'vue'
 import { formProps, formEmits } from 'element-plus'
 import { bindPropsFactory, onEmitsFactory } from '@vunk/core/shared/utils-vue'
 import type {} from 'element-plus/es/utils'
@@ -9,6 +9,10 @@ import { AnyFunc } from '@vunk/shared'
 
 export const props = {
   ...formProps,
+  labelPosition: {
+    type: String as PropType<'left' | 'right' | 'top' | 'start' | 'end'>,
+    default: undefined,
+  },
   data: {
     type: Object as PropType<Record<string, any>>,
     default: () => ({}),

@@ -2,7 +2,7 @@ import { _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { RadioProps } from '@vunk-form/shared/types/form'
 import { onEmitsFactory } from '@vunk/core/shared/utils-vue'
 import { radioGroupProps, radioGroupEmits } from 'element-plus'
-import { PropType } from 'vue'
+import type { PropType } from 'vue'
 
 export const props = {
   ..._VkfFormItemCtx.props,

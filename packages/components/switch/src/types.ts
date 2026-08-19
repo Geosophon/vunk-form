@@ -1,5 +1,5 @@
-import { BasicSource } from '@vunk-form/shared'
-import { VueComponentPropsType } from '@vunk/core'
+import type { BasicSource } from '@vunk-form/shared'
+import type { VueComponentPropsType } from '@vunk/core'
 import VkfSwitch from './index.vue'
 
 

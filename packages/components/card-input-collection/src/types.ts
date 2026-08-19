@@ -2,6 +2,7 @@ import { AnyFunc, Keyof, NormalObject, VueComponentPropsType } from '@vunk/share
 import Core from './index.vue'
 import { BasicSource } from '@vunk-form/shared'
 import { __VkfTemplatesDefault } from '@vunk/form'
+import { Func } from '@vunk/core/shared'
 
 export interface Source<P = string> 
 extends VueComponentPropsType<typeof Core>, BasicSource { 
@@ -26,6 +27,11 @@ export type Column<
 
 export interface Slots {
   labelActions?: AnyFunc
+
+  footerActions?: (e: {
+    index: number
+  }) => any
+  
 }
 
 

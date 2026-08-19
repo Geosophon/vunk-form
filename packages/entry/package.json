@@ -1,10 +1,12 @@
 {
   "name": "@vunk/form",
-  "version": "2.17.2",
+  "version": "2.19.19",
   "description": "",
   "main": "index.ts",
   "scripts": {
-    "build": "gulp -f gulpfile.ts"
+    "build": "run-p build:es build:types",
+    "build:es": "vite build",
+    "build:types": "vue-tsc"
   },
   "keywords": [],
   "author": "",

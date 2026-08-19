@@ -26,7 +26,9 @@ function handleSubmit (validate: () => Promise<any>) {
     dialogVisible
   </ElButton>
   
-  <VkfDialog v-model="dialogVisible" :title="'test'">
+  <VkfDialog
+    v-model="dialogVisible" :title="'test'"
+  >
     <TestForm
       :data="data"
       @set-data="setData(data, $event)"

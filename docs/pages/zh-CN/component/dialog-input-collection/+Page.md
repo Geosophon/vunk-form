@@ -14,6 +14,12 @@ DialogInputCollection
 dialog-input-collection/basic
 :::
 
+## ConfigProvider Locale
+
+:::demo 
+dialog-input-collection/locale
+:::
+
 ## DialogInputCollection Props
 
 :::props

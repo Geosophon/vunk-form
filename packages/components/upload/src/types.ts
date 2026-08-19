@@ -8,7 +8,7 @@ import { Setter } from '@vunk-form/shared/progress-it'
 export type OnExceed = UploadProps['onExceed']
 
 export interface UploadRawFile extends _UploadRawFile {
-  progress: Setter
+  progress?: Setter
 }
 
 export interface Source<P = string> 

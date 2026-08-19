@@ -1,8 +1,8 @@
 <script lang="ts" setup>
 import { props as dProps, emits } from './ctx'
-import { ref, watch } from 'vue'
+import { Ref, ref, watch } from 'vue'
 import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
-import { Cascader, Popup } from 'vant'
+import { Cascader, CascaderOption, Popup } from 'vant'
 import { ElSelect as _ElSelect } from 'element-plus'
 import 'vant/es/cascader/style'
 import 'vant/es/popup/style'
@@ -23,7 +23,7 @@ const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
 const popupShow = ref(false)
 const fieldValue = ref('')
 const cascaderValue = ref('')
-const options = _VkfCascaderUse.useOptions(props, emit)
+const options = _VkfCascaderUse.useOptions(props, emit) as Ref<CascaderOption[]>
 const readonly = useComputedReadonly(props)
 
 watch(() => props.modelValue, (val) => {

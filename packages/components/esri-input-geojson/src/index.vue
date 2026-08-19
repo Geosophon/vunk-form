@@ -14,6 +14,7 @@ import { VkAsyncTeleport } from '@vunk/core'
 import { DocumentChecked } from '@element-plus/icons-vue'
 import Graphic from '@arcgis/core/Graphic'
 import { useComputedReadonly } from '@vunk-form/composables'
+import { useLocale } from '@vunk-form/composables/element-plus'
 import { Deferred } from '@vunk/core/shared/utils-promise'
 
 export default defineComponent({
@@ -35,8 +36,9 @@ export default defineComponent({
       'modelValue',
     ])
     const inputOnEmits = _VkfInputCtx.createOnEmits(emit, ['update:modelValue'])
+    const { tr } = useLocale()
     const getInputModelValue = (v: typeof props.modelValue) => {
-      const emptyStr = '暂无数据'
+      const emptyStr = tr('el.table.emptyText', '暂无数据')
       if (!v) return emptyStr
       if (!v.features.length) return emptyStr
       return JSON.stringify(v)
@@ -89,8 +91,8 @@ export default defineComponent({
       }
     }, { immediate: true })
 
-    const handleUpdateSketchValue = (e: __esri.Graphic[]) => {
-      sketchValue.value = e
+    const handleUpdateSketchValue = (e: __esri.Collection<__esri.Graphic> | __esri.Graphic[]) => {
+      sketchValue.value = Array.isArray(e) ? e : e.toArray()
       if (props.skipSave) {
         u()
       }
@@ -120,7 +122,7 @@ export default defineComponent({
     const doSave = () => {
       u()
       ElMessage({
-        message: '保存成功',
+        message: tr('vkf.esriInputGeojson.saveSuccess', '保存成功'),
         type: 'success',
       })
       dialogShow.value = false
@@ -159,7 +161,7 @@ export default defineComponent({
       toGeojson(e.raw).then(res => {
         emit('update:modelValue', res)
       }).then(() => {
-        ElMessage.success('上传成功')
+        ElMessage.success(tr('vkf.esriInputGeojson.uploadSuccess', '上传成功'))
       })
         .then(fly)
 
@@ -253,6 +255,7 @@ export default defineComponent({
       fly,
       layerRef,
       getInputModelValue,
+      tr,
     }
   },
 })
@@ -315,7 +318,7 @@ export default defineComponent({
     <div v-show="showMap" ref="normalMapRef" class="vkf-esri-input-geojson__map"></div>
 
     <ElDialog
-      v-model="dialogShow" :title="dialogEditTitle" :fullscreen="dialogEditFullscreen"
+      v-model="dialogShow" :title="dialogEditTitle || tr('vkf.esriInputGeojson.dialogEditTitle', '绘制图斑')" :fullscreen="dialogEditFullscreen"
       modal-class="vkf-esri-input-geojson-dialog" :append-to-body="true" :close-on-click-modal="false" :draggable="true"
       @open="dialogOnOpen" @close="dialogOnClose"
     >

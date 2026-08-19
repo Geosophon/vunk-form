@@ -1,7 +1,8 @@
 <script lang="tsx" setup>
 import { VkfCardInputCollection, __VkfCardInputCollection } from '@vunk-form/components/card-input-collection'
 import { __VkfForm, VkfForm } from '@vunk/form'
-import { ref } from 'vue'
+import { h, ref } from 'vue'
+import LayerReadyButton from './layer-ready-button.vue'
 const value = ref([{}])
 
 type Row = {
@@ -29,15 +30,20 @@ const columns: InputCol[] = [
   <VkfForm>
     <VkfCardInputCollection
       v-model="value"
-      :label="'111'"
+      :label="'问题列表'"
       :columns="columns"
       :keep-last="true"
       :label-actions="true"
       :label-position="'top'"
       :slots="{
         labelActions: () => 1231,
+        footerActions: ({ index }) => h(LayerReadyButton, {
+          prop: [index, 'ready'],
+        }),
       }"
     >
     </VkfCardInputCollection>
+
+    {{ value }}
   </VkfForm>
 </template>

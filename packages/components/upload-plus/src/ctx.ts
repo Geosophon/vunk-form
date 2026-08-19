@@ -1,6 +1,6 @@
 import { _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { FileInfo, FileServiceType } from './types'
-import { PropType } from 'vue'
+import type { PropType } from 'vue'
 import { Status } from './const'
 
 export const props = {

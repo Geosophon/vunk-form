@@ -1,50 +1,52 @@
-<script lang="ts">
-import { props, emits } from './ctx'
-import { defineComponent } from 'vue'
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { props as dprops, emits } from './ctx'
+import { SliderCore } from '@vunk-form/components/el-slider'
 import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
-import { useComputedReadonly } from '@vunk-form/composables'
+import { useComputedReadonly, useRtl } from '@vunk-form/composables'
 import { createSliderBindProps, createSliderOnEmits } from '@vunk-form/shared/element-plus'
-import { ElSlider } from 'element-plus'
-export default defineComponent({
-  name: 'VkfSlider',
-  components: {
-    ElSlider: ElSlider as never,
-    VkfFormItem,
-  },
-  props,
-  emits,
-  setup (props, { emit }) {
-    const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
-    const readonly = useComputedReadonly(props)
-    const coreProps = createSliderBindProps(props, [
-      'modelValue',
-      'disabled',
-    ])
-    const coreEmits = createSliderOnEmits(emit)
 
-    return {
-      readonly,
-      formItemBindProps,
-      coreProps,
-      coreEmits,
-    }
-  },
+defineOptions({
+  name: 'VkfSlider',
 })
+
+const props = defineProps(dprops)
+const emit = defineEmits(emits)
+
+const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
+const readonly = useComputedReadonly(props)
+const coreProps = createSliderBindProps(props, [
+  'modelValue',
+  'disabled',
+])
+const coreEmits = createSliderOnEmits(emit)
+
+// RTL detection at VkfSlider layer
+const formItemEl = ref<HTMLElement>()
+const formItemRefResolve = (e: any) => {
+  props.elRef?.(e)
+  formItemEl.value = e?.$el
+}
+
+// Auto-detect RTL from parent context
+const isRtl = useRtl(formItemEl)
 </script>
 <template>
   <VkfFormItem
     v-bind="formItemBindProps"
-  >   
-    <ElSlider
+    :ref="formItemRefResolve"
+  >
+    <SliderCore
       :class="{
         'is-readonly': readonly
       }"
       v-bind="coreProps"
       :model-value="modelValue ?? defaultModelValue"
       :disabled="readonly || disabled"
+      :is-rtl="isRtl"
       v-on="coreEmits"
     >
       <slot></slot>
-    </ElSlider>
+    </SliderCore>
   </VkfFormItem>
 </template>

@@ -2,7 +2,7 @@
 import { props as dProps, emits } from './ctx'
 import { computed, ref, useId, nextTick } from 'vue'
 import { _VkfFormItemCtx, VkfFormItem } from '@vunk-form/components/form-item'
-import { ElFormItem } from 'element-plus'
+import { ElFormItem, ElIcon } from 'element-plus'
 import { __VkfForm, useComputedReadonly } from '@vunk/form'
 import { useModelComputed } from '@vunk/core/composables'
 import { VkfFormItemRenderer } from '@vunk-form/components/form-item-renderer'
@@ -10,7 +10,7 @@ import { VkfTemplatesDefault } from '@vunk-form/components/templates-default'
 import { VkfRendererData } from '@vunk-form/components/renderer-data'
 import { setData } from '@vunk/core'
 import { VkAvatar } from '@vunk/plus/components/avatar'
-import { CloseBold, Select } from '@element-plus/icons-vue'
+import { CloseBold, Select, EditPen } from '@element-plus/icons-vue'
 import { VkText } from '@vunk/plus/components/text'
 
 
@@ -41,7 +41,7 @@ const editSource = computed(() => {
     templateType: 'VkfInput',
     ...formItemBindProps.value,
     inline: true,
-    onBlur: handleCheck,
+    onBlur: props.clickOutsideToClose ? handleCheck : undefined,
     onKeydown: (e: any) => {
       if (e.key === 'Enter') {
         handleCheck()
@@ -93,16 +93,22 @@ function handleEdit () {
 }
 
 function handleCheck () {
-  if (formItemRef.value?.validate) {
-    formItemRef.value.validate().then(() => {
-      editable.value = false
-    }).catch(() => {
-      // eslint-disable-next-line no-console
-      console.warn('Validation failed, editable text remains open.')
-      // handleCancel()
-    })
-  } else {
+
+  const success = () => {
     editable.value = false
+    emit('checked', props.modelValue)
+  }
+  const error = () => {
+    // eslint-disable-next-line no-console
+    console.warn('Validation failed, editable text remains open.')
+  }
+
+  if (props.validate) {
+    props.validate(props.modelValue).then(success).catch(error)
+  } else if (formItemRef.value?.validate) {
+    formItemRef.value.validate().then(success).catch(error)
+  } else {
+    success()
   }
 }
 function handleCancel () {
@@ -118,12 +124,21 @@ function handleCancel () {
       ...formItemBindProps,
       ...$attrs,
     }"
+    class="vkf-editable-text"
   >
     <slot name="text" :handle-edit="handleEdit">
       <VkText v-bind="textProps" @dblclick="handleEdit">
         {{ modelValue }}
       </VkText>
     </slot>
+    <ElIcon  
+      v-if="!readonly && showEditIcon" 
+      color="var(--el-color-primary)"
+      class="vk-editable-text-edit" 
+      @click="handleEdit"
+    > 
+      <EditPen />
+    </ElIcon>
   </VkfFormItem>
 
   <VkfRendererData 
@@ -154,10 +169,17 @@ function handleCancel () {
   </VkfRendererData>
 </template>
 <style>
+.vkf-editable-text > .el-form-item__content{
+    flex-wrap: nowrap;
+}
 .vkf-editable-text-actions{
   display: flex;
 }
 .vkf-editable-text-actions .el-avatar {
+  cursor: pointer;
+}
+.vk-editable-text-edit{
+  margin-inline-start: 4px;
   cursor: pointer;
 }
 .vk-editable-text-edit-x .el-form-item__content {

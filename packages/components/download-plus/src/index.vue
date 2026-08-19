@@ -12,6 +12,7 @@ import { useModelComputed } from '@vunk/core/composables'
 import { Download, CircleCloseFilled } from '@element-plus/icons-vue'
 import { ToggleHandler } from '@vunk/core/shared/utils-class'
 import { AnyFunc } from '@vunk/core'
+import { useLocale } from '@vunk-form/composables/element-plus'
 import type {} from '@vunk/shared'
 export default defineComponent({
   name: 'VkfDownloadPlus',
@@ -23,6 +24,7 @@ export default defineComponent({
   emits,
   setup (props, { emit }) {
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
+    const { tr } = useLocale()
 
     watchEffect(() => {
       restFetch.baseURL = props.url || platformRestFetch.baseURL
@@ -132,7 +134,7 @@ export default defineComponent({
         const url = URL.createObjectURL(blob)
         const a = document.createElement('a')
         a.href = url
-        a.download = fileInfo.value?.realName || '未知文件'
+        a.download = fileInfo.value?.realName || tr('vkf.downloadPlus.unknownFile', '未知文件')
         a.click()
         URL.revokeObjectURL(url)
       }).then(() => {
@@ -140,7 +142,7 @@ export default defineComponent({
       }).catch(() => {
         fileStatus.value = Status.error
 
-        ElMessage.error('下载失败')
+        ElMessage.error(tr('vkf.downloadPlus.downloadFailed', '下载失败'))
       })
     }
 
@@ -303,6 +305,7 @@ export default defineComponent({
       chunks,
       fileStatus,
       filePrefixIcon,
+      tr,
     }
   },
 })
@@ -370,7 +373,7 @@ export default defineComponent({
           type="danger"
           @click="handlePause"
         >
-          暂停
+          {{ tr('vkf.common.pause', '暂停') }}
         </el-button>
 
         <el-button 
@@ -378,7 +381,7 @@ export default defineComponent({
           type="primary"
           @click="handleDownload"
         >
-          下载
+          {{ tr('vkf.common.download', '下载') }}
         </el-button>
       </el-button-group>
     </div>

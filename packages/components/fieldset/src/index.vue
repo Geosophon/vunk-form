@@ -16,11 +16,12 @@ export default defineComponent({
     } 
     const formContext = inject(formContextKey, backupFormContext) as FormContext 
 
+    const rawLabelPosition = computed(() => {
+      return props.labelPosition ?? formContext.labelPosition
+    })
+
     const labelWidth = computed(() => {
       return props.labelWidth ?? formContext.labelWidth
-    })
-    const labelPosition = computed(() => {
-      return props.labelPosition ?? formContext.labelPosition
     })
     const labelSuffix = computed(() => {
       return props.labelSuffix ?? formContext.labelSuffix
@@ -35,10 +36,10 @@ export default defineComponent({
             : toRefs(formContext)
         ),
         labelWidth,
-        labelPosition,
+        labelPosition: rawLabelPosition,
         labelSuffix,
         ...useFormLabelWidth(),
-      }) as any,
+      }) as FormContext,
     )
 
 

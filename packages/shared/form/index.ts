@@ -27,8 +27,8 @@ export const validateCatch = (err, init: {
 
 /**
  * 根据 templateIf 生成 显隐函数
- * @param templateIfRaw 
- * @returns 
+ * @param templateIfRaw
+ * @returns
  */
 export const genTemplateIfFunc: Func<
   [any], 

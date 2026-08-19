@@ -2,11 +2,12 @@
 import { VkfSwitch } from '@vunk-form/components/switch'
 import { reactive, ref } from 'vue'
 import { VkfRadio } from '@vunk-form/components/radio'
+import { NormalObject } from '@vunk/core'
 const value = ref()
 
-const valueType = reactive({
-  activeValue: 1 as unknown,
-  inactiveValue: 0 as unknown,
+const valueType = reactive<NormalObject>({
+  activeValue: 1,
+  inactiveValue: 0,
 })
 
 const setValueType = (e: unknown) => {
@@ -26,8 +27,7 @@ const setValueType = (e: unknown) => {
   <p> value: {{ typeof value }} | {{ value }} </p>
   <VkfRadio 
     :label="'activeValue | inactiveValue :'"
-    :modelValue="(typeof valueType.activeValue)"
-    @update:modelValue="setValueType"
+    :model-value="(typeof valueType.activeValue)"
     :options="[
       {
         label: 'string',
@@ -42,10 +42,11 @@ const setValueType = (e: unknown) => {
         value: 'number'
       }
     ]"
+    @update:model-value="setValueType"
   ></VkfRadio>
   <VkfSwitch
     v-model="value"
-    :activeValue="valueType.activeValue"
-    :inactiveValue="valueType.inactiveValue"
+    :active-value="valueType.activeValue"
+    :inactive-value="valueType.inactiveValue"
   ></VkfSwitch>
 </template>

@@ -1,8 +1,10 @@
 <script lang="ts" setup>
 import { ElFormItem, ElTooltip , ElIcon, ElButton } from 'element-plus'
 import { Warning } from '@element-plus/icons-vue'
+import { useFormMitt } from '@vunk-form/composables'
+import { useCollapseItemContext } from '@vunk-form/components/collapse-item'
 
-defineProps({
+const props = defineProps({
   labelTip: {
     type: String,
     default: '',
@@ -14,17 +16,51 @@ defineProps({
   formItemTipClass: null,
   elRef: null,
   label: null,
+  prop: null,
+  labelTipProps: null,
 })
 
 defineOptions({
   inheritAttrs: false,
 })
 
+const { mittOn } = useFormMitt()
+
+const collapseItemContext = useCollapseItemContext()
+
+mittOn('afterValidate', ({ invalidFields }) => {
+  if (!invalidFields || props.prop == null) return
+  // only react when THIS field is among the invalid ones
+  if (!(props.prop in invalidFields)) return
+
+  const ctx = collapseItemContext
+  if (!ctx) return // not wrapped in a collapse
+
+  const name = ctx.name
+  // accordion: model-value is a string; non-accordion: an array
+  if (ctx.accordion) {
+
+    // Object.keys 是按照插入顺序返回的，所以第一个 key 就是第一个被验证失败的字段
+    const firstKey = Object.keys(invalidFields)[0]
+
+    if (firstKey === props.prop) {
+      if (ctx.activeNames.includes(name)) return
+      ctx.handleItemClick(name)
+    }
+
+ 
+  } else {
+    if (ctx.activeNames.includes(name)) return
+    ctx.handleItemClick(name)
+  }
+})
+
 </script>
 <template>
   <ElFormItem
     v-bind="$attrs"
-    :ref="elRef"
+    :ref="(e) => props.elRef?.(e)"
+    :prop="prop"
     class="vkf-form-item"
     :class="{
       'has-label-actions': $slots.labelActions,
@@ -56,6 +92,7 @@ defineOptions({
         <ElTooltip
           v-if="labelTip" 
           :content="labelTip"
+          v-bind="labelTipProps"
         >
           <ElButton text class="vkf-form-item-label-tip-button">
             <ElIcon><Warning /></ElIcon>
@@ -88,14 +125,15 @@ defineOptions({
   margin-top: -0.18em;
 }
 .vkf-form-item-label-tip-button.el-button{
-  margin-left: 4px;
+  margin-inline-start: 4px;
   padding: 4px;
 }
 
 .el-form-item--label-top.vkf-form-item.has-label-actions > .el-form-item__label {
   width: 100%;
-  padding-right: 0;
+  padding: 0;
 }
+
 
 .vkf-form-item__tip {
   color: var(--el-text-color-secondary);

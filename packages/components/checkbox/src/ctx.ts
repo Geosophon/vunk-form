@@ -1,4 +1,4 @@
-import { PropType } from 'vue'
+import type { PropType } from 'vue'
 import { _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { CheckboxProps } from '@vunk-form/shared/types/form'
 import { checkboxGroupEmits, checkboxGroupProps } from 'element-plus'
@@ -12,8 +12,8 @@ export const props = {
     default: () => [],
   },
   type: {
-    type: String as PropType<'button'|'default'>,
-    default: 'default',
+    type: String as PropType<'button'|'checkbox'>,
+    default: 'checkbox',
   },
   defaultModelValue: {
     type: Array as PropType<any[]>,

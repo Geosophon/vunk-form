@@ -4,6 +4,7 @@ import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
 import { ElButton } from 'element-plus'
 import { Delete, Plus } from '@element-plus/icons-vue'
 import { useComputedReadonly } from '@vunk-form/composables'
+import { useLocale } from '@vunk-form/composables/element-plus'
 import { cloneDeep } from 'lodash-es'
 import { VkfFormItemRenderer } from '@vunk-form/components/form-item-renderer'
 import { VkfTemplateInstancesProvider } from '@vunk-form/components/template-instances-provider'
@@ -25,6 +26,7 @@ defineOptions({
 const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
 
 const readonly = useComputedReadonly(props)
+const { tr } = useLocale()
 
 const addToFirst = () => {
   const data = props.modelValue ? [...props.modelValue] : []
@@ -110,7 +112,7 @@ const handleFormSetData = (e: SetDataEvent) => {
         size="small" :icon="Plus"
         @click="addToFirst"
       >
-        添加
+        {{ tr('vkf.common.add', '添加') }}
       </ElButton>
     </template>
 
@@ -119,7 +121,7 @@ const handleFormSetData = (e: SetDataEvent) => {
       class="vkf-input-array-options"
     >
       <ElButton type="primary" @click="addToFirst">
-        添加
+        {{ tr('vkf.common.add', '添加') }}
       </ElButton>
     </div>
 

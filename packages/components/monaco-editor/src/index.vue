@@ -16,12 +16,11 @@ export default defineComponent({
   emits,
   setup (props, { emit }) {
 
-    const coreProps = _VkMonacoEditorCtx.createBindProps(props, ['readOnly'])
+    const coreProps = _VkMonacoEditorCtx.createBindProps(props, ['readOnly', 'defaultOptions'])
     const coreEmits = _VkMonacoEditorCtx.createOnEmits(emit)
 
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
     const readonly = useComputedReadonly(props)
-
     
     return {
       formItemBindProps,
@@ -37,15 +36,16 @@ export default defineComponent({
     v-bind="formItemBindProps"
   >
     <VkMonacoEditor
-      :style="{
-        height: height
-      }"
       :read-only="readonly"
       v-bind="coreProps"
+      :default-options="{
+        scrollBeyondLastLine: false,
+        ...defaultOptions,
+      }"
       v-on="coreEmits"
     >
     </VkMonacoEditor>
-  </VkfFormItem>
+  </VkfFormItem> 
 </template>
 
 <style>

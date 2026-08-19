@@ -3,6 +3,7 @@ import { props, emits } from './ctx'
 import { computed, defineComponent, WritableComputedRef } from 'vue'
 import { VkfDatePicker, _VkfDatePickerCtx } from '@vunk-form/components/date-picker'
 import { FormItemRule } from 'element-plus'
+import { useLocale } from '@vunk-form/composables/element-plus'
 
 
 export default defineComponent({
@@ -13,8 +14,15 @@ export default defineComponent({
   props,
   emits,
   setup (props, { emit }) {
-    const coreProps = _VkfDatePickerCtx.createBindProps(props)
+    const rawCoreProps = _VkfDatePickerCtx.createBindProps(props)
     const coreEmits = _VkfDatePickerCtx.createOnEmits(emit, ['update:modelValue'])
+    const { tr } = useLocale()
+
+    const coreProps = computed(() => ({
+      ...rawCoreProps.value,
+      startPlaceholder: props.startPlaceholder || tr('el.datepicker.startTime', '开始时间'),
+      endPlaceholder: props.endPlaceholder || tr('el.datepicker.endTime', '结束时间'),
+    }))
 
 
     const modelValue = computed({

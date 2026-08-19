@@ -1,5 +1,5 @@
 import { timePickerDefaultProps,  DatePickType } from 'element-plus'
-import { PropType } from 'vue'
+import type { PropType } from 'vue'
 
 export const datePickerProps = {
   ...timePickerDefaultProps,

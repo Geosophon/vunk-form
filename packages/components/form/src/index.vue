@@ -1,6 +1,6 @@
 <script lang="ts">
 import { props, emits } from './ctx'
-import { computed, defineComponent, getCurrentInstance, provide, shallowRef } from 'vue'
+import { computed, defineComponent, getCurrentInstance, provide } from 'vue'
 import { VkfFormItemRenderer } from '@vunk-form/components/form-item-renderer'
 import { ElForm } from 'element-plus'
 import { createFormBindProps, createFormOnEmits } from '@vunk-form/shared/element-plus'
@@ -14,6 +14,8 @@ import { genTemplateIfFunc } from '@vunk-form/shared/form'
 import { VkfRendererData } from '@vunk-form/components/renderer-data'
 import { pickObject } from '@vunk/shared/object'
 import { VkfFormsSegment } from '@vunk-form/components/forms-provider'
+import ProvideLabelPostion from './provide-label-postion.vue'
+import { initFormRef, initFormMitt } from './use'
 
 
 export default defineComponent({
@@ -24,22 +26,26 @@ export default defineComponent({
     VkfTemplatesDefault: VkfTemplatesDefault as never, 
     VkfTemplatesLayout,
     VkfFormsSegment,
+    ProvideLabelPostion,
+
   },
   props,
   emits,
   setup (props, { emit }) {
-    const formProps = createFormBindProps(props, ['model'])
+    const formProps = createFormBindProps(props, ['model', 'labelPosition'])
     const formEmits = createFormOnEmits(emit)
-    const formRef = shallowRef<InstanceType<typeof ElForm>>()
+    const mitt = initFormMitt()
+    const { setFormRef } = initFormRef({
+      elRef: props.elRef,
+      onAfterValidate: (isValid, invalidFields) => {
+        mitt.emit('afterValidate', {
+          isValid: isValid,
+          invalidFields: invalidFields,
+        })
+      },
+    })
     const vm = getCurrentInstance()
-
     provide('vkfFormVm', vm)
-    provide('elFormRef', formRef)
-
-    const getRef = (e: InstanceType<typeof ElForm>) => {
-      formRef.value = e
-      props.elRef(e)
-    } 
 
     const rendererSource = computed(() => {
       if (props.layout) {
@@ -94,17 +100,17 @@ export default defineComponent({
       return props.formItems
     })
 
-
     const handleSubmit = (e: Event) => {
       e.preventDefault()
       emit('submit', e)
     }
-    
+
+
     return {
       formProps,
       formEmits,
       getValue,
-      getRef,
+      setFormRef,
       computed,
       rendererSource,
       handleSubmit,
@@ -115,7 +121,7 @@ export default defineComponent({
 <template>
   <ElForm 
     v-bind="formProps" 
-    :ref="getRef" 
+    :ref="setFormRef" 
     :class="{
       'is-readonly': readonly
     }" 
@@ -123,27 +129,29 @@ export default defineComponent({
     v-on="formEmits"
     @submit="handleSubmit"
   >
-    <VkfRendererData
-      :data="data"
-      @set-data="$emit('setData', $event)"
-    >
-      <VkfFormsSegment
+    <ProvideLabelPostion :label-position="labelPosition">
+      <VkfRendererData
         :data="data"
-        v-bind="segmentAttrs"
-      ></VkfFormsSegment>
+        @set-data="$emit('setData', $event)"
+      >
+        <VkfFormsSegment
+          :data="data"
+          v-bind="segmentAttrs"
+        ></VkfFormsSegment>
 
-      <VkfFormItemRenderer :source="rendererSource">
-        <template #placeholder>
-          <VkfTemplatesDefault />
-          <VkfTemplatesLayout />
-        </template>
+        <VkfFormItemRenderer :source="rendererSource">
+          <template #placeholder>
+            <VkfTemplatesDefault />
+            <VkfTemplatesLayout />
+          </template>
 
-        <slot name="rendererTemplate"></slot>
-      </VkfFormItemRenderer>
+          <slot name="rendererTemplate"></slot>
+        </VkfFormItemRenderer>
 
 
 
-      <slot></slot>
-    </VkfRendererData>
+        <slot></slot>
+      </VkfRendererData>
+    </ProvideLabelPostion>
   </ElForm>
 </template>

@@ -21,7 +21,7 @@ export default defineComponent({
   setup (props, { emit }) {
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
  
-    const coreBindProps = createRadioGroupBindProps(props, ['disabled'])
+    const coreBindProps = createRadioGroupBindProps(props, ['disabled', 'type'])
     const coreOnEmits = createRadioGroupOnEmits(emit)
 
     const options = computed(() => {
@@ -74,6 +74,7 @@ export default defineComponent({
       }"
       v-bind="coreBindProps"
       :disabled="readonly || disabled"
+      :type="type === 'card' ? 'button' : type"
       v-on="coreOnEmits"
     >
       <OptionView
@@ -119,5 +120,48 @@ export default defineComponent({
 .el-radio-group.is-readonly .el-radio__input.is-disabled+span.el-radio__label {
  cursor: var(--el-readonly-cursor);
 }
- 
+
+/* RTL support
+   element-plus 的 radio / radio-button 使用物理属性编写样式，
+   下面的 :dir(rtl) 块把这些翻到对侧。能用 inline-* 逻辑属性的优先使用。*/
+
+/* 1. el-radio 间距 — LTR 是 margin-right: 30px，RTL 用 margin-inline-end 翻到左侧 */
+.el-radio:dir(rtl) {
+  margin-right: 0;
+  margin-inline-end: 30px;
+}
+.el-radio:last-child:dir(rtl) {
+  margin-inline-end: 0;
+}
+
+/* 2. el-radio 标签内边距 — LTR 是 padding-left: 8px = padding-inline-start: 8px
+   翻到 RTL 后 inline-start 落在物理右，逻辑属性自动适配。*/
+.el-radio__label:dir(rtl) {
+  padding-left: 0;
+  padding-inline-start: 8px;
+}
+
+/* 3. el-radio-button 圆角
+   border-radius 没有逻辑版本，按 TL TR BR BL 物理翻即可。*/
+.el-radio-button:first-child .el-radio-button__inner:dir(rtl) {
+  border-radius: 0 var(--el-border-radius-base) var(--el-border-radius-base) 0;
+}
+.el-radio-button:last-child .el-radio-button__inner:dir(rtl) {
+  border-radius: var(--el-border-radius-base) 0 0 var(--el-border-radius-base);
+}
+
+/* 4. el-radio-button 选中态的分割线 box-shadow
+   box-shadow 没有逻辑版本，用 offset-x 翻方向。*/
+.el-radio-button.is-active .el-radio-button__original-radio:not(:disabled) + .el-radio-button__inner:dir(rtl) {
+  box-shadow: 1px 0 0 0 var(--el-radio-button-checked-border-color);
+}
+
+/* 5. el-radio-button focus 时的高亮边框 — LTR 是 border-left = border-inline-start
+   翻到 RTL 后 inline-start 自动落在物理右。*/
+.el-radio-button__original-radio:focus-visible + .el-radio-button__inner:dir(rtl) {
+  border-left: 0;
+  border-inline-start: var(--el-border);
+  border-inline-start-color: var(--el-radio-button-checked-border-color);
+}
+
 </style>
