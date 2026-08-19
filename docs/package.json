@@ -11,7 +11,7 @@
     "gsap": "^3.12.5",
     "pinia": "^2.2.6",
     "prism-theme-vars": "^0.2.4",
-    "vike": "0.4.177",
+    "vike": "0.4.224",
     "vike-vue": "^0.7.5"
   },
   "devDependencies": {
