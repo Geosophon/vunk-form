@@ -20,13 +20,43 @@ export default defineComponent({
   setup (props, { emit }) {
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
     const selectBindProps = createSelectBindProps(props, ['disabled', 'modelValue'])
-    const selectOnEmits = createSelectOnEmits(emit, ['update:modelValue'])
     const readonly = useComputedReadonly(props)
     const selectElRef = ref<HTMLDivElement>()
+    const selectCompRef = ref<any>()
     const selectRefResolve = (e) => {
       props.selectRef?.(e)
       selectElRef.value = e?.$el
+      selectCompRef.value = e
     }
+
+    /* closeOnClickOutside */
+    const isOptionSelecting = ref(false)
+    const isMousedownOnSelect = ref(false)
+
+    const onSelectMousedown = () => {
+      isMousedownOnSelect.value = true
+    }
+
+    const onVisibleChange = (visible: boolean) => {
+      emit('visible-change', visible)
+      if (!visible && !props.closeOnClickOutside) {
+        if (!isOptionSelecting.value && !isMousedownOnSelect.value) {
+          if (selectCompRef.value) {
+            selectCompRef.value.expanded = true
+          }
+        }
+      }
+      nextTick(() => {
+        isOptionSelecting.value = false
+        isMousedownOnSelect.value = false
+      })
+    }
+
+    const selectOnEmits = {
+      ...createSelectOnEmits(emit, ['update:modelValue']),
+      'visible-change': onVisibleChange,
+    }
+    /* endof closeOnClickOutside */
     const isRtl = useRtl(selectElRef)
 
     const thePropperClass = computed(() => {
@@ -54,7 +84,9 @@ export default defineComponent({
         return props.modelValue ?? props.defaultModelValue
       },
       set: (modelValue) => {
- 
+
+        isOptionSelecting.value = true
+
         if (
           props.multiple
           && props.stringify
@@ -142,6 +174,7 @@ export default defineComponent({
       selectRefResolve,
       isRtl,
       thePropperClass,
+      onSelectMousedown,
     }
   },
 })
@@ -161,6 +194,7 @@ export default defineComponent({
       }"
       :popper-class="thePropperClass"
       v-on="selectOnEmits"
+      @mousedown="onSelectMousedown"
     >
       <template
         v-for="(item, key) of selectSlots"
