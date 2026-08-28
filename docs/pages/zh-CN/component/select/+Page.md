@@ -33,6 +33,14 @@ select/stringify
 select/group
 :::
 
+## CloseOnClickOutside
+
+设置 `close-on-click-outside` 为 `false`，点击外部区域不会关闭下拉菜单。
+
+:::demo
+select/close-on-click-outside
+:::
+
 
 
 

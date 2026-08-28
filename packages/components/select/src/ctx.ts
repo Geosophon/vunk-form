@@ -71,6 +71,14 @@ export const props = {
     type: String,
     default: '',
   },
+
+  /**
+   * @description 是否在点击外部时关闭下拉菜单
+   */
+  closeOnClickOutside: {
+    type: Boolean,
+    default: true,
+  },
   
 }
 
