@@ -3,3 +3,4 @@ dist
 .dev/
 docs/public/Esri
 .workbuddy
+.env.local

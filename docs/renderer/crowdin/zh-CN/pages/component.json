@@ -234,6 +234,10 @@
         "text": "RendererData"
       },
       {
+        "link": "/ai-provider",
+        "text": "AiProvider"
+      },
+      {
         "link": "/forms-provider",
         "text": "FormsProvider"
       }
