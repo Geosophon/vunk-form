@@ -1,9 +1,9 @@
 import type { PropType } from 'vue'
-import type { AiFormClient } from './types'
+import type { LanguageModel } from 'ai'
 
 export const props = {
-  client: {
-    type: Object as PropType<AiFormClient>,
+  model: {
+    type: Object as PropType<LanguageModel>,
     required: true,
   },
 }

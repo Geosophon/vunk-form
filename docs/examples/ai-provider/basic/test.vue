@@ -15,7 +15,6 @@ async function handleGenerate () {
     label: '企业名称',
     client: ai,
   })
-
   result.value = JSON.stringify(patch)
 }
 
