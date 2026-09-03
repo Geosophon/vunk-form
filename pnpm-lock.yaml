@@ -41,6 +41,9 @@ importers:
       '@vunk-form/composables':
         specifier: workspace:*
         version: link:packages/composables
+      '@vunk-form/icons':
+        specifier: workspace:*
+        version: link:packages/icons
       '@vunk-form/locale':
         specifier: workspace:*
         version: link:packages/locale
@@ -323,6 +326,9 @@ importers:
       '@vue/shared':
         specifier: ^3.5.35
         version: 3.5.35
+      ai:
+        specifier: ^7.0.90
+        version: 7.0.90(zod@4.5.4)
       async-validator:
         specifier: ^4.2.5
         version: 4.2.5
@@ -330,6 +336,8 @@ importers:
   packages/composables: {}
 
   packages/entry: {}
+
+  packages/icons: {}
 
   packages/locale: {}
 

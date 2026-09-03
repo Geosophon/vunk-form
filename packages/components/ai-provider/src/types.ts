@@ -3,6 +3,16 @@ import type { NormalObject } from '@vunk/shared'
 
 export interface AiFormClient {
   generate: (ctx: AiGenerateContext) => Promise<Record<string, any>>
+  generateStream?: (
+    ctx: AiGenerateContext,
+    callbacks: AiStreamCallbacks,
+  ) => Promise<void>
+}
+
+export interface AiStreamCallbacks {
+  onChunk: (chunk: string) => void
+  onDone?: (result?: Record<string, any>) => void
+  onError?: (error: Error) => void
 }
 
 export interface AiGenerateContext {
