@@ -5,6 +5,7 @@ import { __VkfTemplatesEsri } from '@vunk-form/components/templates-esri'
 import { AnyFunc, NormalObject } from '@vunk/core'
 import { __VkfTemplatesVariant } from '@vunk-form/components/templates-variant'
 import { __VkfFormItemRendererTemplate } from '@vunk-form/components/form-item-renderer-template'
+import type { AiConfig } from '@vunk-form/components/ai-provider'
 
 
 export interface InputEffectContext extends __VkfFormItemRendererTemplate.DefaultSlotArguments  {
@@ -53,6 +54,11 @@ export interface BasicSource {
    * @description 表单项的 prop
    */
   prop?: any
+
+  /**
+   * @description AI 生成配置
+   */
+  ai?: AiConfig
 
 }
 

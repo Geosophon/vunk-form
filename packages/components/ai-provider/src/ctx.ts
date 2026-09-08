@@ -4,6 +4,6 @@ import type { LanguageModel } from 'ai'
 export const props = {
   model: {
     type: Object as PropType<LanguageModel>,
-    required: true,
+    required: true as const,
   },
 }

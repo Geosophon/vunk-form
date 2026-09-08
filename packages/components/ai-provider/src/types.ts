@@ -17,14 +17,14 @@ export interface AiStreamCallbacks {
 
 export interface AiGenerateContext {
   /**
-   * 当前要生成的字段 prop
+   * 当前表单项的原始配置
    */
-  prop: any
+  formItem?: Record<string, any>
 
   /**
-   * 当前字段的 label
+   * 当前字段的 AI 配置
    */
-  label?: string
+  ai: AiConfig
 
   /**
    * 整个表单当前数据
@@ -47,6 +47,25 @@ export interface AiGenerateContext {
   client: AiFormClient
 }
 
-export type AiFieldCustomizer = (
-  ctx: AiGenerateContext,
-) => void | Promise<void>
+export interface AiConfig {
+  /**
+   * 是否启用 AI 生成
+   * @default true
+   */
+  enable?: boolean
+
+  /**
+   * 是否使用流式生成
+   */
+  stream?: boolean
+
+  /**
+   * 生成提示词
+   */
+  prompt?: string
+
+  /**
+   * 结构化输出约束
+   */
+  output?: any
+}

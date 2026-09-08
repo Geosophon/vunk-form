@@ -6,6 +6,7 @@ import { createSelectBindProps, createSelectOnEmits } from '@vunk-form/shared/el
 import { ElSelect, ElOption } from 'element-plus'
 import { isNotEmptyObject, isPlainObject } from '@vunk/core/shared/utils-object'
 import { useComputedReadonly, useRtl } from '@vunk-form/composables'
+import { jsonSchema, Output } from 'ai'
 import Options from './options.vue'
 
 export default defineComponent({
@@ -153,6 +154,29 @@ export default defineComponent({
     })
     /* set Options /> */
 
+    /* set Ai */
+    const aiSchema = computed(() => {
+      const values = selectOptions.value.map(o => o.key)
+      if (!values.length) return undefined
+
+      return jsonSchema({
+        type: 'object',
+        properties: {
+          [String(props.prop)]: {
+            enum: values,
+          },
+        },
+        required: [String(props.prop)],
+      })
+    })
+
+    const theAiOutput = computed(() => {
+      return aiSchema.value
+        ? Output.object({ schema: aiSchema.value })
+        : undefined
+    })
+    /* set Ai /> */
+
     const reshow = ref(true)
     watch(() => selectBindProps.value.multiple, () => {
       emit('update:modelValue', undefined)
@@ -175,6 +199,7 @@ export default defineComponent({
       isRtl,
       thePropperClass,
       onSelectMousedown,
+      theAiOutput,
     }
   },
 })
@@ -182,6 +207,7 @@ export default defineComponent({
 <template>
   <VkfFormItem
     v-bind="formItemBindProps"
+    :ai-output="theAiOutput"
   >
     <ElSelect 
       v-if="reshow" 

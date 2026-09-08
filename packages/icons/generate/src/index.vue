@@ -5,10 +5,12 @@ import { props as dprops } from './ctx'
 defineOptions({ name: 'VkfGenerateIcon' })
 const props = defineProps(dprops)
 
-const svgStyle = computed(() => ({
-  width: `${props.size}px`,
-  height: `${props.size}px`,
-}))
+const svgClass = computed(() => [
+  'vkf-generate-icon',
+  {
+    'is-generating': props.generating,
+  },
+])
 
 const starAClass = computed(() => [
   'vkf-generate-icon__star',
@@ -30,8 +32,8 @@ const starBClass = computed(() => [
 <template>
   <svg
     viewBox="0 0 24 24"
-    :style="svgStyle"
-    class="vkf-generate-icon"
+    :style="{ width: `${size}px`, height: `${size}px` }"
+    :class="svgClass"
     aria-hidden="true"
   >
     <defs>
@@ -92,6 +94,13 @@ const starBClass = computed(() => [
 .vkf-generate-icon {
   display: inline-flex;
   vertical-align: middle;
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+.vkf-generate-icon:hover,
+.vkf-generate-icon.is-generating {
+  opacity: 1;
 }
 
 .vkf-generate-icon__star {
