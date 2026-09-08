@@ -10,22 +10,32 @@ const props = defineProps(dprops)
 
 const client = computed<AiFormClient>(() => ({
   async generate (ctx: AiGenerateContext) {
-    const { text } = await generateText({
+    const options = {
       model: props.model,
-      prompt: genPrompt(ctx),
-    })
+      prompt: ctx.ai.prompt,
+      output: ctx.ai.output,
+    } as Parameters<typeof generateText>[0]
+
+    const result = await generateText(options)
+
+    if (ctx.ai.output) {
+      return result.output as Record<string, any>
+    }
 
     return {
-      [ctx.prop]: text,
+      [ctx.formItem?.prop]: result.text,
     }
   },
 
   async generateStream (ctx, callbacks) {
     try {
-      const result = streamText({
+      const options = {
         model: props.model,
-        prompt: genPrompt(ctx, true),
-      })
+        prompt: ctx.ai.prompt,
+        output: ctx.ai.output,
+      } as Parameters<typeof streamText>[0]
+
+      const result = streamText(options)
 
       for await (const text of result.textStream) {
         callbacks.onChunk(text)
@@ -37,14 +47,6 @@ const client = computed<AiFormClient>(() => ({
     }
   },
 }))
-
-function genPrompt (ctx: AiGenerateContext, isStream = false) {
-  const label = ctx.label ?? ctx.prop
-  if (isStream) {
-    return `请为表单字段「${label}」生成一段详细的文本内容，长度 200 字左右。`
-  }
-  return `请为表单字段「${label}」生成一个合理的值，只输出值本身。`
-}
 
 initAiContext(client.value)
 </script>

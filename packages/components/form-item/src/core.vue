@@ -3,6 +3,8 @@ import { ElFormItem, ElTooltip , ElIcon, ElButton } from 'element-plus'
 import { Warning } from '@element-plus/icons-vue'
 import { useFormMitt } from '@vunk-form/composables'
 import { useCollapseItemContext } from '@vunk-form/components/collapse-item'
+import { VkfGenerateIcon } from '@vunk-form/icons/generate'
+import { useAiGenerate } from './use'
 
 const props = defineProps({
   labelTip: {
@@ -18,6 +20,8 @@ const props = defineProps({
   label: null,
   prop: null,
   labelTipProps: null,
+  ai: null,
+  aiOutput: null,
 })
 
 defineOptions({
@@ -25,6 +29,7 @@ defineOptions({
 })
 
 const { mittOn } = useFormMitt()
+const { hasAi, generating, handleGenerate } = useAiGenerate(props)
 
 const collapseItemContext = useCollapseItemContext()
 
@@ -98,6 +103,16 @@ mittOn('afterValidate', ({ invalidFields }) => {
             <ElIcon><Warning /></ElIcon>
           </ElButton>
         </ElTooltip>
+
+        <ElButton
+          v-if="hasAi"
+          text
+          class="vkf-form-item-label-tip-button"
+          type="primary"
+          @click="handleGenerate"
+        >
+          <VkfGenerateIcon :generating="generating" />
+        </ElButton>
 
         <div 
           v-if="$slots.labelActions"
