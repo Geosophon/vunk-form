@@ -25,6 +25,7 @@ const zhCn = {
       defaultField: '该字段',
       required: '{label}不能为空',
       pattern: '输入 {label} {pattern}',
+      aiPrompt: '请为表单字段「{label}」生成一个合理的值，只输出值本身。',
     },
     inputLink: {
       label: '回填地址',

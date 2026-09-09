@@ -24,7 +24,7 @@ export const props = {
   },
 
   options: {
-    type: Array as PropType<VueComponentPropsType<typeof ElOption>[]> ,
+    type: Array as PropType<(VueComponentPropsType<typeof ElOption> & Record<string, any>)[]> ,
     default: () => [],
   },
 
