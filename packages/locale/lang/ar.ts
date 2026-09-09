@@ -25,6 +25,7 @@ const ar = {
       defaultField: 'هذا الحقل',
       required: '{label} مطلوب',
       pattern: 'أدخل {label} {pattern}',
+      aiPrompt: 'الرجاء إنشاء قيمة مناسبة لحقل النموذج "{label}". أخرج القيمة نفسها فقط.',
     },
     inputLink: {
       label: 'عنوان الإرجاع',

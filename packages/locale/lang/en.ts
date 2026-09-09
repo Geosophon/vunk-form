@@ -25,6 +25,7 @@ const en = {
       defaultField: 'This field',
       required: '{label} is required',
       pattern: 'Enter {label}: {pattern}',
+      aiPrompt: 'Please generate a reasonable value for the form field "{label}". Output only the value itself.',
     },
     inputLink: {
       label: 'Backfill URL',

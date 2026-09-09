@@ -136,13 +136,29 @@ export default defineComponent({
       rUrlOptions(url)
     })
 
-    const getKey = (item: OptionType) => isPlainObject(item.value) ? item.value[
-      selectBindProps.value.valueKey
-    ] : item.value
+    const optionChildrenProp = computed(
+      () => props.props?.options ?? props.optionChildrenProp,
+    )
+
+    const optionLabelProp = computed(
+      () => props.props?.label ?? 'label',
+    )
+    const optionValueProp = computed(
+      () => props.props?.value ?? 'value',
+    )
+    const optionDisabledProp = computed(
+      () => props.props?.disabled ?? 'disabled',
+    )
+
+    const getKey = (item: OptionType) => {
+      const raw = item?.[optionValueProp.value]
+      return isPlainObject(raw)
+        ? raw[selectBindProps.value.valueKey]
+        : raw
+    }
     const selectOptions = computed(() => {
       const options = optionsFromUrl.value.length ? optionsFromUrl.value : props.options
       return options.reduce((a, c) => {
-        // set c[selectBindProps.value.valueKey] as key
         const k = getKey(c)
         if (!k && k !== 0 && k !== false) return a
         a.push({
@@ -154,19 +170,44 @@ export default defineComponent({
     })
     /* set Options /> */
 
+    const flattenSelectValues = (options: OptionType[]): any[] => {
+      return options.flatMap((item: any) => {
+        const childrenProp = optionChildrenProp.value
+        const children = childrenProp ? item?.[childrenProp] : undefined
+
+        if (Array.isArray(children) && children.length) {
+          return flattenSelectValues(children as OptionType[])
+        }
+
+        const k = getKey(item as OptionType)
+        return (k === undefined || k === null || k === '')
+          ? []
+          : [k]
+      })
+    }
+
     /* set Ai */
     const aiSchema = computed(() => {
-      const values = selectOptions.value.map(o => o.key)
+      const sourceOptions = optionsFromUrl.value.length
+        ? optionsFromUrl.value
+        : props.options
+      const values = flattenSelectValues(sourceOptions)
       if (!values.length) return undefined
+
+      const propKey = String(props.prop)
+      const fieldSchema = props.multiple
+        ? {
+          type: 'array' as const,
+          items: { enum: values },
+        }
+        : { enum: values }
 
       return jsonSchema({
         type: 'object',
         properties: {
-          [String(props.prop)]: {
-            enum: values,
-          },
+          [propKey]: fieldSchema,
         },
-        required: [String(props.prop)],
+        required: [propKey],
       })
     })
 
@@ -200,6 +241,10 @@ export default defineComponent({
       thePropperClass,
       onSelectMousedown,
       theAiOutput,
+      optionChildrenProp,
+      optionLabelProp,
+      optionValueProp,
+      optionDisabledProp,
     }
   },
 })
@@ -233,10 +278,10 @@ export default defineComponent({
 
       <Options
         :data="selectOptions"
-        :option-children-prop="props.options ?? optionChildrenProp"
-        :label-prop="props.label"
-        :value-prop="props.value"
-        :disabled-prop="props.disabled"
+        :option-children-prop="optionChildrenProp"
+        :label-prop="optionLabelProp"
+        :value-prop="optionValueProp"
+        :disabled-prop="optionDisabledProp"
       >
         <template #option="e">
           <slot name="option" v-bind="e"></slot>
