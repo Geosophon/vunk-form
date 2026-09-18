@@ -38,6 +38,18 @@ form-item/label-tip
 :::
 
 
+## AI 生成
+
+表单项配置 `ai: true` 时，在 label 右侧显示生成按钮，点击后通过 `VkfAiProvider` 注入的模型生成值并写入表单。
+
+:::demo
+form-item/ai/index
+>>>subs
+[form-item/ai/form]
+>>>
+:::
+
+
 ## Message
 
 :::demo

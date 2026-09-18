@@ -13,6 +13,7 @@
     "@popperjs/core": "^2.11.8",
     "@vue/shared": "^3.5.35",
     "async-validator": "^4.2.5",
-    "@varlet/ui": "^3.17.1"
+    "@varlet/ui": "^3.17.1",
+    "ai": "^7.0.90"
   }
 }

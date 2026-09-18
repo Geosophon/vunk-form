@@ -6,6 +6,7 @@ import { createSelectBindProps, createSelectOnEmits } from '@vunk-form/shared/el
 import { ElSelect, ElOption } from 'element-plus'
 import { isNotEmptyObject, isPlainObject } from '@vunk/core/shared/utils-object'
 import { useComputedReadonly, useRtl } from '@vunk-form/composables'
+import { jsonSchema, Output } from 'ai'
 import Options from './options.vue'
 
 export default defineComponent({
@@ -20,13 +21,43 @@ export default defineComponent({
   setup (props, { emit }) {
     const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
     const selectBindProps = createSelectBindProps(props, ['disabled', 'modelValue'])
-    const selectOnEmits = createSelectOnEmits(emit, ['update:modelValue'])
     const readonly = useComputedReadonly(props)
     const selectElRef = ref<HTMLDivElement>()
+    const selectCompRef = ref<any>()
     const selectRefResolve = (e) => {
       props.selectRef?.(e)
       selectElRef.value = e?.$el
+      selectCompRef.value = e
     }
+
+    /* closeOnClickOutside */
+    const isOptionSelecting = ref(false)
+    const isMousedownOnSelect = ref(false)
+
+    const onSelectMousedown = () => {
+      isMousedownOnSelect.value = true
+    }
+
+    const onVisibleChange = (visible: boolean) => {
+      emit('visible-change', visible)
+      if (!visible && !props.closeOnClickOutside) {
+        if (!isOptionSelecting.value && !isMousedownOnSelect.value) {
+          if (selectCompRef.value) {
+            selectCompRef.value.expanded = true
+          }
+        }
+      }
+      nextTick(() => {
+        isOptionSelecting.value = false
+        isMousedownOnSelect.value = false
+      })
+    }
+
+    const selectOnEmits = {
+      ...createSelectOnEmits(emit, ['update:modelValue']),
+      'visible-change': onVisibleChange,
+    }
+    /* endof closeOnClickOutside */
     const isRtl = useRtl(selectElRef)
 
     const thePropperClass = computed(() => {
@@ -54,7 +85,9 @@ export default defineComponent({
         return props.modelValue ?? props.defaultModelValue
       },
       set: (modelValue) => {
- 
+
+        isOptionSelecting.value = true
+
         if (
           props.multiple
           && props.stringify
@@ -103,13 +136,29 @@ export default defineComponent({
       rUrlOptions(url)
     })
 
-    const getKey = (item: OptionType) => isPlainObject(item.value) ? item.value[
-      selectBindProps.value.valueKey
-    ] : item.value
+    const optionChildrenProp = computed(
+      () => props.props?.options ?? props.optionChildrenProp,
+    )
+
+    const optionLabelProp = computed(
+      () => props.props?.label ?? 'label',
+    )
+    const optionValueProp = computed(
+      () => props.props?.value ?? 'value',
+    )
+    const optionDisabledProp = computed(
+      () => props.props?.disabled ?? 'disabled',
+    )
+
+    const getKey = (item: OptionType) => {
+      const raw = item?.[optionValueProp.value]
+      return isPlainObject(raw)
+        ? raw[selectBindProps.value.valueKey]
+        : raw
+    }
     const selectOptions = computed(() => {
       const options = optionsFromUrl.value.length ? optionsFromUrl.value : props.options
       return options.reduce((a, c) => {
-        // set c[selectBindProps.value.valueKey] as key
         const k = getKey(c)
         if (!k && k !== 0 && k !== false) return a
         a.push({
@@ -120,6 +169,54 @@ export default defineComponent({
       }, [] as (OptionType & { key: any })[])
     })
     /* set Options /> */
+
+    const flattenSelectValues = (options: OptionType[]): any[] => {
+      return options.flatMap((item: any) => {
+        const childrenProp = optionChildrenProp.value
+        const children = childrenProp ? item?.[childrenProp] : undefined
+
+        if (Array.isArray(children) && children.length) {
+          return flattenSelectValues(children as OptionType[])
+        }
+
+        const k = getKey(item as OptionType)
+        return (k === undefined || k === null || k === '')
+          ? []
+          : [k]
+      })
+    }
+
+    /* set Ai */
+    const aiSchema = computed(() => {
+      const sourceOptions = optionsFromUrl.value.length
+        ? optionsFromUrl.value
+        : props.options
+      const values = flattenSelectValues(sourceOptions)
+      if (!values.length) return undefined
+
+      const propKey = String(props.prop)
+      const fieldSchema = props.multiple
+        ? {
+          type: 'array' as const,
+          items: { enum: values },
+        }
+        : { enum: values }
+
+      return jsonSchema({
+        type: 'object',
+        properties: {
+          [propKey]: fieldSchema,
+        },
+        required: [propKey],
+      })
+    })
+
+    const theAiOutput = computed(() => {
+      return aiSchema.value
+        ? Output.object({ schema: aiSchema.value })
+        : undefined
+    })
+    /* set Ai /> */
 
     const reshow = ref(true)
     watch(() => selectBindProps.value.multiple, () => {
@@ -142,6 +239,12 @@ export default defineComponent({
       selectRefResolve,
       isRtl,
       thePropperClass,
+      onSelectMousedown,
+      theAiOutput,
+      optionChildrenProp,
+      optionLabelProp,
+      optionValueProp,
+      optionDisabledProp,
     }
   },
 })
@@ -149,6 +252,7 @@ export default defineComponent({
 <template>
   <VkfFormItem
     v-bind="formItemBindProps"
+    :ai-output="theAiOutput"
   >
     <ElSelect 
       v-if="reshow" 
@@ -161,6 +265,7 @@ export default defineComponent({
       }"
       :popper-class="thePropperClass"
       v-on="selectOnEmits"
+      @mousedown="onSelectMousedown"
     >
       <template
         v-for="(item, key) of selectSlots"
@@ -173,10 +278,10 @@ export default defineComponent({
 
       <Options
         :data="selectOptions"
-        :option-children-prop="props.options ?? optionChildrenProp"
-        :label-prop="props.label"
-        :value-prop="props.value"
-        :disabled-prop="props.disabled"
+        :option-children-prop="optionChildrenProp"
+        :label-prop="optionLabelProp"
+        :value-prop="optionValueProp"
+        :disabled-prop="optionDisabledProp"
       >
         <template #option="e">
           <slot name="option" v-bind="e"></slot>

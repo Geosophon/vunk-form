@@ -27,10 +27,27 @@ select/stringify
 :::
 
 
+## AI 生成
+
+配置 `ai.enable` 后，label 右侧会出现生成按钮。Select 会结合 `multiple`、`props.options` 递归收集可选值，AI 会从枚举中选出合理结果。
+
+:::demo
+select/ai
+:::
+
+
 ## Group 
 
 :::demo
 select/group
+:::
+
+## CloseOnClickOutside
+
+设置 `close-on-click-outside` 为 `false`，点击外部区域不会关闭下拉菜单。
+
+:::demo
+select/close-on-click-outside
 :::
 
 

@@ -24,7 +24,7 @@ export const props = {
   },
 
   options: {
-    type: Array as PropType<VueComponentPropsType<typeof ElOption>[]> ,
+    type: Array as PropType<(VueComponentPropsType<typeof ElOption> & Record<string, any>)[]> ,
     default: () => [],
   },
 
@@ -70,6 +70,14 @@ export const props = {
   optionChildrenProp: {
     type: String,
     default: '',
+  },
+
+  /**
+   * @description 是否在点击外部时关闭下拉菜单
+   */
+  closeOnClickOutside: {
+    type: Boolean,
+    default: true,
   },
   
 }

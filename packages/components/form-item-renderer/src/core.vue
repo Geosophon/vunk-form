@@ -9,6 +9,7 @@ import { TemplateInstances } from '@vunk-form/shared'
 import { isCallable } from '@vunk/shared/function'
 import { genInputEffectFunc } from './utils'
 import { __VkfFormItemRendererTemplate } from '@vunk/form'
+import { initAiSchema } from './use'
 
  
 
@@ -16,6 +17,8 @@ const VkfFormItemRenderer = defineComponent({
   name: 'VkfFormItemRenderer',
   props: oProps,
   setup (props, ctx) {
+    initAiSchema(props.source)
+
     const { templateInstances, getTemplateInstance } = useTemplateInstancesContext()
     const { 
       emitSetData, 

@@ -2,4 +2,7 @@ node_modules
 dist
 .dev/
 docs/public/Esri
+docs/public/vendor
+docs/public/flyfish-viewer-assets.json
 .workbuddy
+.env.local

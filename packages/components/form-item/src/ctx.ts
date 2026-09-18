@@ -2,6 +2,7 @@ import { FormItemSlots } from './types'
 import { formItemProps, UseTooltipProps  } from 'element-plus'
 import type { PropType } from 'vue'
 import { bindPropsFactory } from '@vunk/core/shared/utils-vue'
+import type { AiConfig } from '@vunk-form/components/ai-provider'
 
 const _props = {
   ...formItemProps,
@@ -56,6 +57,13 @@ const _props = {
     type: Object as PropType<UseTooltipProps>,
     default: () => ({}),
   },
+
+  ai: {
+    type: Object as PropType<AiConfig>,
+    default: undefined,
+  },
+
+  aiOutput: null,
 }
 Reflect.deleteProperty(_props, 'size')
 
