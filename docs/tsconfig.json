@@ -56,8 +56,7 @@
 
     "typings/**/*.d.ts",
 
-    "../typings/**/*.d.ts",
-    "vite.config.mts"
+    "../typings/**/*.d.ts"
   ],
   "exclude": [
     "node_modules"
