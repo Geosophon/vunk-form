@@ -82,6 +82,7 @@ export default defineConfig(async ({ mode }) => {
 
       fileViewerRenderers({
         copyAssets: true,
+        chunkStrategy: 'none',
       }),
 
       vue({
