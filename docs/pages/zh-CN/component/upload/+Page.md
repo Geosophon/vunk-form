@@ -48,6 +48,14 @@ upload/http-request/index
 >>>
 :::
 
+## 文件预览
+
+点击预览按钮，在弹窗中通过 `VkFileViewer` 预览上传的文件。
+
+:::demo 
+upload/preview
+:::
+
 
 
 

@@ -1,5 +1,6 @@
 import vue from '@vitejs/plugin-vue'
 import vueJsx from '@vitejs/plugin-vue-jsx'
+import { fileViewerRenderers } from '@file-viewer/vite-plugin'
 import vike from 'vike/plugin'
 
 import { AliasOptions, UserConfig, defineConfig, loadEnv } from 'vite'
@@ -45,7 +46,7 @@ const alias: AliasOptions = [
 
 export default defineConfig(async ({ mode }) => {
 
-  const env = loadEnv(mode, process.cwd()) as unknown as ImportMetaEnv
+  const env = loadEnv(mode, process.cwd()) 
   const base = env.VITE_BASE_URL + '/'
 
   const config: UserConfig = {
@@ -57,16 +58,6 @@ export default defineConfig(async ({ mode }) => {
     
     server: {
       port: 9995,
-    },
-    css: {
-      preprocessorOptions: {
-        scss: {
-          api: 'modern',
-        },
-        sass: {
-          api: 'modern',
-        },
-      },
     },
     ssr: {
       noExternal: [
@@ -89,12 +80,15 @@ export default defineConfig(async ({ mode }) => {
         prerender: true, 
       }),
 
+      fileViewerRenderers({
+        copyAssets: true,
+      }),
 
       vue({
         include: [/\.vue$/, /\.md$/],
       }),
       vueJsx({}),
-      
+
       unocss(),
 
       await createMarkdownPlugin({

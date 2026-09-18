@@ -7,3 +7,5 @@ allowBuilds:
   '@vaadin/vaadin-usage-statistics': true
   esbuild: true
   vue-demi: true
+minimumReleaseAgeExclude:
+  - '@vunk/plus@1.15.0'
