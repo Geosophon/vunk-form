@@ -50,9 +50,6 @@ importers:
       '@vunk-form/composables':
         specifier: workspace:*
         version: link:packages/composables
-      '@vunk-form/icons':
-        specifier: workspace:*
-        version: link:packages/icons
       '@vunk-form/locale':
         specifier: workspace:*
         version: link:packages/locale
@@ -351,8 +348,6 @@ importers:
   packages/composables: {}
 
   packages/entry: {}
-
-  packages/icons: {}
 
   packages/locale: {}
 
