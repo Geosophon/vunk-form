@@ -94,6 +94,21 @@ renderer-template/slots/index
 >>>
 :::
 
+## 同名覆盖内置模板
+
+通过 `#rendererTemplate` 注册一个与内置模板**同名**的 `type`，即可在不依赖任何祖先 `VkfTemplateInstancesProvider` 的情况下覆盖内置控件。例如把 `VkfUpload` 替换为业务自定义的上传组件：
+
+:::demo
+renderer-template/override/index
+>>>subs
+[renderer-template/override/form]
+>>>
+:::
+
+:::tip 优先级约定
+模板按"后写覆盖"注册：内置兜底模板（`#placeholder`）会**先**挂载，`#rendererTemplate` 中显式注册的业务模板**后**挂载，因此同名时业务模板最终生效（显式业务注册 > 内置兜底）。
+:::
+
 ## 扩展规范
 
 为了保持与 ElementPlus Form 的一致性和兼容性，扩展表单项时需要遵循以下规范：
