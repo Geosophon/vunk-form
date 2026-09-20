@@ -3,7 +3,7 @@ import { ElFormItem, ElTooltip , ElIcon, ElButton } from 'element-plus'
 import { Warning } from '@element-plus/icons-vue'
 import { useFormMitt } from '@vunk-form/composables'
 import { useCollapseItemContext } from '@vunk-form/components/collapse-item'
-import { VkfGenerateIcon } from '@vunk-form/icons/generate'
+import { VkfGenerateIcon } from '@vunk-form/components/generate-icon'
 import { useAiGenerate } from './use'
 
 const props = defineProps({
