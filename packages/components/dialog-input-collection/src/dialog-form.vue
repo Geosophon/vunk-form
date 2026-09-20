@@ -8,6 +8,7 @@ import { useLocale } from '@vunk-form/composables/element-plus'
 import { validateCatch as defaultValidateCatch } from '@vunk-form/shared/form'
 import { ElDialog } from 'element-plus'
 import { type PropType, watch } from 'vue'
+import { VkfFormsProvider } from '@vunk-form/components/forms-provider'
 
 const props = defineProps({
   title: {
@@ -85,14 +86,16 @@ function handleSubmit () {
       <slot name="header"></slot>
     </template>
 
-    <VkfForm
-      v-bind="dialogFormProps"
-      :el-ref="formDef.resolve"
-      :form-items="formItems"
-      :data="formData"
-      @set-data="setData(formData, $event)"
-    >
-    </VkfForm>
+    <VkfFormsProvider>
+      <VkfForm
+        v-bind="dialogFormProps"
+        :el-ref="formDef.resolve"
+        :form-items="formItems"
+        :data="formData"
+        @set-data="setData(formData, $event)"
+      >
+      </VkfForm>
+    </VkfFormsProvider>
 
     <template #footer>
       <ElButton @click="$emit('update:visible', false)">
