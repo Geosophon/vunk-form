@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { ref } from 'vue'
+import type { ComputedRef } from 'vue'
 import { props as dprops, emits } from './ctx'
 import { SliderCore } from '@vunk-form/components/el-slider'
 import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
@@ -15,10 +16,14 @@ const emit = defineEmits(emits)
 
 const formItemBindProps = _VkfFormItemCtx.createBindProps(props)
 const readonly = useComputedReadonly(props)
+/**
+ * element-plus 的 sliderProps 定义比 SliderCore 的实例声明宽松（tooltipClass 收了 ClassValue），
+ * 这里按组件实际接受的形状收敛一次，值原样透传。
+ */
 const coreProps = createSliderBindProps(props, [
   'modelValue',
   'disabled',
-])
+]) as unknown as ComputedRef<Partial<InstanceType<typeof SliderCore>['$props']>>
 const coreEmits = createSliderOnEmits(emit)
 
 // RTL detection at VkfSlider layer

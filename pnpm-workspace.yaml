@@ -8,4 +8,4 @@ allowBuilds:
   esbuild: true
   vue-demi: true
 minimumReleaseAgeExclude:
-  - '@vunk/plus@1.15.0'
+  - '@vunk/plus'
