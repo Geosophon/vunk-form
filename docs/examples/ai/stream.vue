@@ -22,6 +22,7 @@ const formItems: __VkfForm.FormItem[] = [
       stream: true,
       prompt: '生成一段 200 字左右的企业简介。',
     },
+    required: true,
   },
 ]
 </script>

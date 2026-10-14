@@ -1,56 +1,125 @@
 <script lang="ts" setup>
-import { computed } from 'vue'
+import { computed, ref, useSlots } from 'vue'
 import { generateText, streamText } from 'ai'
+import type { LanguageModel } from 'ai'
 import { props as dprops } from './ctx'
-import { initAiContext } from './use'
-import type { AiFormClient, AiGenerateContext } from './types'
+import { initAiContext, initAiHost } from './use'
+import type {
+  AiDialogContext,
+  AiFormClient,
+  AiGenerateContext,
+  AiStreamCallbacks,
+} from './types'
 
 defineOptions({ name: 'VkfAiProvider' })
 const props = defineProps(dprops)
+const slots = useSlots()
 
-const client = computed<AiFormClient>(() => ({
-  async generate (ctx: AiGenerateContext) {
-    const options = {
-      model: props.model,
-      prompt: ctx.ai.prompt,
-      output: ctx.ai.output,
-    } as Parameters<typeof generateText>[0]
-
-    const result = await generateText(options)
-
-    if (ctx.ai.output) {
-      return result.output as Record<string, any>
-    }
-
-    return {
-      [ctx.formItem?.prop]: result.text,
-    }
-  },
-
-  async generateStream (ctx, callbacks) {
-    try {
+function createModelClient (model: LanguageModel): AiFormClient {
+  return {
+    async generate (ctx: AiGenerateContext) {
       const options = {
-        model: props.model,
+        model,
         prompt: ctx.ai.prompt,
         output: ctx.ai.output,
-      } as Parameters<typeof streamText>[0]
+      } as Parameters<typeof generateText>[0]
 
-      const result = streamText(options)
+      const result = await generateText(options)
 
-      for await (const text of result.textStream) {
-        callbacks.onChunk(text)
+      if (ctx.ai.output) {
+        return result.output as Record<string, any>
       }
 
-      callbacks.onDone?.()
-    } catch (error) {
-      callbacks.onError?.(error as Error)
-    }
-  },
-}))
+      return {
+        [ctx.formItem?.prop]: result.text,
+      }
+    },
 
-initAiContext(client.value)
+    async generateStream (ctx, callbacks) {
+      try {
+        const options = {
+          model,
+          prompt: ctx.ai.prompt,
+          output: ctx.ai.output,
+        } as Parameters<typeof streamText>[0]
+
+        const result = streamText(options)
+
+        for await (const part of result.stream) {
+          if (part.type === 'text-delta') {
+            callbacks.onChunk(part.text)
+          } else if (part.type === 'reasoning-delta') {
+            callbacks.onReasoning?.(part.text)
+          }
+        }
+
+        callbacks.onDone?.()
+      } catch (error) {
+        callbacks.onError?.(error as Error)
+      }
+    },
+  }
+}
+
+/**
+ * 每次调用现取，`model` / `client` 被替换后立即生效
+ */
+const client = computed<AiFormClient | null>(() => {
+  if (props.client) return props.client
+  if (props.model) return createModelClient(props.model)
+  return null
+})
+
+const facade: AiFormClient = {
+  generate (ctx) {
+    const current = client.value
+    if (!current) {
+      throw new Error('[VkfAiProvider] `model` or `client` is required')
+    }
+    return current.generate(ctx)
+  },
+  get generateStream () {
+    const current = client.value
+    if (!current?.generateStream) return undefined
+    return (ctx: AiGenerateContext, callbacks: AiStreamCallbacks) =>
+      current.generateStream!(ctx, callbacks)
+  },
+}
+
+if (client.value) {
+  initAiContext(facade)
+}
+
+const active = ref<AiDialogContext | null>(null)
+
+const visible = computed(() => !!active.value)
+
+function openDialog (ctx: AiDialogContext) {
+  active.value = ctx
+}
+
+function closeDialog () {
+  active.value = null
+}
+
+initAiHost({
+  get hasDialog () {
+    return !!slots.dialog
+  },
+  active,
+  visible,
+  openDialog,
+  closeDialog,
+})
 </script>
 
 <template>
   <slot />
+
+  <slot
+    name="dialog"
+    :ctx="active"
+    :visible="visible"
+    :close="closeDialog"
+  />
 </template>

@@ -5,6 +5,7 @@ import { useFormMitt } from '@vunk-form/composables'
 import { useCollapseItemContext } from '@vunk-form/components/collapse-item'
 import { VkfGenerateIcon } from '@vunk-form/components/generate-icon'
 import { useAiGenerate } from './use'
+import VkfFormItemValidateGuard from './validate-guard.vue'
 
 const props = defineProps({
   labelTip: {
@@ -29,7 +30,18 @@ defineOptions({
 })
 
 const { mittOn } = useFormMitt()
-const { hasAi, generating, handleGenerate } = useAiGenerate(props)
+
+let formItemInstance: { clearValidate?: () => void } | null = null
+
+function setItemRef (el: unknown) {
+  formItemInstance = el as { clearValidate?: () => void } | null
+  props.elRef?.(el)
+}
+
+const { hasAi, generating, aiTip, handleGenerate } = useAiGenerate(props, {
+  // 思考提示与校验信息同占一个位置，生成开始先清掉校验
+  onBeforeGenerate: () => formItemInstance?.clearValidate?.(),
+})
 
 const collapseItemContext = useCollapseItemContext()
 
@@ -64,7 +76,7 @@ mittOn('afterValidate', ({ invalidFields }) => {
 <template>
   <ElFormItem
     v-bind="$attrs"
-    :ref="(e) => props.elRef?.(e)"
+    :ref="setItemRef"
     :prop="prop"
     class="vkf-form-item"
     :class="{
@@ -74,15 +86,24 @@ mittOn('afterValidate', ({ invalidFields }) => {
   >
     <template #default>
       <slot name="before"></slot>
-      <slot />
+      <VkfFormItemValidateGuard :suspended="generating">
+        <slot />
+      </VkfFormItemValidateGuard>
       <slot name="after"></slot>
 
-      <div 
+      <div
+        v-if="aiTip"
+        class="vkf-form-item__tip vkf-form-item__tip--ai"
+      >
+        <span>{{ aiTip }}</span>
+      </div>
+
+      <div
         v-if="formItemTip"
         class="vkf-form-item__tip"
         :class="formItemTipClass"
       >
-        <span>{{ formItemTip }}</span> 
+        <span>{{ formItemTip }}</span>
       </div>
     </template>
 
@@ -152,6 +173,21 @@ mittOn('afterValidate', ({ invalidFields }) => {
 
 .vkf-form-item__tip {
   color: var(--el-text-color-secondary);
+  font-size: 12px;
+}
+
+.vkf-form-item__tip--ai {
+  /* 与 .el-form-item__error 同位：不占流内空间，生成时不挤动布局 */
+  position: absolute;
+  top: 100%;
+  left: 0;
+  padding-top: 2px;
+  font-size: 12px;
+  line-height: 1;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .vkf-form-item-label__actions {
