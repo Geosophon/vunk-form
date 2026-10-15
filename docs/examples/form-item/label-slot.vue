@@ -16,25 +16,26 @@ const data = ref({} as NormalObject)
 
 <template>
   <VkfAiProvider :model="model">
-    <VkfForm
-      :model="data"
-      label-position="top"
-      @set-data="setData(data, $event)"
-    >
-      <VkfFormItem
-        :prop="'summary'"
-        :label="'摘要'"
-        :ai="{ stream: true }"
-      >
+    <VkfForm :model="data" label-position="top" @set-data="setData(data, $event)">
+      <VkfFormItem :prop="'summary'" :label="'摘要'" :ai="{ stream: true }" :full-label="true">
         <template #label>
-          <span class="demo-label-slot-title">摘要（自定义标题样式）</span>
-          <VkfFormItemAiButton />
+          <div sk-flex="row-between-center">
+            <span class="demo-label-slot-title">摘要（自定义标题样式）</span>
+
+            <VkfFormItemAiButton>
+              <template #default="{ generating }">
+                <span v-if="generating">生成中...</span>
+                <span v-else>生成</span>
+              </template>
+            </VkfFormItemAiButton>
+          </div>
         </template>
-        <el-input
-          v-model="data.summary"
-          type="textarea"
-          :rows="3"
-        />
+
+
+
+
+
+        <el-input v-model="data.summary" type="textarea" :rows="3" />
       </VkfFormItem>
     </VkfForm>
   </VkfAiProvider>
