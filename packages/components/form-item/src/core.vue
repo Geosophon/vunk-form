@@ -24,6 +24,7 @@ const props = defineProps({
   labelTipProps: null,
   ai: null,
   aiOutput: null,
+  fullLabel: null,
 })
 
 defineOptions({
@@ -88,7 +89,7 @@ mittOn('afterValidate', ({ invalidFields }) => {
     :prop="prop"
     class="vkf-form-item"
     :class="{
-      'has-label-actions': $slots.labelActions,
+      'is-full-label': $slots.labelActions || fullLabel,
     }"
     :label="label"
   >
@@ -164,7 +165,7 @@ mittOn('afterValidate', ({ invalidFields }) => {
   padding: 4px;
 }
 
-.el-form-item--label-top.vkf-form-item.has-label-actions > .el-form-item__label {
+.el-form-item--label-top.vkf-form-item.is-full-label > .el-form-item__label {
   width: 100%;
   padding: 0;
 }

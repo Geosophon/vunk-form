@@ -24,6 +24,8 @@ function handleClick (e: MouseEvent) {
     type="primary"
     @click="handleClick"
   >
-    <VkfGenerateIcon :generating="generating" />
+    <slot :generating="generating">
+      <VkfGenerateIcon :generating="generating" />
+    </slot>
   </ElButton>
 </template>
