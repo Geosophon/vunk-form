@@ -64,6 +64,11 @@ const _props = {
   },
 
   aiOutput: null,
+
+  fullLabel: {
+    type: Boolean,
+    default: false,
+  },
 }
 Reflect.deleteProperty(_props, 'size')
 
