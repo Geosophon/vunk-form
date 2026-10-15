@@ -3,7 +3,8 @@ import { ElFormItem, ElTooltip , ElIcon, ElButton } from 'element-plus'
 import { Warning } from '@element-plus/icons-vue'
 import { useFormMitt } from '@vunk-form/composables'
 import { useCollapseItemContext } from '@vunk-form/components/collapse-item'
-import { VkfGenerateIcon } from '@vunk-form/components/generate-icon'
+import { provideFormItemLabelContext } from './label-context'
+import VkfFormItemAiButton from './ai-button.vue'
 import { useAiGenerate } from './use'
 import VkfFormItemValidateGuard from './validate-guard.vue'
 
@@ -41,6 +42,13 @@ function setItemRef (el: unknown) {
 const { hasAi, generating, aiTip, handleGenerate } = useAiGenerate(props, {
   // 思考提示与校验信息同占一个位置，生成开始先清掉校验
   onBeforeGenerate: () => formItemInstance?.clearValidate?.(),
+})
+
+// 透出 AI 生成状态，供 VkfFormItemAiButton 在自定义 label 等位置消费
+provideFormItemLabelContext({
+  get hasAi () { return hasAi.value },
+  get generating () { return generating.value },
+  handleGenerate,
 })
 
 const collapseItemContext = useCollapseItemContext()
@@ -114,9 +122,8 @@ mittOn('afterValidate', ({ invalidFields }) => {
           class="vkf-form-item-label__span"
         >{{ e.label }}</span>
 
-
         <ElTooltip
-          v-if="labelTip" 
+          v-if="labelTip"
           :content="labelTip"
           v-bind="labelTipProps"
         >
@@ -125,17 +132,9 @@ mittOn('afterValidate', ({ invalidFields }) => {
           </ElButton>
         </ElTooltip>
 
-        <ElButton
-          v-if="hasAi"
-          text
-          class="vkf-form-item-label-tip-button"
-          type="primary"
-          @click="handleGenerate"
-        >
-          <VkfGenerateIcon :generating="generating" />
-        </ElButton>
+        <VkfFormItemAiButton />
 
-        <div 
+        <div
           v-if="$slots.labelActions"
           class="vkf-form-item-label__actions"
         >
