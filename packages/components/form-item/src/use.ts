@@ -28,6 +28,7 @@ export function useAiGenerate (props: {
 
   const generating = ref(false)
   const reasoning = ref('')
+  let activeController: AbortController | null = null
 
   /**
    * 生成期间展示在字段下方的单行状态，展示推理内容的最新片段
@@ -102,9 +103,14 @@ export function useAiGenerate (props: {
 
     options.onBeforeGenerate?.()
 
+    const controller = new AbortController()
+    activeController = controller
+
     generating.value = true
     reasoning.value = ''
     try {
+      const requestCtx = { ...ctx, signal: controller.signal }
+
       if (ctx.ai.stream && aiClient.generateStream) {
         let text = ''
         let firstChunk = true
@@ -114,7 +120,7 @@ export function useAiGenerate (props: {
           firstChunk = false
           hooks?.onFirstChunk?.(text)
         }
-        await aiClient.generateStream(ctx, {
+        await aiClient.generateStream(requestCtx, {
           onChunk (chunk) {
             text += chunk
             emitSetData?.({ k: props.prop, v: text })
@@ -133,15 +139,24 @@ export function useAiGenerate (props: {
         return
       }
 
-      const patch = await aiClient.generate(ctx)
+      const patch = await aiClient.generate(requestCtx)
       const value = patch?.[normalizeProp(props.prop)]
 
       if (value !== undefined) {
         emitSetData?.({ k: props.prop, v: value })
       }
     } finally {
+      activeController = null
       generating.value = false
     }
+  }
+
+  /**
+   * 中止进行中的生成：客户端的 `signal` 触发后停止请求，
+   * 已经写回字段的文本保留
+   */
+  function cancelGenerate () {
+    activeController?.abort()
   }
 
   async function handleGenerate (event?: MouseEvent) {
@@ -173,5 +188,6 @@ export function useAiGenerate (props: {
     generating,
     aiTip,
     handleGenerate,
+    cancelGenerate,
   }
 }

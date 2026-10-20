@@ -106,6 +106,22 @@ ai/stream
 
 模型不产生推理增量时，该行只显示静态的「AI 思考中…」。自定义 `client` 需要把推理增量回调给 `callbacks.onReasoning`，否则只有静态提示。文案可通过语言包 `vkf.formItem.aiThinking` / `vkf.formItem.aiThinkingText` 覆盖。
 
+### 取消生成
+
+生成期间再次点击生成按钮，会弹出「取消生成 / 继续等待」确认框；确认后中止本次生成，已经逐块写进输入框的文本保持原样。文案在语言包 `vkf.formItem.aiCancelConfirm` / `aiCancel` / `aiContinue` 下。
+
+中止通过 `ctx.signal` 传递：内置模型客户端把它接到 AI SDK 的 `abortSignal`，请求随之断开；自定义 `client` 需要自己消费这个信号，否则取消只停止后续写回，服务端仍在继续生成。
+
+`VkfFormItemAiButton` 的默认插槽额外提供 `cancel`，想在自定义 label 里放独立停止按钮时可以直接取用：
+
+```vue
+<VkfFormItemAiButton>
+  <template #default="{ generating, cancel }">
+    <el-button v-if="generating" text @click.stop="cancel">停止</el-button>
+  </template>
+</VkfFormItemAiButton>
+```
+
 ## 生成前配置：dialog 插槽
 
 有些场景用户想先改提示词、先选模型，再生成。在 `VkfAiProvider` 中提供 `dialog` 插槽后，点击图标不再直接生成，而是打开插槽内容——弹窗长什么样完全由你决定。
@@ -179,6 +195,11 @@ interface AiStreamCallbacks {
 - `generate` 返回 `{ [prop]: value }`，库按 `prop` 取值写回表单。
 - `generateStream` 走文本流时，正文增量调 `onChunk`（库累积后写回输入框），推理增量调 `onReasoning`。
 
+约定只有两条：
+
+- `generate` 返回 `{ [prop]: value }`，库按 `prop` 取值写回表单。
+- `generateStream` 走文本流时，正文增量调 `onChunk`（库累积后写回输入框），推理增量调 `onReasoning`。
+
 `ctx` 包含当前表单项的原始配置与解析后的 `ai` 配置，以及表单数据的读写能力：
 
 ```ts
@@ -189,6 +210,7 @@ interface AiGenerateContext {
   getDataValue?: (k: any) => any  // 读取任意字段
   emitSetData?: (e: SetDataEvent) => void  // 写入表单
   client: AiFormClient
+  signal?: AbortSignal            // 取消生成时触发，接到请求上才能真正断流
 }
 ```
 

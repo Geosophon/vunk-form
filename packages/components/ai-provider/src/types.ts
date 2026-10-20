@@ -50,6 +50,13 @@ export interface AiGenerateContext {
    * 当前 AI 客户端
    */
   client: AiFormClient
+
+  /**
+   * 本次生成的中止信号，取消生成时触发。
+   * 自定义 `client` 应把它接到请求上（AI SDK 为 `abortSignal`），
+   * 否则取消只停止后续写回，请求仍在服务端继续生成
+   */
+  signal?: AbortSignal
 }
 
 export interface AiConfig {

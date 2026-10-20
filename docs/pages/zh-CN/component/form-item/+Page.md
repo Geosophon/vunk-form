@@ -42,6 +42,8 @@ form-item/label-tip
 
 表单项配置 `ai` 对象时（如 `ai: { enable: true }`），在 label 右侧显示生成按钮，点击后通过 `VkfAiProvider` 注入的模型生成值并写入表单。
 
+生成期间再次点击该按钮会弹出确认框，可取消本次生成，详见 [AI 填表 · 取消生成](../../guide/ai/+Page.md#取消生成)。
+
 :::demo
 form-item/ai/index
 >>>subs
@@ -52,6 +54,10 @@ form-item/ai/index
 ## 自定义 Label
 
 `label` 插槽会整体替换内置的 label 区域（标题、LabelTip、AI 生成按钮等）。如需自定义标题样式同时保留 AI 生成按钮，导入 `VkfFormItemAiButton` 并放入插槽中即可，按钮会自动读取当前表单项的生成状态。
+
+|name| arguments | description|
+|-|-|-|
+|default| `{ generating, cancel }` | 按钮内容；`generating` 为当前是否正在生成，`cancel` 直接中止本次生成 |
 
 :::demo
 form-item/label-slot

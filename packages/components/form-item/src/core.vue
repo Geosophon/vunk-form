@@ -40,7 +40,7 @@ function setItemRef (el: unknown) {
   props.elRef?.(el)
 }
 
-const { hasAi, generating, aiTip, handleGenerate } = useAiGenerate(props, {
+const { hasAi, generating, aiTip, handleGenerate, cancelGenerate } = useAiGenerate(props, {
   // 思考提示与校验信息同占一个位置，生成开始先清掉校验
   onBeforeGenerate: () => formItemInstance?.clearValidate?.(),
 })
@@ -50,6 +50,7 @@ provideFormItemLabelContext({
   get hasAi () { return hasAi.value },
   get generating () { return generating.value },
   handleGenerate,
+  cancelGenerate,
 })
 
 const collapseItemContext = useCollapseItemContext()
