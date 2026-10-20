@@ -22,16 +22,23 @@ function createModelClient (model: LanguageModel): AiFormClient {
         model,
         prompt: ctx.ai.prompt,
         output: ctx.ai.output,
+        abortSignal: ctx.signal,
       } as Parameters<typeof generateText>[0]
 
-      const result = await generateText(options)
+      try {
+        const result = await generateText(options)
 
-      if (ctx.ai.output) {
-        return result.output as Record<string, any>
-      }
+        if (ctx.ai.output) {
+          return result.output as Record<string, any>
+        }
 
-      return {
-        [ctx.formItem?.prop]: result.text,
+        return {
+          [ctx.formItem?.prop]: result.text,
+        }
+      } catch (error) {
+        // 取消不是失败：不写回任何值，字段保持现状
+        if (ctx.signal?.aborted) return {}
+        throw error
       }
     },
 
@@ -41,6 +48,7 @@ function createModelClient (model: LanguageModel): AiFormClient {
           model,
           prompt: ctx.ai.prompt,
           output: ctx.ai.output,
+          abortSignal: ctx.signal,
         } as Parameters<typeof streamText>[0]
 
         const result = streamText(options)
@@ -55,6 +63,8 @@ function createModelClient (model: LanguageModel): AiFormClient {
 
         callbacks.onDone?.()
       } catch (error) {
+        // 中止信号会让流以 AbortError 结束，已写回的文本保持原样
+        if (ctx.signal?.aborted) return
         callbacks.onError?.(error as Error)
       }
     },

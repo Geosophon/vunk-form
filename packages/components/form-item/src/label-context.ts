@@ -8,6 +8,8 @@ export interface FormItemLabelContext {
   readonly hasAi: boolean
   readonly generating: boolean
   handleGenerate: (e?: MouseEvent) => void | Promise<void>
+  /** 中止进行中的生成，已写回字段的文本保留 */
+  cancelGenerate: () => void
 }
 
 const KEY: symbol = Symbol('VkfFormItemLabelContext')
