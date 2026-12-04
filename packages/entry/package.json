@@ -1,7 +1,7 @@
 {
   "name": "@vunk/form",
   "version": "2.19.20",
-  "description": "",
+  "description": "Vue 3 动态表单渲染引擎",
   "main": "index.ts",
   "scripts": {
     "build": "run-p build:es build:types",
@@ -10,5 +10,8 @@
   },
   "keywords": [],
   "author": "",
-  "license": "ISC"
+  "license": "MIT",
+  "dependencies": {
+    "shapefile": "^0.6.6"
+  }
 }
