@@ -4,6 +4,16 @@ on:
   push:
     branches:
       - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -11,29 +21,40 @@ jobs:
 
     steps:
 
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v4
+
+    - uses: pnpm/action-setup@v4
+      with:
+        version: 9.12.3
+
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
 
     - name: Install dependencies
-      run: | 
-        npm install -g pnpm
-        pnpm install
+      run: pnpm install --no-frozen-lockfile
 
     - name: Build
-      run: npm run docs:build
+      run: pnpm run docs:build
       timeout-minutes: 30
       env:
         NODE_OPTIONS: --max-old-space-size=8192
 
-    - name: Deploy
-      uses: JamesIves/github-pages-deploy-action@v4.3.4
-      with:
-        token: ${{ secrets.PATC_TOKEN }}
-        branch: gh-pages
-        folder: docs/dist/client
-        force: true
-        commit-message: website deploy
-        repository-name: EralChen/vunk-form
+    - uses: actions/configure-pages@v5
 
-    - name: Cleanup
-      run: rm -rf docs/dist
-      
+    - uses: actions/upload-pages-artifact@v3
+      with:
+        path: docs/dist/client
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+
+    - id: deployment
+      uses: actions/deploy-pages@v4

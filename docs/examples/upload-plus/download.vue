@@ -5,7 +5,7 @@ import ByPassword from './by-password/index.vue'
 
 
 // const restFetch = new RestFetch({
-//   baseURL: 'http://192.168.110.9:11000',
+//   baseURL: 'http://127.0.0.1:11000',
 // })
 
 const fileId = '65d59a930e288e5add131790'

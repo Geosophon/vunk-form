@@ -87,7 +87,7 @@ const doPause = () => {
     v-model:fileStatus="fileInfo.status"
     :key="index"
     :file-service-type="'mongodb'"
-    :url="'http://192.168.110.173:30200/zz-server/file'"
+    :url="'http://127.0.0.1:30200/zz-server/file'"
 
   >
   </VkfUploadPlus>
