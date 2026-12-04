@@ -9,3 +9,13 @@ allowBuilds:
   vue-demi: true
 minimumReleaseAgeExclude:
   - '@vunk/plus@1.15.0'
+supportedArchitectures:
+  os:
+    - current
+    - linux
+  cpu:
+    - current
+    - x64
+  libc:
+    - current
+    - glibc
