@@ -6,3 +6,6 @@ docs/public/vendor
 docs/public/flyfish-viewer-assets.json
 .workbuddy
 .env.local
+build.log
+shots/
+*.dump.html

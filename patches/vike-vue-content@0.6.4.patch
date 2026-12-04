@@ -1,3 +1,51 @@
+diff --git a/docs/data/index.es.js b/docs/data/index.es.js
+index 6b675600d1994ac02ad2cbac013fa7ae6ef1f467..c9236bb6ae9f61255c8a76846a5503eb0cb55598 100644
+--- a/docs/data/index.es.js
++++ b/docs/data/index.es.js
+@@ -24,7 +24,7 @@ function h(e) {
+ async function g(e) {
+ 	let u = o(e.routeParams), p = _(v(e.config), u), m = y(e.config), h = e.routeParams.path ?? p.base, g = a(h, p);
+ 	s(m);
+-	let x = await c(p.contentDir), S = x.getByPath(g) ?? null, C = x.getNavigationTree(p.collection), [w, T] = x.getSurroundings(p.collection, g), E = S?.title ?? p.title, D = t(C, p), O = r(D, h), k = b(D), A = f(O, h), j = d[p.demosDir] ?? {}, M = Object.keys(j).length > 0 ? await l(j) : {};
++	let x = await c(p.contentDir), S = x.getByPath(g) ?? null, C = x.getNavigationTree(p.collection), [w, T] = x.getSurroundings(p.collection, g), E = S?.title ?? p.title, D = t(C, p), O = r(D, h), k = b(D), A = f(O, h), j = d[p.demosDir] ?? {}, M = await Q(j, S);
+ 	return {
+ 		docsBase: p.base,
+ 		demosDir: p.demosDir,
+@@ -38,6 +38,34 @@ async function g(e) {
+ 		parsedSources: M
+ 	};
+ }
++// 只解析当前页用到的 demo 源码，避免把整个 demosDir 注入每一页
++async function Q(e, t) {
++	let n = Object.keys(e);
++	if (!n.length) return {};
++	let r = /* @__PURE__ */ new Set(), i = (e) => {
++		if (typeof e === "string") {
++			let t = e.replace(/^\.\//, "");
++			if (n.includes(t)) r.add(t);
++		} else if (Array.isArray(e)) e.forEach(i);
++	}, a = (e) => {
++		if (!Array.isArray(e)) return;
++		for (let t of e) {
++			if (!Array.isArray(t)) continue;
++			let n = t[1];
++			if (n && typeof n === "object") {
++				i(n.preview), i(n.source);
++			}
++			a(t.slice(2));
++			if (n && Array.isArray(n.nodes)) a(n.nodes);
++		}
++	};
++	a(t?.body?.nodes ?? t?.nodes);
++	let o = String(t?.body?.rawbody ?? t?.rawbody ?? "");
++	for (let e of o.matchAll(/[\w@/.-]+\.vue\b/g)) i(e[0]);
++	let s = {};
++	for (let t of r) s[t] = e[t];
++	return Object.keys(s).length ? await l(s) : {};
++}
+ function _(t, n) {
+ 	let r = e(t, "pageContext.config.docs", n);
+ 	return {
 diff --git a/docs/plugin/index.es.js b/docs/plugin/index.es.js
 index def84a8fd0bf18743293599fd7f476716ec98281..28a05bd1bf3985ecb394df61476ad0226118242e 100644
 --- a/docs/plugin/index.es.js
@@ -32,7 +80,7 @@ index def84a8fd0bf18743293599fd7f476716ec98281..28a05bd1bf3985ecb394df61476ad022
  	function o() {
  		let e = [];
 diff --git a/query/index.es.js b/query/index.es.js
-index 6834a1c33d0e76b082bf554de57ad6a1d6483335..95de0bb5b056322870c30053f8030ae977c6a25f 100644
+index 6834a1c33d0e76b082bf554de57ad6a1d6483335..3dc55e156809c505ab64d4fe21fa1d9223b88296 100644
 --- a/query/index.es.js
 +++ b/query/index.es.js
 @@ -8,6 +8,7 @@ import { createParse as h } from "comark";
@@ -50,7 +98,7 @@ index 6834a1c33d0e76b082bf554de57ad6a1d6483335..95de0bb5b056322870c30053f8030ae9
 +var _dsCache = /* @__PURE__ */ new WeakMap();
  async function b(e) {
 +	let _hit = _dsCache.get(e);
-+	if (_hit && _hit.plugins === g) return _hit.value;
++	if (_hit) return _hit.value;
  	let t = g?.length ? h({ plugins: [...g] }) : h(), n = {};
  	for (let [r, i] of Object.entries(e)) {
  		let e = y(r), a = r.split("/").pop() || r;
