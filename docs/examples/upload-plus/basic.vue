@@ -2,7 +2,7 @@
 import { VkfUploadPlus, __VkfUploadPlus } from '@vunk-form/components/upload-plus'
 import { VkfInput } from '@vunk-form/components/input'
 import { ref } from 'vue'
-import { restFetch } from '@skzz/platform/shared/fetch/platform'
+import { restFetch } from '#s/demo-platform'
 import { ElButton } from 'element-plus'
 
 const success = (res: __VkfUploadPlus.FileInfo) => {

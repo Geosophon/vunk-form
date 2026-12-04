@@ -2,8 +2,8 @@
 import { props, emits } from './ctx'
 import { computed, defineComponent, onBeforeUnmount, ref, watch, watchEffect } from 'vue'
 import { VkfFormItem, _VkfFormItemCtx } from '@vunk-form/components/form-item'
-import { rFile as rFileApi } from '@skzz/platform/api/basic'
-import { restFetch as platformRestFetch } from '@skzz/platform/shared/fetch/platform'
+import { rFile as rFileApi } from '@vunk-form/shared/api-file'
+import { getBaseURL } from '@vunk-form/shared/utils-fetch'
 import { DownloadChunk, FileInfo } from './types'
 import { ElButtonGroup, ElButton, ElInput, ElMessage } from 'element-plus'
 import { Status } from './const'
@@ -27,7 +27,7 @@ export default defineComponent({
     const { tr } = useLocale()
 
     watchEffect(() => {
-      restFetch.baseURL = props.url || platformRestFetch.baseURL
+      restFetch.baseURL = props.url || getBaseURL()
     })
 
 

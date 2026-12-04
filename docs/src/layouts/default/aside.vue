@@ -1,13 +1,48 @@
 <script lang="ts" setup>
 import { useCrowdinFile, CrowdinFilePath } from '#s/composables/crowdin'
-import { ElMenu } from 'element-plus'
-import { VkRoutesMenuContent } from '@vunk/skzz/components/routes-menu-content'
+import { ElMenu, ElMenuItem, ElSubMenu } from 'element-plus'
 import type { RouteRecordRaw } from 'vue-router'
-import { Ref, computed, nextTick, onMounted, ref, shallowRef } from 'vue'
-import { SkAppIcon } from '@skzz/platform/components/app-icon'
+import { Ref, computed, defineComponent, h, nextTick, onMounted, ref, shallowRef, type PropType } from 'vue'
 import { VkDuplex } from '@vunk/core'
 import { findDeep } from 'deepdash-es/standalone'
 import type { CrowdinFile } from '#/renderer/crowdin'
+
+/* 侧边栏菜单：自持递归渲染，替代原先来自 @vunk/skzz 的 VkRoutesMenuContent */
+function renderRoutes (routes: RouteRecordRaw[]): ReturnType<typeof h>[] {
+  return routes.map((route) => {
+    const title = (route.meta?.title ?? '') as string
+    if (route.children?.length) {
+      return h(ElSubMenu, { index: route.path }, {
+        title: () => title,
+        default: () => renderRoutes(route.children),
+      })
+    }
+    return h(ElMenuItem, { index: route.path }, {
+      default: () => h('a', {
+        href: route.path,
+        class: 'layout-default-aside-menu-a',
+        title,
+      }, [
+        h('span', { class: 'layout-default-aside-menu-title' }, title),
+      ]),
+    })
+  })
+}
+
+const RoutesMenu = defineComponent({
+  name: 'RoutesMenu',
+  props: {
+    data: {
+      type: Array as PropType<RouteRecordRaw[]>,
+      default: () => [],
+    },
+  },
+  setup (props) {
+    return () => renderRoutes(props.data || [])
+  },
+})
+
+
 
 
 defineProps({
@@ -176,35 +211,7 @@ function initOpenMenu () {
           class="layout-default-aside-menu"
           :default-active="pathname"
         >
-          <VkRoutesMenuContent
-            :data="filterMenu"
-            :base-path="basePath"
-          >
-            <template #item="{ href, data }">
-              <a 
-                :href="href" 
-                class="layout-default-aside-menu-a"
-                :title="data.meta?.title"
-              >
-                <ElIcon>
-                  <SkAppIcon 
-                    v-if="data.meta?.icon"
-                    :icon="data.meta.icon"
-                  />
-                </ElIcon>
-              </a>
-            </template>
-
-            <template #itemTitle="{ data }">
-              <span 
-                class="layout-default-aside-menu-title"
-              > {{ data.meta?.title }} </span> 
-            </template>
-
-            <template #menuTitle="{ data }">
-              {{ data.meta?.title }}
-            </template>
-          </VkRoutesMenuContent>
+          <RoutesMenu :data="filterMenu" />
         </ElMenu>
       </ElScrollbar>
     </template>

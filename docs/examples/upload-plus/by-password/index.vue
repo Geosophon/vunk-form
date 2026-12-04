@@ -1,5 +1,5 @@
 <script lang="tsx" setup>
-import { loginByPassword } from '@skzz/platform/api/login'
+import { loginByPassword } from '#s/demo-platform'
 import { FirstParameter, setData, SetDataEvent } from '@vunk/core'
 import { 
   VkfForm as SkAppForm,

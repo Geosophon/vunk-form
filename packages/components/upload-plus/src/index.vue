@@ -10,7 +10,7 @@ import { upload, merge, verify, restFetch } from './api'
 import { SuccessFilled, CircleCloseFilled, UploadFilled } from '@element-plus/icons-vue'
 import type {} from 'element-plus/es/utils'
 import { useModelComputed } from '@vunk/core/composables'
-import { restFetch as platformRestFetch } from '@skzz/platform/shared/fetch/platform'
+import { getBaseURL } from '@vunk-form/shared/utils-fetch'
 import { ToggleHandler as _ToggleHandler } from '@vunk/shared/class'
 import { AnyFunc } from '@vunk/core'
 import { useLocale } from '@vunk-form/composables/element-plus'
@@ -38,7 +38,7 @@ const fileStatus = useModelComputed({
 },  props, emit)
 
 watchEffect(() => {
-  restFetch.baseURL = props.url || platformRestFetch.baseURL
+  restFetch.baseURL = props.url || getBaseURL()
 })
 
 watch(() => fileStatus.value, (v, ov) => {

@@ -1,7 +1,7 @@
 <script lang="tsx" setup>
 import { PropType, ref } from 'vue'
 import { VkfInput } from '@vunk-form/components/input'
-import { loginByPassword, rCaptcha } from '@skzz/platform/api/login'
+import { loginByPassword, rCaptcha } from '#s/demo-platform'
 import { ApiReturnType, FirstParameter, SetDataEvent } from '@vunk/core'
 
 type LoginFormData = FirstParameter<typeof loginByPassword>

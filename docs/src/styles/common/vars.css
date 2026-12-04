@@ -1,0 +1,9 @@
+/* 间距令牌：原先由 @skzz/platform/index.css 提供，文档站自持一份 */
+:root {
+  --gap-xxs: 4px;
+  --gap-xs: 8px;
+  --gap-s: 12px;
+  --gap-m: 16px;
+  --gap-l: 24px;
+  --gap-page: 24px;
+}

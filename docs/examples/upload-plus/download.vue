@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { rFile } from '@skzz/platform/api/basic'
+import { rFile } from '#s/demo-platform'
 import { ElButton } from 'element-plus'
 import ByPassword from './by-password/index.vue'
 

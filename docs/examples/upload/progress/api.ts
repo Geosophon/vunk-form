@@ -1,6 +1,6 @@
 import { FirstParameter } from '@vunk/core'
-import { RestFetch } from '@vunk/skzz/shared/utils-fetch'
-import type { R } from '@vunk/skzz/shared'
+import { RestFetch } from '@vunk/core/shared/utils-fetch'
+import type { R } from '#s/demo-platform'
 
 
 export const restFetch = new RestFetch({

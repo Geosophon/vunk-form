@@ -9,7 +9,6 @@ import '@file-viewer/vue3/dist/file-viewer3.css'
 
 import './form'
 import './layout/index.css'
-import '@skzz/platform/index.css'
 import './vitepress'
 import './markdown'
 

@@ -3,7 +3,7 @@ import { props, emits } from './ctx'
 import { defineComponent, nextTick, shallowRef, watch } from 'vue'
 import { VkfUpload, _VkfUploadCtx } from '@vunk-form/components/upload'
 // 自定义接口
-import { upload, rFile } from '@skzz/platform/api/basic'
+import { upload, rFile } from '#s/demo-platform'
 import { UploadProps, UploadRequestHandler } from 'element-plus'
 import { useModelComputed } from '@vunk/core/composables'
 import { NormalObject } from '@vunk/core'

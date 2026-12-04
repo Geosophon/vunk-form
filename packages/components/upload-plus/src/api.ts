@@ -1,11 +1,10 @@
 import { RestFetch } from '@vunk/core/shared/utils-fetch'
 import { Chunk, FileInfo } from './types'
-import { setDefaultHeader } from '@vunk/skzz/shared/utils-fetch'
-import { getToken, getTenant } from '@vunk/skzz/shared/utils-auth'
-import { restFetch as platformRestFetch } from '@skzz/platform/shared/fetch/platform'
+import { getBaseURL, setDefaultHeader } from '@vunk-form/shared/utils-fetch'
+import { getToken, getTenant } from '@vunk-form/shared/utils-auth'
 
 export const restFetch = new RestFetch({
-  baseURL: platformRestFetch.baseURL,
+  baseURL: getBaseURL(),
   presetRequestInit: (config) => {
     const header = config.headers as Headers
     const token = getToken()

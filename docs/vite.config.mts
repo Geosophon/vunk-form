@@ -63,8 +63,6 @@ export default defineConfig(async ({ mode }) => {
       noExternal: [
         '@vuesri-core/**',
         '@arcgis/core/**',
-        '@vunk/skzz/**',
-        '@skzz/platform/**',
         'esri/**',
         '@vunk/gsap/**',
       ],

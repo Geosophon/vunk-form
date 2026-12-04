@@ -1,4 +1,4 @@
-import { rFile } from '@skzz/platform/api/basic'
+import { rFile } from '@vunk-form/shared/api-file'
 import { ApiReturnType } from '@vunk/core'
 import { Status } from './const'
 import { __VkfUploadPlus } from '@vunk-form/components/upload-plus'

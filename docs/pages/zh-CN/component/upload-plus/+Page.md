@@ -13,11 +13,10 @@
 api init
 
 ```ts
-import { restFetch } from '@skzz/platform/shared/fetch/platform'
-import { restFetch as publicRestFetch } from '@skzz/platform/shared/fetch/public'
+import { setBaseURL } from '@vunk-form/shared/utils-fetch'
 
-restFetch.baseURL = import.meta.env.VITE_BASE_API
-publicRestFetch.baseURL = import.meta.env.VITE_BASE_URL + '/data'
+// 指向你自己的文件服务网关
+setBaseURL(import.meta.env.VITE_BASE_API)
 ```
 
 :::demo 
