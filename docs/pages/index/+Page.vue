@@ -5,7 +5,7 @@ export default defineComponent({
   setup () {
 
     onBeforeMount(() => {
-      navigate(import.meta.env.BASE_URL + 'zh-CN/guide/introduction')
+      navigate(import.meta.env.BASE_URL + 'zh-CN/guide/start/introduction')
     })
 
     return () => null

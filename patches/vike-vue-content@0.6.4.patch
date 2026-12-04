@@ -1,0 +1,65 @@
+diff --git a/docs/plugin/index.es.js b/docs/plugin/index.es.js
+index def84a8fd0bf18743293599fd7f476716ec98281..28a05bd1bf3985ecb394df61476ad0226118242e 100644
+--- a/docs/plugin/index.es.js
++++ b/docs/plugin/index.es.js
+@@ -1698,7 +1698,7 @@ async function Dt(e, t) {
+ //#region plugin/demo-auto-collect.ts
+ var Ot = "\0virtual:vvc-demos", kt = "\0virtual:vvc-demo-sources";
+ function At() {
+-	let e, t = !1, n = {}, r = {};
++	let e, t = null, n = {}, r = {};
+ 	return {
+ 		name: "vike-vue-content-demo-auto-collect",
+ 		configResolved(t) {
+@@ -1713,9 +1713,8 @@ function At() {
+ 			if (e === kt) return await a(), s();
+ 		}
+ 	};
+-	async function a() {
+-		if (t) return;
+-		t = !0;
++	function a() {
++		return t ||= (async () => {
+ 		let a = e.root, o = w(), s = /* @__PURE__ */ new Set();
+ 		for (let e of Object.values(o.pages)) {
+ 			let t = e.config?.docs?.demosDir;
+@@ -1737,6 +1736,7 @@ function At() {
+ 				path: e.split(i.sep).join("/")
+ 			}));
+ 		}
++		})();
+ 	}
+ 	function o() {
+ 		let e = [];
+diff --git a/query/index.es.js b/query/index.es.js
+index 6834a1c33d0e76b082bf554de57ad6a1d6483335..95de0bb5b056322870c30053f8030ae977c6a25f 100644
+--- a/query/index.es.js
++++ b/query/index.es.js
+@@ -8,6 +8,7 @@ import { createParse as h } from "comark";
+ //#region index.ts
+ var g;
+ function _(e) {
++	if (g === e) return;
+ 	g = e, S = null;
+ }
+ function v() {
+@@ -36,12 +37,19 @@ function y(e) {
+ 		default: return "text";
+ 	}
+ }
++var _dsCache = /* @__PURE__ */ new WeakMap();
+ async function b(e) {
++	let _hit = _dsCache.get(e);
++	if (_hit && _hit.plugins === g) return _hit.value;
+ 	let t = g?.length ? h({ plugins: [...g] }) : h(), n = {};
+ 	for (let [r, i] of Object.entries(e)) {
+ 		let e = y(r), a = r.split("/").pop() || r;
+ 		n[r] = await t("```" + e + " [" + a + "]\n" + i + "\n```");
+ 	}
++	_dsCache.set(e, {
++		plugins: g,
++		value: n
++	});
+ 	return n;
+ }
+ var x = class a {

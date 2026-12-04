@@ -1,17 +1,11 @@
 import './common'
 import './element-plus'
-// import './esri'
 import '@vunk/core/index.css'
-// import '@vunk/form/index.css'
-import '@vunk/gsap/index.css'
 import '@vunk/plus/index.css'
 import '@file-viewer/vue3/dist/file-viewer3.css'
 
 import './form'
-import './layout/index.css'
-import './vitepress'
-import './markdown'
+import './markdown/shiki.css'
 
 import '@arcgis/core/assets/esri/themes/light/main.css'
 import '@vuesri/core/index.css'
-

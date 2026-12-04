@@ -1,0 +1,5 @@
+navigation:
+  label: 指南
+redirect: start/introduction
+header:
+  enable: true

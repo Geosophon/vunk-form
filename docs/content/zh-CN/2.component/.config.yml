@@ -1,0 +1,5 @@
+navigation:
+  label: 组件
+redirect: basic/form
+header:
+  enable: true

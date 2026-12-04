@@ -2,7 +2,7 @@
 
 > 基于 Vue 3 + Element Plus 的**动态表单渲染引擎**：用数据描述表单，而不是写模板。
 
-[在线文档](https://geosophon.github.io/vunk-form/zh-CN/guide/introduction) · [组件总览](https://geosophon.github.io/vunk-form/zh-CN/component/form/+Page) · [更新日志](https://geosophon.github.io/vunk-form/zh-CN/guide/changelog/+Page)
+[在线文档](https://geosophon.github.io/vunk-form/zh-CN/guide/start/introduction) · [组件总览](https://geosophon.github.io/vunk-form/zh-CN/component/basic/form/) · [更新日志](https://geosophon.github.io/vunk-form/zh-CN/guide/changelog)
 
 ## 是什么
 

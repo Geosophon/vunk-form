@@ -2,7 +2,7 @@
   "compilerOptions": {
     "target": "esnext",
     "module": "esnext",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "strict": true,
     "jsx": "preserve",
     "allowJs": true,
@@ -11,54 +11,27 @@
     "esModuleInterop": true,
     "baseUrl": ".",
     "paths": {
-      "#/*": [
-        "*"
-      ],
-      "#s/*": [
-        "src/*"
-      ],
-      "#p/*": [
-        "pages/*"
-      ],
-      "#r/*": [
-        "renderer/*"
-      ],
-      "#e/*":[
-        "examples/*"
-      ]
-
+      "#/*": ["*"],
+      "#s/*": ["src/*"]
     },
-    "lib": [
-      "ESNext", "DOM", "dom.iterable"
-    ],
+    "lib": ["ESNext", "DOM", "dom.iterable"],
     "rootDir": "../"
   },
   "include": [
+    "app.d.ts",
+
     "src/**/*.ts",
-    "src/**/*.tsx",
     "src/**/*.vue",
 
     "pages/**/*.ts",
     "pages/**/*.tsx",
     "pages/**/*.vue",
 
-    "renderer/**/*.ts",
-    "renderer/**/*.tsx",
-    "renderer/**/*.vue",
-
     "examples/**/*.ts",
     "examples/**/*.tsx",
     "examples/**/*.vue",
 
-    "vike-vue/**/*.ts",
-    "vitepress/**/*.ts",
-    "vitepress/**/*.vue",
-
-    "typings/**/*.d.ts",
-
     "../typings/**/*.d.ts"
   ],
-  "exclude": [
-    "node_modules"
-  ]
+  "exclude": ["node_modules"]
 }

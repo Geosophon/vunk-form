@@ -1,6 +1,6 @@
 import { ApiReturnType } from '@vunk/core'
 import type { UploadUserFile } from 'element-plus'
-import { rFile } from '@skzz-platform/api/basic'
+import { rFile } from '#s/demo-platform'
 
 export type UploadSkzzFile = UploadUserFile & {
   raw?: File & {
