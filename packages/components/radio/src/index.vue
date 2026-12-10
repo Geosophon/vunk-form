@@ -109,8 +109,11 @@ export default defineComponent({
   gap: 12px 0;
 }
 
-/* 清掉 element-plus 给 .el-radio 的单边 margin，避免和 gap 叠加 */
-.vkf-radio-group > .el-radio {
+/* 清掉 element-plus 给 .el-radio 的单边 margin，避免和 gap 叠加。
+   同时列出 :dir(rtl) 形态：.el-radio:dir(rtl) 的特异性与本条相同（0,2,0），
+   只靠源码顺序压不住它，RTL 下会变成 gap 30 + margin 30。 */
+.vkf-radio-group > .el-radio,
+.vkf-radio-group > .el-radio:dir(rtl) {
   margin-right: 0;
   margin-inline-end: 0;
 }
