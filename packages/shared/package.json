@@ -9,10 +9,10 @@
   },
   "dependencies": {
     "@element-plus/icons-vue": "^2.0.9",
-    "qs": "^6.11.0",
-    "shapefile": "^0.6.6"
+    "qs": "^6.11.0"
   },
   "devDependencies": {
-    "@types/qs": "^6.9.7"
+    "@types/qs": "^6.9.7",
+    "shapefile": "^0.6.6"
   }
 }

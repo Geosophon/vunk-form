@@ -290,7 +290,10 @@ export default defineComponent({
       }
     })
 
-    onlineToggle.add()
+    // SSR 没有 window，断网继续下载监听只在浏览器端挂
+    if (typeof window !== 'undefined') {
+      onlineToggle.add()
+    }
     onBeforeUnmount(() => {
       onlineToggle.remove()
     })

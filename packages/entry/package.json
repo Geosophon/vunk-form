@@ -18,8 +18,5 @@
   },
   "bugs": {
     "url": "https://github.com/Geosophon/vunk-form/issues"
-  },
-  "dependencies": {
-    "shapefile": "^0.6.6"
   }
 }

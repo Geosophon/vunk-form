@@ -327,7 +327,10 @@ const offlineToggle = new OnlineToggle(() => {
     fileStatus.value = Status.doUpload
   }
 })
-offlineToggle.add()
+// SSR 没有 window，断网重连监听只在浏览器端挂
+if (typeof window !== 'undefined') {
+  offlineToggle.add()
+}
 onBeforeUnmount(() => {
   offlineToggle.remove()
 })
