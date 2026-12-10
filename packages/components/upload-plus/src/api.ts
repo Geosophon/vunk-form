@@ -155,7 +155,7 @@ export const merge = async (data: {
     url: '/file/chunk/merge',
 
     data,
-    setRequestInit: (config) => {
+    setRequestInit (config) {
       setDefaultHeader(config)
       if (getTenant()) {
         const headers = config.headers as Headers

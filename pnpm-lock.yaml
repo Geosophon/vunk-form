@@ -6,7 +6,7 @@ settings:
 
 patchedDependencies:
   vike-vue-content@0.6.4:
-    hash: yclbzemvenbqowohcs6jzwdgfu
+    hash: qawnp4dqqiilwbdmxdwpbxhxiy
     path: patches/vike-vue-content@0.6.4.patch
 
 importers:
@@ -18,7 +18,7 @@ importers:
         version: 3.0.39(zod@4.5.4)
       '@arcgis/core':
         specifier: 4.31.6
-        version: 4.31.6(@floating-ui/utils@0.2.11)
+        version: 4.31.6(@floating-ui/utils@0.2.12)
       '@element-plus/icons-vue':
         specifier: ^2.3.2
         version: 2.3.2(vue@3.5.35(typescript@6.0.3))
@@ -39,7 +39,7 @@ importers:
         version: 2.1.2
       '@vuesri/core':
         specifier: ^1.0.8
-        version: 1.0.62(@arcgis/core@4.31.6(@floating-ui/utils@0.2.11))(@vunk/core@1.6.9)(vue@3.5.35(typescript@6.0.3))
+        version: 1.0.62(@arcgis/core@4.31.6(@floating-ui/utils@0.2.12))(@vunk/core@1.6.9)(vue@3.5.35(typescript@6.0.3))
       '@vueuse/core':
         specifier: ^12.1.0
         version: 12.8.2(typescript@6.0.3)
@@ -52,9 +52,6 @@ importers:
       '@vunk-form/composables':
         specifier: workspace:*
         version: link:packages/composables
-      '@vunk-form/icons':
-        specifier: workspace:*
-        version: link:packages/icons
       '@vunk-form/locale':
         specifier: workspace:*
         version: link:packages/locale
@@ -68,8 +65,8 @@ importers:
         specifier: workspace:*
         version: link:packages/entry
       '@vunk/plus':
-        specifier: 1.15.0
-        version: 1.15.0
+        specifier: 1.16.3
+        version: 1.16.3
       '@vunk/shared':
         specifier: ^0.9.2
         version: 0.9.2
@@ -80,8 +77,8 @@ importers:
         specifier: ^6.1.0
         version: 6.1.1
       element-plus:
-        specifier: 2.14.1
-        version: 2.14.1(vue@3.5.35(typescript@6.0.3))
+        specifier: 2.14.7
+        version: 2.14.7(vue@3.5.35(typescript@6.0.3))
       lodash-es:
         specifier: ^4.18.1
         version: 4.18.1
@@ -217,7 +214,7 @@ importers:
         version: 0.9.17(@emnapi/core@1.10.0)(@emnapi/runtime@1.10.0)(vike@0.4.271(srvx@1.0.5)(vite@8.4.1(@types/node@18.19.130)(esbuild@0.28.0)(jiti@2.7.0)(sass@1.100.0)(tsx@4.22.4)(yaml@2.9.0)))(vue@3.5.35(typescript@6.0.3))
       vike-vue-content:
         specifier: ^0.6.4
-        version: 0.6.4(patch_hash=yclbzemvenbqowohcs6jzwdgfu)(@comark/vue@0.4.0(shiki@4.6.0)(vue@3.5.35(typescript@6.0.3)))(@emnapi/core@1.10.0)(@emnapi/runtime@1.10.0)(comark@0.4.0(shiki@4.6.0))(vike@0.4.271(srvx@1.0.5)(vite@8.4.1(@types/node@18.19.130)(esbuild@0.28.0)(jiti@2.7.0)(sass@1.100.0)(tsx@4.22.4)(yaml@2.9.0)))(vue@3.5.35(typescript@6.0.3))
+        version: 0.6.4(patch_hash=qawnp4dqqiilwbdmxdwpbxhxiy)(@comark/vue@0.4.0(shiki@4.6.0)(vue@3.5.35(typescript@6.0.3)))(@emnapi/core@1.10.0)(@emnapi/runtime@1.10.0)(comark@0.4.0(shiki@4.6.0))(vike@0.4.271(srvx@1.0.5)(vite@8.4.1(@types/node@18.19.130)(esbuild@0.28.0)(jiti@2.7.0)(sass@1.100.0)(tsx@4.22.4)(yaml@2.9.0)))(vue@3.5.35(typescript@6.0.3))
       vite:
         specifier: ^8.1.5
         version: 8.4.1(@types/node@18.19.130)(esbuild@0.28.0)(jiti@2.7.0)(sass@1.100.0)(tsx@4.22.4)(yaml@2.9.0)
@@ -318,13 +315,7 @@ importers:
 
   packages/composables: {}
 
-  packages/entry:
-    dependencies:
-      shapefile:
-        specifier: ^0.6.6
-        version: 0.6.6
-
-  packages/icons: {}
+  packages/entry: {}
 
   packages/locale: {}
 
@@ -567,8 +558,8 @@ packages:
       conventional-commits-parser:
         optional: true
 
-  '@ctrl/tinycolor@4.2.0':
-    resolution: {integrity: sha512-kzyuwOAQnXJNLS9PSyrk0CWk35nWJW/zl/6KvnTBMFK65gm7U1/Z5BqjxeapjZCIhQcM/DsrEmcbRwDyXyXK4A==}
+  '@ctrl/tinycolor@4.3.2':
+    resolution: {integrity: sha512-2UDbkHfMvSXVPLkj7VEwS9NMtu/miOOwkHGn7loA8zxUROlwpJF1UYqXfaIHIaHD4o5a80ouir6QyXbimLk9fg==}
     engines: {node: '>=14'}
 
   '@element-plus/icons-vue@2.3.2':
@@ -1307,14 +1298,23 @@ packages:
   '@floating-ui/core@1.7.5':
     resolution: {integrity: sha512-1Ih4WTWyw0+lKyFMcBHGbb5U5FtuHJuujoyyr5zTaWS5EYMeT6Jb2AuDeftsCsEuchO+mM2ij5+q9crhydzLhQ==}
 
+  '@floating-ui/core@1.8.0':
+    resolution: {integrity: sha512-0CIZ5itps/8x7BG8dEIhs53BvCUH2PCoogtakwRTut+Arm58sJooJ0AuZhLw2HJYIR5cMLNPBSS728sPho2khQ==}
+
   '@floating-ui/dom@1.6.11':
     resolution: {integrity: sha512-qkMCxSR24v2vGkhYDo/UzxfJN3D4syqSjyuTFz6C7XcpU1pASPRieNI0Kj5VP3/503mOfYiGY891ugBX1GlABQ==}
 
   '@floating-ui/dom@1.7.6':
     resolution: {integrity: sha512-9gZSAI5XM36880PPMm//9dfiEngYoC6Am2izES1FF406YFsjvyBMmeJ2g4SAju3xWwtuynNRFL2s9hgxpLI5SQ==}
 
+  '@floating-ui/dom@1.8.0':
+    resolution: {integrity: sha512-yXSrzeHZBTZadLOlfyhCkJHNeLJnHRnRInwdZ40L7ZiaAtrBwoYlsDrX3v5zB1Utk7CLfzcOVnVVWoXEky7Ceg==}
+
   '@floating-ui/utils@0.2.11':
     resolution: {integrity: sha512-RiB/yIh78pcIxl6lLMG0CgBXAZ2Y0eVHqMPYugu+9U0AeT6YBeiJpf7lbdJNIugFP5SIjwNRgo4DhR1Qxi26Gg==}
+
+  '@floating-ui/utils@0.2.12':
+    resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
   '@fontsource-variable/noto-sans-sc@5.3.0':
     resolution: {integrity: sha512-lNar1dF7Ik/lHNPo/7JWG0TolXY29LtsqYgMvEysooZ5bsO9uH4shJmRrwyJ3PjyTPljhpMJEK0jDuLSU4vJ1w==}
@@ -2898,8 +2898,9 @@ packages:
   '@vueuse/core@12.8.2':
     resolution: {integrity: sha512-HbvCmZdzAu3VGi/pWYm5Ut+Kd9mn1ZHnn4L5G8kOQTPs/IwIAmJoBrmYk2ckLArgMXZj0AW3n5CAejLUO+PhdQ==}
 
-  '@vueuse/core@14.3.0':
-    resolution: {integrity: sha512-aHfz47g0ZhMtTVHmIzMVpJy8ePhhOy68GY5bv110+5DVtZ+W7BsOx+m61UNQqfrWyPztIHIanWa3E2tib3NFIw==}
+  '@vueuse/core@15.0.0':
+    resolution: {integrity: sha512-Zv67h5mrk7YHDJsRObx+DXaCBz6RKBUpxqLesJ+3xZNPG6yuQs7ja7kg3veFrrouYLWAqydQ7CwGEbLVxB43Ng==}
+    engines: {node: '>=22'}
     peerDependencies:
       vue: ^3.5.0
 
@@ -2909,8 +2910,9 @@ packages:
   '@vueuse/metadata@12.8.2':
     resolution: {integrity: sha512-rAyLGEuoBJ/Il5AmFHiziCPdQzRt88VxR+Y/A/QhJ1EWtWqPBBAxTAFaSkviwEuOEZNtW8pvkPgoCZQ+HxqW1A==}
 
-  '@vueuse/metadata@14.3.0':
-    resolution: {integrity: sha512-BwxmbAzwAVF50+MW57GXOUEV61nFBGnlBvrTqj49PqWJu3uw7hdu72ztXeZ33RdZtDY6kO+bfCAE1PCn88Tktw==}
+  '@vueuse/metadata@15.0.0':
+    resolution: {integrity: sha512-sfWE5LADAKJ0KnjtGliMdSN8Ij/L7uP6rXIZlgPloAI4zvvefbw6H5Lt7KJA6RqQOYgVqWF5Guj50HHMIzygBg==}
+    engines: {node: '>=22'}
 
   '@vueuse/shared@10.11.1':
     resolution: {integrity: sha512-LHpC8711VFZlDaYUXEBbFBCQ7GS3dVU9mjOhhMhXP6txTV4EhYQg/KGnQuvt/sPAtoUKq7VVUnL6mVtFoL42sA==}
@@ -2918,8 +2920,9 @@ packages:
   '@vueuse/shared@12.8.2':
     resolution: {integrity: sha512-dznP38YzxZoNloI0qpEfpkms8knDtaoQ6Y/sfS0L7Yki4zh40LFHEhur0odJC6xTHG5dxWVPiUWBXn+wCG2s5w==}
 
-  '@vueuse/shared@14.3.0':
-    resolution: {integrity: sha512-bZpge9eSXwa4ToSiqJ7j6KRwhAsneMFoSz3LMWKQDkqimm3D/tbFlrklrs/IOqC8tEcYmXQZJ6N0UrjhBirVCg==}
+  '@vueuse/shared@15.0.0':
+    resolution: {integrity: sha512-vbNXhGrbV53xPOMSyOzMHQRvhMgZf7oNDw2RChUetVxwTIEkInQ1joZ9JbT0G3z2n2AJNjvmCWeM9ySYrnvogA==}
+    engines: {node: '>=22'}
     peerDependencies:
       vue: ^3.5.0
 
@@ -2929,8 +2932,8 @@ packages:
   '@vunk/core@1.6.9':
     resolution: {integrity: sha512-vd4sHMPiGRDcY2177FdkXnyfsN7BeT38qFkHIPHslAKOCPFzbjN75Una8uxx67NYIW8C65VA6WgNxGIw2eR2tA==}
 
-  '@vunk/plus@1.15.0':
-    resolution: {integrity: sha512-4t5QrwSyf9ZQsnbGCLmiePe7c4JGc6EhVTann0Y9l9MvVA/Kdw9Gxd3UIOcwHKf68ZE2pelxWu7sDZaM6HHglQ==}
+  '@vunk/plus@1.16.3':
+    resolution: {integrity: sha512-cHMq6CLjZYVwCzu10D33gfbnSoppoiSk7O1sskHneInAGWyHHl0lko3bQboelVWEIntFhq9zIcsPB9+UNKQ2KA==}
 
   '@vunk/shared@0.9.2':
     resolution: {integrity: sha512-4L2U2yaee7/IW1g2nxjjL9XRzC1ZTvJCvCWEo8mqqW4fVITXawOcGFjoKEk2idZHojFrb7SGQN7YRxyTzCcNNQ==}
@@ -3688,8 +3691,8 @@ packages:
   electron-to-chromium@1.5.368:
     resolution: {integrity: sha512-7RckJJK4uESJF9PxvfMWd3TGqIiieUTG4HxnKaKuIpGbcr+r2ZEB3g2gAhCP3Fqm42vJSzLfgab9eva/C4/XVw==}
 
-  element-plus@2.14.1:
-    resolution: {integrity: sha512-UFnm1+BckNi+azkKJ7L32q1uXs9ekr99Z9pWTQPeDR05jqEWUwQq51ro4kZMVrANbjknX3Z7ukCZwTi2T6Tr9A==}
+  element-plus@2.14.7:
+    resolution: {integrity: sha512-lrG7pZyCS+mpCNVpzxxyu5r35+T6V0hzkAeIwn7HA6to772XSTHKuYCZG51OfzlqaxGbNegLxs650zAF1j43gA==}
     peerDependencies:
       vue: ^3.3.7
 
@@ -6501,8 +6504,8 @@ packages:
   vt-pbf@3.1.3:
     resolution: {integrity: sha512-2LzDFzt0mZKZ9IpVF2r69G9bXaP2Q2sArJCmcCgvfTdCCZzSyz4aCLoQyUilu37Ll56tCblIZrXFIjNUpGIlmA==}
 
-  vue-component-type-helpers@3.3.4:
-    resolution: {integrity: sha512-joip1uZTaQR0nD23N400gIdJ7xY+WiiiMA/BCKz842gvGBknqDQAzklUvDEhqFvvrhQY8S2ZANBMu4X70VMFGw==}
+  vue-component-type-helpers@3.4.1:
+    resolution: {integrity: sha512-kQnhP/qB9F6tWk3vzGXXXYFBbLSDn8KGM+V1TkxzCPJCdcXyArxKUpcJwFoUDUzJ6fnBoXlcxX+RYPeNupQeBg==}
 
   vue-demi@0.14.10:
     resolution: {integrity: sha512-nMZBOwuzabUO0nLgIcc6rycZEebF6eeUfaiQx9+WSk8e29IbLvPU9feI6tqW4kTo3hvoYAJkMh8n8D0fuISphg==}
@@ -6701,11 +6704,11 @@ snapshots:
 
   '@antfu/utils@8.1.1': {}
 
-  '@arcgis/core@4.31.6(@floating-ui/utils@0.2.11)':
+  '@arcgis/core@4.31.6(@floating-ui/utils@0.2.12)':
     dependencies:
       '@esri/arcgis-html-sanitizer': 4.1.0
       '@esri/calcite-colors': 6.1.0
-      '@esri/calcite-components': 2.13.2(@floating-ui/utils@0.2.11)
+      '@esri/calcite-components': 2.13.2(@floating-ui/utils@0.2.12)
       '@vaadin/grid': 24.5.12
       '@zip.js/zip.js': 2.7.73
       luxon: 3.5.0
@@ -6928,7 +6931,7 @@ snapshots:
       conventional-commits-filter: 5.0.0
       conventional-commits-parser: 6.4.0
 
-  '@ctrl/tinycolor@4.2.0': {}
+  '@ctrl/tinycolor@4.3.2': {}
 
   '@element-plus/icons-vue@2.3.2(vue@3.5.35(typescript@6.0.3))':
     dependencies:
@@ -7302,7 +7305,7 @@ snapshots:
 
   '@esri/calcite-colors@6.1.0': {}
 
-  '@esri/calcite-components@2.13.2(@floating-ui/utils@0.2.11)':
+  '@esri/calcite-components@2.13.2(@floating-ui/utils@0.2.12)':
     dependencies:
       '@esri/calcite-ui-icons': 3.32.0
       '@floating-ui/dom': 1.6.11
@@ -7310,7 +7313,7 @@ snapshots:
       '@types/color': 3.0.6
       '@types/sortablejs': 1.15.8
       color: 4.2.3
-      composed-offset-position: 0.0.6(@floating-ui/utils@0.2.11)
+      composed-offset-position: 0.0.6(@floating-ui/utils@0.2.12)
       dayjs: 1.11.13
       focus-trap: 7.6.0
       interactjs: 1.10.27
@@ -7440,6 +7443,10 @@ snapshots:
     dependencies:
       '@floating-ui/utils': 0.2.11
 
+  '@floating-ui/core@1.8.0':
+    dependencies:
+      '@floating-ui/utils': 0.2.12
+
   '@floating-ui/dom@1.6.11':
     dependencies:
       '@floating-ui/core': 1.7.5
@@ -7450,7 +7457,14 @@ snapshots:
       '@floating-ui/core': 1.7.5
       '@floating-ui/utils': 0.2.11
 
+  '@floating-ui/dom@1.8.0':
+    dependencies:
+      '@floating-ui/core': 1.8.0
+      '@floating-ui/utils': 0.2.12
+
   '@floating-ui/utils@0.2.11': {}
+
+  '@floating-ui/utils@0.2.12': {}
 
   '@fontsource-variable/noto-sans-sc@5.3.0': {}
 
@@ -9034,9 +9048,9 @@ snapshots:
       typescript: 6.0.3
       vue: 3.5.35(typescript@6.0.3)
 
-  '@vuesri/core@1.0.62(@arcgis/core@4.31.6(@floating-ui/utils@0.2.11))(@vunk/core@1.6.9)(vue@3.5.35(typescript@6.0.3))':
+  '@vuesri/core@1.0.62(@arcgis/core@4.31.6(@floating-ui/utils@0.2.12))(@vunk/core@1.6.9)(vue@3.5.35(typescript@6.0.3))':
     dependencies:
-      '@arcgis/core': 4.31.6(@floating-ui/utils@0.2.11)
+      '@arcgis/core': 4.31.6(@floating-ui/utils@0.2.12)
       '@vueuse/core': 10.11.1(vue@3.5.35(typescript@6.0.3))
       '@vunk/core': 1.6.9
       lodash-es: 4.18.1
@@ -9063,18 +9077,18 @@ snapshots:
     transitivePeerDependencies:
       - typescript
 
-  '@vueuse/core@14.3.0(vue@3.5.35(typescript@6.0.3))':
+  '@vueuse/core@15.0.0(vue@3.5.35(typescript@6.0.3))':
     dependencies:
       '@types/web-bluetooth': 0.0.21
-      '@vueuse/metadata': 14.3.0
-      '@vueuse/shared': 14.3.0(vue@3.5.35(typescript@6.0.3))
+      '@vueuse/metadata': 15.0.0
+      '@vueuse/shared': 15.0.0(vue@3.5.35(typescript@6.0.3))
       vue: 3.5.35(typescript@6.0.3)
 
   '@vueuse/metadata@10.11.1': {}
 
   '@vueuse/metadata@12.8.2': {}
 
-  '@vueuse/metadata@14.3.0': {}
+  '@vueuse/metadata@15.0.0': {}
 
   '@vueuse/shared@10.11.1(vue@3.5.35(typescript@6.0.3))':
     dependencies:
@@ -9089,7 +9103,7 @@ snapshots:
     transitivePeerDependencies:
       - typescript
 
-  '@vueuse/shared@14.3.0(vue@3.5.35(typescript@6.0.3))':
+  '@vueuse/shared@15.0.0(vue@3.5.35(typescript@6.0.3))':
     dependencies:
       vue: 3.5.35(typescript@6.0.3)
 
@@ -9097,7 +9111,7 @@ snapshots:
 
   '@vunk/core@1.6.9': {}
 
-  '@vunk/plus@1.15.0': {}
+  '@vunk/plus@1.16.3': {}
 
   '@vunk/shared@0.9.2': {}
 
@@ -9535,9 +9549,9 @@ snapshots:
 
   compare-versions@6.1.1: {}
 
-  composed-offset-position@0.0.6(@floating-ui/utils@0.2.11):
+  composed-offset-position@0.0.6(@floating-ui/utils@0.2.12):
     dependencies:
-      '@floating-ui/utils': 0.2.11
+      '@floating-ui/utils': 0.2.12
 
   concat-map@0.0.1: {}
 
@@ -9859,15 +9873,15 @@ snapshots:
 
   electron-to-chromium@1.5.368: {}
 
-  element-plus@2.14.1(vue@3.5.35(typescript@6.0.3)):
+  element-plus@2.14.7(vue@3.5.35(typescript@6.0.3)):
     dependencies:
-      '@ctrl/tinycolor': 4.2.0
+      '@ctrl/tinycolor': 4.3.2
       '@element-plus/icons-vue': 2.3.2(vue@3.5.35(typescript@6.0.3))
-      '@floating-ui/dom': 1.7.6
+      '@floating-ui/dom': 1.8.0
       '@popperjs/core': '@sxzz/popperjs-es@2.11.8'
       '@types/lodash': 4.17.24
       '@types/lodash-es': 4.17.12
-      '@vueuse/core': 14.3.0(vue@3.5.35(typescript@6.0.3))
+      '@vueuse/core': 15.0.0(vue@3.5.35(typescript@6.0.3))
       async-validator: 4.2.5
       dayjs: 1.11.21
       lodash: 4.18.1
@@ -9876,7 +9890,7 @@ snapshots:
       memoize-one: 6.0.0
       normalize-wheel-es: 1.2.0
       vue: 3.5.35(typescript@6.0.3)
-      vue-component-type-helpers: 3.3.4
+      vue-component-type-helpers: 3.4.1
 
   emoji-regex@8.0.0: {}
 
@@ -12964,7 +12978,7 @@ snapshots:
       '@types/unist': 3.0.3
       vfile-message: 4.0.3
 
-  vike-vue-content@0.6.4(patch_hash=yclbzemvenbqowohcs6jzwdgfu)(@comark/vue@0.4.0(shiki@4.6.0)(vue@3.5.35(typescript@6.0.3)))(@emnapi/core@1.10.0)(@emnapi/runtime@1.10.0)(comark@0.4.0(shiki@4.6.0))(vike@0.4.271(srvx@1.0.5)(vite@8.4.1(@types/node@18.19.130)(esbuild@0.28.0)(jiti@2.7.0)(sass@1.100.0)(tsx@4.22.4)(yaml@2.9.0)))(vue@3.5.35(typescript@6.0.3)):
+  vike-vue-content@0.6.4(patch_hash=qawnp4dqqiilwbdmxdwpbxhxiy)(@comark/vue@0.4.0(shiki@4.6.0)(vue@3.5.35(typescript@6.0.3)))(@emnapi/core@1.10.0)(@emnapi/runtime@1.10.0)(comark@0.4.0(shiki@4.6.0))(vike@0.4.271(srvx@1.0.5)(vite@8.4.1(@types/node@18.19.130)(esbuild@0.28.0)(jiti@2.7.0)(sass@1.100.0)(tsx@4.22.4)(yaml@2.9.0)))(vue@3.5.35(typescript@6.0.3)):
     dependencies:
       '@comark/vue': 0.4.0(shiki@4.6.0)(vue@3.5.35(typescript@6.0.3))
       '@shikijs/themes': 4.6.0
@@ -13221,7 +13235,7 @@ snapshots:
       '@mapbox/vector-tile': 1.3.1
       pbf: 3.3.0
 
-  vue-component-type-helpers@3.3.4: {}
+  vue-component-type-helpers@3.4.1: {}
 
   vue-demi@0.14.10(vue@3.5.35(typescript@6.0.3)):
     dependencies:

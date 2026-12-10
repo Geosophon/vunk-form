@@ -51,7 +51,7 @@ export function setBaseURL (url: string) {
 }
 
 interface HeaderCarrier {
-  headers?: Headers | Record<string, string>
+  headers?: HeadersInit
 }
 
 /**
@@ -66,7 +66,7 @@ export function setDefaultHeader<T extends HeaderCarrier> (config: T) {
     if (!headers.has('Application')) {
       headers.set('Application', application)
     }
-  } else if (headers) {
+  } else if (headers && !Array.isArray(headers)) {
     const record = headers as Record<string, string>
     if (!record.Application) {
       record.Application = application
