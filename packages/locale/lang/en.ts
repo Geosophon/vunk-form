@@ -26,6 +26,11 @@ const en = {
       required: '{label} is required',
       pattern: 'Enter {label}: {pattern}',
       aiPrompt: 'Please generate a reasonable value for the form field "{label}". Output only the value itself.',
+      aiThinking: 'AI is thinking…',
+      aiThinkingText: 'AI is thinking: {text}',
+      aiCancelConfirm: 'AI is still generating. Cancel this generation?',
+      aiCancel: 'Cancel generation',
+      aiContinue: 'Keep waiting',
     },
     inputLink: {
       label: 'Backfill URL',

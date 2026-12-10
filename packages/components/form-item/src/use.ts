@@ -1,8 +1,11 @@
 import { computed, ref } from 'vue'
 import {
   useAi,
+  useAiHost,
   type AiConfig,
+  type AiDialogContext,
   type AiGenerateContext,
+  type AiGenerateHooks,
 } from '@vunk-form/components/ai-provider'
 import { useRendererData } from '@vunk-form/composables'
 import { useLocale } from '@vunk-form/composables/element-plus'
@@ -13,13 +16,36 @@ export function useAiGenerate (props: {
   aiOutput?: any
   prop?: any
   label?: string
-}) {
+}, options: {
+  /** 生成开始前调用，此时字段尚未进入生成态 */
+  onBeforeGenerate?: () => void
+} = {}) {
   const aiClient = useAi()
+  const aiHost = useAiHost()
   const { data, getDataValue, emitSetData } = useRendererData()
   const { tr } = useLocale()
   const aiSchema = useAiSchema()
 
   const generating = ref(false)
+  const reasoning = ref('')
+  let activeController: AbortController | null = null
+
+  /**
+   * 生成期间展示在字段下方的单行状态，展示推理内容的最新片段
+   */
+  const aiTip = computed(() => {
+    if (!generating.value) return ''
+
+    const text = reasoning.value
+    if (!text) {
+      return tr('vkf.formItem.aiThinking', 'AI 思考中…')
+    }
+
+    const tail = text.slice(-60)
+    return tr('vkf.formItem.aiThinkingText', 'AI 思考中：{text}', {
+      text: `${text.length > tail.length ? '…' : ''}${tail}`,
+    })
+  })
 
   const normalizeProp = (prop) => {
     return Array.isArray(prop)
@@ -61,26 +87,48 @@ export function useAiGenerate (props: {
     }
   }
 
-  async function handleGenerate () {
-    if (!aiClient || generating.value || props.prop == null) return
-
-    const ctx: AiGenerateContext = {
+  function createContext (): AiGenerateContext {
+    return {
       data: data?.value,
       getDataValue,
       emitSetData,
-      client: aiClient,
+      client: aiClient!,
       formItem: formItem.value,
       ai: resolveConfig(),
     }
+  }
+
+  async function runGenerate (ctx: AiGenerateContext, hooks?: AiGenerateHooks) {
+    if (!aiClient) return
+
+    options.onBeforeGenerate?.()
+
+    const controller = new AbortController()
+    activeController = controller
 
     generating.value = true
+    reasoning.value = ''
     try {
+      const requestCtx = { ...ctx, signal: controller.signal }
+
       if (ctx.ai.stream && aiClient.generateStream) {
         let text = ''
-        await aiClient.generateStream(ctx, {
+        let firstChunk = true
+        // 推理增量也算分块：它往往比正文早到几秒，宿主据此就能提前关闭弹窗
+        const fireFirstChunk = () => {
+          if (!firstChunk) return
+          firstChunk = false
+          hooks?.onFirstChunk?.(text)
+        }
+        await aiClient.generateStream(requestCtx, {
           onChunk (chunk) {
             text += chunk
             emitSetData?.({ k: props.prop, v: text })
+            fireFirstChunk()
+          },
+          onReasoning (chunk) {
+            reasoning.value += chunk
+            fireFirstChunk()
           },
           onDone () {
             if (text) {
@@ -91,20 +139,55 @@ export function useAiGenerate (props: {
         return
       }
 
-      const patch = await aiClient.generate(ctx)
+      const patch = await aiClient.generate(requestCtx)
       const value = patch?.[normalizeProp(props.prop)]
 
       if (value !== undefined) {
         emitSetData?.({ k: props.prop, v: value })
       }
     } finally {
+      activeController = null
       generating.value = false
     }
+  }
+
+  /**
+   * 中止进行中的生成：客户端的 `signal` 触发后停止请求，
+   * 已经写回字段的文本保留
+   */
+  function cancelGenerate () {
+    activeController?.abort()
+  }
+
+  async function handleGenerate (event?: MouseEvent) {
+    if (!aiClient || generating.value || props.prop == null) return
+
+    const ctx = createContext()
+
+    if (aiHost?.hasDialog) {
+      const dialogCtx: AiDialogContext = {
+        ...ctx,
+        el: event?.currentTarget as HTMLElement | undefined,
+        generate: (ai, hooks) => runGenerate(
+          {
+            ...ctx,
+            ai: { ...ctx.ai, ...ai },
+          },
+          hooks,
+        ),
+      }
+      aiHost.openDialog(dialogCtx)
+      return
+    }
+
+    await runGenerate(ctx)
   }
 
   return {
     hasAi,
     generating,
+    aiTip,
     handleGenerate,
+    cancelGenerate,
   }
 }

@@ -4,7 +4,7 @@ import { ElButton } from 'element-plus'
 import { VkfForm } from '@vunk-form/components/form'
 import { VkfInput } from '@vunk-form/components/input'
 import { useAi } from '@vunk-form/components/ai-provider'
-import { VkfGenerateIcon } from '@vunk-form/icons/generate'
+import { VkfGenerateIcon } from '@vunk-form/components/generate-icon'
 
 const data = ref<Record<string, any>>({
   companyName: '',

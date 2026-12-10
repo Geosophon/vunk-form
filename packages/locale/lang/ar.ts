@@ -26,6 +26,11 @@ const ar = {
       required: '{label} مطلوب',
       pattern: 'أدخل {label} {pattern}',
       aiPrompt: 'الرجاء إنشاء قيمة مناسبة لحقل النموذج "{label}". أخرج القيمة نفسها فقط.',
+      aiThinking: 'الذكاء الاصطناعي يفكر…',
+      aiThinkingText: 'الذكاء الاصطناعي يفكر: {text}',
+      aiCancelConfirm: 'جارٍ الإنشاء بواسطة الذكاء الاصطناعي. هل تريد إلغاء هذه العملية؟',
+      aiCancel: 'إلغاء الإنشاء',
+      aiContinue: 'متابعة الانتظار',
     },
     inputLink: {
       label: 'عنوان الإرجاع',

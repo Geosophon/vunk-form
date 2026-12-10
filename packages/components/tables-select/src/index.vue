@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { props as dprops, emits } from './ctx'
 import { computed, ref, watch, useAttrs } from 'vue'
+import type { ComputedRef } from 'vue'
 import { VkfSelect } from '@vunk-form/components/select'
 import { VkTablesV1Checkbox, _VkTablesV1CheckboxCtx } from '@vunk/plus/components/tables-v1-checkbox'
 import { ElDialog } from 'element-plus'
@@ -21,7 +22,17 @@ const emit = defineEmits(emits)
 const attrs = useAttrs()
 
 const formItemProps = _VkfFormItemCtx.createBindProps(props)
-const tablesProps = _VkTablesV1CheckboxCtx.createBindProps(props, ['modelValue'])
+/**
+ * @vunk/plus 的组件声明把若干 element-plus props 烘焙成了更窄的类型
+ * （popperClass 的字面量 ''、sortOrders 去掉了 null、prevIcon 只留组件），
+ * 而 ctx 侧透出的定义沿用 element-plus 的宽松类型。
+ * 这里按组件实际接受的形状收敛一次，值原样透传。
+ */
+const tablesProps = _VkTablesV1CheckboxCtx.createBindProps(
+  props, 
+  ['modelValue'],
+) as unknown as ComputedRef<Partial<InstanceType<typeof VkTablesV1Checkbox>['$props']>>
+  
 const tablesEmits = _VkTablesV1CheckboxCtx.createOnEmits(emit, ['update:modelValue'])
 const readonly = useComputedReadonly(props)
 const { tr } = useLocale()

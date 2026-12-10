@@ -3,8 +3,10 @@ import { ElFormItem, ElTooltip , ElIcon, ElButton } from 'element-plus'
 import { Warning } from '@element-plus/icons-vue'
 import { useFormMitt } from '@vunk-form/composables'
 import { useCollapseItemContext } from '@vunk-form/components/collapse-item'
-import { VkfGenerateIcon } from '@vunk-form/icons/generate'
+import { provideFormItemLabelContext } from './label-context'
+import VkfFormItemAiButton from './ai-button.vue'
 import { useAiGenerate } from './use'
+import VkfFormItemValidateGuard from './validate-guard.vue'
 
 const props = defineProps({
   labelTip: {
@@ -22,6 +24,7 @@ const props = defineProps({
   labelTipProps: null,
   ai: null,
   aiOutput: null,
+  fullLabel: null,
 })
 
 defineOptions({
@@ -29,7 +32,26 @@ defineOptions({
 })
 
 const { mittOn } = useFormMitt()
-const { hasAi, generating, handleGenerate } = useAiGenerate(props)
+
+let formItemInstance: { clearValidate?: () => void } | null = null
+
+function setItemRef (el: unknown) {
+  formItemInstance = el as { clearValidate?: () => void } | null
+  props.elRef?.(el)
+}
+
+const { hasAi, generating, aiTip, handleGenerate, cancelGenerate } = useAiGenerate(props, {
+  // 思考提示与校验信息同占一个位置，生成开始先清掉校验
+  onBeforeGenerate: () => formItemInstance?.clearValidate?.(),
+})
+
+// 透出 AI 生成状态，供 VkfFormItemAiButton 在自定义 label 等位置消费
+provideFormItemLabelContext({
+  get hasAi () { return hasAi.value },
+  get generating () { return generating.value },
+  handleGenerate,
+  cancelGenerate,
+})
 
 const collapseItemContext = useCollapseItemContext()
 
@@ -64,25 +86,34 @@ mittOn('afterValidate', ({ invalidFields }) => {
 <template>
   <ElFormItem
     v-bind="$attrs"
-    :ref="(e) => props.elRef?.(e)"
+    :ref="setItemRef"
     :prop="prop"
     class="vkf-form-item"
     :class="{
-      'has-label-actions': $slots.labelActions,
+      'is-full-label': $slots.labelActions || fullLabel,
     }"
     :label="label"
   >
     <template #default>
       <slot name="before"></slot>
-      <slot />
+      <VkfFormItemValidateGuard :suspended="generating">
+        <slot />
+      </VkfFormItemValidateGuard>
       <slot name="after"></slot>
 
-      <div 
+      <div
+        v-if="aiTip"
+        class="vkf-form-item__tip vkf-form-item__tip--ai"
+      >
+        <span>{{ aiTip }}</span>
+      </div>
+
+      <div
         v-if="formItemTip"
         class="vkf-form-item__tip"
         :class="formItemTipClass"
       >
-        <span>{{ formItemTip }}</span> 
+        <span>{{ formItemTip }}</span>
       </div>
     </template>
 
@@ -93,9 +124,8 @@ mittOn('afterValidate', ({ invalidFields }) => {
           class="vkf-form-item-label__span"
         >{{ e.label }}</span>
 
-
         <ElTooltip
-          v-if="labelTip" 
+          v-if="labelTip"
           :content="labelTip"
           v-bind="labelTipProps"
         >
@@ -104,17 +134,9 @@ mittOn('afterValidate', ({ invalidFields }) => {
           </ElButton>
         </ElTooltip>
 
-        <ElButton
-          v-if="hasAi"
-          text
-          class="vkf-form-item-label-tip-button"
-          type="primary"
-          @click="handleGenerate"
-        >
-          <VkfGenerateIcon :generating="generating" />
-        </ElButton>
+        <VkfFormItemAiButton />
 
-        <div 
+        <div
           v-if="$slots.labelActions"
           class="vkf-form-item-label__actions"
         >
@@ -144,7 +166,7 @@ mittOn('afterValidate', ({ invalidFields }) => {
   padding: 4px;
 }
 
-.el-form-item--label-top.vkf-form-item.has-label-actions > .el-form-item__label {
+.el-form-item--label-top.vkf-form-item.is-full-label > .el-form-item__label {
   width: 100%;
   padding: 0;
 }
@@ -152,6 +174,21 @@ mittOn('afterValidate', ({ invalidFields }) => {
 
 .vkf-form-item__tip {
   color: var(--el-text-color-secondary);
+  font-size: 12px;
+}
+
+.vkf-form-item__tip--ai {
+  /* 与 .el-form-item__error 同位：不占流内空间，生成时不挤动布局 */
+  position: absolute;
+  top: 100%;
+  left: 0;
+  padding-top: 2px;
+  font-size: 12px;
+  line-height: 1;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .vkf-form-item-label__actions {

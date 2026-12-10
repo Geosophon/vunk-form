@@ -26,6 +26,11 @@ const zhCn = {
       required: '{label}不能为空',
       pattern: '输入 {label} {pattern}',
       aiPrompt: '请为表单字段「{label}」生成一个合理的值，只输出值本身。',
+      aiThinking: 'AI 思考中…',
+      aiThinkingText: 'AI 思考中：{text}',
+      aiCancelConfirm: 'AI 正在生成，是否取消本次生成？',
+      aiCancel: '取消生成',
+      aiContinue: '继续等待',
     },
     inputLink: {
       label: '回填地址',

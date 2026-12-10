@@ -51,7 +51,14 @@ export default defineComponent({
 
         const doUpload = () => {
           uploadRef.value?.clearFiles()
-          files.forEach((file) => {
+
+          // 如果新文件数量超过 limit，只取最后 limit 个文件
+          const limit = props.limit as number
+          const filesToUpload = limit && files.length > limit
+            ? files.slice(files.length - limit)
+            : files
+
+          filesToUpload.forEach((file) => {
             ;(file as unknown as UploadFile).uid = genFileId()
             uploadRef.value?.handleStart(file)
           })
