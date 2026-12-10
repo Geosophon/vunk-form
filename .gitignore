@@ -9,3 +9,6 @@ docs/public/flyfish-viewer-assets.json
 build.log
 shots/
 *.dump.html
+
+# 本地构建日志
+*.log
