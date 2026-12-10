@@ -69,9 +69,11 @@ export default defineComponent({
     v-bind="formItemBindProps"
   >
     <ElRadioGroup
+      class="vkf-radio-group"
       :class="{
         'is-readonly': readonly,
         'is-card': type === 'card',
+        'is-button': type === 'button',
       }"
       v-bind="coreBindProps"
       :disabled="readonly || disabled"
@@ -94,10 +96,23 @@ export default defineComponent({
   </VkfFormItem>
 </template>
 <style>
-/* card 类型：间距统一由容器 gap 表达（row-gap 管换行，column-gap 管横排），
-   不再给单个卡片打 margin，换行后行尾不会残留空白，RTL 也自动镜像 */
-.el-radio-group.is-card {
+/* radio / card 两种模式：间距统一由容器 gap 表达（row-gap 管换行，column-gap 管横排）。
+   换行后行间距固定，行尾不再残留空白，RTL 也由 gap 自动镜像。 */
+.vkf-radio-group:not(.is-button) {
   gap: 12px 30px;
+}
+
+/* button 是拼接组：element-plus 靠 .el-radio-button__inner { border-radius: 0 }
+   加首尾两个圆角拼成一整块，列间距必须为 0，否则每个按钮露出直角并散开；
+   但仍要给 row-gap，否则换行后两行贴死。 */
+.vkf-radio-group.is-button {
+  gap: 12px 0;
+}
+
+/* 清掉 element-plus 给 .el-radio 的单边 margin，避免和 gap 叠加 */
+.vkf-radio-group > .el-radio {
+  margin-right: 0;
+  margin-inline-end: 0;
 }
 
 .el-radio-group.is-readonly,
@@ -132,7 +147,9 @@ export default defineComponent({
    element-plus 的 radio / radio-button 使用物理属性编写样式，
    下面的 :dir(rtl) 块把这些翻到对侧。能用 inline-* 逻辑属性的优先使用。*/
 
-/* 1. el-radio 间距 — LTR 是 margin-right: 30px，RTL 用 margin-inline-end 翻到左侧 */
+/* 1. el-radio 间距 — LTR 是 margin-right: 30px，RTL 用 margin-inline-end 翻到左侧。
+   注意：.vkf-radio-group 内已由容器 gap 接管（见上方 > .el-radio 的清零规则），
+   这里只对业务方自己写的 el-radio-group 生效。 */
 .el-radio:dir(rtl) {
   margin-right: 0;
   margin-inline-end: 30px;
