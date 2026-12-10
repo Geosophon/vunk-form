@@ -1,10 +1,10 @@
+import { spawnSync } from 'node:child_process'
 import {series} from 'gulp'
 import fsp from 'fs/promises'
 import path from 'path'
 import { entryPackage, distDir } from '@lib-env/path'
 
 import { gulpTask } from '@vunk/shared/function'
-import { run } from '@vunk/shared/node/process'
 import { readdirAsFlattenedTree, readJsonSync, writeJsonSync } from '@vunk/shared/node/fs'
 import { existsSync } from 'fs'
 import { replaceRight } from '@vunk/shared/string'
@@ -118,9 +118,28 @@ export default series(
   }),
   
   gulpTask('publish', async () => {
-    run(
-      'npm publish --registry https://registry.npmjs.org --access public',
-      distDir,
-    )
+    // --provenance 要拿 CI 的 OIDC 身份签名，本地跑会直接失败，所以只在 Actions 里加
+    const isDryRun = process.env.DRY_RUN === 'true'
+    const provenance = Boolean(process.env.GITHUB_ACTIONS) && !isDryRun
+
+    const args = [
+      'publish',
+      '--registry',
+      'https://registry.npmjs.org',
+      '--access',
+      'public',
+    ]
+    if (provenance) args.push('--provenance')
+    if (isDryRun) args.push('--dry-run')
+
+    // 用 spawnSync 自己收退出码：npm publish 会因为版本低于 registry 上的 latest
+    // 而拒绝（比如仓库版本号落后于已发布版本），这种情况下绝不能让流水线报成功。
+    const result = spawnSync('npm', args, {
+      cwd: distDir,
+      stdio: 'inherit',
+      shell: process.platform === 'win32',
+    })
+    if (result.error) throw result.error
+    if (result.status !== 0) throw new Error(`npm publish 失败，退出码 ${result.status}`)
   }),
 )

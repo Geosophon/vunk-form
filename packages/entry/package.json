@@ -11,6 +11,14 @@
   "keywords": [],
   "author": "",
   "license": "MIT",
+  "homepage": "https://geosophon.github.io/vunk-form/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Geosophon/vunk-form.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Geosophon/vunk-form/issues"
+  },
   "dependencies": {
     "shapefile": "^0.6.6"
   }
