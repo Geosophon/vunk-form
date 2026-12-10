@@ -76,9 +76,6 @@ const coreProps = computed(() => {
   font-size: var(--el-font-size-base);
   cursor: pointer;
 }
-.vkf-radio-option-card:not(:last-child) {
-  margin-inline-end: 30px;
-}
 .vkf-radio-option-card > .el-card__body{
   display: flex;
   justify-content: space-between;

@@ -70,7 +70,8 @@ export default defineComponent({
   >
     <ElRadioGroup
       :class="{
-        'is-readonly': readonly
+        'is-readonly': readonly,
+        'is-card': type === 'card',
       }"
       v-bind="coreBindProps"
       :disabled="readonly || disabled"
@@ -93,6 +94,12 @@ export default defineComponent({
   </VkfFormItem>
 </template>
 <style>
+/* card 类型：间距统一由容器 gap 表达（row-gap 管换行，column-gap 管横排），
+   不再给单个卡片打 margin，换行后行尾不会残留空白，RTL 也自动镜像 */
+.el-radio-group.is-card {
+  gap: 12px 30px;
+}
+
 .el-radio-group.is-readonly,
 .el-radio-group.is-readonly .el-radio-button{
   --el-readonly-cursor: auto;
